@@ -19,7 +19,7 @@ import numpy as np
 
 B, SEED, GO = 2000, 0, -0.05
 SLICES = {"same_day": "same-day re-reviews", "after_lapse": "review right after a lapse", "first3": "a card's first 3 reviews",
-          "long128": "cards with 128+ earlier answers"}
+          "long128": "cards with 128+ answers"}
 
 
 def boot_idx(U):

@@ -192,10 +192,13 @@ def slice_masks(data, user, th):
     if not (np.diff(df["day_offset"].to_numpy()) >= 0).all():
         raise ValueError(f"user {user}: revlog rows not in day order")
     ans = df.groupby("card_id").cumcount().to_numpy() + 1
+    total = df.groupby("card_id")["card_id"].transform("size").to_numpy()   # the card's answers in the whole history
     prev = df.groupby("card_id")["rating"].shift(1).to_numpy()
     i = th - 1
+    # A4: "cards with 128+ answers" = cards with at least 128 answers in the user's history (the repo's long-card rule);
+    # the benchmark keeps answers up to a card's 128th, so "128+ earlier answers" is empty by construction.
     return {"same_day": df["elapsed_days"].to_numpy()[i] == 0, "after_lapse": prev[i] == 1,
-            "first3": ans[i] <= 3, "long128": (ans[i] - 1) >= 128}
+            "first3": ans[i] <= 3, "long128": total[i] >= 128}
 
 
 def phase2(args):
