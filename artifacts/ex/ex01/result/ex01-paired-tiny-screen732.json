@@ -1,0 +1,97 @@
+{
+ "model": "tiny",
+ "set": "screen732",
+ "users": 723,
+ "note": "supplementary, not an acceptance gate",
+ "pairs": {
+  "TBT vs T": {
+   "overall": [
+    -0.1011,
+    -0.1643,
+    -0.0529
+   ],
+   "users_A_better": 0.4592,
+   "same-day re-reviews": [
+    0.0721,
+    0.018,
+    0.128
+   ],
+   "review right after a lapse": [
+    0.0696,
+    0.0081,
+    0.1179
+   ]
+  },
+  "TBT vs BT": {
+   "overall": [
+    -0.0515,
+    -0.088,
+    -0.0219
+   ],
+   "users_A_better": 0.556,
+   "same-day re-reviews": [
+    -0.137,
+    -0.2128,
+    -0.0873
+   ],
+   "review right after a lapse": [
+    -0.145,
+    -0.2329,
+    -0.0886
+   ]
+  }
+ },
+ "vs_C0": {
+  "BT": {
+   "overall": [
+    -0.3268,
+    -0.5579,
+    -0.1697
+   ],
+   "same-day re-reviews": [
+    0.2666,
+    0.1368,
+    0.4148
+   ],
+   "review right after a lapse": [
+    0.2673,
+    0.1928,
+    0.3686
+   ]
+  },
+  "T": {
+   "overall": [
+    -0.2773,
+    -0.4581,
+    -0.1521
+   ],
+   "same-day re-reviews": [
+    0.0572,
+    -0.0258,
+    0.157
+   ],
+   "review right after a lapse": [
+    0.0524,
+    0.0189,
+    0.1129
+   ]
+  },
+  "TBT": {
+   "overall": [
+    -0.3782,
+    -0.612,
+    -0.217
+   ],
+   "same-day re-reviews": [
+    0.1292,
+    0.0248,
+    0.2203
+   ],
+   "review right after a lapse": [
+    0.122,
+    0.0888,
+    0.16
+   ]
+  }
+ }
+}
