@@ -13,6 +13,7 @@ Changes needed to run this repository on a Linux GPU server. Every change is opt
 | Variable | File | Effect |
 |---|---|---|
 | `RWKV_HOST_TUNING=skip` | `scripts/gpu_r01_training.py` | Skips the Windows-only host placement (F36/F71 core pinning through `GetSystemCpuSetInformation`) and process QoS (F86 EcoQoS/priority classes). Scheduling only: arithmetic and order are unchanged. The run report records `host_tuning_skipped`. Unset, the code path is identical to `main`. Throughput is therefore not comparable with Windows numbers that used these placements. |
+| `R01_EXTRA_CLAIMS=gpu1` | `scripts/r01_claim.py` (used by `scripts/r01_queue.py`) | Adds a queue claim per extra GPU, so each GPU queues on its own (pin the job with `CUDA_VISIBLE_DEVICES` and claim `gpu` for GPU 0, `gpu1` for GPU 1). Quiet windows and `--timing` still only look at `gpu`. Unset, the claim names are unchanged. |
 
 ## Unchanged
 
