@@ -1,0 +1,21 @@
+[fallback] 1 flagged, 0 accepted, computing 1 here (415,700 reviews), 0 in another run
+Traceback (most recent call last):
+  File "/mnt/bulk/ML/anki-rwkv-work/wt/ex01/scripts/ex01_fit_gpu.py", line 474, in <module>
+    {"phase1": cmd_phase1, "validate": cmd_validate, "fixtures": cmd_fixtures, "bench": cmd_bench, "fallback": cmd_fallback}[a.cmd](a)
+  File "/mnt/bulk/ML/anki-rwkv-work/wt/ex01/scripts/ex01_fit_gpu.py", line 423, in cmd_fallback
+    for i, row in enumerate(ex.map(_cpu_fallback, [(a.dump, a.label, r["user_id"], r["flags"], r["seconds"]) for r in mine]), 1):
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/celebrimbor/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/concurrent/futures/process.py", line 636, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "/home/celebrimbor/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/celebrimbor/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/celebrimbor/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 451, in result
+    self._condition.wait(timeout)
+  File "/home/celebrimbor/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/threading.py", line 355, in wait
+    waiter.acquire()
+KeyboardInterrupt

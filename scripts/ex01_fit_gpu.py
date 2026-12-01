@@ -136,21 +136,28 @@ def first_argmin(v):
     return idx, near
 
 
-def online_t(U, y, combos, dev):
+def online_t(U, y, combos, dev, events=None):
     C = len(combos)
     Cs = torch.cumsum(t_losses(U, y[:, None]), dim=0)
     pens = torch.stack([torch.as_tensor(ref.pen_t(c[0]), device=dev) for c in combos])   # [C, 97]
     n = len(y); first = min(ref.BLOCK, n)
     total = torch.full((C,), float(t_losses(U[:first, ref.K1], y[:first]).sum()), dtype=F64, device=dev)
     k = torch.full((C,), ref.K1, dtype=torch.long, device=dev); flags = 0
-    for s, e in ref.blocks(n):
-        k, near = first_argmin(Cs[s - 1][None, :] + pens)
+    for bi, (s, e) in enumerate(ref.blocks(n)):
+        vals = Cs[s - 1][None, :] + pens
+        k, near = first_argmin(vals)
         flags += int(near.sum())
+        if events is not None and bool(near.any()):
+            for c in torch.nonzero(near).flatten().tolist():
+                v = vals[c].clone(); kb = int(k[c]); best = float(v[kb]); v[kb] = float("inf"); kr = int(torch.argmin(v)); runner = float(v[kr])
+                events.append({"variant": "T", "combo": list(combos[c]), "block": bi, "prefix": s, "decision": "theta argmin",
+                               "best_k": kb, "best": best, "runner_k": kr, "runner": runner, "gap": runner - best,
+                               "threshold": REL_TIE * max(abs(best), 1.0)})
         total = total + t_losses(U[s:e][:, k].T, y[s:e]).sum(1)
     return total, {"k": k.tolist()}, flags
 
 
-def online_tbt(U, y, combos, dev):
+def online_tbt(U, y, combos, dev, events=None):
     C = len(combos)
     lt = [c[0] for c in combos]
     lb = torch.tensor([c[1] for c in combos], dtype=F64, device=dev); la = torch.tensor([c[2] for c in combos], dtype=F64, device=dev)
@@ -162,9 +169,9 @@ def online_tbt(U, y, combos, dev):
     a = torch.ones(C, dtype=F64, device=dev); b = torch.zeros(C, dtype=F64, device=dev)
     rows = torch.arange(C, device=dev)
     flags = 0
-    for s, e in ref.blocks(n):
+    for bi, (s, e) in enumerate(ref.blocks(n)):
         Us, yf = U[:s], y[:s]
-        for _ in range(3):
+        for rnd in range(3):
             def f(j):   # [C] penalised prefix loss at column j (per combination); +inf outside the grid
                 valid = (j >= 0) & (j < KN)
                 jj = j.clamp(0, KN - 1)
@@ -181,6 +188,14 @@ def online_tbt(U, y, combos, dev):
                 both_finite = torch.isfinite(fl) & torch.isfinite(fr)
                 near = active & (((fb - fk).abs() <= REL_TIE * scale) | (both_finite & ((fl - fr).abs() <= REL_TIE * scale) & (fb < fk)))
                 flags += int(near.sum())
+                if events is not None and bool(near.any()):
+                    for c in torch.nonzero(near).flatten().tolist():
+                        thr = REL_TIE * float(scale[c])
+                        events.append({"variant": "TBT", "combo": list(combos[c]), "block": bi, "prefix": s, "round": rnd,
+                                       "decision": "move vs stay" if abs(float(fb[c] - fk[c])) <= thr else "left vs right neighbour",
+                                       "k": int(k[c]), "a": float(a[c]), "b": float(b[c]), "f_k": float(fk[c]), "f_left": float(fl[c]),
+                                       "f_right": float(fr[c]), "gpu_move": bool(fb[c] < fk[c]), "gpu_to": int(best[c]) if bool(fb[c] < fk[c]) else int(k[c]),
+                                       "threshold": thr})
                 move = active & (fb < fk)
                 k = torch.where(move, best, k)
                 fk = torch.where(move, fb, fk)
@@ -212,9 +227,14 @@ def phase1_user(dump, label, user, dev, with_states=False):
     return row
 
 
+def needs_cpu(row):
+    """Amendment A3: only invalid output (non-finite) sends a user to the CPU; near-tie flags are diagnostic."""
+    return bool(row["flags"]["non_finite"])
+
+
 def resolve(row, dump, label, user):
-    """Ambiguous or non-finite on the GPU: recompute with the CPU reference (registered implementation)."""
-    if row["flags"]["near_ties"] or row["flags"]["non_finite"]:
+    """Invalid (non-finite) output on the GPU: recompute with the CPU reference. Near ties are kept as flags."""
+    if needs_cpu(row):
         cpu = ref.phase1((dump, label, user))
         cpu["impl"] = "cpu-fallback"; cpu["flags"] = row["flags"]; cpu["gpu_seconds"] = row["seconds"]
         return cpu
@@ -378,7 +398,7 @@ def cmd_phase1(a):
     with open(out, "a") as fh, open(diag, "a") as dh:
         for i, u in enumerate(present, 1):
             row = phase1_user(a.dump, a.label, u, dev)
-            if row["flags"]["near_ties"] or row["flags"]["non_finite"]:
+            if needs_cpu(row):
                 dh.write(json.dumps(row) + "\n"); dh.flush(); flagged.append((u, row["flags"], row["seconds"]))
             else:
                 fh.write(json.dumps(row) + "\n"); fh.flush()
@@ -395,19 +415,94 @@ def cmd_phase1(a):
 
 
 def cmd_fallback(a):
-    """CPU reference rows for every flagged user (in <out>.gpu-flagged.jsonl) not yet accepted in <out>."""
+    """Settle every user in <out>.gpu-flagged.jsonl not yet accepted in <out> (amendment A3):
+      near-tie flags only, finite output  -> the GPU row is accepted (impl "gpu", flags kept, "flag_policy": "A3 diagnostic");
+      non-finite output                   -> CPU reference row (impl "cpu-fallback"), computed under an exclusive lock per user.
+    With --wait, return only when every such user has an accepted row."""
+    import os
     from concurrent.futures import ProcessPoolExecutor
     out = Path(a.out); diag = Path(str(out) + ".gpu-flagged.jsonl")
-    done = {json.loads(l)["user_id"] for l in open(out)} if out.exists() else set()
-    todo = [json.loads(l) for l in open(diag)] if diag.exists() else []
-    todo = list({r["user_id"]: r for r in todo if r["user_id"] not in done}.values())
-    todo.sort(key=lambda r: -r["n"])
+
+    def accepted():
+        return {json.loads(l)["user_id"] for l in open(out)} if out.exists() else set()
+    rows = {}
+    for line in (open(diag) if diag.exists() else []):
+        r = json.loads(line); rows[r["user_id"]] = r
+    done = accepted()
+    promote = [r for u, r in rows.items() if u not in done and not needs_cpu(r)]
+    with open(out, "a") as fh:
+        for r in promote:
+            r["flag_policy"] = "A3 diagnostic (near tie, GPU row accepted)"
+            fh.write(json.dumps(r) + "\n")
+    todo = sorted([r for u, r in rows.items() if u not in done and needs_cpu(r)], key=lambda r: -r["n"])
+    mine = []
+    for r in todo:
+        lock = Path(f"{out}.fallback-{r['user_id']}.lock")
+        try:
+            os.close(os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)); mine.append(r)
+        except FileExistsError:
+            pass
     t0 = time.time()
-    print(f"[fallback] {len(todo)} flagged users to compute on the CPU ({sum(r['n'] for r in todo):,} reviews)", flush=True)
-    with ProcessPoolExecutor(a.workers) as ex, open(out, "a") as fh:
-        for i, row in enumerate(ex.map(_cpu_fallback, [(a.dump, a.label, r["user_id"], r["flags"], r["seconds"]) for r in todo]), 1):
-            fh.write(json.dumps(row) + "\n"); fh.flush()
-            print(f"[fallback] {i}/{len(todo)} done, {time.time() - t0:.0f}s", flush=True)
+    print(f"[fallback] {len(rows)} users in the flag file: {len(promote)} near-tie rows accepted from the GPU now, "
+          f"{len(todo)} need the CPU (non-finite), {len(mine)} computed here", flush=True)
+    try:
+        if mine:
+            with ProcessPoolExecutor(max(1, min(a.workers, len(mine)))) as ex, open(out, "a") as fh:
+                for i, row in enumerate(ex.map(_cpu_fallback, [(a.dump, a.label, r["user_id"], r["flags"], r["seconds"]) for r in mine]), 1):
+                    fh.write(json.dumps(row) + "\n"); fh.flush()
+                    Path(f"{out}.fallback-{row['user_id']}.lock").unlink(missing_ok=True)
+                    print(f"[fallback] {i}/{len(mine)} done ({row['user_id']}), {time.time() - t0:.0f}s", flush=True)
+    finally:
+        for r in mine:
+            Path(f"{out}.fallback-{r['user_id']}.lock").unlink(missing_ok=True)
+    need = {u for u, r in rows.items() if needs_cpu(r)}
+    if a.wait:
+        while not need <= accepted():
+            missing = need - accepted()
+            if not [u for u in missing if Path(f"{out}.fallback-{u}.lock").exists()]:
+                raise SystemExit(f"[fallback] users neither accepted nor in progress: {sorted(missing)[:10]}")
+            time.sleep(60)
+    print(f"[fallback] complete", flush=True)
+
+
+def cmd_explain(a):
+    """Every flag event of one user's GPU phase 1, with the CPU's decision at the same point (CPU theta-grid logits,
+    the GPU's state at that point): T recomputes the block's argmin from the CPU prefix sums; T+BT recomputes the
+    hill-climb comparison with numpy for the same (k, a, b)."""
+    dev = torch.device(a.device)
+    d = ref.load(a.dump, a.label, a.user)
+    y = torch.as_tensor(d["y"], dtype=F64, device=dev)
+    U, _ = theta_logits_gpu(d, dev)
+    ev_t, ev_tbt = [], []
+    online_t(U, y, ref.COMBOS["T"], dev, events=ev_t)
+    online_tbt(U, y, ref.COMBOS["TBT"], dev, events=ev_tbt)
+    Uc, _ = ref.theta_logits(d); yc = d["y"]
+    Cc = np.cumsum(ref.losses(Uc, yc[:, None]), axis=0)
+    for e in ev_t:
+        v = Cc[e["prefix"] - 1] + ref.pen_t(e["combo"][0])
+        kc = int(np.argmin(v)); vv = v.copy(); vv[kc] = np.inf
+        e.update({"cpu_best_k": kc, "cpu_best": float(v[kc]), "cpu_runner_k": int(np.argmin(vv)), "cpu_runner": float(vv.min()),
+                  "observed_disagreement": kc != e["best_k"]})
+    for e in ev_tbt:
+        s, k, aa, bb = e["prefix"], e["k"], e["a"], e["b"]
+        pen = ref.pen_t(e["combo"][0])
+        f = lambda j: float(ref.losses(aa * Uc[:s, j] + bb, yc[:s]).sum() + pen[j]) if 0 <= j < len(ref.THETAS) else float("inf")
+        fl, fk, fr = f(k - 1), f(k), f(k + 1)
+        bestc = k - 1 if fl <= fr else k + 1; fb = min(fl, fr)
+        cpu_move = fb < fk
+        e.update({"cpu_f_k": fk, "cpu_f_left": fl, "cpu_f_right": fr, "cpu_move": cpu_move, "cpu_to": bestc if cpu_move else k,
+                  "observed_disagreement": (cpu_move != e["gpu_move"]) or (cpu_move and bestc != e["gpu_to"]),
+                  "max_abs_f_diff_gpu_cpu": max(abs(fl - e["f_left"]) if math.isfinite(fl) else 0, abs(fk - e["f_k"]), abs(fr - e["f_right"]) if math.isfinite(fr) else 0)})
+    out = {"user_id": a.user, "n": len(yc), "events": ev_t + ev_tbt}
+    Path(a.out).write_text(json.dumps(out, indent=1) + "\n")
+    for e in out["events"]:
+        if e["variant"] == "T":
+            print(f"T  combo {e['combo']} block {e['block']} (prefix {e['prefix']}): best k={e['best_k']} {e['best']:.6f}, runner-up k={e['runner_k']} {e['runner']:.6f}, "
+                  f"gap {e['gap']:.3e} <= thr {e['threshold']:.3e}; CPU best k={e['cpu_best_k']} gap {e['cpu_runner'] - e['cpu_best']:.3e}; disagree={e['observed_disagreement']}")
+        else:
+            print(f"TBT combo {e['combo']} block {e['block']} (prefix {e['prefix']}) round {e['round']} {e['decision']}: k={e['k']} f_k={e['f_k']:.6f} "
+                  f"f_left={e['f_left']:.6f} f_right={e['f_right']:.6f} thr {e['threshold']:.3e}; GPU move={e['gpu_move']}->{e['gpu_to']}, "
+                  f"CPU move={e['cpu_move']}->{e['cpu_to']}; |f gpu-cpu| <= {e['max_abs_f_diff_gpu_cpu']:.2e}; disagree={e['observed_disagreement']}")
 
 
 def cmd_bench(a):
@@ -435,10 +530,15 @@ if __name__ == "__main__":
     for k in ("dump", "label", "out"):
         p.add_argument(f"--{k}", required=True)
     p.add_argument("--workers", type=int, default=16)
+    p.add_argument("--wait", action="store_true", help="return only when every flagged user is accepted")
     p = sub.add_parser("fixtures"); p.add_argument("--out", required=True); p.add_argument("--device", default="cuda")
+    p = sub.add_parser("explain")
+    for k in ("dump", "label", "out"):
+        p.add_argument(f"--{k}", required=True)
+    p.add_argument("--user", type=int, required=True); p.add_argument("--device", default="cuda")
     p = sub.add_parser("bench")
     for k in ("dump", "label"):
         p.add_argument(f"--{k}", required=True)
     p.add_argument("--user", type=int, required=True); p.add_argument("--device", default="cuda")
     a = ap.parse_args()
-    {"phase1": cmd_phase1, "validate": cmd_validate, "fixtures": cmd_fixtures, "bench": cmd_bench, "fallback": cmd_fallback}[a.cmd](a)
+    {"phase1": cmd_phase1, "validate": cmd_validate, "fixtures": cmd_fixtures, "bench": cmd_bench, "fallback": cmd_fallback, "explain": cmd_explain}[a.cmd](a)
