@@ -541,14 +541,22 @@ def run_case(args):
             report["pool_ready_wait_seconds"] = time.perf_counter() - waited
             report["pool_prestart_seconds"] = time.perf_counter() - pool_started
         restore_affinity = None
-        if options.get("host_placement"):
+        # local-setup (opt-in): RWKV_HOST_TUNING=skip skips the Windows-only host placement and process QoS
+        # (scheduling only; arithmetic and order are unchanged). Unset, the code below runs exactly as before.
+        if os.environ.get("RWKV_HOST_TUNING") == "skip" and (options.get("host_placement") or options.get("process_qos")):
+            report["host_tuning_skipped"] = {"reason": "RWKV_HOST_TUNING=skip", "platform": sys.platform,
+                                             "host_placement": options.get("host_placement"),
+                                             "process_qos": options.get("process_qos")}
+        elif options.get("host_placement"):
             if warm_pool is None:
                 raise ValueError("F36/F71 host placement needs the prestarted worker pool")
             if options["host_placement"] == "physical":
                 report["host_placement"], restore_affinity = place_host_cores(report["prestarted_worker_pids"])
             else:
                 report["host_placement"] = place_host_threads(report["prestarted_worker_pids"])
-        if options.get("process_qos"):
+        if "host_tuning_skipped" in report:
+            pass
+        elif options.get("process_qos"):
             if warm_pool is None:
                 raise ValueError("F86 process QoS needs the prestarted worker pool")
             if options.get("main_priority", "high") != "high":
