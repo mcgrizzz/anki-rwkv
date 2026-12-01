@@ -19,6 +19,9 @@ ROOT = Path(__file__).resolve().parents[1]
 COORDINATION = Path(os.environ.get("R01_COORDINATION_ROOT") or ROOT / "artifacts" / "coordination")
 CLAIMS = COORDINATION / "claims"
 NAMES = ("gpu", "training-source", "ledger", "plan", "git", "cpu-heavy")
+# local-setup (opt-in): R01_EXTRA_CLAIMS=gpu1,gpu2 adds one claim per extra GPU on a multi-GPU machine, so each GPU
+# queues on its own; unset, the names are unchanged. Quiet windows and --timing still only look at "gpu".
+NAMES = NAMES + tuple(n for n in os.environ.get("R01_EXTRA_CLAIMS", "").split(",") if n and n not in NAMES)
 
 
 def _path(name):
