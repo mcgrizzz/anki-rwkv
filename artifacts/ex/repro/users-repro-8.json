@@ -1,0 +1,13 @@
+{
+ "note": "EX repro gate: 8 users of SM118's recorded 732-set rows (w8+s8@e2s-query), one per history-length decile 1-8 (middle of each decile)",
+ "users": [
+  1174,
+  3926,
+  3327,
+  1872,
+  4011,
+  1895,
+  3416,
+  1505
+ ]
+}
