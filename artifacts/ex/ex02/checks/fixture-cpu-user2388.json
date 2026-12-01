@@ -1,0 +1,249 @@
+{
+ "users": [
+  2388
+ ],
+ "device": "cpu",
+ "checks": [
+  {
+   "check": "A grouping user 2388 card_id K=1",
+   "pass": true,
+   "pieces": 3685,
+   "independent_equal": true,
+   "first_row_rule": true,
+   "whole_pairs": true
+  },
+  {
+   "check": "A grouping user 2388 card_id K=4",
+   "pass": true,
+   "pieces": 1768,
+   "independent_equal": true,
+   "first_row_rule": true,
+   "whole_pairs": true
+  },
+  {
+   "check": "A grouping user 2388 card_id K=16",
+   "pass": true,
+   "pieces": 1589,
+   "independent_equal": true,
+   "first_row_rule": true,
+   "whole_pairs": true
+  },
+  {
+   "check": "A invariance user 2388 card_id",
+   "pass": true,
+   "note": "card features, global labels, review_th and ids unchanged"
+  },
+  {
+   "check": "B shift rule user 2388 card_id K=4",
+   "pass": true,
+   "sequences": 1768,
+   "pieces": 1768,
+   "lengths_equal_piece_sizes": true
+  },
+  {
+   "check": "A grouping user 2388 deck_id K=1",
+   "pass": true,
+   "pieces": 3685,
+   "independent_equal": true,
+   "first_row_rule": true,
+   "whole_pairs": true
+  },
+  {
+   "check": "A grouping user 2388 deck_id K=4",
+   "pass": true,
+   "pieces": 984,
+   "independent_equal": true,
+   "first_row_rule": true,
+   "whole_pairs": true
+  },
+  {
+   "check": "A grouping user 2388 deck_id K=16",
+   "pass": true,
+   "pieces": 333,
+   "independent_equal": true,
+   "first_row_rule": true,
+   "whole_pairs": true
+  },
+  {
+   "check": "A invariance user 2388 deck_id",
+   "pass": true,
+   "note": "card features, global labels, review_th and ids unchanged"
+  },
+  {
+   "check": "B shift rule user 2388 deck_id K=4",
+   "pass": true,
+   "sequences": 984,
+   "pieces": 984,
+   "lengths_equal_piece_sizes": true
+  },
+  {
+   "check": "A grouping user 2388 note_id K=1",
+   "pass": true,
+   "pieces": 3685,
+   "independent_equal": true,
+   "first_row_rule": true,
+   "whole_pairs": true
+  },
+  {
+   "check": "A grouping user 2388 note_id K=4",
+   "pass": true,
+   "pieces": 1765,
+   "independent_equal": true,
+   "first_row_rule": true,
+   "whole_pairs": true
+  },
+  {
+   "check": "A grouping user 2388 note_id K=16",
+   "pass": true,
+   "pieces": 1585,
+   "independent_equal": true,
+   "first_row_rule": true,
+   "whole_pairs": true
+  },
+  {
+   "check": "A invariance user 2388 note_id",
+   "pass": true,
+   "note": "card features, global labels, review_th and ids unchanged"
+  },
+  {
+   "check": "B shift rule user 2388 note_id K=4",
+   "pass": true,
+   "sequences": 1765,
+   "pieces": 1765,
+   "lengths_equal_piece_sizes": true
+  },
+  {
+   "check": "A grouping user 2388 preset_id K=1",
+   "pass": true,
+   "pieces": 3685,
+   "independent_equal": true,
+   "first_row_rule": true,
+   "whole_pairs": true
+  },
+  {
+   "check": "A grouping user 2388 preset_id K=4",
+   "pass": true,
+   "pieces": 922,
+   "independent_equal": true,
+   "first_row_rule": true,
+   "whole_pairs": true
+  },
+  {
+   "check": "A grouping user 2388 preset_id K=16",
+   "pass": true,
+   "pieces": 231,
+   "independent_equal": true,
+   "first_row_rule": true,
+   "whole_pairs": true
+  },
+  {
+   "check": "A invariance user 2388 preset_id",
+   "pass": true,
+   "note": "card features, global labels, review_th and ids unchanged"
+  },
+  {
+   "check": "B shift rule user 2388 preset_id K=4",
+   "pass": true,
+   "sequences": 922,
+   "pieces": 922,
+   "lengths_equal_piece_sizes": true
+  },
+  {
+   "check": "A grouping user 2388 user_id K=1",
+   "pass": true,
+   "pieces": 3685,
+   "independent_equal": true,
+   "first_row_rule": true,
+   "whole_pairs": true
+  },
+  {
+   "check": "A grouping user 2388 user_id K=4",
+   "pass": true,
+   "pieces": 922,
+   "independent_equal": true,
+   "first_row_rule": true,
+   "whole_pairs": true
+  },
+  {
+   "check": "A grouping user 2388 user_id K=16",
+   "pass": true,
+   "pieces": 231,
+   "independent_equal": true,
+   "first_row_rule": true,
+   "whole_pairs": true
+  },
+  {
+   "check": "A invariance user 2388 user_id",
+   "pass": true,
+   "note": "card features, global labels, review_th and ids unchanged"
+  },
+  {
+   "check": "B shift rule user 2388 user_id K=4",
+   "pass": true,
+   "sequences": 922,
+   "pieces": 922,
+   "lengths_equal_piece_sizes": true
+  },
+  {
+   "check": "C piece isolation user 2388 card_id K=4",
+   "pass": true,
+   "target_rows": 8,
+   "changed_outside": 0
+  },
+  {
+   "check": "C query read-only user 2388 card_id K=4",
+   "pass": true,
+   "changed_rows": 1
+  },
+  {
+   "check": "C sensitivity control (no reset) user 2388 card_id",
+   "pass": true,
+   "later_rows_changed": 11
+  },
+  {
+   "check": "C piece isolation user 2388 deck_id K=4",
+   "pass": true,
+   "target_rows": 7,
+   "changed_outside": 0
+  },
+  {
+   "check": "C query read-only user 2388 deck_id K=4",
+   "pass": true,
+   "changed_rows": 1
+  },
+  {
+   "check": "C sensitivity control (no reset) user 2388 deck_id",
+   "pass": true,
+   "later_rows_changed": 180
+  },
+  {
+   "check": "C piece isolation user 2388 user_id K=4",
+   "pass": true,
+   "target_rows": 4,
+   "changed_outside": 0
+  },
+  {
+   "check": "C query read-only user 2388 user_id K=4",
+   "pass": true,
+   "changed_rows": 1
+  },
+  {
+   "check": "C sensitivity control (no reset) user 2388 user_id",
+   "pass": true,
+   "later_rows_changed": 2891
+  },
+  {
+   "check": "D K=1 vs event-by-event user 2388 card_id",
+   "pass": true,
+   "max_abs_diff": 4.0531158447265625e-06,
+   "pieces": 3685
+  },
+  {
+   "check": "D K=1 vs event-by-event user 2388 note_id",
+   "pass": true,
+   "max_abs_diff": 1.9073486328125e-06,
+   "pieces": 3685
+  }
+ ],
+ "pass": true
+}
