@@ -1,11 +1,15 @@
 """Shared data helpers for the compression experiments (read-only access to the main checkout's data and run)."""
 import json
+import os
 import random
 from pathlib import Path
 
 import torch
 
 MAIN = Path(r"C:\Users\jonat\workspace\anki-rwkv")
+# local-scorer (opt-in): RWKV_MAIN_CHECKOUT points at the checkout holding data/ and artifacts/full-run (path only).
+if os.environ.get("RWKV_MAIN_CHECKOUT"):
+    MAIN = Path(os.environ["RWKV_MAIN_CHECKOUT"])
 RUN = MAIN / "artifacts" / "full-run" / "run-8k-20261013"
 FORK_TRAIN_RANGE = (5000, 10000)  # the fork's RWKV_trained_on_5000_10000 saw these dataset users
 
