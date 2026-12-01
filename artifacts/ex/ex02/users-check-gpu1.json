@@ -1,0 +1,9 @@
+{
+ "note": "EX02 check E/F users on GPU 1: one per review-count quartile of that GPU's users",
+ "users": [
+  1717,
+  2830,
+  3176,
+  3586
+ ]
+}
