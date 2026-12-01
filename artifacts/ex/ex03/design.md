@@ -66,3 +66,19 @@ For stream s with input rows x (the rows it gathers from the previous stream's o
 | **Total** | **about 7.6-11.3** | **about 5-7.3 h** |
 
 All scoring that enters a comparison (validation, screen, confirmation) runs on GPU 0, so every arm is scored on the same device; training runs on both GPUs.
+
+## Amendment A1 (2026-12-01, before any EX03 code): gates on Small's interleaved layer steps
+
+Approved by the fork owner (option 1). The arms, parameter counts, learning-rate/lam grid, selection rules, go rules, internal validation users and the 11.3 GPU-hour budget are unchanged.
+
+- **Why.** The release Small model runs its streams interleaved by layer (`expertium/variants.py` w64, `VariantSrsRWKV._interleaved_streams`): 13 layer steps, card0 deck0 note0 preset0 user0 | card1 deck1 preset1 user1 | deck2 preset2 user2 | deck3; each step gathers the stream's rows, applies one residual layer and scatters back. A stream has no single output y, so the registered `out = y + a(x)(y − x)` is applied per layer step.
+- **Gate.** For every layer step l of stream s:
+
+      y_l, v0_l = layer_s,l(x_l, ...)
+      out_l = y_l + a_s(x_l) * (y_l - x_l)
+
+  Only the representation passed onward (the rows scattered back) is gated. The layer's own state writes (WKV and token shift, from its normal computation) and the stream-local v0 handling are unchanged.
+- **G1** shares one constant a_s = c_s across all layers of stream s (5 parameters). **G2** shares one affine function a_s(x) = c_s + w_sᵀ x across those layers (5 × 65 parameters); its evaluated value differs between layers because x_l differs. These gates scale individual layer residuals (each layer's δ by 1 + a_s), not one aggregate stream contribution. Sharing a gate across a stream's layers is an intentional constraint of this first experiment.
+- **Paths.** The gate is applied wherever layer steps execute: the scorer's interleaved loop (`_interleaved_streams`) and the release trainer's carried-state path, which runs the interleaved schedule through `CARRY_HOOK` (`scripts/state_carry_train.py`). Off (no gate parameters), both paths are unchanged.
+- **Identity and gradient checks exercise the active interleaved training and scoring paths:** flag off vs stock and gates at zero vs release, on the training path (the carried-state trainer, real updates, loss and gradients bitwise) and the scoring path (scorer rows identical), on the same GPU; gate parameters receive finite non-zero gradients at step zero, through every layer step of each stream.
+- **Reporting.** Effective multipliers 1 + a_s(x_l) by stream and by layer (not only stream averages, which could hide opposing behaviour across layers), with the share below 0, under the existing slice breakdowns.
