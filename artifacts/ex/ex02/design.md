@@ -60,3 +60,16 @@ The 200 pilot users have 11,771,250 reviews (27% of the 732 set's 42.8M; the lar
 | **Total** | 60-63 | **about 4.4-6.2** | **about 2.4-3.3 h** |
 
 Per-review dumps for the slices: about 0.2 GB per replay, local only.
+
+## Amendment A1 (2026-12-01, before any measurement replay): Small's interleaved execution
+
+Approved by the fork owner. The interventions, metrics, user set, GPU-per-user assignment and the 6.2 GPU-hour budget are unchanged; this corrects the architecture description and the bypass definition, and adds scorer-parity checks.
+
+- **Correction.** "Facts of the code" above describes the sequential stream loop. That is the Big (fork) path. The release Small (and Tiny) models enable `interleave` (`expertium/variants.py`, w64): round r runs layer r of every stream that is deep enough, in hierarchy order, and each layer step gathers the stream's rows from the canonical x, applies one residual layer (in + δ) and scatters the rows back (`VariantSrsRWKV._interleaved_streams`). Small's depths are card 2, deck 4, note 1, preset 3, user 3: 13 layer steps, card0 deck0 note0 preset0 user0 | card1 deck1 preset1 user1 | deck2 preset2 user2 | deck3. v0 (value residual) stays stream-local. So a stream has no single output: each of its layers adds its own δ at its place in the schedule, and later layer steps of every stream see the δs already added.
+- **Bypass(s) removes every interleaved layer step belonging to s** (all of s's residual branches, as SM130's depth cuts drop whole residual branches); every later layer step of any stream sees x without them; rows stay aligned (canonical order). Coalitions bypass the layer steps of every stream outside S; kept streams' steps keep their places in the schedule. Shapley values are attributions under this intervention.
+- **Reset pieces** apply to every layer step of s (all of s's layers use s's gathers, token-shift selects and skips).
+- **Checks through the active path (in addition to the fixture, before any measurement replay):**
+  - the fixture (A-D) is rerun on GPU 0 and GPU 1 with the model executing Small's interleaved path;
+  - E: through the real scorer (`scripts/small_model_heldout.py`, `w8+s8`, show-time inputs, int8 state path on CUDA) on 4 pilot users per GPU, unlimited K (`EX02_RESET=<stream>:10^9` for each of the five streams) gives rows identical to the unmodified scorer (the EX01 scorer tree without the EX02 hooks), every field except timing and provenance; the EX02 tree with no EX02 variable set gives identical rows too;
+  - F: a bypass smoke through the real scorer (each single-stream bypass runs, scores every user, and changes the rows).
+  Fixture success alone is not taken as scorer parity.
