@@ -1,0 +1,433 @@
+{
+ "model": "big",
+ "set": "screen732",
+ "users": 723,
+ "benchmark_reviews": 30479310,
+ "bootstrap": {
+  "resamples": 2000,
+  "seed": 0,
+  "interval": "95% percentile, paired over users"
+ },
+ "go_rule": "curve head: CI upper < 0 and delta% <= -0.05",
+ "tercile_cuts_reviews": [
+  17297.333333333332,
+  50948.333333333336
+ ],
+ "results": {
+  "curve/BT": {
+   "delta_pct": [
+    -0.3077,
+    -0.4794,
+    -0.1864
+   ],
+   "delta_pct_after_first_block": [
+    -0.3113,
+    -0.4845,
+    -0.1883
+   ],
+   "logloss_c0": 0.30138,
+   "logloss": 0.300452,
+   "user_avg_delta_pct": [
+    -0.2736,
+    -0.3966,
+    -0.1643
+   ],
+   "users_improved_share": 0.5104,
+   "within_user_auc": {
+    "users": 722,
+    "auc_c0_mean": 0.798943,
+    "delta_mean_ci": [
+     -0.001352,
+     -0.001842,
+     -0.000871
+    ]
+   },
+   "slices": {
+    "same-day re-reviews": {
+     "reviews": 8669870,
+     "users": 722,
+     "delta_pct": [
+      0.2742,
+      0.1998,
+      0.3633
+     ]
+    },
+    "review right after a lapse": {
+     "reviews": 5457845,
+     "users": 722,
+     "delta_pct": [
+      0.2761,
+      0.2124,
+      0.3547
+     ]
+    },
+    "a card's first 3 reviews": {
+     "reviews": 7946630,
+     "users": 723,
+     "delta_pct": [
+      -0.189,
+      -0.3955,
+      -0.0069
+     ]
+    },
+    "cards with 128+ answers": {
+     "reviews": 237843,
+     "users": 65,
+     "delta_pct": [
+      0.0664,
+      -0.1808,
+      0.2218
+     ]
+    },
+    "light users": {
+     "users": 241,
+     "reviews": 1576530,
+     "delta_pct": [
+      -0.1671,
+      -0.3737,
+      0.0186
+     ]
+    },
+    "mid users": {
+     "users": 241,
+     "reviews": 5096810,
+     "delta_pct": [
+      -0.2489,
+      -0.389,
+      -0.1304
+     ]
+    },
+    "heavy users": {
+     "users": 241,
+     "reviews": 23805970,
+     "delta_pct": [
+      -0.3305,
+      -0.5283,
+      -0.1818
+     ]
+    }
+   },
+   "priors_used": [
+    "{\"lam_a\": 300.0, \"lam_b\": 30.0}"
+   ],
+   "go": true
+  },
+  "curve/T": {
+   "delta_pct": [
+    -0.2141,
+    -0.3051,
+    -0.1328
+   ],
+   "delta_pct_after_first_block": [
+    -0.2166,
+    -0.3086,
+    -0.1344
+   ],
+   "logloss_c0": 0.30138,
+   "logloss": 0.300734,
+   "user_avg_delta_pct": [
+    -0.2236,
+    -0.3025,
+    -0.1498
+   ],
+   "users_improved_share": 0.4938,
+   "within_user_auc": {
+    "users": 722,
+    "auc_c0_mean": 0.798943,
+    "delta_mean_ci": [
+     -0.000141,
+     -0.000548,
+     0.000258
+    ]
+   },
+   "slices": {
+    "same-day re-reviews": {
+     "reviews": 8669870,
+     "users": 722,
+     "delta_pct": [
+      0.0295,
+      -0.0661,
+      0.0961
+     ]
+    },
+    "review right after a lapse": {
+     "reviews": 5457845,
+     "users": 722,
+     "delta_pct": [
+      0.0757,
+      0.0379,
+      0.1227
+     ]
+    },
+    "a card's first 3 reviews": {
+     "reviews": 7946630,
+     "users": 723,
+     "delta_pct": [
+      -0.188,
+      -0.3522,
+      -0.0453
+     ]
+    },
+    "cards with 128+ answers": {
+     "reviews": 237843,
+     "users": 65,
+     "delta_pct": [
+      0.0237,
+      -0.1609,
+      0.1599
+     ]
+    },
+    "light users": {
+     "users": 241,
+     "reviews": 1576530,
+     "delta_pct": [
+      -0.2298,
+      -0.3666,
+      -0.1114
+     ]
+    },
+    "mid users": {
+     "users": 241,
+     "reviews": 5096810,
+     "delta_pct": [
+      -0.147,
+      -0.286,
+      -0.0348
+     ]
+    },
+    "heavy users": {
+     "users": 241,
+     "reviews": 23805970,
+     "delta_pct": [
+      -0.2286,
+      -0.3428,
+      -0.1359
+     ]
+    }
+   },
+   "theta_last": {
+    "quantiles_5_25_50_75_95": [
+     0.5981,
+     0.9439,
+     1.0595,
+     1.2599,
+     2.5198
+    ],
+    "share_theta_1": 0.1411,
+    "beyond_point_grid_reviews": 0
+   },
+   "priors_used": [
+    "{\"lam_t\": 30.0}"
+   ],
+   "go": true
+  },
+  "curve/TBT": {
+   "delta_pct": [
+    -0.3371,
+    -0.4985,
+    -0.2118
+   ],
+   "delta_pct_after_first_block": [
+    -0.341,
+    -0.5043,
+    -0.2141
+   ],
+   "logloss_c0": 0.30138,
+   "logloss": 0.300364,
+   "user_avg_delta_pct": [
+    -0.3114,
+    -0.4333,
+    -0.2016
+   ],
+   "users_improved_share": 0.5104,
+   "within_user_auc": {
+    "users": 722,
+    "auc_c0_mean": 0.798943,
+    "delta_mean_ci": [
+     -0.000967,
+     -0.001451,
+     -0.000491
+    ]
+   },
+   "slices": {
+    "same-day re-reviews": {
+     "reviews": 8669870,
+     "users": 722,
+     "delta_pct": [
+      0.2048,
+      0.1061,
+      0.2935
+     ]
+    },
+    "review right after a lapse": {
+     "reviews": 5457845,
+     "users": 722,
+     "delta_pct": [
+      0.2194,
+      0.1693,
+      0.2795
+     ]
+    },
+    "a card's first 3 reviews": {
+     "reviews": 7946630,
+     "users": 723,
+     "delta_pct": [
+      -0.2885,
+      -0.5229,
+      -0.0834
+     ]
+    },
+    "cards with 128+ answers": {
+     "reviews": 237843,
+     "users": 65,
+     "delta_pct": [
+      0.0465,
+      -0.183,
+      0.1988
+     ]
+    },
+    "light users": {
+     "users": 241,
+     "reviews": 1576530,
+     "delta_pct": [
+      -0.2248,
+      -0.4381,
+      -0.0415
+     ]
+    },
+    "mid users": {
+     "users": 241,
+     "reviews": 5096810,
+     "delta_pct": [
+      -0.262,
+      -0.4126,
+      -0.1351
+     ]
+    },
+    "heavy users": {
+     "users": 241,
+     "reviews": 23805970,
+     "delta_pct": [
+      -0.3618,
+      -0.5534,
+      -0.2104
+     ]
+    }
+   },
+   "theta_last": {
+    "quantiles_5_25_50_75_95": [
+     0.7071,
+     0.9439,
+     1.0,
+     1.1225,
+     1.6724
+    ],
+    "share_theta_1": 0.1853,
+    "beyond_point_grid_reviews": 0
+   },
+   "priors_used": [
+    "{\"lam_a\": 300.0, \"lam_b\": 30.0, \"lam_t\": 30.0}",
+    "{\"lam_a\": 300.0, \"lam_b\": 30.0, \"lam_t\": 300.0}",
+    "{\"lam_a\": 300.0, \"lam_b\": 300.0, \"lam_t\": 30.0}"
+   ],
+   "go": true
+  },
+  "instant/BT": {
+   "delta_pct": [
+    -0.0134,
+    -0.0168,
+    -0.0104
+   ],
+   "delta_pct_after_first_block": [
+    -0.0135,
+    -0.017,
+    -0.0106
+   ],
+   "logloss_c0": 0.278201,
+   "logloss": 0.278164,
+   "user_avg_delta_pct": [
+    -0.0099,
+    -0.0122,
+    -0.0078
+   ],
+   "users_improved_share": 0.5076,
+   "within_user_auc": {
+    "users": 722,
+    "auc_c0_mean": 0.844394,
+    "delta_mean_ci": [
+     -6.5e-05,
+     -7.2e-05,
+     -5.8e-05
+    ]
+   },
+   "slices": {
+    "same-day re-reviews": {
+     "reviews": 8669870,
+     "users": 722,
+     "delta_pct": [
+      -0.0157,
+      -0.0204,
+      -0.011
+     ]
+    },
+    "review right after a lapse": {
+     "reviews": 5457845,
+     "users": 722,
+     "delta_pct": [
+      -0.0184,
+      -0.0261,
+      -0.0119
+     ]
+    },
+    "a card's first 3 reviews": {
+     "reviews": 7946630,
+     "users": 723,
+     "delta_pct": [
+      -0.0137,
+      -0.0177,
+      -0.0099
+     ]
+    },
+    "cards with 128+ answers": {
+     "reviews": 237843,
+     "users": 65,
+     "delta_pct": [
+      -0.1718,
+      -0.3359,
+      -0.0622
+     ]
+    },
+    "light users": {
+     "users": 241,
+     "reviews": 1576530,
+     "delta_pct": [
+      -0.0025,
+      -0.0061,
+      0.0008
+     ]
+    },
+    "mid users": {
+     "users": 241,
+     "reviews": 5096810,
+     "delta_pct": [
+      -0.0147,
+      -0.0195,
+      -0.0102
+     ]
+    },
+    "heavy users": {
+     "users": 241,
+     "reviews": 23805970,
+     "delta_pct": [
+      -0.0138,
+      -0.0178,
+      -0.01
+     ]
+    }
+   },
+   "priors_used": [
+    "{\"lam_a\": 3000.0, \"lam_b\": 3000.0}"
+   ]
+  }
+ }
+}

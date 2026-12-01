@@ -1,0 +1,2 @@
+[queue] 000031-ex01 registered for gpu1: EX01 score big on heldout with curve dump (GPU1)
+[queue] 000031-ex01 waiting 0:00:00 for gpu1: behind 000030-ex02 running 0:14:33 (ex02: EX02 check E/F (GPU1))
