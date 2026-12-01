@@ -175,6 +175,25 @@ def dump_predictions(folder, user, label, labels, predictions):
                         p_instant=np.array([predictions["instant"][th] for th in ths]))
 
 
+def ex01_dump_curve(folder, user, label, labels, predictions):
+    """EX01_DUMP_CURVE=1 with --dump: the benchmark reviews of dump_predictions, with the curve head's inputs
+    (heldout_fast_metrics.ex01_collect_curve) as float32: t, w, params. Local only (review-level data)."""
+    review_ths, _ = labels
+    keys, cols = predictions.curve
+    d = predictions.to_dicts()
+    ths = np.array([th for th in review_ths if th in d["ahead"] and th in d["instant"] and th in d["rating"]], dtype=np.int64)
+    pos = np.searchsorted(keys, ths)
+    if len(ths) and (pos.max() >= len(keys) or not (keys[pos] == ths).all()):
+        raise RuntimeError(f"EX01: user {user}: benchmark reviews without curve inputs")
+    c = cols[pos]
+    folder.mkdir(parents=True, exist_ok=True)
+    np.savez(folder / f"{user}_{label.replace('/', '_')}_curve.npz", review_th=ths,
+             y=np.clip(np.array([d["rating"][th] for th in ths]), 0, 1).astype(np.float32),
+             p_ahead=np.array([d["ahead"][th] for th in ths], dtype=np.float32),
+             p_instant=np.array([d["instant"][th] for th in ths], dtype=np.float32),
+             cols=c.astype(np.float32))
+
+
 def dump_all_scope(folder, user, label, predictions):
     """SM145 --dump-scope all: every review the scorer predicts per head (the "all" scope of --prior-buckets: keys with a
     rating), review_th as int64 and the head's probability as float32 (the heads' own precision, lossless), so long cards
@@ -863,6 +882,8 @@ def main():
             if sod_batch is not None:
                 rows[-1]["start_of_day"] = sod_fields(user, labels, cc.data_path(run), predictions, sod_predictions,
                                                       bench_metrics, getattr(sod_batch, "sod_leading_fixed", None))
+            if args.dump and os.environ.get("EX01_DUMP_CURVE") == "1":   # EX01 (opt-in): curve head inputs
+                ex01_dump_curve(ROOT / args.dump, user, label, labels, predictions)
             if args.dump and args.dump_scope == "all":   # SM145
                 dump_all_scope(ROOT / args.dump, user, label, predictions)
             elif args.dump and sod_batch is not None:

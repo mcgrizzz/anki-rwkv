@@ -18,6 +18,7 @@ appearance, reviews in order within a bin). Duplicate benchmark review_ths (get_
 bin for all copies) fall back to upstream get_stats. scripts/check_heldout_fast_metrics.py compares both paths.
 """
 import numpy as np
+import os
 import torch
 import torch.nn.functional as F
 
@@ -67,6 +68,28 @@ def collect_arrays(stats):
     })
 
 
+def ex01_collect_curve(stats, model):
+    """EX01: per labelled non-query review_th (the rows collect_arrays uses for 'ahead', last occurrence), the columns
+    [label elapsed seconds, curve weights w (softmax), model.ex01_curve]: Big = 128 interpolation logits; Small/Tiny
+    (3-term power law) = 3 s_raw, 3 d_raw, 1 residual logit."""
+    curve = getattr(model, "ex01_curve", None)
+    if curve is None or curve.numel() == 0:
+        raise RuntimeError("EX01_DUMP_CURVE=1 but the model kept no curve inputs (model built before the flag was set?)")
+    has_label = stats.has_label.bool().reshape(-1).cpu().numpy()
+    is_query = stats.is_query.bool().reshape(-1).cpu().numpy()
+    review_th = stats.label_review_th.reshape(-1).cpu().numpy()
+    t = stats.label_elapsed_seconds.float().reshape(-1, 1).cpu().numpy()
+    w = stats.w.float().reshape(-1, stats.w.shape[-1]).cpu().numpy()
+    extra = curve.float().reshape(-1, curve.shape[-1]).cpu().numpy()
+    if not (len(t) == len(w) == len(extra) == len(has_label)):
+        raise RuntimeError(f"EX01 shape mismatch: t {t.shape}, w {w.shape}, curve {extra.shape}, labels {has_label.shape}")
+    index = np.flatnonzero(has_label)
+    keys = review_th[index].astype(np.int64)
+    ahead = ~is_query[index]
+    cols = np.concatenate([t, w, extra], axis=1)[index][ahead]
+    return _last_by_key(keys[ahead], cols)
+
+
 def evaluate_with_arrays(model, batches):
     """full_run_metrics.evaluate_with_predictions with collect_arrays (one batch per user in the scorer)."""
     model.eval()
@@ -89,6 +112,8 @@ def evaluate_with_arrays(model, batches):
         totals["instant_rating_cross_entropy"] += stats.imm_avg.item() * stats.imm_n
         totals["instant_log_loss"] += losses[mask].sum().item()
         predictions = collect_arrays(stats)
+        if os.environ.get("EX01_DUMP_CURVE") == "1":  # EX01 (opt-in): curve head inputs per ahead review
+            predictions.curve = ex01_collect_curve(stats, model)
     assert totals["curve_labels"] > 0 and totals["instant_labels"] > 0
     for key in ["curve_log_loss", "curve_raw_log_loss"]:
         totals[key] /= totals["curve_labels"]

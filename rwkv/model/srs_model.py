@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 import math
+import os
 
 import numpy as np
 from rwkv.config import RWKV_SUBMODULES
@@ -102,6 +103,10 @@ def is_excluded(name):
 class SrsRWKV(ModuleType):
     def __init__(self, anki_rwkv_config: AnkiRWKVConfig):
         super().__init__()
+        # EX01 (opt-in, EX01_DUMP_CURVE=1): keep the curve head's inputs of the last get_loss for the scorer's
+        # per-review dump (scripts/heldout_fast_metrics.ex01_collect_curve). Unset: never written; outputs unchanged.
+        self.ex01_dump = os.environ.get("EX01_DUMP_CURVE") == "1"
+        self.ex01_curve = torch.empty(0)
 
         # SM187: + the SM179 extra input columns (rwkv/extra_inputs.py; 0 unless SM179_INPUTS is set), so the "fork::"
         # scorer path loads a Big model trained with them. Unset = 92, today's model bit for bit.
@@ -277,6 +282,8 @@ class SrsRWKV(ModuleType):
             batch_skips,
             batch_num_data,
         )
+        if self.ex01_dump:
+            self.ex01_curve = out_ahead_logits.detach()
         if torch.isnan(out_ahead_logits).any():
             return None
 

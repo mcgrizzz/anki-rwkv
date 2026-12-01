@@ -8,6 +8,7 @@ this file. Ported from Expertium/rwkv-anki-autoresearch@a9fcf466 rwkv/model/srs_
 """
 from contextlib import contextmanager
 import math
+import os
 from typing import List, Optional, Tuple
 
 import torch
@@ -180,6 +181,10 @@ class VariantRWKV7(RWKV7):
 class VariantSrsRWKV(SrsRWKV):
     def __init__(self, variant):
         ModuleType.__init__(self)
+        # EX01 (opt-in, EX01_DUMP_CURVE=1): keep the curve head's inputs of the last get_loss for the scorer's
+        # per-review dump (scripts/heldout_fast_metrics.ex01_collect_curve). Unset: never written; outputs unchanged.
+        self.ex01_dump = os.environ.get("EX01_DUMP_CURVE") == "1"
+        self.ex01_curve = torch.empty(0)
         anki_rwkv_config = variant.base
         self.variant_name = variant.name
         # Same R01 switches as SrsRWKV.__init__; the trainer sets them per track.
@@ -509,6 +514,11 @@ class VariantSrsRWKV(SrsRWKV):
             batch_skips,
             batch_num_data,
         )
+        if self.ex01_dump:
+            if self.gru_on:
+                self.ex01_curve = torch.cat([out_s_raw, out_d_raw, out_ahead_logits], dim=-1).detach()
+            else:
+                self.ex01_curve = out_ahead_logits.detach()
         nan_probe = out_p_logits if self.no_ahead_residual else out_ahead_logits
         if not self.sync_free_loss and torch.isnan(nan_probe).any():
             return None
