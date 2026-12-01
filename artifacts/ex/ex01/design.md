@@ -72,3 +72,17 @@ On the 732 set, no user has 500 or fewer benchmark reviews (0 users, 0% of revie
 ## Outputs
 
 `artifacts/ex/ex01/`: this design, `ex01-pins.json` (checksums), the three user files, per-user aggregates (`ex01-rows-<model>-<set>.jsonl`: one row per user and variant, losses and counts only), the check records, `RESULT.md` and `ex01-result.json`. Scripts: `scripts/ex01_*.py`. No review-level data is committed.
+
+## Amendment A1 (2026-12-01, before any Big scoring pass): Big's cross-hardware check 1
+
+Committed before Big is scored on any EX01 set; no Big result exists. Approved by the fork owner. Scope: check 1 for Big (SM91s2) only. Checks 2-4, the corrections, the metrics, the screen and held-out go rules, and Small's and Tiny's checks are unchanged.
+
+- **What happened.** Big's check 1 failed narrowly on its 8 check users: user 3327 benchmark curve LogLoss −1.2e-5 and RMSE(bins) −1.9e-5, user 3926 instant rating cross-entropy +1.22e-5 vs the rows recorded on branch `sm91s2` (`sm91s2-inputs.jsonl`, provenance 11d6c1a4); the other six users within 3e-6. Checks 2-4 passed (`checks/big/`).
+- **Diagnosis** (`checks/big-diag/`). (a) The scorer that recorded those rows (11d6c1a4 + the path overrides only, branch `local-scorer-11d6c1a4`) gives rows identical in every field (timing and provenance aside) to the current scorer tree on this machine (`same-machine-original-vs-current.json`): same deltas, same users. (b) Reruns are deterministic (check 2: two passes, identical rows). (c) The same user (3327) also differs at `w8+s8hx8` against SM187's release-Big rows (scorer 3709e917 lineage), by up to 1.6e-4. So the difference is not in our code: it is a deterministic float difference between the RTX 5080 that recorded the rows and this RTX PRO 6000 Blackwell Max-Q, amplified on near-tied values by the int8 state rounding of the 2.76M-parameter model.
+- **Why it cannot drive an EX01 verdict.** Every EX01 delta compares a variant with C0 computed from the same dump on the same machine, so a machine offset in C0 cancels; the go threshold (0.05%) is about 1.5e-4 LogLoss on these sets.
+- **Big's check 1 is replaced by** a cross-hardware check on the full screen set (`scripts/ex01_crosshw.py`), run on Big's C0 rows (the 732-set scoring pass; check 2 shows the dump leaves rows unchanged) against all recorded `sm91s2-big-showtime/w8+s8@e2s-query` rows of the screen users, before any correction gain is computed or read:
+  - coverage preserved: every recorded user scored here, with identical labels, label counts, reviews, benchmark sizes and coverage, per head;
+  - separately on both heads (curve = benchmark `ahead`, instant): every user |Δ benchmark LogLoss| ≤ 3e-4, and |review-weighted mean signed Δ| ≤ 1e-4 (the AGENT.md discrete-codec thresholds, here applied across hardware);
+  - reported per head: maximum |Δ|, review-weighted signed Δ, review-weighted |Δ|, number of failures.
+  - A failed comparison leaves Big blocked: no Big fits are run or read, and Big gets no EX01 verdict on this machine.
+- Big's held-out set gets the same comparison only if recorded rows of the same label exist for it; otherwise Big's held-out result is reported with that caveat.

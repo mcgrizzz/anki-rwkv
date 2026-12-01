@@ -1,0 +1,199 @@
+{
+ "label": "sm91s2-big-release/w8+s8hx8@e2s-query",
+ "users": [
+  1174,
+  1505,
+  1872,
+  1895,
+  3327,
+  3416,
+  3926,
+  4011
+ ],
+ "verdict": "FAIL",
+ "failures": [
+  "user 3327: curve_log_loss delta -8.69e-05",
+  "user 3327: curve_raw_log_loss delta -0.000105",
+  "user 3327: ahead.LogLoss delta -0.00011 (tol 1e-05)",
+  "user 3327: ahead.RMSE(bins) delta -0.000164 (tol 1e-05)",
+  "user 3327: ahead.RMSE delta -5.5e-05 (tol 1e-05)",
+  "user 3327: ahead.AUC delta 0.000106 (tol 0.0001)",
+  "user 3327: instant.RMSE(bins) delta -1.3e-05 (tol 1e-05)"
+ ],
+ "worst_abs_delta": {
+  "curve_log_loss": 8.690357208251953e-05,
+  "curve_raw_log_loss": 0.0001049041748046875,
+  "instant_log_loss": 7.635769816161098e-06,
+  "instant_rating_cross_entropy": 4.351139068603516e-06,
+  "ahead.LogLoss": 0.00010999999999999899,
+  "ahead.RMSE(bins)": 0.00016399999999999748,
+  "ahead.RMSE": 5.499999999997174e-05,
+  "ahead.AUC": 0.00010599999999993948,
+  "instant.LogLoss": 6.999999999979245e-06,
+  "instant.RMSE(bins)": 1.3000000000006062e-05,
+  "instant.RMSE": 5.000000000032756e-06,
+  "instant.AUC": 5.000000000032756e-06
+ },
+ "per_user": [
+  {
+   "user_id": 1174,
+   "reviews": 5915,
+   "ours_seconds": 0.495,
+   "recorded_seconds": 0.249,
+   "deltas": {
+    "curve_log_loss": -3.2782554626464844e-07,
+    "curve_raw_log_loss": -3.2782554626464844e-07,
+    "instant_log_loss": -4.96108743502921e-07,
+    "instant_rating_cross_entropy": -1.1920928955078125e-07,
+    "ahead.LogLoss": 0.0,
+    "ahead.RMSE(bins)": 0.0,
+    "ahead.RMSE": 0.0,
+    "ahead.AUC": 4.000000000004e-06,
+    "instant.LogLoss": -1.000000000001e-06,
+    "instant.RMSE(bins)": 0.0,
+    "instant.RMSE": -1.0000000000287557e-06,
+    "instant.AUC": -2.9999999999752447e-06
+   }
+  },
+  {
+   "user_id": 1505,
+   "reviews": 69490,
+   "ours_seconds": 9.489,
+   "recorded_seconds": 2.38,
+   "deltas": {
+    "curve_log_loss": -2.9802322387695312e-08,
+    "curve_raw_log_loss": -8.940696716308594e-08,
+    "instant_log_loss": -8.762744051482585e-07,
+    "instant_rating_cross_entropy": -1.341104507446289e-06,
+    "ahead.LogLoss": 0.0,
+    "ahead.RMSE(bins)": 0.0,
+    "ahead.RMSE": 0.0,
+    "ahead.AUC": -1.0000000000287557e-06,
+    "instant.LogLoss": -1.0000000000287557e-06,
+    "instant.RMSE(bins)": 0.0,
+    "instant.RMSE": -9.999999999732445e-07,
+    "instant.AUC": 2.0000000000575113e-06
+   }
+  },
+  {
+   "user_id": 1872,
+   "reviews": 18371,
+   "ours_seconds": 2.745,
+   "recorded_seconds": 0.62,
+   "deltas": {
+    "curve_log_loss": 5.960464477539063e-08,
+    "curve_raw_log_loss": 1.1920928955078125e-07,
+    "instant_log_loss": 4.6288850893971834e-07,
+    "instant_rating_cross_entropy": 5.364418029785156e-07,
+    "ahead.LogLoss": 0.0,
+    "ahead.RMSE(bins)": 1.000000000001e-06,
+    "ahead.RMSE": 0.0,
+    "ahead.AUC": 1.0000000000287557e-06,
+    "instant.LogLoss": 0.0,
+    "instant.RMSE(bins)": 1.000000000001e-06,
+    "instant.RMSE": 0.0,
+    "instant.AUC": -4.000000000004e-06
+   }
+  },
+  {
+   "user_id": 1895,
+   "reviews": 34707,
+   "ours_seconds": 3.361,
+   "recorded_seconds": 1.241,
+   "deltas": {
+    "curve_log_loss": 8.940696716308594e-07,
+    "curve_raw_log_loss": 1.0728836059570312e-06,
+    "instant_log_loss": -7.740336249728585e-07,
+    "instant_rating_cross_entropy": -1.2516975402832031e-06,
+    "ahead.LogLoss": 1.0000000000287557e-06,
+    "ahead.RMSE(bins)": 3.0000000000030003e-06,
+    "ahead.RMSE": 1.0000000000287557e-06,
+    "ahead.AUC": -1.0000000000287557e-06,
+    "instant.LogLoss": -1.0000000000287557e-06,
+    "instant.RMSE(bins)": -1.000000000001e-06,
+    "instant.RMSE": -1.0000000000287557e-06,
+    "instant.AUC": 2.0000000000575113e-06
+   }
+  },
+  {
+   "user_id": 3327,
+   "reviews": 13079,
+   "ours_seconds": 1.029,
+   "recorded_seconds": 0.446,
+   "deltas": {
+    "curve_log_loss": -8.690357208251953e-05,
+    "curve_raw_log_loss": -0.0001049041748046875,
+    "instant_log_loss": -7.635769816161098e-06,
+    "instant_rating_cross_entropy": -4.351139068603516e-06,
+    "ahead.LogLoss": -0.00010999999999999899,
+    "ahead.RMSE(bins)": -0.00016399999999999748,
+    "ahead.RMSE": -5.499999999997174e-05,
+    "ahead.AUC": 0.00010599999999993948,
+    "instant.LogLoss": -6.999999999979245e-06,
+    "instant.RMSE(bins)": -1.3000000000006062e-05,
+    "instant.RMSE": -5.000000000032756e-06,
+    "instant.AUC": 5.000000000032756e-06
+   }
+  },
+  {
+   "user_id": 3416,
+   "reviews": 49145,
+   "ours_seconds": 6.122,
+   "recorded_seconds": 1.809,
+   "deltas": {
+    "curve_log_loss": 6.705522537231445e-07,
+    "curve_raw_log_loss": 7.674098014831543e-07,
+    "instant_log_loss": -6.207158081070197e-07,
+    "instant_rating_cross_entropy": -6.742775440216064e-07,
+    "ahead.LogLoss": 0.0,
+    "ahead.RMSE(bins)": 0.0,
+    "ahead.RMSE": 0.0,
+    "ahead.AUC": -9.999999999177334e-07,
+    "instant.LogLoss": 0.0,
+    "instant.RMSE(bins)": 1.0000000000001327e-06,
+    "instant.RMSE": 0.0,
+    "instant.AUC": 1.0000000000287557e-06
+   }
+  },
+  {
+   "user_id": 3926,
+   "reviews": 8733,
+   "ours_seconds": 0.356,
+   "recorded_seconds": 0.333,
+   "deltas": {
+    "curve_log_loss": 2.4884939193725586e-06,
+    "curve_raw_log_loss": 2.473592758178711e-06,
+    "instant_log_loss": 1.0356111657394695e-06,
+    "instant_rating_cross_entropy": 2.5033950805664062e-06,
+    "ahead.LogLoss": -2.000000000002e-06,
+    "ahead.RMSE(bins)": 0.0,
+    "ahead.RMSE": -3.0000000000030003e-06,
+    "ahead.AUC": -1.0000000000287557e-06,
+    "instant.LogLoss": 0.0,
+    "instant.RMSE(bins)": -4.000000000000531e-06,
+    "instant.RMSE": -1.000000000001e-06,
+    "instant.AUC": -2.9999999999752447e-06
+   }
+  },
+  {
+   "user_id": 4011,
+   "reviews": 24392,
+   "ours_seconds": 0.986,
+   "recorded_seconds": 0.834,
+   "deltas": {
+    "curve_log_loss": 2.1010637283325195e-06,
+    "curve_raw_log_loss": 2.0712614059448242e-06,
+    "instant_log_loss": -3.772116612538179e-07,
+    "instant_rating_cross_entropy": -1.1920928955078125e-07,
+    "ahead.LogLoss": 3.0000000000030003e-06,
+    "ahead.RMSE(bins)": -1.000000000001e-06,
+    "ahead.RMSE": 0.0,
+    "ahead.AUC": -1.999999999946489e-06,
+    "instant.LogLoss": -1.000000000001e-06,
+    "instant.RMSE(bins)": 0.0,
+    "instant.RMSE": 0.0,
+    "instant.AUC": 0.0
+   }
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+[14:08:26] scorer 80942e5172ad630940c56fa071edcb86f2ef7221, ex01 452f0769883cebfc6b2950fce3afc20edd641141, model expertium:w64-c1-d2p1u1:/mnt/bulk/ML/anki-rwkv-work/weights/rwkv-family-2026-11-28/rwkv-tiny-two-head/rwkv-tiny-two-head/master.pth
+[14:08:46] check 1
+label sm130-th-dec2ep32k-t91s2/w8+s8@e2s-query: 8 users compared
+  user  reviews   ours s    rec s  max|d| loss   max|d| bench(no AUC)  |d| AUC curve/inst
+  1174     5915     0.42    0.223  1.19e-07      0.00e+00          1.0e-06/0.0e+00
+  1376    69351    2.557    1.888  0.00e+00      0.00e+00          0.0e+00/0.0e+00
+  1471    34643     1.18    0.879  7.45e-08      0.00e+00          1.0e-06/0.0e+00
+  1632    18333    1.121    0.438  0.00e+00      0.00e+00          0.0e+00/0.0e+00
+  2124    12827    0.435    0.343  1.19e-07      0.00e+00          1.0e-06/1.0e-06
+  3926     8733    0.285    0.244  1.49e-08      0.00e+00          0.0e+00/0.0e+00
+  4262    24346    0.794    0.681  5.96e-08      0.00e+00          0.0e+00/0.0e+00
+  4635    49119    2.457    1.287  0.00e+00      0.00e+00          0.0e+00/0.0e+00
+worst |delta|: {'curve_log_loss': '5.96e-08', 'curve_raw_log_loss': '7.45e-08', 'instant_log_loss': '6.36e-08', 'instant_rating_cross_entropy': '1.19e-07', 'ahead.LogLoss': '0.00e+00', 'ahead.RMSE(bins)': '0.00e+00', 'ahead.RMSE': '0.00e+00', 'ahead.AUC': '1.00e-06', 'instant.LogLoss': '0.00e+00', 'instant.RMSE(bins)': '0.00e+00', 'instant.RMSE': '0.00e+00', 'instant.AUC': '1.00e-06'}
+PASS
+[14:08:46] check 2
+{"check": "EX01 check 2: rows identical with EX01_DUMP_CURVE off vs on (all fields but timing/provenance)", "rows_a": 8, "rows_b": 8, "differing": [], "skipped_fields": ["model_seconds", "prepare_seconds", "provenance_commit", "provenance_dirty", "seconds", "wall_seconds"], "pass": true}
+[14:08:46] check 3
+{"check": "EX01 check 3: p recomputed from the dumped curve inputs at \u03b8 = 1 vs the scorer's p_ahead", "label": "sm130-th-dec2ep32k-t91s2/w8+s8@e2s-query", "users": 8, "reviews": 154730, "max_abs_dp": 2.0116016152815774e-07, "tol": 1e-06, "beyond_point_grid": 0, "pass": true}
+[14:08:46] check 4
+{"pass": true, "users": 8, "failed": []}
+[14:08:53] DONE

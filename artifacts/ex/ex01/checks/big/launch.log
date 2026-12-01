@@ -1,0 +1,24 @@
+[14:04:15] scorer 80942e5172ad630940c56fa071edcb86f2ef7221, ex01 9058788e58eb6adf83c739cdba03d06ca62456e0, model fork::/mnt/bulk/ML/anki-rwkv-work/weights/rwkv-family-2026-11-28/rwkv-big-two-head/rwkv-big-two-head/master.pth
+[14:05:06] check 1
+label sm91s2-big-showtime/w8+s8@e2s-query: 8 users compared
+  user  reviews   ours s    rec s  max|d| loss   max|d| bench(no AUC)  |d| AUC curve/inst
+  1174     5915    0.444    0.288  1.49e-07      1.00e-06          1.0e-06/2.0e-06
+  1505    69490    9.336    2.516  4.77e-07      1.00e-06          0.0e+00/0.0e+00
+  1872    18371    2.632    0.697  3.97e-07      1.00e-06          0.0e+00/0.0e+00
+  1895    34707    2.546    1.365  5.95e-07      0.00e+00          1.0e-06/0.0e+00
+  3327    13079    1.046    0.473  8.73e-06      1.90e-05          1.9e-05/3.0e-06
+  3416    49145     7.39    2.078  1.31e-06      1.00e-06          2.0e-06/2.0e-06
+  3926     8733    0.546     0.37  1.22e-05      2.00e-06          1.1e-05/1.4e-05
+  4011    24392    1.005    0.896  6.26e-07      3.00e-06          1.0e-06/0.0e+00
+worst |delta|: {'curve_log_loss': '8.73e-06', 'curve_raw_log_loss': '7.84e-06', 'instant_log_loss': '1.69e-06', 'instant_rating_cross_entropy': '1.22e-05', 'ahead.LogLoss': '1.20e-05', 'ahead.RMSE(bins)': '1.90e-05', 'ahead.RMSE': '7.00e-06', 'ahead.AUC': '1.90e-05', 'instant.LogLoss': '2.00e-06', 'instant.RMSE(bins)': '4.00e-06', 'instant.RMSE': '1.00e-06', 'instant.AUC': '1.40e-05'}
+FAIL
+  user 3327: ahead.LogLoss delta -1.2e-05 (tol 1e-05)
+  user 3327: ahead.RMSE(bins) delta -1.9e-05 (tol 1e-05)
+  user 3926: instant_rating_cross_entropy delta 1.22e-05
+[14:05:06] check 2
+{"check": "EX01 check 2: rows identical with EX01_DUMP_CURVE off vs on (all fields but timing/provenance)", "rows_a": 8, "rows_b": 8, "differing": [], "skipped_fields": ["model_seconds", "prepare_seconds", "provenance_commit", "provenance_dirty", "seconds", "wall_seconds"], "pass": true}
+[14:05:06] check 3
+{"check": "EX01 check 3: p recomputed from the dumped curve inputs at \u03b8 = 1 vs the scorer's p_ahead", "label": "sm91s2-big-showtime/w8+s8@e2s-query", "users": 8, "reviews": 158500, "max_abs_dp": 3.821460449748848e-07, "tol": 1e-06, "beyond_point_grid": 0, "pass": true}
+[14:05:07] check 4
+{"pass": true, "users": 8, "failed": []}
+[14:05:56] DONE

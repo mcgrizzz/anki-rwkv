@@ -1,0 +1,15 @@
+{
+ "check": "EX01 check 2: rows identical with EX01_DUMP_CURVE off vs on (all fields but timing/provenance)",
+ "rows_a": 8,
+ "rows_b": 8,
+ "differing": [],
+ "skipped_fields": [
+  "model_seconds",
+  "prepare_seconds",
+  "provenance_commit",
+  "provenance_dirty",
+  "seconds",
+  "wall_seconds"
+ ],
+ "pass": true
+}

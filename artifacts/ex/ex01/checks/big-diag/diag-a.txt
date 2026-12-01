@@ -1,0 +1,15 @@
+label sm91s2-big-showtime/w8+s8@e2s-query: 8 users compared
+  user  reviews   ours s    rec s  max|d| loss   max|d| bench(no AUC)  |d| AUC curve/inst
+  1174     5915     0.29    0.288  1.49e-07      1.00e-06          1.0e-06/2.0e-06
+  1505    69490    9.799    2.516  4.77e-07      1.00e-06          0.0e+00/0.0e+00
+  1872    18371     2.21    0.697  3.97e-07      1.00e-06          0.0e+00/0.0e+00
+  1895    34707    2.489    1.365  5.95e-07      0.00e+00          1.0e-06/0.0e+00
+  3327    13079    0.617    0.473  8.73e-06      1.90e-05          1.9e-05/3.0e-06
+  3416    49145    4.293    2.078  1.31e-06      1.00e-06          2.0e-06/2.0e-06
+  3926     8733    0.366     0.37  1.22e-05      2.00e-06          1.1e-05/1.4e-05
+  4011    24392    1.064    0.896  6.26e-07      3.00e-06          1.0e-06/0.0e+00
+worst |delta|: {'curve_log_loss': '8.73e-06', 'curve_raw_log_loss': '7.84e-06', 'instant_log_loss': '1.69e-06', 'instant_rating_cross_entropy': '1.22e-05', 'ahead.LogLoss': '1.20e-05', 'ahead.RMSE(bins)': '1.90e-05', 'ahead.RMSE': '7.00e-06', 'ahead.AUC': '1.90e-05', 'instant.LogLoss': '2.00e-06', 'instant.RMSE(bins)': '4.00e-06', 'instant.RMSE': '1.00e-06', 'instant.AUC': '1.40e-05'}
+FAIL
+  user 3327: ahead.LogLoss delta -1.2e-05 (tol 1e-05)
+  user 3327: ahead.RMSE(bins) delta -1.9e-05 (tol 1e-05)
+  user 3926: instant_rating_cross_entropy delta 1.22e-05

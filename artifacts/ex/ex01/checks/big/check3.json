@@ -1,0 +1,52 @@
+{
+ "check": "EX01 check 3: p recomputed from the dumped curve inputs at \u03b8 = 1 vs the scorer's p_ahead",
+ "label": "sm91s2-big-showtime/w8+s8@e2s-query",
+ "users": 8,
+ "reviews": 158500,
+ "max_abs_dp": 3.821460449748848e-07,
+ "tol": 1e-06,
+ "beyond_point_grid": 0,
+ "pass": true,
+ "per_user": [
+  {
+   "file": "1174_sm91s2-big-showtime_w8+s8@e2s-query_curve.npz",
+   "reviews": 3690,
+   "max_abs_dp": 2.0028104741331987e-07
+  },
+  {
+   "file": "1505_sm91s2-big-showtime_w8+s8@e2s-query_curve.npz",
+   "reviews": 53860,
+   "max_abs_dp": 2.5687454019429623e-07
+  },
+  {
+   "file": "1872_sm91s2-big-showtime_w8+s8@e2s-query_curve.npz",
+   "reviews": 12305,
+   "max_abs_dp": 2.546731273644909e-07
+  },
+  {
+   "file": "1895_sm91s2-big-showtime_w8+s8@e2s-query_curve.npz",
+   "reviews": 27335,
+   "max_abs_dp": 2.556971681055842e-07
+  },
+  {
+   "file": "3327_sm91s2-big-showtime_w8+s8@e2s-query_curve.npz",
+   "reviews": 6980,
+   "max_abs_dp": 3.821460449748848e-07
+  },
+  {
+   "file": "3416_sm91s2-big-showtime_w8+s8@e2s-query_curve.npz",
+   "reviews": 35720,
+   "max_abs_dp": 2.395402636246047e-07
+  },
+  {
+   "file": "3926_sm91s2-big-showtime_w8+s8@e2s-query_curve.npz",
+   "reviews": 5400,
+   "max_abs_dp": 2.0668502453968784e-07
+  },
+  {
+   "file": "4011_sm91s2-big-showtime_w8+s8@e2s-query_curve.npz",
+   "reviews": 13210,
+   "max_abs_dp": 2.6205848491223094e-07
+  }
+ ]
+}

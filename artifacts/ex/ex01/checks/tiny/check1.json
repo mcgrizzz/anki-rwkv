@@ -1,0 +1,191 @@
+{
+ "label": "sm130-th-dec2ep32k-t91s2/w8+s8@e2s-query",
+ "users": [
+  1174,
+  1376,
+  1471,
+  1632,
+  2124,
+  3926,
+  4262,
+  4635
+ ],
+ "verdict": "PASS",
+ "failures": [],
+ "worst_abs_delta": {
+  "curve_log_loss": 5.960464477539063e-08,
+  "curve_raw_log_loss": 7.450580596923828e-08,
+  "instant_log_loss": 6.360313270503681e-08,
+  "instant_rating_cross_entropy": 1.1920928955078125e-07,
+  "ahead.LogLoss": 0,
+  "ahead.RMSE(bins)": 0,
+  "ahead.RMSE": 0,
+  "ahead.AUC": 1.0000000000287557e-06,
+  "instant.LogLoss": 0,
+  "instant.RMSE(bins)": 0,
+  "instant.RMSE": 0,
+  "instant.AUC": 1.0000000000287557e-06
+ },
+ "per_user": [
+  {
+   "user_id": 1174,
+   "reviews": 5915,
+   "ours_seconds": 0.42,
+   "recorded_seconds": 0.223,
+   "deltas": {
+    "curve_log_loss": 5.960464477539063e-08,
+    "curve_raw_log_loss": 0.0,
+    "instant_log_loss": 0.0,
+    "instant_rating_cross_entropy": -1.1920928955078125e-07,
+    "ahead.LogLoss": 0.0,
+    "ahead.RMSE(bins)": 0.0,
+    "ahead.RMSE": 0.0,
+    "ahead.AUC": 1.0000000000287557e-06,
+    "instant.LogLoss": 0.0,
+    "instant.RMSE(bins)": 0.0,
+    "instant.RMSE": 0.0,
+    "instant.AUC": 0.0
+   }
+  },
+  {
+   "user_id": 1376,
+   "reviews": 69351,
+   "ours_seconds": 2.557,
+   "recorded_seconds": 1.888,
+   "deltas": {
+    "curve_log_loss": 0.0,
+    "curve_raw_log_loss": 0.0,
+    "instant_log_loss": 0.0,
+    "instant_rating_cross_entropy": 0.0,
+    "ahead.LogLoss": 0.0,
+    "ahead.RMSE(bins)": 0.0,
+    "ahead.RMSE": 0.0,
+    "ahead.AUC": 0.0,
+    "instant.LogLoss": 0.0,
+    "instant.RMSE(bins)": 0.0,
+    "instant.RMSE": 0.0,
+    "instant.AUC": 0.0
+   }
+  },
+  {
+   "user_id": 1471,
+   "reviews": 34643,
+   "ours_seconds": 1.18,
+   "recorded_seconds": 0.879,
+   "deltas": {
+    "curve_log_loss": -5.960464477539063e-08,
+    "curve_raw_log_loss": -7.450580596923828e-08,
+    "instant_log_loss": -2.8899221682365805e-08,
+    "instant_rating_cross_entropy": 0.0,
+    "ahead.LogLoss": 0.0,
+    "ahead.RMSE(bins)": 0.0,
+    "ahead.RMSE": 0.0,
+    "ahead.AUC": -1.0000000000287557e-06,
+    "instant.LogLoss": 0.0,
+    "instant.RMSE(bins)": 0.0,
+    "instant.RMSE": 0.0,
+    "instant.AUC": 0.0
+   }
+  },
+  {
+   "user_id": 1632,
+   "reviews": 18333,
+   "ours_seconds": 1.121,
+   "recorded_seconds": 0.438,
+   "deltas": {
+    "curve_log_loss": 0.0,
+    "curve_raw_log_loss": 0.0,
+    "instant_log_loss": 0.0,
+    "instant_rating_cross_entropy": 0.0,
+    "ahead.LogLoss": 0.0,
+    "ahead.RMSE(bins)": 0.0,
+    "ahead.RMSE": 0.0,
+    "ahead.AUC": 0.0,
+    "instant.LogLoss": 0.0,
+    "instant.RMSE(bins)": 0.0,
+    "instant.RMSE": 0.0,
+    "instant.AUC": 0.0
+   }
+  },
+  {
+   "user_id": 2124,
+   "reviews": 12827,
+   "ours_seconds": 0.435,
+   "recorded_seconds": 0.343,
+   "deltas": {
+    "curve_log_loss": 0.0,
+    "curve_raw_log_loss": 0.0,
+    "instant_log_loss": -6.360313270503681e-08,
+    "instant_rating_cross_entropy": -1.1920928955078125e-07,
+    "ahead.LogLoss": 0.0,
+    "ahead.RMSE(bins)": 0.0,
+    "ahead.RMSE": 0.0,
+    "ahead.AUC": -9.999999999177334e-07,
+    "instant.LogLoss": 0.0,
+    "instant.RMSE(bins)": 0.0,
+    "instant.RMSE": 0.0,
+    "instant.AUC": 1.0000000000287557e-06
+   }
+  },
+  {
+   "user_id": 3926,
+   "reviews": 8733,
+   "ours_seconds": 0.285,
+   "recorded_seconds": 0.244,
+   "deltas": {
+    "curve_log_loss": 0.0,
+    "curve_raw_log_loss": -1.4901161193847656e-08,
+    "instant_log_loss": 0.0,
+    "instant_rating_cross_entropy": 0.0,
+    "ahead.LogLoss": 0.0,
+    "ahead.RMSE(bins)": 0.0,
+    "ahead.RMSE": 0.0,
+    "ahead.AUC": 0.0,
+    "instant.LogLoss": 0.0,
+    "instant.RMSE(bins)": 0.0,
+    "instant.RMSE": 0.0,
+    "instant.AUC": 0.0
+   }
+  },
+  {
+   "user_id": 4262,
+   "reviews": 24346,
+   "ours_seconds": 0.794,
+   "recorded_seconds": 0.681,
+   "deltas": {
+    "curve_log_loss": 5.960464477539063e-08,
+    "curve_raw_log_loss": 0.0,
+    "instant_log_loss": 0.0,
+    "instant_rating_cross_entropy": 0.0,
+    "ahead.LogLoss": 0.0,
+    "ahead.RMSE(bins)": 0.0,
+    "ahead.RMSE": 0.0,
+    "ahead.AUC": 0.0,
+    "instant.LogLoss": 0.0,
+    "instant.RMSE(bins)": 0.0,
+    "instant.RMSE": 0.0,
+    "instant.AUC": 0.0
+   }
+  },
+  {
+   "user_id": 4635,
+   "reviews": 49119,
+   "ours_seconds": 2.457,
+   "recorded_seconds": 1.287,
+   "deltas": {
+    "curve_log_loss": 0.0,
+    "curve_raw_log_loss": 0.0,
+    "instant_log_loss": 0.0,
+    "instant_rating_cross_entropy": 0.0,
+    "ahead.LogLoss": 0.0,
+    "ahead.RMSE(bins)": 0.0,
+    "ahead.RMSE": 0.0,
+    "ahead.AUC": 0.0,
+    "instant.LogLoss": 0.0,
+    "instant.RMSE(bins)": 0.0,
+    "instant.RMSE": 0.0,
+    "instant.AUC": 0.0
+   }
+  }
+ ]
+}
