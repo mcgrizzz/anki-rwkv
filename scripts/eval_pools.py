@@ -13,6 +13,7 @@ usage: eval_pools.py --write   (rewrites artifacts/small-model/eval-users-{732,2
 import argparse
 import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -26,6 +27,8 @@ FORK_SEEN_FROM = 5000
 def split_info():
     tiers = json.loads(TIERS.read_text())
     path = Path(tiers["split"])
+    if os.environ.get("RWKV_SPLIT_JSON"):  # local-scorer (opt-in): the split run.json on this machine (path only)
+        path = Path(os.environ["RWKV_SPLIT_JSON"])
     return path, json.loads(path.read_text()), tiers
 
 
