@@ -178,6 +178,7 @@ def dump_predictions(folder, user, label, labels, predictions):
 def ex01_dump_curve(folder, user, label, labels, predictions):
     """EX01_DUMP_CURVE=1 with --dump: the benchmark reviews of dump_predictions, with the curve head's inputs
     (heldout_fast_metrics.ex01_collect_curve) as float32: t, w, params. Local only (review-level data)."""
+    import numpy as np
     review_ths, _ = labels
     keys, cols = predictions.curve
     d = predictions.to_dicts()
