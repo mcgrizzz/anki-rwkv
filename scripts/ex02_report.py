@@ -19,7 +19,7 @@ import numpy as np
 
 B, SEED = 2000, 0
 LABEL = "sm118-e26-dec2ep32k-t91s2/w8+s8@e2s-query"
-BINS = (("answer 1-3", 1, 3), ("answer 4-16", 4, 16), ("answer 17-127", 17, 127), ("answer 128+", 128, 10 ** 9))
+BINS = (("answer 1-3", 1, 3), ("answer 4-16", 4, 16), ("answer 17-128", 17, 128))   # the benchmark keeps answers up to a card's 128th
 
 
 def ll(p, y):
@@ -43,7 +43,9 @@ def masks(data, user, th):
     ans = df.groupby("card_id").cumcount().to_numpy() + 1
     prev = df.groupby("card_id")["rating"].shift(1).to_numpy()
     i = th - 1
+    total = df.groupby("card_id")["card_id"].transform("size").to_numpy()
     out = {name: (ans[i] >= lo) & (ans[i] <= hi) for name, lo, hi in BINS}
+    out["cards with 128+ answers"] = total[i] >= 128
     out["same-day re-reviews"] = df["elapsed_days"].to_numpy()[i] == 0
     out["after a lapse"] = prev[i] == 1
     return out
