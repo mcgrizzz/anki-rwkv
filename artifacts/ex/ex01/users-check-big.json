@@ -1,0 +1,13 @@
+{
+ "note": "EX01 check users for big: 8 users of the recorded 732-set rows (sm91s2-big-showtime/w8+s8@e2s-query), one per history-length decile 1-8",
+ "users": [
+  1174,
+  3926,
+  3327,
+  1872,
+  4011,
+  1895,
+  3416,
+  1505
+ ]
+}

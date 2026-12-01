@@ -24,4 +24,5 @@ score B "EX01_DUMP_CURVE=1" "--dump $D" || { log "pass B failed"; exit 1; }
 log "check 1"; $PY $M/scripts/local_compare_rows.py --ours $G/rows-A.jsonl --recorded $RECORDED --label "$TAG/$SUFFIX" --json $G/check1.json | tee -a $G/launch.log
 log "check 2"; $PY $X/scripts/ex01_check_rows.py --a $G/rows-A.jsonl --b $G/rows-B.jsonl --out $G/check2.json | tee -a $G/launch.log
 log "check 3"; $PY $X/scripts/ex01_curve.py check3 --dump $D --label "$TAG/$SUFFIX" --out $G/check3.json | tee -a $G/launch.log
+log "check 4"; $PY $X/scripts/ex01_fit.py check4 --dump $D --label "$TAG/$SUFFIX" --users $USERS --out $G/check4.json 2>/dev/null | tee -a $G/launch.log
 log "DONE"

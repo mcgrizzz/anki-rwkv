@@ -1,0 +1,13 @@
+{
+ "note": "EX01 check users for tiny: 8 users of the recorded 732-set rows (sm130-th-dec2ep32k-t91s2/w8+s8@e2s-query), one per history-length decile 1-8",
+ "users": [
+  1174,
+  3926,
+  2124,
+  1632,
+  4262,
+  1471,
+  4635,
+  1376
+ ]
+}
