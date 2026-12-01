@@ -1,0 +1,23 @@
+{
+ "label": "sm118-e26-dec2ep32k-t91s2/w8+s8@e2s-query",
+ "rtol": 1e-09,
+ "atol": 1e-09,
+ "users": [
+  {
+   "user_id": 2393,
+   "n": 99655,
+   "gpu_seconds": 5.84,
+   "cpu_seconds": 1020.81,
+   "worst_rel_table_diff": 1.0340012297095002e-15,
+   "mismatches": [],
+   "theta_choices_equal": true,
+   "max_abs_final_ab_diff": 2.220446049250313e-16,
+   "flags": {
+    "near_ties": 0,
+    "non_finite": false
+   },
+   "pass": true
+  }
+ ],
+ "pass": true
+}
