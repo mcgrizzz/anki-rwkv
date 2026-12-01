@@ -515,8 +515,8 @@ class VariantSrsRWKV(SrsRWKV):
             batch_num_data,
         )
         if self.ex01_dump:
-            if self.gru_on:
-                self.ex01_curve = torch.cat([out_s_raw, out_d_raw, out_ahead_logits], dim=-1).detach()
+            if self.gru_on:  # no_ahead_residual: the ahead logits are zeros, the residual the constant 1e-5
+                self.ex01_curve = torch.cat([out_s_raw, out_d_raw], dim=-1).detach()
             else:
                 self.ex01_curve = out_ahead_logits.detach()
         nan_probe = out_p_logits if self.no_ahead_residual else out_ahead_logits

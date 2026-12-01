@@ -71,7 +71,7 @@ def collect_arrays(stats):
 def ex01_collect_curve(stats, model):
     """EX01: per labelled non-query review_th (the rows collect_arrays uses for 'ahead', last occurrence), the columns
     [label elapsed seconds, curve weights w (softmax), model.ex01_curve]: Big = 128 interpolation logits; Small/Tiny
-    (3-term power law) = 3 s_raw, 3 d_raw, 1 residual logit."""
+    (3-term power law) = 3 s_raw, 3 d_raw (their residual is the constant 1e-5: no_ahead_residual)."""
     curve = getattr(model, "ex01_curve", None)
     if curve is None or curve.numel() == 0:
         raise RuntimeError("EX01_DUMP_CURVE=1 but the model kept no curve inputs (model built before the flag was set?)")
