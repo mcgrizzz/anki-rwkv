@@ -12,7 +12,7 @@ avail=$(df -B1 --output=avail $W/dumps | tail -1); [ "$avail" -gt 200000000000 ]
 [ -z "$(git -C $SC status --porcelain rwkv scripts expertium)" ] || { log "STOP: scorer tree has source edits"; exit 1; }
 log "scorer $(git -C $SC rev-parse HEAD), ex01 $(git -C $X rev-parse HEAD), model $SPEC"
 score() {  # score PASS EXTRA_ENV EXTRA_ARGS
-  $PY $M/scripts/r01_queue.py run --owner ex01 --purpose "EX01 check $NAME pass $1 (8 users, GPU0)" --claim gpu --expected-minutes 10 \
+  $PY $M/scripts/r01_queue.py run --owner ex01 --purpose "EX01 check $NAME pass $1 (8 users, GPU$EX_GPU)" --claim $EX_CLAIM --expected-minutes 10 \
     --launched-by "agent, tmux" -- /usr/bin/bash -c ". $W/env.sh && gpu0_free && cd $SC && env -u RWKV_DELETED_CARDS -u EXPERTIUM_END_TO_START -u SM11_INPUTS \
     RWKV_MAIN_CHECKOUT=$M RWKV_SPLIT_JSON=$M/artifacts/full-run/run-8k-20261013/run.json HELDOUT_GPU_MEMORY_FRACTION=0.8 $2 \
     \$PY -X utf8 $SC/scripts/small_model_heldout.py --pool 732 --users-file $USERS --model $TAG=$SPEC --only $TAG/w8+s8 \
