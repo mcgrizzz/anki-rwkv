@@ -369,6 +369,8 @@ def cmd_phase1(a):
     users = json.loads(Path(a.users).read_text())["users"]
     out = Path(a.out); diag = Path(str(out) + ".gpu-flagged.jsonl")
     done = {json.loads(l)["user_id"] for l in open(out)} if out.exists() else set()
+    if diag.exists():   # flagged on an earlier run: their accepted row comes from `fallback`, not another GPU pass
+        done |= {json.loads(l)["user_id"] for l in open(diag)}
     sizes = {u: (Path(a.dump) / f"{u}_{a.label.replace('/', '_')}_curve.npz") for u in users}
     present = [u for u in users if sizes[u].exists() and u not in done]
     present.sort(key=lambda u: -sizes[u].stat().st_size)
@@ -382,12 +384,30 @@ def cmd_phase1(a):
                 fh.write(json.dumps(row) + "\n"); fh.flush()
             if i % 25 == 0 or i == len(present):
                 print(f"[phase1-gpu] {i}/{len(present)} users, {time.time() - t0:.0f}s, flagged {len(flagged)}", flush=True)
-    print(f"[phase1-gpu] GPU part done in {time.time() - t0:.0f}s; CPU fallback for {len(flagged)} flagged users", flush=True)
+    print(f"[phase1-gpu] GPU part done in {time.time() - t0:.0f}s; {len(flagged)} flagged users need the CPU fallback", flush=True)
+    if a.defer_fallback:
+        return
     if flagged:
         with ProcessPoolExecutor(a.workers) as ex, open(out, "a") as fh:
             for row in ex.map(_cpu_fallback, [(a.dump, a.label, u, f, sec) for u, f, sec in flagged]):
                 fh.write(json.dumps(row) + "\n"); fh.flush()
     print(f"[phase1-gpu] complete in {time.time() - t0:.0f}s", flush=True)
+
+
+def cmd_fallback(a):
+    """CPU reference rows for every flagged user (in <out>.gpu-flagged.jsonl) not yet accepted in <out>."""
+    from concurrent.futures import ProcessPoolExecutor
+    out = Path(a.out); diag = Path(str(out) + ".gpu-flagged.jsonl")
+    done = {json.loads(l)["user_id"] for l in open(out)} if out.exists() else set()
+    todo = [json.loads(l) for l in open(diag)] if diag.exists() else []
+    todo = list({r["user_id"]: r for r in todo if r["user_id"] not in done}.values())
+    todo.sort(key=lambda r: -r["n"])
+    t0 = time.time()
+    print(f"[fallback] {len(todo)} flagged users to compute on the CPU ({sum(r['n'] for r in todo):,} reviews)", flush=True)
+    with ProcessPoolExecutor(a.workers) as ex, open(out, "a") as fh:
+        for i, row in enumerate(ex.map(_cpu_fallback, [(a.dump, a.label, r["user_id"], r["flags"], r["seconds"]) for r in todo]), 1):
+            fh.write(json.dumps(row) + "\n"); fh.flush()
+            print(f"[fallback] {i}/{len(todo)} done, {time.time() - t0:.0f}s", flush=True)
 
 
 def cmd_bench(a):
@@ -410,10 +430,15 @@ if __name__ == "__main__":
             p.add_argument("--cpu-ref")
         else:
             p.add_argument("--workers", type=int, default=16)
+            p.add_argument("--defer-fallback", action="store_true", help="GPU part only; flagged users wait for `fallback`")
+    p = sub.add_parser("fallback")
+    for k in ("dump", "label", "out"):
+        p.add_argument(f"--{k}", required=True)
+    p.add_argument("--workers", type=int, default=16)
     p = sub.add_parser("fixtures"); p.add_argument("--out", required=True); p.add_argument("--device", default="cuda")
     p = sub.add_parser("bench")
     for k in ("dump", "label"):
         p.add_argument(f"--{k}", required=True)
     p.add_argument("--user", type=int, required=True); p.add_argument("--device", default="cuda")
     a = ap.parse_args()
-    {"phase1": cmd_phase1, "validate": cmd_validate, "fixtures": cmd_fixtures, "bench": cmd_bench}[a.cmd](a)
+    {"phase1": cmd_phase1, "validate": cmd_validate, "fixtures": cmd_fixtures, "bench": cmd_bench, "fallback": cmd_fallback}[a.cmd](a)

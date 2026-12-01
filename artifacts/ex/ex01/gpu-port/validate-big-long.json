@@ -1,0 +1,23 @@
+{
+ "label": "sm91s2-big-showtime/w8+s8@e2s-query",
+ "rtol": 1e-09,
+ "atol": 1e-09,
+ "users": [
+  {
+   "user_id": 4566,
+   "n": 80835,
+   "gpu_seconds": 5.76,
+   "cpu_seconds": 580.62,
+   "worst_rel_table_diff": 9.86987437581314e-16,
+   "mismatches": [],
+   "theta_choices_equal": true,
+   "max_abs_final_ab_diff": 2.220446049250313e-16,
+   "flags": {
+    "near_ties": 0,
+    "non_finite": false
+   },
+   "pass": true
+  }
+ ],
+ "pass": true
+}

@@ -1,0 +1,53 @@
+[queue] 000017-ex01 registered for gpu1: EX01 GPU fit port validation (fixtures, check users, long users, bench), GPU1
+[queue] 000017-ex01 started after 0:00:00; holds gpu1
+=== fixtures 15:04:41
+PASS convergence lb=3.0 la=3.0 {"cpu": [0.6954980298621937, 0.3097035883550006], "gpu": [0.6954980298621937, 0.3097035883550006]}
+PASS convergence lb=300.0 la=30.0 {"cpu": [0.6925506362122565, 0.2197149137590172], "gpu": [0.6925506362122565, 0.21971491375901722]}
+PASS convergence lb=30000.0 la=30000.0 {"cpu": [0.9863706248761995, 0.0076094115296845965], "gpu": [0.9863706248761995, 0.007609411529684594]}
+PASS clamps iters=1 {"cpu": [-0.5, 2.0], "gpu": [-0.5, 2.0]}
+PASS clamps iters=2 {"cpu": [-0.7798663912250202, 0.22249444220642478], "gpu": [-0.7798663912250202, 0.22249444220642478]}
+PASS clamps iters=3 {"cpu": [-0.7966889915591792, 0.22459673786948517], "gpu": [-0.7966889915591792, 0.2245967378694852]}
+PASS clamps iters=8 {"cpu": [-0.7978702734168513, 0.22474440073346147], "gpu": [-0.7978702734168515, 0.22474440073346147]}
+PASS per-row stopping {"cpu": [[0.9810982464292548, -0.0013352436105202787], [0.0434428432036324, -0.04047991524822316]], "gpu": [[0.9810982464292548, -0.0013352436105202787], [0.04344284320363239, -0.04047991524822315]]}
+PASS tie: T first minimum {"gpu_k": 0, "cpu_k": 0, "flags": 5}
+PASS tie: T+BT hill-climb (equal neighbours) {"gpu_k": 48, "cpu_k": 48, "flags": 15}
+PASS T+BT hill-climb path {"gpu_k": 48, "cpu_k": 48}
+FIXTURES PASS
+=== exit 0 15:04:59
+=== small-check8 15:04:59
+{"user_id": 1174, "n": 3690, "gpu_seconds": 2.15, "cpu_seconds": 1.19, "worst_rel_table_diff": 3.6937887091874656e-16, "mismatches": [], "theta_choices_equal": true, "max_abs_final_ab_diff": 3.3306690738754696e-16, "flags": {"near_ties": 0, "non_finite": false}, "pass": true}
+{"user_id": 3926, "n": 5400, "gpu_seconds": 0.33, "cpu_seconds": 2.14, "worst_rel_table_diff": 3.482980611911208e-16, "mismatches": [], "theta_choices_equal": true, "max_abs_final_ab_diff": 2.7755575615628914e-16, "flags": {"near_ties": 0, "non_finite": false}, "pass": true}
+{"user_id": 3327, "n": 6980, "gpu_seconds": 0.37, "cpu_seconds": 3.31, "worst_rel_table_diff": 4.183963155880983e-16, "mismatches": [], "theta_choices_equal": true, "max_abs_final_ab_diff": 4.440892098500626e-16, "flags": {"near_ties": 2, "non_finite": false}, "pass": false}
+{"user_id": 1872, "n": 12305, "gpu_seconds": 0.51, "cpu_seconds": 6.21, "worst_rel_table_diff": 2.945944437281209e-16, "mismatches": [], "theta_choices_equal": true, "max_abs_final_ab_diff": 2.220446049250313e-16, "flags": {"near_ties": 0, "non_finite": false}, "pass": true}
+{"user_id": 4011, "n": 13210, "gpu_seconds": 0.72, "cpu_seconds": 10.51, "worst_rel_table_diff": 3.4839874714584344e-16, "mismatches": [], "theta_choices_equal": true, "max_abs_final_ab_diff": 2.220446049250313e-16, "flags": {"near_ties": 0, "non_finite": false}, "pass": true}
+{"user_id": 1895, "n": 27335, "gpu_seconds": 0.98, "cpu_seconds": 29.64, "worst_rel_table_diff": 3.9005051155545464e-16, "mismatches": [], "theta_choices_equal": true, "max_abs_final_ab_diff": 2.220446049250313e-16, "flags": {"near_ties": 0, "non_finite": false}, "pass": true}
+{"user_id": 3416, "n": 35720, "gpu_seconds": 1.42, "cpu_seconds": 40.64, "worst_rel_table_diff": 4.711117305303606e-15, "mismatches": [], "theta_choices_equal": true, "max_abs_final_ab_diff": 8.826273045769994e-15, "flags": {"near_ties": 0, "non_finite": false}, "pass": true}
+{"user_id": 1505, "n": 53860, "gpu_seconds": 1.82, "cpu_seconds": 91.87, "worst_rel_table_diff": 7.1881562005458475e-16, "mismatches": [], "theta_choices_equal": true, "max_abs_final_ab_diff": 1.1102230246251565e-16, "flags": {"near_ties": 0, "non_finite": false}, "pass": true}
+{"prior_choices_equal": {"BT": true, "T": true, "TBT": true, "iBT": true}}
+VALIDATE FAIL
+=== exit 1 15:10:49
+=== big-check8 15:10:49
+{"user_id": 1174, "n": 3690, "gpu_seconds": 1.83, "cpu_seconds": 2.71, "worst_rel_table_diff": 3.6131801716567886e-16, "mismatches": [], "theta_choices_equal": true, "max_abs_final_ab_diff": 6.800116025829084e-16, "flags": {"near_ties": 0, "non_finite": false}, "pass": true}
+{"user_id": 3926, "n": 5400, "gpu_seconds": 0.41, "cpu_seconds": 4.36, "worst_rel_table_diff": 3.5183102911287045e-16, "mismatches": [], "theta_choices_equal": true, "max_abs_final_ab_diff": 7.771561172376096e-16, "flags": {"near_ties": 0, "non_finite": false}, "pass": true}
+{"user_id": 3327, "n": 6980, "gpu_seconds": 0.38, "cpu_seconds": 6.27, "worst_rel_table_diff": 4.0350162350082985e-16, "mismatches": [], "theta_choices_equal": true, "max_abs_final_ab_diff": 2.220446049250313e-16, "flags": {"near_ties": 0, "non_finite": false}, "pass": true}
+{"user_id": 1872, "n": 12305, "gpu_seconds": 0.58, "cpu_seconds": 15.9, "worst_rel_table_diff": 4.2707509678682e-16, "mismatches": [], "theta_choices_equal": true, "max_abs_final_ab_diff": 3.0531133177191805e-16, "flags": {"near_ties": 0, "non_finite": false}, "pass": true}
+{"user_id": 4011, "n": 13210, "gpu_seconds": 0.82, "cpu_seconds": 18.22, "worst_rel_table_diff": 4.638583875314658e-16, "mismatches": [], "theta_choices_equal": true, "max_abs_final_ab_diff": 5.551115123125783e-16, "flags": {"near_ties": 0, "non_finite": false}, "pass": true}
+{"user_id": 1895, "n": 27335, "gpu_seconds": 1.01, "cpu_seconds": 59.09, "worst_rel_table_diff": 6.42670187731995e-16, "mismatches": [], "theta_choices_equal": true, "max_abs_final_ab_diff": 2.220446049250313e-16, "flags": {"near_ties": 0, "non_finite": false}, "pass": true}
+{"user_id": 3416, "n": 35720, "gpu_seconds": 1.41, "cpu_seconds": 94.71, "worst_rel_table_diff": 3.6481544555324976e-15, "mismatches": [], "theta_choices_equal": true, "max_abs_final_ab_diff": 7.382983113757291e-15, "flags": {"near_ties": 2, "non_finite": false}, "pass": false}
+{"user_id": 1505, "n": 53860, "gpu_seconds": 1.83, "cpu_seconds": 217.57, "worst_rel_table_diff": 1.0823549970199843e-15, "mismatches": [], "theta_choices_equal": true, "max_abs_final_ab_diff": 1.1102230246251565e-16, "flags": {"near_ties": 0, "non_finite": false}, "pass": true}
+{"prior_choices_equal": {"BT": true, "T": true, "TBT": true, "iBT": true}}
+VALIDATE FAIL
+=== exit 1 15:24:36
+=== small-long 15:24:36
+{"user_id": 2393, "n": 99655, "gpu_seconds": 5.84, "cpu_seconds": 1020.81, "worst_rel_table_diff": 1.0340012297095002e-15, "mismatches": [], "theta_choices_equal": true, "max_abs_final_ab_diff": 2.220446049250313e-16, "flags": {"near_ties": 0, "non_finite": false}, "pass": true}
+VALIDATE PASS
+=== exit 0 16:00:52
+=== big-long 16:00:52
+{"user_id": 4566, "n": 80835, "gpu_seconds": 5.76, "cpu_seconds": 580.62, "worst_rel_table_diff": 9.86987437581314e-16, "mismatches": [], "theta_choices_equal": true, "max_abs_final_ab_diff": 2.220446049250313e-16, "flags": {"near_ties": 0, "non_finite": false}, "pass": true}
+VALIDATE PASS
+=== exit 0 16:13:43
+=== bench-largest-small 16:13:43
+{"user_id": 3735, "n": 415700, "seconds": 56.75, "flags": {"near_ties": 1, "non_finite": false}}
+=== exit 0 16:14:42
+VALDONE
+[queue] 000017-ex01 finished with exit code 0 after 1:10:01; released gpu1
