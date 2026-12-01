@@ -1,0 +1,94 @@
+{
+ "check": "EX01 check 4: leak-freedom and +inf priors = C0",
+ "users": [
+  {
+   "user_id": 1174,
+   "n": 3690,
+   "review_th_increasing": true,
+   "inf_BT": true,
+   "inf_T": true,
+   "inf_TBT": true,
+   "leak_BT_unchanged_through_block": true,
+   "leak_T_unchanged_through_block": true,
+   "leak_TBT_unchanged_through_block": true
+  },
+  {
+   "user_id": 3926,
+   "n": 5400,
+   "review_th_increasing": true,
+   "inf_BT": true,
+   "inf_T": true,
+   "inf_TBT": true,
+   "leak_BT_unchanged_through_block": true,
+   "leak_T_unchanged_through_block": true,
+   "leak_TBT_unchanged_through_block": true
+  },
+  {
+   "user_id": 3327,
+   "n": 6980,
+   "review_th_increasing": true,
+   "inf_BT": true,
+   "inf_T": true,
+   "inf_TBT": true,
+   "leak_BT_unchanged_through_block": true,
+   "leak_T_unchanged_through_block": true,
+   "leak_TBT_unchanged_through_block": true
+  },
+  {
+   "user_id": 1872,
+   "n": 12305,
+   "review_th_increasing": true,
+   "inf_BT": true,
+   "inf_T": true,
+   "inf_TBT": true,
+   "leak_BT_unchanged_through_block": true,
+   "leak_T_unchanged_through_block": true,
+   "leak_TBT_unchanged_through_block": true
+  },
+  {
+   "user_id": 4011,
+   "n": 13210,
+   "review_th_increasing": true,
+   "inf_BT": true,
+   "inf_T": true,
+   "inf_TBT": true,
+   "leak_BT_unchanged_through_block": true,
+   "leak_T_unchanged_through_block": true,
+   "leak_TBT_unchanged_through_block": true
+  },
+  {
+   "user_id": 1895,
+   "n": 27335,
+   "review_th_increasing": true,
+   "inf_BT": true,
+   "inf_T": true,
+   "inf_TBT": true,
+   "leak_BT_unchanged_through_block": true,
+   "leak_T_unchanged_through_block": true,
+   "leak_TBT_unchanged_through_block": true
+  },
+  {
+   "user_id": 3416,
+   "n": 35720,
+   "review_th_increasing": true,
+   "inf_BT": true,
+   "inf_T": true,
+   "inf_TBT": true,
+   "leak_BT_unchanged_through_block": true,
+   "leak_T_unchanged_through_block": true,
+   "leak_TBT_unchanged_through_block": true
+  },
+  {
+   "user_id": 1505,
+   "n": 53860,
+   "review_th_increasing": true,
+   "inf_BT": true,
+   "inf_T": true,
+   "inf_TBT": true,
+   "leak_BT_unchanged_through_block": true,
+   "leak_T_unchanged_through_block": true,
+   "leak_TBT_unchanged_through_block": true
+  }
+ ],
+ "pass": true
+}

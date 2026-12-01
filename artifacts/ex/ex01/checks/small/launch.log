@@ -1,0 +1,19 @@
+[13:53:01] scorer 80942e5172ad630940c56fa071edcb86f2ef7221, ex01 fc1465c76a3e1215e6eb18c8d213274ce44cb235, model expertium:w64:/mnt/bulk/ML/anki-rwkv-work/weights/rwkv-family-2026-11-28/rwkv-small-two-head/rwkv-small-two-head/master.pth
+[13:53:21] check 1
+label sm118-e26-dec2ep32k-t91s2/w8+s8@e2s-query: 8 users compared
+  user  reviews   ours s    rec s  max|d| loss   max|d| bench(no AUC)  |d| AUC curve/inst
+  1174     5915    0.259     0.22  5.96e-08      0.00e+00          1.0e-06/0.0e+00
+  1505    69490    2.194    1.875  5.96e-08      0.00e+00          0.0e+00/0.0e+00
+  1872    18371    0.684    0.518  5.96e-08      0.00e+00          0.0e+00/1.0e-06
+  1895    34707    1.208    1.114  5.96e-08      0.00e+00          0.0e+00/0.0e+00
+  3327    13079    0.445    0.385  4.08e-07      1.00e-06          0.0e+00/0.0e+00
+  3416    49145    2.671     1.59  1.68e-07      0.00e+00          0.0e+00/0.0e+00
+  3926     8733    0.297    0.295  2.98e-07      0.00e+00          1.0e-06/1.0e-06
+  4011    24392    0.893     0.75  1.19e-07      0.00e+00          0.0e+00/0.0e+00
+worst |delta|: {'curve_log_loss': '2.09e-07', 'curve_raw_log_loss': '2.09e-07', 'instant_log_loss': '4.08e-07', 'instant_rating_cross_entropy': '3.58e-07', 'ahead.LogLoss': '0.00e+00', 'ahead.RMSE(bins)': '0.00e+00', 'ahead.RMSE': '0.00e+00', 'ahead.AUC': '1.00e-06', 'instant.LogLoss': '1.00e-06', 'instant.RMSE(bins)': '0.00e+00', 'instant.RMSE': '0.00e+00', 'instant.AUC': '1.00e-06'}
+PASS
+[13:53:21] check 2
+{"check": "EX01 check 2: rows identical with EX01_DUMP_CURVE off vs on (all fields but timing/provenance)", "rows_a": 8, "rows_b": 8, "differing": [], "skipped_fields": ["model_seconds", "prepare_seconds", "provenance_commit", "provenance_dirty", "seconds", "wall_seconds"], "pass": true}
+[13:53:21] check 3
+{"check": "EX01 check 3: p recomputed from the dumped curve inputs at \u03b8 = 1 vs the scorer's p_ahead", "label": "sm118-e26-dec2ep32k-t91s2/w8+s8@e2s-query", "users": 8, "reviews": 158500, "max_abs_dp": 2.0466073047398226e-07, "tol": 1e-06, "beyond_point_grid": 0, "pass": true}
+[13:53:21] DONE

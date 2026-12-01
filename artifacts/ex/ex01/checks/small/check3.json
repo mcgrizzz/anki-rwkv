@@ -1,0 +1,52 @@
+{
+ "check": "EX01 check 3: p recomputed from the dumped curve inputs at \u03b8 = 1 vs the scorer's p_ahead",
+ "label": "sm118-e26-dec2ep32k-t91s2/w8+s8@e2s-query",
+ "users": 8,
+ "reviews": 158500,
+ "max_abs_dp": 2.0466073047398226e-07,
+ "tol": 1e-06,
+ "beyond_point_grid": 0,
+ "pass": true,
+ "per_user": [
+  {
+   "file": "1174_sm118-e26-dec2ep32k-t91s2_w8+s8@e2s-query_curve.npz",
+   "reviews": 3690,
+   "max_abs_dp": 1.6755620679820282e-07
+  },
+  {
+   "file": "1505_sm118-e26-dec2ep32k-t91s2_w8+s8@e2s-query_curve.npz",
+   "reviews": 53860,
+   "max_abs_dp": 2.005547409256181e-07
+  },
+  {
+   "file": "1872_sm118-e26-dec2ep32k-t91s2_w8+s8@e2s-query_curve.npz",
+   "reviews": 12305,
+   "max_abs_dp": 1.9389173133710358e-07
+  },
+  {
+   "file": "1895_sm118-e26-dec2ep32k-t91s2_w8+s8@e2s-query_curve.npz",
+   "reviews": 27335,
+   "max_abs_dp": 1.840683969689394e-07
+  },
+  {
+   "file": "3327_sm118-e26-dec2ep32k-t91s2_w8+s8@e2s-query_curve.npz",
+   "reviews": 6980,
+   "max_abs_dp": 1.7834819632245313e-07
+  },
+  {
+   "file": "3416_sm118-e26-dec2ep32k-t91s2_w8+s8@e2s-query_curve.npz",
+   "reviews": 35720,
+   "max_abs_dp": 2.004499815022598e-07
+  },
+  {
+   "file": "3926_sm118-e26-dec2ep32k-t91s2_w8+s8@e2s-query_curve.npz",
+   "reviews": 5400,
+   "max_abs_dp": 1.9666429906806115e-07
+  },
+  {
+   "file": "4011_sm118-e26-dec2ep32k-t91s2_w8+s8@e2s-query_curve.npz",
+   "reviews": 13210,
+   "max_abs_dp": 2.0466073047398226e-07
+  }
+ ]
+}
