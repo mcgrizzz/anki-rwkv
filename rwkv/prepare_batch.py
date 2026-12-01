@@ -2,6 +2,7 @@ import math
 import lmdb
 import numpy as np
 import torch
+from rwkv.data_processing import ex02_active  # noqa: E402  (EX02, opt-in)
 from rwkv.config import (
     DAY_OFFSET_ENCODE_PERIODS,
     ID_ENCODE_DIMS,
@@ -183,10 +184,11 @@ def prepare(data_list: list[RWKVSample], target_len=None, seed=None, padding_fac
                             assert (skip_arr[0] == False).any(), (
                                 "Cannot skip the start; otherwise we need to be careful for consecutive Trues at the start."
                             )
+                            ex02 = ex02_active()  # EX02: until a sequence has an answered row, a row shifts from itself
                             for b in range(data_split_B):
-                                last = 0
+                                last = -1 if ex02 else 0
                                 for t in range(data_split_len):
-                                    time_shift_select[b, t] = last
+                                    time_shift_select[b, t] = last if last >= 0 else t
                                     if not skip_arr[b, t]:
                                         last = t
 

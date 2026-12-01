@@ -218,6 +218,15 @@ class VariantSrsRWKV(SrsRWKV):
         self.zero_features: List[int] = [int(i) for i in variant.zero_features] or [-1]
         self.interleave_on = bool(variant.interleave or variant.stream_major)
         self.stream_depths: List[int] = [config.n_layers for _, config in anki_rwkv_config.modules]
+        # EX02 (opt-in, EX02_BYPASS=card_id,deck_id,...): every layer step of a bypassed stream is skipped (its residual
+        # branches dropped; in the sequential loop the stream returns its gathered input), so every later layer step of
+        # any stream sees x without them; rows stay aligned. Unset: never taken; outputs unchanged.
+        _ex02_bypass = {s for s in os.environ.get("EX02_BYPASS", "").split(",") if s}
+        _ex02_names = [name for name, _ in anki_rwkv_config.modules]
+        if _ex02_bypass - set(_ex02_names):
+            raise ValueError(f"EX02_BYPASS: unknown streams {sorted(_ex02_bypass - set(_ex02_names))}")
+        self.ex02_bypass: List[bool] = [name in _ex02_bypass for name in _ex02_names]
+        self.ex02_bypass_on = bool(_ex02_bypass)
         # (stream, layer) execution order, round-major; check_expertium_catch_up.py swaps in stream-major order to
         # prove the canonical gather/scatter path reproduces the sequential forward.
         self.layer_steps: List[Tuple[int, int]] = layer_steps(interleave_schedule(self.stream_depths))
@@ -410,6 +419,8 @@ class VariantSrsRWKV(SrsRWKV):
                 gather_orders.append(row_order(source, rows))
                 position_orders.append(row_order(fused_positions[i], fused_gather[i].numel()))
         for i, layer in self.layer_steps:
+            if self.ex02_bypass_on and self.ex02_bypass[i]:
+                continue
             # Scripted ModuleLists have no Python indexing; children are named by position.
             block = getattr(getattr(self.rwkv_modules, str(i)).blocks, str(layer))
             if exact:
@@ -459,6 +470,8 @@ class VariantSrsRWKV(SrsRWKV):
                 sub_lens = batch_sub_gather_lens[i]
                 time_shift_selects = batch_time_shift_selects[i]
                 skips = batch_skips[i]
+                if self.ex02_bypass_on and (self.batched_split_gather or self.concurrent_splits):
+                    raise RuntimeError("EX02_BYPASS needs the plain per-split loop")
                 if self.batched_split_gather and x.is_cuda:
                     x = self.forward_batched_gather(x, i, module_splits, sub_lens, time_shift_selects, skips)
                 elif self.concurrent_splits and x.is_cuda:
@@ -484,7 +497,10 @@ class VariantSrsRWKV(SrsRWKV):
                             module_in = torch.index_select(x, dim=0, index=split_index).view(-1, sub_len, self.d_model)
                         time_shift_select_BT = time_shift_select.view(-1, sub_len)
                         skip_BT = skip.view(-1, sub_len)
-                        module_out = submodule(module_in, time_shift_select_BT=time_shift_select_BT, skip_BT=skip_BT)
+                        if self.ex02_bypass[i]:
+                            module_out = module_in
+                        else:
+                            module_out = submodule(module_in, time_shift_select_BT=time_shift_select_BT, skip_BT=skip_BT)
                         y.append(module_out.view(-1, self.d_model))
                     x = torch.cat(y)
                 if self.wddm_flush_streams and x.requires_grad and x.is_cuda:

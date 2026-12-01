@@ -473,6 +473,51 @@ def add_queries(section_df, equalize_review_ths):
     return section_df
 
 
+def ex02_active():
+    import os
+    return bool(os.environ.get("EX02_RESET") or os.environ.get("EX02_DECK_RANDOM", "") != "")
+
+
+def ex02_grouping(user_id, section_df):
+    """EX02 (opt-in): {stream: grouping column} for the streams whose grouping is replaced (ids and encodings untouched).
+    EX02_RESET=stream:K  cut the stream's sequences into pieces of K answered events (rows with skip False) of that
+                         stream's scope; a query row goes with the answered event of the same review_th (it precedes it).
+    EX02_DECK_RANDOM=seed  the user's cards permuted across the user's decks, each deck's card count kept, one fixed map
+                         per (seed, user); EX02_DECK_IDS=1 also replaces deck_id itself (ids and encodings), else grouping only.
+    Unset: {} and nothing is changed."""
+    import os
+    out = {}
+    spec = os.environ.get("EX02_RESET", "")
+    if spec:
+        stream, k = spec.split(":")
+        if stream not in RWKV_SUBMODULES:
+            raise ValueError(f"EX02_RESET: unknown stream {stream}")
+        k = int(k)
+        ent = section_df[stream].to_numpy()
+        answered = ~section_df["skip"].to_numpy().astype(bool)
+        th = section_df["review_th"].to_numpy()
+        rank = pd.Series(answered.astype(np.int64)).groupby(ent).cumsum().to_numpy() - 1
+        piece_of = {(e, t): r // k for e, t, r, a in zip(ent.tolist(), th.tolist(), rank.tolist(), answered.tolist()) if a}
+        pieces = [piece_of[(e, t)] for e, t in zip(ent.tolist(), th.tolist())]
+        col = f"__ex02_{stream}"
+        section_df[col] = [f"{e}#{p}" for e, p in zip(ent.tolist(), pieces)]
+        out[stream] = col
+    seed = os.environ.get("EX02_DECK_RANDOM", "")
+    if seed != "":
+        decks = section_df.groupby("card_id")["deck_id"].agg(["first", "nunique"])
+        if (decks["nunique"] > 1).any():
+            raise ValueError("EX02_DECK_RANDOM: a card is in more than one deck")
+        rng = np.random.default_rng([int(seed), int(user_id)])
+        mapping = dict(zip(decks.index.tolist(), decks["first"].to_numpy()[rng.permutation(len(decks))].tolist()))
+        col = section_df["card_id"].map(mapping)
+        if os.environ.get("EX02_DECK_IDS") == "1":
+            section_df["deck_id"] = col.to_numpy()
+        else:
+            section_df["__ex02_deck_id"] = col.to_numpy()
+            out["deck_id"] = "__ex02_deck_id"
+    return out
+
+
 def _module_group_locations(section_df, submodule):
     """Group row indices without copying every feature column for each entity."""
     indices = section_df.groupby(submodule, observed=True).indices
@@ -488,6 +533,7 @@ def create_sample(
     section_df = add_segment_features(section_df.copy())
     section_df = section_df.reset_index(drop=True)
     section_df = add_queries(section_df.copy(), equalize_review_ths)
+    ex02_groups = ex02_grouping(user_id, section_df) if ex02_active() else {}
 
     card_features = section_df[CARD_FEATURE_COLUMNS]
     card_features_tensor = torch.tensor(
@@ -508,7 +554,7 @@ def create_sample(
         # keep track of their locations within section_df
         map_len_to_locs_list = {}
 
-        for group_locs in _module_group_locations(section_df, submodule):
+        for group_locs in _module_group_locations(section_df, ex02_groups.get(submodule, submodule)):
             key = len(group_locs)
             if key not in map_len_to_locs_list:
                 map_len_to_locs_list[key] = []
