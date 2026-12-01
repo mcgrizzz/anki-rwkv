@@ -1,0 +1,42 @@
+{
+ "release": "rwkv-family-2026-11-28",
+ "models": {
+  "small-two-head": {
+   "experiment": "SM118",
+   "master_pth_sha256": "b4fe1175d25a7e6abff70e87ac0af1f4d76db9622d54f7cb53196fbf35117eb6"
+  },
+  "big-two-head": {
+   "experiment": "SM91s2",
+   "master_pth_sha256": "67ee8e9b0d0169733242c40646e0d2e5637845a25775762002ffc4e6396f9590"
+  },
+  "tiny-two-head": {
+   "experiment": "SM130",
+   "master_pth_sha256": "48a5e724cf38b53a32d570d4d034791f1da2cfcbe878572ff03ad434d7fb75af"
+  }
+ },
+ "dataset": {
+  "repo": "open-spaced-repetition/anki-revlogs-10k",
+  "revision": "75299740cff05894ef42d7ad990666691efdd2da"
+ },
+ "scorer_base_commit": "05c20ad5",
+ "user_sets": {
+  "screen-732": {
+   "file": "eval-users-732-fit.json",
+   "source": "sm72s:artifacts/small-model/sm72s/eval-users-732-fit.json",
+   "sha256": "17092f6fefe487ec89f41ed9586d8023416715b4fcffb201872a045ec598fd73",
+   "users": 723
+  },
+  "heldout-small-tiny": {
+   "file": "users-heldout-small-tiny.json",
+   "source": "sm181:artifacts/small-model/sm181/users-decisive.json",
+   "sha256": "acf38ccc5f9b24b5a21d0f52402313a171e9c8f8292e506c1d880e7dea93c175",
+   "users": 765
+  },
+  "heldout-big": {
+   "file": "users-heldout-big.json",
+   "source": "sm187:artifacts/small-model/sm187/users-decisive-big.json",
+   "sha256": "781fe911edf66d7be6b2ad092ac8250f7c65767df2133cc11ffea18f54c636b7",
+   "users": 765
+  }
+ }
+}

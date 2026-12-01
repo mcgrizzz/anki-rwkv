@@ -1,0 +1,74 @@
+# EX01: per-user online calibration of the curve head, on the release two-head models
+
+Pre-registered design, committed and pushed before any EX01 result exists. Author: mcgrizzz (fork of JSchoreels/anki-rwkv), with an AI agent (Claude). Designed 2026-12-01.
+
+## Question
+
+Does a tiny per-user correction of the curve head, fitted online from the user's own earlier reviews, lower held-out LogLoss of the current release two-head models (show-time inputs)? Two correction families: (1) bias + temperature on the curve logit, rerunning SM66 on today's models; (2) a per-user time-axis scale θ_u.
+
+## Why it is still open
+
+- SM66 (branch `sm66`, `scripts/sm66_per_user_calibration.py`) found that the curve head of the older Small model SM56 gains about 0.3% (0.00101 LogLoss) with an online bias + temperature refitted every 500 reviews, CI below 0. It was not adopted because the Big model gained almost as much (0.00071), so the Small-vs-Big gap did not close. The gain over the uncorrected model itself was never put to the go rule.
+- SM143 adapted only the instant heads of the Instant-Only models (no go). SM12 fitted one global, not per-user, calibration (about 5e-5). SM175 recalibrates the timed answer-time predictions ("Good or Easy within S s"), not the recall curve. None of them covers the curve head of the show-time release models, which differ from SM56 (show-time inputs, leak-free, longer cool-downs, KD from SM91s2).
+
+## Models (release `rwkv-family-2026-11-28`, `master.pth` from the release zips, checksums verified against the release `SHA256SUMS`)
+
+| Slot | Experiment | Curve head | master.pth sha256 |
+|---|---|---|---|
+| Small two-head | SM118 | 3-term power-law mixture | b4fe1175d25a7e6abff70e87ac0af1f4d76db9622d54f7cb53196fbf35117eb6 |
+| Big two-head | SM91s2 | 128 basis curves + 128-point interpolated residual | 67ee8e9b0d0169733242c40646e0d2e5637845a25775762002ffc4e6396f9590 |
+| Tiny two-head (six-layer) | SM130 | 3-term power-law mixture | 48a5e724cf38b53a32d570d4d034791f1da2cfcbe878572ff03ad434d7fb75af |
+
+Each model gets its own verdict. Order: Small, then Tiny, then Big. Each model's scoring starts only after checks 1-4 below pass for that model.
+
+## User sets (pinned)
+
+| Set | File (copied into `artifacts/ex/ex01/`) | Source | sha256 of the source file | Users |
+|---|---|---|---|---|
+| Screen, all models | `eval-users-732-fit.json` | branch `sm72s`, `artifacts/small-model/sm72s/eval-users-732-fit.json` | 17092f6fefe487ec89f41ed9586d8023416715b4fcffb201872a045ec598fd73 | 723 (the 732 pool minus 9 never-fit users) |
+| Held-out confirmation, Small and Tiny | `users-heldout-small-tiny.json` | branch `sm181`, `artifacts/small-model/sm181/users-decisive.json` | acf38ccc5f9b24b5a21d0f52402313a171e9c8f8292e506c1d880e7dea93c175 | 765 listed (761 after the scoring rules in SM181/SM183/SM185); the 1,500 pool's users with id >= 5000 and at most 650,000 reviews; scored with `--pool 1500` |
+| Held-out confirmation, Big | `users-heldout-big.json` | branch `sm187`, `artifacts/small-model/sm187/users-decisive-big.json` | 781fe911edf66d7be6b2ad092ac8250f7c65767df2133cc11ffea18f54c636b7 | 765, ids < 5000, never seen by Big (trained on 5000-10000), disjoint from the 732 set; scored with `--pool 2225` |
+
+On the 732 set, no user has 500 or fewer benchmark reviews (0 users, 0% of reviews; the smallest has over 1,000; 3 users have 2,000 or fewer, 0.02% of reviews). Every user therefore gets corrected blocks; the first, uncorrected block is a minority of each user's reviews. The same counts are reported for the held-out sets.
+
+## Data and predictions
+
+- Scoring as in the factory: `scripts/small_model_heldout.py --users-file <set> --only <tag>/w8+s8 --inputs e2s-query --deleted-cards neighbour --split-existing` (show-time inputs, leak-free, int8 weights and state), original `anki-revlogs-10k` at revision 75299740cff05894ef42d7ad990666691efdd2da. Scorer tree: 05c20ad5 (the SM187/SM188 scorer) plus opt-in path overrides (`RWKV_MAIN_CHECKOUT`, `RWKV_SPLIT_JSON`) and one opt-in dump option (below). The label DB is rebuilt locally with the scorer tree's own builder (`local-setup`: `scripts/local_rebuild_eval.py`).
+- Reviews: each user's benchmark test reviews (the label DB), in `review_th` order, as in SM66.
+- Dump, local disk only, never committed: per benchmark review, `review_th`, `y`, `p_ahead`, `p_instant`, the label elapsed seconds, and the curve head's own parameters. Small and Tiny: the 3 mixture logits, 3 `s_raw`, 3 `d_raw` and the residual logit. Big: the 128 basis-curve weights and the 128 interpolation logits. All float32. Opt-in through a new scorer option (`EX01_DUMP_CURVE=1`); unset, the scorer is unchanged.
+- Dump size, float32: Small or Tiny about 1.8 GB (732 set) and 2.4 GB (held-out); Big about 32 GB (732 set) and 33 GB (held-out); about 73 GB in all. Before each scoring pass a free-disk check requires at least twice that pass's estimate plus 100 GB free on the dump volume, and stops otherwise.
+
+## Corrections (all fitted per user, online)
+
+- Online protocol (SM66's): expanding window over the user's benchmark reviews in `review_th` order; refit after every 500 reviews on all reviews before the block; predict the next block. The first block is uncorrected.
+- **Fit set: benchmark reviews only**, as in SM66. The fork could fit on every earlier review of the user, not only the benchmark subset; fitting on the full history is a follow-up, not part of EX01.
+- **C0 control:** the same model's uncorrected predictions on the same reviews.
+- **BT:** `logit' = a * logit(p_curve) + b`, L2 prior toward identity: `lam_b * b^2 / 2 + lam_a * (a - 1)^2 / 2`, Newton fit (SM66's `fit`).
+- **T (time scale), whole-curve time scaling:** one scalar θ_u multiplies every time constant of the curve head. Big: both time grids of `rwkv/model/srs_model.py`, the basis time constants `s_space` in `forgetting_curve` and the residual's `point_space` in `interp`. Small and Tiny: the three per-review time constants `S_i` of `R(t) = Σ_i mix_w_i (1 + t/S_i)^(-d_i)`; their residual is a constant, so there is no second grid. The `t >= 1` clamps stay on the real elapsed time, as in the model. Whole-curve scaling is the same as evaluating the model's own curve at t/θ (apart from the clamp), so θ_u has one reading: this user forgets θ times slower (θ > 1) or faster. The alternative for Big, scaling only `s_space` and leaving the residual on its unscaled grid, would distort the learned residual and is not tested. Parameterized as `log θ`, prior `lam_t * (log θ)^2 / 2` toward θ = 1, bounded one-dimensional minimization on `log θ` in [log 1/16, log 16], recomputing p from the dumped parameters exactly as the model does.
+- **T+BT:** θ_u, then bias + temperature on the resulting logit; fitted by alternating minimization (T step, BT step), 3 rounds.
+- **Prior strengths** come from the grid {3, 30, 300, 3,000, 30,000} (pseudo-reviews), chosen per model and per variant by 5-fold cross-validation across users of the 732 set (folds by user, seed 0): each user's prior is chosen on the other four folds by their summed online LogLoss. Never per user.
+
+## Checks before any result is read (per model)
+
+1. Scorer tree 05c20ad5 + overrides reproduces that model's recorded rows on 8 users of the 732 set (one per history-length decile 1-8) within the AGENT.md tolerance, as already done for SM118 at b081a802 on `local-setup`.
+2. Dump on vs off: rows identical (every field) on those users, so the dump option cannot change a score.
+3. θ = 1 identity: p recomputed from the dumped curve parameters equals the dumped `p_ahead` within 1e-6 for every review.
+4. Leak-freedom: `review_th` is increasing within each user; each block's fit uses only reviews with `review_th` below the block start; with every prior at +inf each variant reproduces C0 exactly (Δ = 0).
+
+## Metrics and go rule
+
+- Primary (per model, curve head): review-weighted benchmark LogLoss change in %, Δ% = 100 × (Σ_u L_u(variant) − Σ_u L_u(C0)) / Σ_u L_u(C0), on all benchmark reviews of the set's users (first blocks included, uncorrected in both arms). Paired user bootstrap, 2,000 resamples, seed 0, 95% percentile interval.
+- **Screen (732 set):** a variant is a screen go on a model when the upper end of the CI is below 0 AND Δ% ≤ −0.05%.
+- **Held-out confirmation:** for a model with at least one screen-go variant, the held-out set of that model is scored and every variant is applied with the prior strengths frozen from the 732 screen (no refit of the priors). **Go** for a variant on a model = screen go AND, on the held-out set, CI upper end below 0 AND Δ% ≤ −0.05%. A model with no screen-go variant is not scored on its held-out set; its verdict is no go.
+- Three variants per model are tested on the screen; we state this rather than correct for it, and the held-out confirmation is the guard.
+- Also reported, no go rule: the instant head with BT (θ does not apply: the instant head has no time axis); Δ% on all blocks after the first; user-averaged LogLoss; within-user AUC (mean over users, with CI); the fitted θ_u distribution; share of users improved. BT is monotone within a block, so its AUC change comes only from refits; θ can change ranking.
+- Slices (Δ% with CI per slice, both heads, both sets): same-day re-reviews (the review's elapsed days = 0); the review right after a lapse (the card's previous answer was Again); a card's first 3 reviews (card answer number ≤ 3, so labels on answers 2 and 3); cards with 128+ earlier answers; light / mid / heavy users (terciles of the set's review counts).
+
+## Compute
+
+- GPU 0 only, one job at a time through `scripts/r01_queue.py` (the fork owner's single-GPU choice replaces the original split across four GPUs). Scoring with the dump, estimated: Small about 40 min (732) + about 50 min (held-out); Tiny about the same; Big about 2.5-3 h per set. RTX 5080 reference: 24 min for a Small model on the 732 set; this card measured 1.1-1.8× slower per user. Plus the 8-user checks (minutes). Approved by the fork owner 2026-12-01: Small, then Big and Tiny, each gated on checks 1-4.
+- CPU: the online fits from the dumps, and the label DB for the held-out users.
+
+## Outputs
+
+`artifacts/ex/ex01/`: this design, `ex01-pins.json` (checksums), the three user files, per-user aggregates (`ex01-rows-<model>-<set>.jsonl`: one row per user and variant, losses and counts only), the check records, `RESULT.md` and `ex01-result.json`. Scripts: `scripts/ex01_*.py`. No review-level data is committed.
