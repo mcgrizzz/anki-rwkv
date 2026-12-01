@@ -1,0 +1,2 @@
+[13:56:10] start: scorer 80942e5172ad630940c56fa071edcb86f2ef7221, ex01 7578e91ba736353f003e992ab759b0bd4d510578, expertium:w64:/mnt/bulk/ML/anki-rwkv-work/weights/rwkv-family-2026-11-28/rwkv-small-two-head/rwkv-small-two-head/master.pth, users /mnt/bulk/ML/anki-rwkv-work/wt/ex01/artifacts/ex/ex01/eval-users-732-fit.json, pool 732, free 11174545457152 B
+[14:11:51] exit 0; rows 723 users scored, 0 errors; dump 1.7G

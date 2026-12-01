@@ -1,0 +1,33 @@
+{
+ "check": "EX01 amendment A1: Big cross-hardware check 1, C0 vs all recorded rows on the screen set",
+ "label": "sm91s2-big-showtime/w8+s8@e2s-query",
+ "recorded_users_in_screen": 723,
+ "compared": 723,
+ "missing_here": [],
+ "coverage_failures": [],
+ "rule": {
+  "per_user_abs_benchmark_logloss": 0.0003,
+  "abs_weighted_mean_signed": 0.0001
+ },
+ "heads": {
+  "curve": {
+   "users": 723,
+   "max_abs_delta": 6.90000000000135e-05,
+   "weighted_signed_delta": 1.292690024796794e-07,
+   "weighted_abs_delta": 9.759410564093595e-07,
+   "users_over_3e-4": 0,
+   "failures": [],
+   "pass": true
+  },
+  "instant": {
+   "users": 723,
+   "max_abs_delta": 1.8000000000018e-05,
+   "weighted_signed_delta": 7.025815217004537e-08,
+   "weighted_abs_delta": 4.570989303893474e-07,
+   "users_over_3e-4": 0,
+   "failures": [],
+   "pass": true
+  }
+ },
+ "pass": true
+}
