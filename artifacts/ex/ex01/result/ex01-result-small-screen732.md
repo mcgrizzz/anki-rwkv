@@ -9,7 +9,7 @@
 
 Slices (Δ% [95% CI]):
 
-| head / variant | same-day re-reviews | review right after a lapse | a card's first 3 reviews | cards with 128+ answers | light users | mid users | heavy users |
+| head / variant | same-day re-reviews | review right after a lapse | a card's first 3 reviews | cards that eventually accumulate 128+ answers | light users | mid users | heavy users |
 |---|---|---|---|---|---|---|---|
 | curve/BT | +0.216% [+0.074, +0.363] (n=8,669,870) | +0.246% [+0.176, +0.349] (n=5,457,845) | -0.238% [-0.563, +0.055] (n=7,946,630) | -0.039% [-0.328, +0.111] (n=237,843) | -0.010% [-0.143, +0.116] (n=1,576,530) | -0.199% [-0.334, -0.092] (n=5,096,810) | -0.340% [-0.568, -0.162] (n=23,805,970) |
 | curve/T | -0.002% [-0.160, +0.103] (n=8,669,870) | +0.052% [+0.028, +0.090] (n=5,457,845) | -0.246% [-0.498, -0.029] (n=7,946,630) | -0.093% [-0.311, +0.025] (n=237,843) | -0.135% [-0.252, -0.026] (n=1,576,530) | -0.164% [-0.279, -0.078] (n=5,096,810) | -0.314% [-0.545, -0.142] (n=23,805,970) |
