@@ -1,0 +1,15 @@
+{
+ "check": "rows identical (all fields but timing/provenance)",
+ "rows_a": 4,
+ "rows_b": 4,
+ "differing": [],
+ "skipped_fields": [
+  "model_seconds",
+  "prepare_seconds",
+  "provenance_commit",
+  "provenance_dirty",
+  "seconds",
+  "wall_seconds"
+ ],
+ "pass": true
+}
