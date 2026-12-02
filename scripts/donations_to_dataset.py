@@ -252,7 +252,7 @@ def merge_donor(parts):
     return rev, cards, decks
 
 
-def build_revlogs(rev, nda, show_time=True):
+def build_revlogs(rev, nda, show_time=True, with_ids=False):
     """The dataset builder's process_revlogs on one user's answered rows (numpy port):
     drop filtered-deck rows without rescheduling (type 3, factor 0); per card in (card id, review id) order keep
     the rows from its last learning start (a type-0 row whose previous row of the card is not type 0) and drop
@@ -287,8 +287,10 @@ def build_revlogs(rev, nda, show_time=True):
     frame = pd.DataFrame({"card_id": rev["cid"], "day_offset": day, "rating": rev["ease"].astype(np.int64),
                           "state": state, "duration": rev["time"], "elapsed_days": elapsed_days,
                           "elapsed_seconds": elapsed_seconds, "review_time": review_time})
-    frame = frame.iloc[np.argsort(review_time, kind="stable")]
-    return frame if show_time else frame.drop(columns="review_time")
+    order = np.argsort(review_time, kind="stable")
+    frame = frame.iloc[order]
+    frame = frame if show_time else frame.drop(columns="review_time")
+    return (frame, rev["id"][order]) if with_ids else frame
 
 
 def write_user(root, user, revlogs, cards, decks):
@@ -346,6 +348,9 @@ def main():
     ap.add_argument("--validate", type=int, default=5, help="users loaded with get_rwkv_data afterwards (0 = none)")
     ap.add_argument("--donor-map", default="", help="also write user_id -> files (sha256, source, donor ID) here, "
                     "outside the repository or under data/ (for scripts/dx_export.py)")
+    ap.add_argument("--sidecars", action="store_true", help="RR01: also write the schedule/ (revlog ivl, lastIvl, "
+                    "type) and research/ (randomized-review metadata) sidecar tables per user; off by default, and "
+                    "without it every output is unchanged (scripts/rr01_sidecars.py)")
     args = ap.parse_args()
     if os.name == "nt":  # below normal priority: a GPU job may share the machine
         ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x4000)
@@ -368,6 +373,9 @@ def main():
     extract_dir.mkdir(parents=True, exist_ok=True)
     arrays_dir.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
+    rs = None
+    if args.sidecars:
+        import rr01_sidecars as rs  # noqa: PLC0415 - only with --sidecars
     try:
         # pass 1 ---------------------------------------------------------------------------------------------
         rows, idsets, catsets, days, answered = [], [], [], [], []
@@ -380,6 +388,8 @@ def main():
                 np.save(arrays_dir / f"{i}-rev.npy", rev)
                 np.save(arrays_dir / f"{i}-cards.npy", cards)
                 np.save(arrays_dir / f"{i}-decks.npy", decks)
+                if rs is not None:
+                    rs.save_source(arrays_dir, i, path)
                 n_answered = int(rev.size)
                 del rev, cards, decks
             except Exception as exc:  # noqa: BLE001 - one bad file must not stop the conversion (as the inventory)
@@ -387,6 +397,8 @@ def main():
                 day, n_answered = {}, 0
                 for suffix, dt in (("rev", REV_DT), ("cards", CARD_DT), ("decks", DECK_DT)):
                     np.save(arrays_dir / f"{i}-{suffix}.npy", np.zeros(0, dt))
+                if rs is not None:
+                    rs.save_source(arrays_dir, i, None)
             row.update(label=label, kind=kind, file_sha256=sha, source=labels[min(si, len(labels) - 1)])
             rows.append(row)
             idsets.append(ids)
@@ -469,6 +481,15 @@ def main():
             write_user(out, user, show, cards_df, decks_df)
             if answer_out is not None:
                 write_user(answer_out, user, build_revlogs(rev, nda, show_time=False), cards_df, decks_df)
+            side_stats = None
+            if rs is not None:  # RR01 sidecars, per layout in that layout's row order
+                sched, research = rs.load_donor(arrays_dir, prio)
+                for root, show_time in ((out, True), (answer_out, False)):
+                    if root is None:
+                        continue
+                    frame, ids = build_revlogs(rev, nda, show_time=show_time, with_ids=True)
+                    stats = rs.write_user_sidecars(root, user, frame["card_id"].to_numpy(), ids, sched, research, nda)
+                    side_stats = side_stats or stats
             kept_cards = show["card_id"].unique()
             user_files[str(user)] = [file_entry(rows[i]) for i in sorted(members)]
             meta.append({"user_id": user, "source": source, "files": len(members),
@@ -483,7 +504,8 @@ def main():
                          "day_rule": day_info["rule"], "rollover_hour": day_info.get("rollover_hour"),
                          "rollover_source": day_info.get("rollover_source"),
                          "utc_offset_minutes_west": day_info.get("utc_offset_minutes_west"),
-                         "offset_source": day_info["offset_source"]})
+                         "offset_source": day_info["offset_source"],
+                         **(rs.meta_columns(side_stats) if rs is not None else {})})
             totals["users"] += 1
             print(f"[donations] user {user}: {len(show):>9} reviews of {inv_unique} unique ({source}, "
                   f"{len(members)} files; {time.time() - t0:.0f} s, peak {peak_memory_gb()} GB)",

@@ -1,6 +1,6 @@
 # RR01: opt-in randomized research reviews, research and implementation design
 
-Status: **proposal for review. Nothing in production scheduling, persistent schema or donation protocol has been changed.**
+Status: **proposal for review, revised by `design-v2.md` (2026-12-01), which wins where they differ.** Nothing in production scheduling, persistent schema or donation protocol has been changed.
 Author: mcgrizzz (fork of JSchoreels/anki-rwkv), with an AI agent (Claude). Written 2026-12-01.
 This work is independent of EX01–EX03 and used no GPU. The analysis ran at nice 19 on CPU, from existing EX01 dumps.
 
