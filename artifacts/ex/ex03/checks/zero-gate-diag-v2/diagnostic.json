@@ -1,0 +1,285 @@
+{
+ "method": "EX03 review diagnostic (v2): matched zero-gate (A0) vs selected-gate training loss, forward only, on training users.\nv2 fixes v1's shared train/eval carry (each model x mode has its own carried-state context) and validates the loop.\n\nMirrors the trainer's update forward (scripts/gpu_r01_training.run_case) without the backward/optimizer step:\n  model     master float32 -> bf16 child (CatchUp.models + copy_downcast_, gates float32), nvrtc kernels, GPU;\n  inputs    the trainer's batches (training_batches with the EX03 folder's decay.json options and protocol rows, one\n            lane, 32,768-review windows), checked against the run's updates.jsonl (user, offset, reviews, seed);\n  dropout   train mode, torch.manual_seed(item.seed) before each window (the trainer's per-update seed), so every\n            model sees the same dropout masks; also an eval-mode (no dropout) pass;\n  state     each model carries its OWN state across the user's windows (deploy precision, detached, as in training):\n            a user's first window starts from zero, later windows from that model's previous end state;\n  targets   the run's KD replay targets (SM91s2, alpha 0.5 from decay_alpha), via CatchUp.loss (the original method,\n            so the logged loss excludes the EX03 L2 term, which is reported separately).\nModels: A0 = the G1 start checkpoint (release + zero gates, EX03_GATES=G1; bitwise the release model, proof P2),\nG1 and G2 = the selected final checkpoints. Per window and model: every loss component of get_loss (mean over its own\nmask, with the mask's count), plus hard-label metrics on the same rows (binary instant LogLoss of p_imm vs the 0/1\nrecall label on query rows; curve BCE of p_curve vs the 0/1 label on curve rows).\nHarness validation (before any comparison is read): (1) A0 on update 1 (user 7112, offset 0) must reproduce the\nlogged loss of every run's update 1 bitwise; (2) the snapshot master after N users must reproduce the logged loss of\nupdate N+1 (a non-zero-gate first window) bitwise, for each selected run; (3) the final user's (7122) 12 windows with\nthe final gates vs the logged losses (gates still moved by lr <= 1.1e-8 per update there, so not bitwise).\n",
+ "selected": {
+  "G1": "ex03-g1-lr0.0003-lam0.001",
+  "G2": "ex03-g2-lr0.0003-lam0.001"
+ },
+ "lam": 0.001,
+ "validation": {
+  "update1_zero_gates": {
+   "user": 7112,
+   "seed_matches": true,
+   "harness": 0.8623296618461609,
+   "logged": {
+    "G1": 0.8623296618461609,
+    "G2": 0.8623296618461609
+   },
+   "bitwise": true
+  },
+  "snapshot_G1": {
+   "snapshot": "users-00900",
+   "update": 2419,
+   "user": 7552,
+   "seed_matches": true,
+   "harness_data_loss": 0.7761646509170532,
+   "gate_l2_term": 7.922293152660132e-07,
+   "harness_plus_l2": 0.7761654257774353,
+   "logged": 0.7761654257774353,
+   "abs_difference": 0.0,
+   "bitwise": true
+  },
+  "snapshot_G2": {
+   "snapshot": "users-00900",
+   "update": 2419,
+   "user": 7552,
+   "seed_matches": true,
+   "harness_data_loss": 0.7763479351997375,
+   "gate_l2_term": 1.3799115549772978e-07,
+   "harness_plus_l2": 0.7763480544090271,
+   "logged": 0.7763480544090271,
+   "abs_difference": 0.0,
+   "bitwise": true
+  },
+  "final_user_final_gates": {
+   "user": 7122,
+   "windows": 12,
+   "note": "final gates vs the gates in use at each window (moved by lr <= 1.1e-8 per update); later windows also start from int8/fp16 carried state, whose rounding can flip under tiny upstream changes",
+   "abs_difference_by_window": {
+    "G1": [
+     1.3988309714441094e-05,
+     1.747316506262031e-06,
+     2.6038225623414846e-06,
+     5.860036995763984e-06,
+     4.608339455480781e-06,
+     1.6281072167112498e-06,
+     1.0042748177507832e-07,
+     3.855520102624688e-06,
+     4.360143212034373e-07,
+     1.0320607689573436e-06,
+     4.332357260827813e-06,
+     4.2131479712770314e-06
+    ],
+    "G2": [
+     4.071159608431962e-06,
+     8.362694032260087e-06,
+     7.764840848079047e-08,
+     1.2336537765778033e-06,
+     3.0578806472503217e-06,
+     8.164212631500689e-07,
+     1.0806484468051103e-05,
+     1.0591583006314131e-05,
+     3.5347178054534467e-06,
+     5.680485017367509e-06,
+     6.991787202426103e-06,
+     3.160850549466243e-05
+    ]
+   },
+   "max_abs_loss_difference": {
+    "G1": 1.3988309714441094e-05,
+    "G2": 3.160850549466243e-05
+   },
+   "last_window_abs_difference": {
+    "G1": 4.2131479712770314e-06,
+    "G2": 3.160850549466243e-05
+   }
+  },
+  "perturbation_probe_G1": {
+   "user": 7122,
+   "offset": 0,
+   "gate_change": 1e-07,
+   "loss_change": 2.7358531951904297e-05
+  },
+  "comparison_loop": {
+   "user": 7112,
+   "windows": 6,
+   "A0:train": {
+    "loop_train_then_eval": [
+     0.8623296618461609,
+     0.6132088303565979,
+     0.5187565684318542,
+     0.5638188123703003,
+     0.8316196203231812,
+     0.9884371757507324
+    ],
+    "order_invariant_bitwise": true,
+    "equals_independent_run_bitwise": true
+   },
+   "A0:eval": {
+    "loop_train_then_eval": [
+     0.859550952911377,
+     0.61217200756073,
+     0.5179198384284973,
+     0.5631000399589539,
+     0.830755889415741,
+     0.9875454306602478
+    ],
+    "order_invariant_bitwise": true,
+    "equals_independent_run_bitwise": true
+   },
+   "G1:train": {
+    "loop_train_then_eval": [
+     0.8624557852745056,
+     0.6132113337516785,
+     0.5186547636985779,
+     0.5637429356575012,
+     0.8315591812133789,
+     0.9883963465690613
+    ],
+    "order_invariant_bitwise": true,
+    "equals_independent_run_bitwise": true
+   },
+   "G1:eval": {
+    "loop_train_then_eval": [
+     0.8597231507301331,
+     0.6121852993965149,
+     0.517853319644928,
+     0.5630268454551697,
+     0.8307140469551086,
+     0.9875441789627075
+    ],
+    "order_invariant_bitwise": true,
+    "equals_independent_run_bitwise": true
+   },
+   "G2:train": {
+    "loop_train_then_eval": [
+     0.8626653552055359,
+     0.6131651997566223,
+     0.5187670588493347,
+     0.563789963722229,
+     0.8316423296928406,
+     0.9883980751037598
+    ],
+    "order_invariant_bitwise": true,
+    "equals_independent_run_bitwise": true
+   },
+   "G2:eval": {
+    "loop_train_then_eval": [
+     0.8599514961242676,
+     0.6122313737869263,
+     0.5179587006568909,
+     0.5630953907966614,
+     0.8307899832725525,
+     0.9875186085700989
+    ],
+    "order_invariant_bitwise": true,
+    "equals_independent_run_bitwise": true
+   },
+   "each_context_advanced_once_per_window_in_order": true,
+   "pass": true
+  }
+ },
+ "sample": {
+  "rule": "random.Random(2026).sample of 10 users per history-length decile of the 944 training users",
+  "users": [
+   84,
+   381,
+   406,
+   471,
+   483,
+   744,
+   805,
+   846,
+   869,
+   1129,
+   1208,
+   1281,
+   1297,
+   1312,
+   1388,
+   1450,
+   1618,
+   1735,
+   1752,
+   1763,
+   1879,
+   1938,
+   1939,
+   1967,
+   2257,
+   2564,
+   2607,
+   2621,
+   2720,
+   2866,
+   2975,
+   3028,
+   3039,
+   3278,
+   3311,
+   3378,
+   3391,
+   3481,
+   3531,
+   3803,
+   3838,
+   3906,
+   4030,
+   4032,
+   4082,
+   4101,
+   4297,
+   4325,
+   4367,
+   4383,
+   4387,
+   4393,
+   4623,
+   4717,
+   4750,
+   4754,
+   4823,
+   4902,
+   5026,
+   5230,
+   5316,
+   5355,
+   5503,
+   5983,
+   6459,
+   6736,
+   7203,
+   7264,
+   7310,
+   7372,
+   7578,
+   7610,
+   7618,
+   7631,
+   7684,
+   7700,
+   7821,
+   7861,
+   7915,
+   7949,
+   7966,
+   8467,
+   8548,
+   8606,
+   8626,
+   8664,
+   8727,
+   8770,
+   8784,
+   8817,
+   8923,
+   9209,
+   9244,
+   9266,
+   9325,
+   9445,
+   9480,
+   9505,
+   9642,
+   9725
+  ],
+  "reviews": 7705087,
+  "contexts_chronological_once_per_window": true,
+  "windows_not_matching_the_logged_updates": 0
+ },
+ "gate_l2_terms": {
+  "A0": 0.0,
+  "G1": 7.936421898193657e-07,
+  "G2": 1.3725305325351656e-07
+ },
+ "seconds": 601.5
+}

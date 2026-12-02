@@ -1,5 +1,6 @@
 #!/usr/bin/env python
-"""EX03 review diagnostic: matched zero-gate (A0) vs selected-gate training loss, forward only, on training users.
+"""EX03 review diagnostic (v2): matched zero-gate (A0) vs selected-gate training loss, forward only, on training users.
+v2 fixes v1's shared train/eval carry (each model x mode has its own carried-state context) and validates the loop.
 
 Mirrors the trainer's update forward (scripts/gpu_r01_training.run_case) without the backward/optimizer step:
   model     master float32 -> bf16 child (CatchUp.models + copy_downcast_, gates float32), nvrtc kernels, GPU;
@@ -83,13 +84,17 @@ LOGGED = {arm: [json.loads(l) for l in open(SM / f / "expertium" / TRACK / "upda
 
 
 class Model:
+    """One model (master + bf16 child) with INDEPENDENT carried-state contexts: every context (e.g. "train", "eval",
+    "single") is its own CatchUp with its own state table, advanced exactly once per window it processes.
+    (v2: v1 shared one context between the train and eval passes of a window; see SUPERSEDED.md.)"""
+
     def __init__(self, name, gates, path):
         os.environ["EX03_GATES"] = gates
         self.name = name
-        self.cu = CatchUp(options, protocol["full_run"], ROWS)
-        self.master, self.base, self.dtype = self.cu.models(CONFIG, device)
+        self.ctx, self.trace = {}, {}
+        builder = CatchUp(options, protocol["full_run"], ROWS)
+        self.master, self.base, self.dtype = builder.models(CONFIG, device)
         self.load(path)
-        self.cu.load_teacher(device, self.dtype)
 
     def load(self, path):
         self.master.load_state_dict(torch.load(path, map_location="cpu", weights_only=True))
@@ -99,15 +104,23 @@ class Model:
                                                  if n.startswith("ex03_gate")))
 
     def fresh_carry(self):
-        """A new CatchUp (empty state table), for repeating a user's first window from zero state."""
-        self.cu = CatchUp(options, protocol["full_run"], ROWS)
-        self.cu.load_teacher(device, self.dtype)
+        """Drop every carried-state context: the next window of any context starts from an empty table."""
+        self.ctx, self.trace = {}, {}
 
-    def window(self, item, batch, cpu_labels, user, train):
+    def context(self, key):
+        if key not in self.ctx:
+            cu = CatchUp(options, protocol["full_run"], ROWS)
+            cu.load_teacher(device, self.dtype)
+            self.ctx[key], self.trace[key] = cu, []
+        return self.ctx[key]
+
+    def window(self, item, batch, cpu_labels, user, train, ctx="single"):
+        cu = self.context(ctx)
+        self.trace[ctx].append((user, item.offset))   # each context's windows, in the order it advanced
         torch.manual_seed(item.seed)
         self.base.train() if train else self.base.eval()
-        self.cu.carry.attach(item, batch, user)
-        stats = self.cu.loss(self.base, batch, 0, (user, item.offset, item.reviews, item.seed), cpu_labels)
+        cu.carry.attach(item, batch, user)
+        stats = cu.loss(self.base, batch, 0, (user, item.offset, item.reviews, item.seed), cpu_labels)
         lab = batch.labels.float()
         y, has, query = lab[:, :, 2], lab[:, :, 4], lab[:, :, 6]
         ahead, imm = (1 - query) * has, query * has
@@ -253,6 +266,66 @@ if not (report["validation"]["update1_zero_gates"]["bitwise"]
         and all(report["validation"][f"snapshot_{a}"]["abs_difference"] < 1e-7 for a in SEL)):
     print("HARNESS VALIDATION FAILED: comparison not run"); sys.exit(1)
 
+MODES = (("train", True), ("eval", False))
+
+
+def compare_window(item, batch, cpu_labels, user, order=("train", "eval")):
+    """The comparison step for one window: every model x mode, each in its own carried-state context."""
+    rec = {"user": user, "offset": item.offset, "reviews": item.reviews, "seed": item.seed}
+    for mode in order:
+        for name, m in models.items():
+            rec[f"{mode}:{name}"] = m.window(item, batch, cpu_labels, user, mode == "train", ctx=mode)
+    return rec
+
+
+def chronological(trace):
+    """Each user's windows once each, offsets increasing from 0, users not revisited."""
+    seen, last = set(), None
+    for user, offset in trace:
+        if user != (last[0] if last else None):
+            if user in seen or offset != 0:
+                return False
+            seen.add(user)
+        elif offset <= last[1]:
+            return False
+        last = (user, offset)
+    return True
+
+
+# --- validation (4): the ACTUAL comparison loop on a multi-window user
+vu = 7112   # 6 windows (the first update's user)
+vitems = [(user, item) for user, item in items_for([vu])]
+runs = {}
+for order in (("train", "eval"), ("eval", "train")):
+    for m in models.values():
+        m.fresh_carry()
+    recs = [compare_window(item, move(item), item.batch.labels, user, order) for user, item in vitems]
+    runs[order] = recs
+    calls_ok = all(len(m.trace[mode]) == len(vitems) and chronological(m.trace[mode]) for m in models.values() for mode, _ in MODES)
+    runs[(order, "calls_ok")] = calls_ok
+independent = {}
+for name, m in models.items():
+    for mode, train in MODES:
+        m.fresh_carry()
+        independent[(name, mode)] = [m.window(item, move(item), item.batch.labels, user, train, ctx=mode)["loss"]
+                                     for user, item in vitems]
+te, et = runs[("train", "eval")], runs[("eval", "train")]
+loop_val = {"user": vu, "windows": len(vitems)}
+for name in models:
+    for mode, _ in MODES:
+        a = [r[f"{mode}:{name}"]["loss"] for r in te]; b = [r[f"{mode}:{name}"]["loss"] for r in et]
+        loop_val[f"{name}:{mode}"] = {"loop_train_then_eval": a, "order_invariant_bitwise": a == b,
+                                      "equals_independent_run_bitwise": a == independent[(name, mode)]}
+loop_val["each_context_advanced_once_per_window_in_order"] = runs[(("train", "eval"), "calls_ok")] and runs[(("eval", "train"), "calls_ok")]
+loop_val["pass"] = loop_val["each_context_advanced_once_per_window_in_order"] and all(
+    v["order_invariant_bitwise"] and v["equals_independent_run_bitwise"] for k, v in loop_val.items() if ":" in k)
+report["validation"]["comparison_loop"] = loop_val
+(OUT / "diagnostic.json").write_text(json.dumps(report, indent=1) + "\n")
+print(json.dumps({k: (v if not isinstance(v, dict) else {kk: vv for kk, vv in v.items() if kk != "loop_train_then_eval"})
+                  for k, v in loop_val.items()}), flush=True)
+if not loop_val["pass"]:
+    print("COMPARISON LOOP VALIDATION FAILED: comparison not run"); sys.exit(1)
+
 # --- the comparison: stratified training users (history-length deciles), every window
 counts = sorted((r["train_range"][1] - r["train_range"][0], r["user_id"]) for r in ROWS)
 deciles = [counts[len(counts) * d // 10: len(counts) * (d + 1) // 10] for d in range(10)]
@@ -269,12 +342,11 @@ for user, item in items_for(sample):
     batch, cpu_labels = move(item), item.batch.labels
     logged = keys["G1"].get((user, item.offset))
     seed_mismatch += int(logged is None or logged["seed"] != item.seed or logged["reviews"] != item.reviews)
-    rec = {"user": user, "offset": item.offset, "reviews": item.reviews, "seed": item.seed}
-    for mode, train in (("train", True), ("eval", False)):
-        for name, m in models.items():
-            rec[f"{mode}:{name}"] = m.window(item, batch, cpu_labels, user, train)
+    rec = compare_window(item, batch, cpu_labels, user)
     rows_out.write(json.dumps(rec) + "\n"); rows_out.flush()
 rows_out.close()
+report["sample"]["contexts_chronological_once_per_window"] = all(
+    chronological(m.trace[mode]) and len(m.trace[mode]) == len(set(m.trace[mode])) for m in models.values() for mode, _ in MODES)
 report["sample"]["windows_not_matching_the_logged_updates"] = seed_mismatch
 report["gate_l2_terms"] = {n: m.gate_l2 for n, m in models.items()}
 report["seconds"] = round(time.perf_counter() - started, 1)

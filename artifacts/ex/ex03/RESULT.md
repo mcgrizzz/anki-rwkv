@@ -30,16 +30,23 @@ An independent review reproduced both configuration selections and all four scre
 - **Gate dump on vs off.** G1 and G2 were rescored on all 723 users without the trace. Rows and all 30,479,310 per-review predictions are **bitwise identical** to the screen run.
 - **Trainer vs scorer forward with non-zero gates.**
   - On identical inputs (float32, no dropout, zero start state, carried state across 2,048- and 32,768-review boundaries), the trainer's carried-state path and the scorer's forward agree within **7.7e-7** for A0, G1 and G2.
-  - The scorer's own pipeline differs from the trainer-built inputs only through its random id/day code draw. The difference is the same size as changing that draw within the scorer, and it is present for the release model too. It is not a gate-path defect; no path needed repair.
-- **Matched zero-gate training-loss diagnostic.** Forward only, on 100 stratified training users (288 windows, 7.7M reviews). The harness reproduces logged training losses bitwise; the real trainer, resumed from snapshots, reproduces its own 152 remaining updates bitwise. Measured against zero gates on the same windows, seeds and dropout masks:
-  - **The gates lowered the training objective only slightly:** G1 −0.0031% [−0.0053, −0.0010], G2 −0.0036% [−0.0077, +0.0005].
-  - **The loss decline over the training order is not gate learning.** The run's 2.1% decline is about 600× that effect.
-  - **The objective's gain did not carry over to the selection metric.** With dropout off, hard-label binary instant LogLoss on these training windows got **worse**: G1 +0.040%, G2 +0.063%, CIs above 0. The KD objective still improved. With dropout on, the binary metric was unchanged.
+  - The scorer's own pipeline differs from trainer-built inputs through its random id/day code draw. The difference is the same size as changing that draw within the scorer, and it is present for the release model too. It is not a gate-path defect.
+  - The identical draws make the A0-vs-arm comparisons properly paired. They do not show that the different training and scoring draws are unbiased noise for the gates. That is recorded as a generalisation limitation; no seed sweep was run.
+- **Matched zero-gate training-loss diagnostic: corrected (v2).**
+  - v1 had a state-reuse bug, found by the review: train and eval passes shared one carried-state context. Its conclusions are withdrawn and its artifacts are kept as superseded.
+  - v2 gives every model × mode its own context. Its comparison loop is validated as order-invariant and bitwise equal to independent per-mode runs.
+  - Scope: forward only; 100 stratified training users, 288 windows, 7.7M reviews; final gates; same dropout masks and KD targets.
+  - Results, against zero gates on the same windows:
+    - **With dropout on (as trained),** the gates lower the training objective very slightly: G1 −0.0019% [−0.0038, −0.0001], G2 −0.0012% [−0.0040, +0.0014]. The measurable part is on the curve terms. Hard binary instant LogLoss is unchanged.
+    - **With dropout off,** the gain is gone: objective +0.0002% / +0.0023%; hard binary instant +0.0017% / +0.0026%, CIs including 0, the same direction and size as the screen.
+    - **The gates' advantage is larger with dropout on than off** for every component, by 0.0015-0.004% (CIs below 0).
+    - **The run's 2.1% training-loss decline over the user order is not explained by the final gates.** Their effect on this sample is about 1/1,000 of it.
 
 ## Limitations that bear on the result
 
-- **Objective ≠ metric.** Training optimised a dual-head, KD-mixed objective with four-rating classification for the instant head. Selection and the go rule judged hard-label binary recall LogLoss. The diagnostic shows the two moving apart on the training users themselves.
-- **Dropout precedes the gate.** Layer dropout acts inside each layer, so the gated residual `y − x` contained dropout noise in training but not at scoring. That the gates compensate for this noise is a **hypothesis**, not a demonstrated explanation. The diagnostic's dropout-on/off contrast is consistent with it but does not isolate it.
+- **Objective ≠ metric.** Training optimised a dual-head, KD-mixed objective with four-rating classification for the instant head. Selection and the go rule judged hard-label binary recall LogLoss. This is a design limitation. The corrected diagnostic does not show it causing the result: there, the instant KD term and the binary metric move together.
+- **Dropout precedes the gate.** Layer dropout acts inside each layer, so the gated residual `y − x` contained dropout noise in training but not at scoring. The gates' advantage is measurably larger with dropout on. That the gates *compensate* for dropout noise remains a **hypothesis**: dropout was varied only at evaluation, not in training.
+- **Random code draws differ between training and scoring.** This is an untested generalisation limitation.
 - **Small's curve head.** Small uses the three-component GRU curve head with no learned ahead residual (constant 1e-5). Only the teacher's targets include Big's learned residual.
 - **The plateau does not show convergence.** The G1 gates move little after about user 700, but the learning rate was then 9.2% of peak (0.5% at user 900), and 97.7% of the summed lr came before user 700.
 - **Other limitations:** one training seed and order; selection on 100 users; gates shared across a stream's layers.
@@ -54,7 +61,7 @@ No multiplier was negative, so no layer's residual was reversed. Magnitude is no
 
 ## Costs
 
-- **Compute:** about 7.25 GPU-hours for the experiment (cap 12.2) and 0.84 GPU-hours for the review checks.
+- **Compute:** about 7.25 GPU-hours for the experiment (cap 12.2) and about 1.0 GPU-hours for the review checks.
 - **Parameters:** gates add 20 bytes (G1) or 1,300 bytes (G2) and no state.
 - **Inference time:** with the dump off, scorer time is +0.2% (G1) and +3.7% (G2) vs A0 (single runs).
 

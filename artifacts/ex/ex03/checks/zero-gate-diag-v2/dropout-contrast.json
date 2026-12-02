@@ -1,0 +1,53 @@
+{
+ "method": "EX03 review diagnostic v2: dropout contrast. Per model G, the paired difference-in-differences\n[(G - A0) with dropout on] - [(G - A0) with dropout off], relative to A0 (dropout on), with a paired user bootstrap\n(2,000, seed 0). Negative = the gate's relative advantage is larger with dropout on (the regime it was trained in).\nDescriptive; not registered.",
+ "objective_per_update_mean G1": [
+  -0.00217,
+  -0.00275,
+  -0.00165
+ ],
+ "objective_per_update_mean G2": [
+  -0.00354,
+  -0.00453,
+  -0.00273
+ ],
+ "instant_kd_soft_ce G1": [
+  -0.00231,
+  -0.00278,
+  -0.00185
+ ],
+ "instant_kd_soft_ce G2": [
+  -0.00382,
+  -0.00467,
+  -0.00296
+ ],
+ "curve_kd_bce G1": [
+  -0.00154,
+  -0.00236,
+  -0.00077
+ ],
+ "curve_kd_bce G2": [
+  -0.00282,
+  -0.00561,
+  -0.00074
+ ],
+ "hard_instant_binary_logloss G1": [
+  -0.00155,
+  -0.00256,
+  -0.00065
+ ],
+ "hard_instant_binary_logloss G2": [
+  -0.00293,
+  -0.00415,
+  -0.0017
+ ],
+ "hard_curve_bce G1": [
+  -0.00165,
+  -0.00303,
+  -0.00033
+ ],
+ "hard_curve_bce G2": [
+  -0.00214,
+  -0.00485,
+  0.00011
+ ]
+}

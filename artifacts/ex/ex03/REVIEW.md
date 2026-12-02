@@ -16,7 +16,7 @@ This is a failure of these checkpoints and this recipe. It does not show that us
 **Independent review (2026-12-02).** A reviewer reproduced both configuration selections and all four screen LogLoss changes and CIs. The focused checks and the zero-gate diagnostic that the review asked for are in §7:
 - Gate dump on vs off: **bitwise identical**.
 - Trainer vs scorer forward with non-zero gates on identical inputs: agree within float32 rounding (≤ 7.7e-7), including across carried-state boundaries.
-- A matched zero-gate training-loss diagnostic.
+- A matched zero-gate training-loss diagnostic, **corrected (v2)** after the review found a state-reuse bug in v1, whose conclusions are withdrawn. With dropout on, the regime the gates were trained in, the gates lower the training objective by ≤ 0.002%. With dropout off, that gain is gone and the binary instant metric is slightly (not significantly) worse, as in the screen.
 
 Repository: `https://github.com/mcgrizzz/anki-rwkv` (public fork of JSchoreels/anki-rwkv). Every link below is pinned to a commit hash. Links relative to this file point into the `ex03` branch commit that contains it.
 
@@ -609,6 +609,7 @@ These differ in three ways: soft vs hard targets; 4 classes vs the binary again/
 - **The design text misstated the training context** (§1.1). The run used the intended release path. The no-go scope now reads: full-history forward context through carried deploy-precision state, 32,768-review gradient horizon.
 - **Teacher targets were recomputed on this machine's GPUs** (A2), not the RTX 5080 that made the release cache. They were verified within float16 storage bounds against a CPU recompute of 350 users. Cross-hardware drift relative to the release cache is not quantified for this cache. (EX01 A1 discusses such drift for scoring.)
 - **Repeated use of the 732 set** across EX01, EX03 and other work increases the chance of a spurious pass. Here it can only have made a go more likely; there was none.
+- **Random id/day codes differ between training and scoring** (§7.1). The gates were fitted under the trainer's code draws and judged under the scorer's. The A0-vs-arm comparisons are paired, because the draws are identical across arms. Whether the gates' learned effect transfers across draws is untested; it is a generalisation limitation, not shown to be unbiased noise.
 - **Slices** are descriptive, with no multiplicity control.
 - **Proof scope** (§3.1): 256-review windows, 2 users, the first update for P2. Trained-gate path equality between trainer and scorer was added after review (§7.1).
 - **Process deviations** (§2.7, §3.1): a scorer-only commit during training, proofs on `ba8b5817`, and a stale score-proof summary (re-checked, passes). None changes the training arithmetic, as shown by the identical `implementation_sha256` and the bitwise frozen backbone.
@@ -697,7 +698,9 @@ Rescoring the same users with the scorer alone, changing only the code draw (`--
 
 Part B's difference is therefore an **input** difference, the random code draw, present for the release model too. It is not a gate-path discrepancy, and no path was repaired. With identical inputs (part A) the paths agree to rounding.
 
-The go comparison is unaffected: A0 and the arms were scored by the same scorer with the same code draws, and check 2 reproduces their rows exactly. The trained gates were fitted under the trainer's code draws and evaluated under the scorer's. That is the release regime for every model, and it is a source of noise, not bias.
+**What the identical draws do and do not establish.** A0 and both arms were scored by the same scorer with the **same** code draws (seed `2025 + user`), and check 2 reproduces their rows exactly. So the screen's A0-vs-arm comparisons are properly **paired**: the code draw is held fixed and cannot explain the differences.
+
+It does **not** follow that the difference between the training draws (per-window seeds, `batched_id_encodings`) and the scoring draws is unbiased noise for the gates. The seed control shows only that the scorer's predictions and gate effects are as sensitive to the draw as part B's discrepancy. The gates were fitted under one draw procedure and evaluated under another, and whether their learned effect transfers between draws was not tested; it could be systematically weaker or different. This is recorded as a **generalisation limitation** of EX03 (and of every model trained and scored this way). No seed sweep was run to measure it.
 
 ### 7.2 Check 2: scoring with the gate dump on vs off
 
@@ -712,9 +715,22 @@ The go comparison is unaffected: A0 and the arms were scored by the same scorer 
 
 **Pass: bitwise identical.** The trace did not perturb the predictions that entered the go comparison.
 
-### 7.3 Matched zero-gate training-loss diagnostic (forward only)
+### 7.3 Matched zero-gate training-loss diagnostic (forward only), corrected (v2)
 
-[ex03_zero_gate_diag.py](ex03_zero_gate_diag.py), [ex03_zero_gate_report.py](ex03_zero_gate_report.py); outputs in [checks/zero-gate-diag/](checks/zero-gate-diag/): `diagnostic.json` (validation, sample), `windows.jsonl` (per window and model: loss components and counts), `summary.json`.
+**Correction notice.** The first version of this diagnostic (v1, commit 9e9b97f6) had a state-reuse bug, found by the independent review. Its comparison loop ran train mode, then eval mode, on each window through **the same** carried-state object per model. `StateCarry.attach` resets on a user change, not on a mode change. So eval started from a state that had already processed the current window, and later train windows inherited the mixed history.
+
+All v1 comparison results and conclusions are **withdrawn**:
+- the training-objective gains;
+- the dropout-free binary instant regressions (+0.040% / +0.063%);
+- the "about 600 times smaller than the loss decline" explanation.
+
+The v1 artifacts are preserved as superseded in [checks/zero-gate-diag-v1-superseded/](checks/zero-gate-diag-v1-superseded/) (see its `SUPERSEDED.md`), with the v1 script as [ex03_zero_gate_diag_v1_superseded.py](ex03_zero_gate_diag_v1_superseded.py). Below is v2.
+
+[ex03_zero_gate_diag.py](ex03_zero_gate_diag.py) (v2), [ex03_zero_gate_report.py](ex03_zero_gate_report.py), [ex03_zero_gate_contrast.py](ex03_zero_gate_contrast.py). Outputs are in [checks/zero-gate-diag-v2/](checks/zero-gate-diag-v2/):
+- `diagnostic.json`: validations and sample;
+- `windows.jsonl`: per window, model and mode, the loss components and counts;
+- `summary.json`;
+- `dropout-contrast.json`.
 
 **What it is.** A forward-only replay of the trainer's update forward, with three models on the same windows:
 - **A0:** the G1 start checkpoint, i.e. the release model plus zero gates, bitwise the release model (P2).
@@ -723,75 +739,87 @@ The go comparison is unaffected: A0 and the arms were scored by the same scorer 
 It mirrors the trainer:
 - float32 master copied to the bf16 child (gates float32), nvrtc kernels, GPU 1;
 - the trainer's batches from the EX03 folder's options and protocol rows;
-- `torch.manual_seed(item.seed)` before each window, so every model sees the **same dropout masks**;
-- the run's **KD replay targets** through `CatchUp.loss`;
-- each model carrying its **own** state across a user's windows at deploy precision, detached as in training. A user's first window starts from zero; later windows start from that model's previous end state.
+- `torch.manual_seed(item.seed)` before each window, so every model sees the same dropout masks;
+- the run's KD replay targets through `CatchUp.loss`.
 
-Losses are recorded per component and per mode: **train** (dropout on, the trainer's per-update seeds) and **eval** (dropout off). For each window, the trainer's objective excludes the EX03 L2 term, which is constant per model: 7.9e-7 (G1), 1.4e-7 (G2). Hard-label metrics on the same rows are recorded too:
+**State handling (v2).** Every model × mode pair (3 × 2) has its **own** carried-state context (its own `CatchUp` and state table). Each context starts from zero at a user's first window, advances exactly once per window in chronological order, and is never reset between a user's windows. The state is carried at deploy precision and detached, as in training.
+
+Per mode, losses are recorded per component: **train** (dropout on, the trainer's per-update seeds) and **eval** (dropout off). The trainer's objective excludes the EX03 L2 term, which is constant per model: 7.9e-7 (G1), 1.4e-7 (G2). Hard-label metrics on the same rows are recorded too:
 - binary instant LogLoss of `p_imm` = 1 − P(again) against the 0/1 recall label, on query rows;
-- curve BCE of `p_curve` against the 0/1 label, on curve rows.
+- curve BCE of `p_curve` against the 0/1 label.
 
 **Scope.**
-- **Users:** 100 training users, 10 per history-length decile of the 944, drawn by `random.Random(2026)`. That is 7,705,087 reviews (11.4% of the training reviews) and **all** of their 288 windows: 100 first windows (zero state) and 188 later windows (carried state, 48 users).
+- **Users:** 100 training users, 10 per history-length decile of the 944 (`random.Random(2026)`). That is 7,705,087 reviews (11.4% of training reviews) and all 288 of their windows: 100 first windows (zero state), 188 later windows (carried state, 48 users).
 - **Windows:** all 288 match the run's logged (user, offset, reviews, seed).
-- **Gates:** the *final* gates are used for every window. During training each window saw the gates of that moment, so this measures what the trained gates do, not a replay of the trajectory.
-- **Comparison only:** it is training-user, in-sample data at training precision. It is not an evaluation and not comparable in magnitude with the screen (scorer, `w8+s8`, benchmark reviews of other users).
+- **Gates:** the *final* gates are used for every window. This measures what the trained gates do, not a replay of the training trajectory.
+- **Comparison only:** it is training-user, in-sample data at training precision, not an evaluation, and its magnitudes are not directly comparable with the screen.
 
-**Harness validation** (before any comparison was read):
-1. A0 reproduces the logged loss of update 1 (user 7112, the first update of every run, zero gates) **bitwise**: 0.8623296618461609.
-2. The users-00900 snapshot master of each selected run, plus its L2 term, reproduces the logged loss of the next update (update 2419, user 7552, non-zero gates) **bitwise**, for G1 and G2.
-3. A zero-gate reference produced by the real trainer at that same window is also reproduced **bitwise** (`ref-7552.json`). To get it, the trainer was resumed from a copy of the users-00900 snapshot with its master replaced by the zero-gate start checkpoint.
-4. The real trainer resumed from the users-00900 snapshots (scratch copies `ex03-review-resume-{g1,g2}`; originals untouched) reproduces **all 152** of its own remaining logged updates **bitwise** for both arms (`checks/resume-*.log`). So the training run is deterministic.
-5. The final user's (7122) 12 windows with the *final* gates differ from the logged losses by 1e-7 to 3.2e-5. During those updates the gates still moved by up to about 1e-7. A probe shows that moving G1's gates by 1e-7 changes that user's first-window loss by 2.7e-5 (bf16 rounding flips), the same order (`probe.json`).
+**Validation** (all passed before the comparison ran; the script stops otherwise):
+1. **Logged loss reproduction.**
+   - A0 reproduces the logged loss of update 1 (zero gates) **bitwise**.
+   - The users-00900 snapshot master plus its L2 term reproduces the next logged update (2419, non-zero gates) **bitwise**, for G1 and G2.
+   - A zero-gate reference produced by the real trainer at that window is reproduced **bitwise** (`../zero-gate-diag-v1-superseded/ref-7552.json`; a single-mode, fresh-state check, unaffected by the v1 bug).
+2. **The real trainer resumed from the users-00900 snapshots reproduces all 152 of its own remaining logged updates bitwise** for both arms (`checks/resume-*.log`).
+3. **The actual comparison loop** (`compare_window`, the function used for the comparison), on a multi-window user (7112, 6 windows):
+   - every model × mode context advanced exactly once per window, in order, from zero at the first window;
+   - all six per-window loss sequences are **bitwise identical** when the loop runs train-then-eval and eval-then-train;
+   - they are bitwise identical to each mode run **independently** from fresh state (`diagnostic.json` → `validation.comparison_loop`).
 
-**Harness errors found and fixed during the review** (none affected a reported number):
-- the bf16 conversion of batch inputs was initially missing; the run crashed, nothing was compared;
-- two probes initially reused a user's carried state;
-- the snapshot validation first compared the data loss against a logged loss that includes the L2 term.
+   During the comparison itself, every context was checked to have processed each window once, chronologically (`contexts_chronological_once_per_window: true`).
+4. **Final-user residuals.** The final user's windows with the *final* gates differ from the logged losses by ≤ 3.2e-5. During those updates the gates still moved by up to about 1e-7, and moving G1's gates by 1e-7 changes a window's loss by 2.7e-5 (bf16 rounding flips).
+5. **Sanity check against v1.** The first-window, train-mode values equal v1's, as expected: train ran first in v1, so the bug could not affect those values. Eval-mode A0 is now 0.7624, close to train mode's 0.7637. In v1 it was 0.7479, because the eval pass had already seen the window.
 
 **Results: paired differences G − A0** (relative %, 95% CI from a paired user bootstrap, 2,000 resamples, seed 0; all 288 windows):
 
 | Quantity | Mode | A0 | G1 − A0 | G2 − A0 |
 |---|---|---|---|---|
-| **Training objective** (per-update mean) | train (dropout, as trained) | 0.765926 | **−0.0031% [−0.0053, −0.0010]** | −0.0036% [−0.0077, +0.0005] |
-| Curve KD-mixed BCE | train | 0.283081 | −0.0065% [−0.0109, −0.0019] | +0.0012% [−0.0049, +0.0073] |
-| Instant KD-mixed soft 4-class CE | train | 0.471756 | −0.0012% [−0.0029, +0.0004] | −0.0066% [−0.0123, −0.0005] |
-| **Hard binary instant LogLoss** | train | 0.258943 | −0.0005% [−0.0032, +0.0020] | −0.0041% [−0.0105, +0.0011] |
-| Hard curve BCE | train | 0.281708 | −0.0110% [−0.0184, −0.0031] | −0.0047% [−0.0194, +0.0121] |
-| Training objective | eval (no dropout) | 0.747879 | −0.0042% [−0.0077, −0.0011] | −0.0152% [−0.0276, −0.0025] |
-| Curve KD-mixed BCE | eval | 0.281882 | −0.0163% [−0.0228, −0.0099] | −0.0013% [−0.0271, +0.0211] |
-| Instant KD-mixed soft 4-class CE | eval | 0.455260 | +0.0022% [−0.0013, +0.0054] | −0.0121% [−0.0231, −0.0019] |
-| **Hard binary instant LogLoss** | eval | 0.226131 | **+0.0398% [+0.0290, +0.0515]** | **+0.0628% [+0.0269, +0.0996]** |
-| Hard curve BCE | eval | 0.268610 | −0.0013% [−0.0130, +0.0109] | −0.0258% [−0.0636, +0.0064] |
+| **Training objective** (per-update mean) | train (dropout on, as trained) | 0.763684 | **−0.0019% [−0.0038, −0.0001]** | −0.0012% [−0.0040, +0.0014] |
+| Curve KD-mixed BCE | train | 0.282184 | −0.0041% [−0.0075, −0.0007] | −0.0027% [−0.0077, +0.0020] |
+| Instant KD-mixed soft 4-class CE | train | 0.470265 | −0.0009% [−0.0023, +0.0008] | −0.0001% [−0.0027, +0.0027] |
+| Hard binary instant LogLoss | train | 0.258152 | +0.0001% [−0.0019, +0.0021] | −0.0003% [−0.0067, +0.0041] |
+| Hard curve BCE | train | 0.280841 | −0.0078% [−0.0144, −0.0006] | −0.0101% [−0.0216, +0.0015] |
+| **Training objective** | eval (dropout off) | 0.762419 | +0.0002% [−0.0018, +0.0022] | +0.0023% [−0.0007, +0.0055] |
+| Curve KD-mixed BCE | eval | 0.281581 | −0.0026% [−0.0064, +0.0012] | +0.0001% [−0.0060, +0.0069] |
+| Instant KD-mixed soft 4-class CE | eval | 0.469623 | +0.0014% [−0.0000, +0.0031] | +0.0037% [+0.0010, +0.0066] |
+| **Hard binary instant LogLoss** | eval | 0.257851 | +0.0017% [−0.0003, +0.0038] | +0.0026% [−0.0043, +0.0076] |
+| Hard curve BCE | eval | 0.280207 | −0.0062% [−0.0135, +0.0017] | −0.0079% [−0.0207, +0.0058] |
 
-The first-window (zero-state) and later-window (carried-state) splits point the same way; they are in `summary.json`. For example, eval-mode hard binary instant LogLoss is +0.044% / +0.038% for G1 and +0.016% / +0.086% for G2. The `w` regulariser (weight 1e-5) is omitted here.
+**Dropout contrast** (`dropout-contrast.json`). This is the paired difference-in-differences [(G − A0) with dropout on] − [(G − A0) with dropout off], relative to A0 with dropout on. Negative means the gate's advantage is larger with dropout on.
 
-**What the diagnostic shows (measured).**
-- **The gates did lower the training objective**, by a very small amount: G1 −0.0031% (CI below 0), G2 −0.0036% (CI includes 0), in the dropout-on regime they were trained in.
-  - The gain comes mainly from the curve KD term for G1 and the instant KD term for G2.
-  - So the gates learned something, at a scale of about 3e-5 relative.
-- **The loss decline over the training order is not gate learning.** The decline is −2.1% (0.823 → 0.806) and identical in shape across runs. The final gates' whole effect on the objective is −0.003% to −0.004% on this sample, about 1/600 of the decline. Within this sample's representativeness, the decline is attributable to which users and windows come where in the order, not to the gates.
-- **The objective's gains do not carry over to the selection metric.** On these same training windows, with dropout off:
-  - both gated models **worsen hard-label binary instant LogLoss** (G1 +0.040%, G2 +0.063%, CIs above 0);
-  - their KD training objective is still lower than A0's (−0.004%, −0.015%);
-  - G2 even improves the instant KD soft 4-class CE (−0.012%).
+| Quantity | G1 | G2 |
+|---|---|---|
+| Training objective | −0.0022% [−0.0028, −0.0017] | −0.0035% [−0.0045, −0.0027] |
+| Instant KD soft CE | −0.0023% [−0.0028, −0.0019] | −0.0038% [−0.0047, −0.0030] |
+| Curve KD BCE | −0.0015% [−0.0024, −0.0008] | −0.0028% [−0.0056, −0.0007] |
+| Hard binary instant LogLoss | −0.0016% [−0.0026, −0.0007] | −0.0029% [−0.0042, −0.0017] |
+| Hard curve BCE | −0.0017% [−0.0030, −0.0003] | −0.0021% [−0.0049, +0.0001] |
 
-  With dropout on, the hard binary instant change is about zero. The direction is the same as in the screen, though the magnitudes are not comparable (see Scope).
+The first-window (zero-state) and later-window (carried-state) splits are in `summary.json`. The `w` regulariser (weight 1e-5) is omitted above.
 
-**What it does not show.** It does not isolate *why* the two diverge. The pattern fits both limitations discussed in §5.2:
-- **the objective/metric mismatch:** KD-mixed and 4-class targets improve while the binary hard-label metric worsens;
-- **the dropout regime:** the binary metric is unchanged with dropout on and worse with it off.
+**What the corrected diagnostic shows (measured).**
+- **With dropout on (the regime they were trained in), the gates lowered the training objective by a very small amount.** G1 −0.0019%, with a CI just below 0; G2 −0.0012%, with a CI including 0. The measurable part is on the curve terms: KD curve BCE −0.0041% and hard curve BCE −0.0078% for G1. The hard binary instant LogLoss did not change (+0.0001%, −0.0003%).
+- **With dropout off, that gain is gone.** The objective changes by +0.0002% (G1) and +0.0023% (G2), CIs including 0. The instant KD term is slightly worse for G2 (+0.0037%, CI above 0). Hard binary instant LogLoss is +0.0017% (G1) and +0.0026% (G2); the CIs include 0, but the direction and size match the screen (+0.0017%, +0.0044%).
+- **The difference between the two regimes is itself measured:** every component's gate advantage is larger with dropout on, by 0.0015-0.004%, with CIs below 0 (G2 hard curve BCE marginal).
+- **The training-loss decline over the order is not explained by the gates.** With the final gates, the gates' effect on the training objective on this sample is at most about 0.002%. The logged loss declines by about 2.1% (0.823 → 0.806) over the order, with the same shape in every run. This sample bounds the gates' contribution, at their final values, to about 1/1,000 of the decline. The gates evolved during training, so this is evidence about the final gates, not a decomposition of the logged curve.
 
-The design separates neither:
-- the objective change and the dropout change were not varied one at a time;
-- the four-way comparison here (train/eval × objective/metric) is descriptive;
-- dropout compensation remains a hypothesis.
-
-A separately pre-registered experiment would be needed, for example the candidate G1 arm with dropout off and a binary-recall-aligned objective. It is not launched.
+**What it does not show.**
+- **Why the gate advantage depends on dropout.** Dropout acts before the gate (§5.2), so "the gates partly compensate for dropout noise in `y − x`" is consistent with this pattern. It is **not demonstrated**: the diagnostic varies dropout at evaluation only, not in training. Other explanations, for example the gates fitting dropout's interaction with the KD targets, are not excluded.
+- **That the objective/metric mismatch drove the result.** In v2 the instant KD term and the hard binary instant metric move together: unchanged with dropout on, slightly worse with it off. The measurable gain is on the curve. v2 therefore does not show the KD objective improving while the binary metric worsens; v1 seemed to, but that is withdrawn. The mismatch remains a design limitation (§5.2), not a demonstrated cause.
+- **Anything about other recipes.** A separately pre-registered experiment would be needed, for example the candidate G1 arm with dropout off and a binary-recall-aligned objective. It is not launched.
 
 ### 7.4 Review status
 
-- **Focused checks:** check 1 passes on matched inputs (part A). Part B's failure is fully explained by the random id/day code draw, an input difference shared by the release model, not a path defect. Check 2 passes bitwise. No affected path was found, so none was repaired.
+- **Focused checks:**
+  - Check 1 passes on matched inputs (part A).
+  - Part B's failure is accounted for by the random id/day code draw, an input difference shared by the release model, not a gate-path defect. Whether gate effects transfer across code draws is a recorded generalisation limitation (§7.1).
+  - Check 2 passes bitwise.
+  - No affected path was found, so none was repaired.
+- **Diagnostic:** v1 is withdrawn (state-reuse bug) and preserved as superseded. v2 has independent carry contexts and a validated loop.
+- **Harness errors found and fixed during the review:**
+  - a missing bf16 input conversion: the run crashed, nothing was compared;
+  - probes reusing a user's carried state;
+  - the L2 term omitted from a validation comparison;
+  - the v1 shared train/eval carry, found by the reviewer.
 - **The qualified no-go stands.** The selected checkpoints of this recipe did not improve the instant head and were slightly worse. The go comparison is verified free of dump perturbation, and the gate code paths agree.
 - **Artifacts:** preserved on branch `ex03`. Per-review arrays (screen and check dumps, path-check prediction files) and checkpoints are kept on the server only.
 - **Review compute:**
@@ -802,8 +830,9 @@ A separately pre-registered experiment would be needed, for example the candidat
   | Path-check scoring (part B and its seed control) | 1.4 min |
   | Trainer resume tests | 6.5 min |
   | Zero-gate reference | 3.2 min |
-  | Diagnostic, validation and probes | 12.7 min |
-  | **Total** | **0.84 GPU-hours** (queue records, tickets 206-219) |
+  | Diagnostic v1 (superseded), validation and probes | 12.7 min |
+  | Diagnostic v2 | 10 min |
+  | **Total** | **about 1.0 GPU-hours** (queue records, tickets 206-219 plus v2) |
 
   Path-check part A ran on CPU.
 
@@ -823,6 +852,7 @@ A separately pre-registered experiment would be needed, for example the candidat
 | [review/](review/) | Tables for this report: `provenance.json`, `checkpoints.json`, `training.json`, `validation.json`, `gates_extended.json`, `costs.json`, `a0_reproduces_ex01.json`; `runs/<folder>/` (decay.json, protocol `full_run`, result.json, label-windows.json, updates.jsonl.gz) |
 | [checks/path-check/](checks/path-check/) | Check 1: `part-a.json`, `part-b.json`, `part-b-seed-control.json`, scorer rows and logs (per-review prediction files are server-only) |
 | [checks/dump-off/](checks/dump-off/) | Check 2: rows and logs of the dump-off rescoring, `summary.json` |
-| [checks/zero-gate-diag/](checks/zero-gate-diag/) | §7.3 diagnostic: `diagnostic.json`, `windows.jsonl`, `summary.json`, `ref-7552.json`, `probe.json`, `jit-probe.json` |
+| [checks/zero-gate-diag-v2/](checks/zero-gate-diag-v2/) | §7.3 diagnostic (corrected): `diagnostic.json`, `windows.jsonl`, `summary.json`, `dropout-contrast.json` |
+| [checks/zero-gate-diag-v1-superseded/](checks/zero-gate-diag-v1-superseded/) | Superseded v1 diagnostic (state-reuse bug; `SUPERSEDED.md`); its single-mode validations (`ref-7552.json`, `probe.json`, `jit-probe.json`) remain valid |
 | `checks/resume-*.log` | Trainer resume tests (§7.3 validation 3-4) |
-| `ex03_*.py`, `*.sh` | All EX03 code: prepare, run, proofs, labels, select, report, gates report, review tables, and the review checks (`ex03_path_check*.py`, `ex03-pathcheck-b*.sh`, `ex03_dumpcheck.py`, `ex03-dumpcheck.sh`, `ex03_zero_gate_diag.py`, `ex03_zero_gate_report.py`, `ex03-zero-gate-diag.sh`, `ex03_resume_setup.py`, `ex03-resume-test.sh`, `ex03_path_b_where.py`) |
+| `ex03_*.py`, `*.sh` | All EX03 code: prepare, run, proofs, labels, select, report, gates report, review tables, and the review checks (`ex03_path_check*.py`, `ex03-pathcheck-b*.sh`, `ex03_dumpcheck.py`, `ex03-dumpcheck.sh`, `ex03_zero_gate_diag.py` (v2), `ex03_zero_gate_diag_v1_superseded.py`, `ex03_zero_gate_report.py`, `ex03_zero_gate_contrast.py`, `ex03-zero-gate-diag.sh`, `ex03_resume_setup.py`, `ex03-resume-test.sh`, `ex03_path_b_where.py`) |
