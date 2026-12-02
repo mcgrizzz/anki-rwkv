@@ -1,6 +1,8 @@
 # EX04 result: G1 gates on a frozen release Small, dropout off, binary instant LogLoss
 
-**Status: closed (2026-12-02). No go at the screen; confirmation was not run (pre-registered rule).**
+**Status: closed (2026-12-02) with the registered no-go and no integration. Confirmation was not run (pre-registered rule).**
+
+**Scope of the conclusion.** The four tested configurations produced gains below the adoption threshold: one recipe, one seed and order, two learning rates, two L2 strengths, one pass. That does not establish a universal limit for five constant gates: other schedules, objectives, backbones or training populations were not tested.
 
 ## In one paragraph
 
@@ -8,7 +10,7 @@
 - **Training target.** All four configurations lowered the hard-label binary instant training loss against the matched zero-gate control Z. The paired run − Z change was −0.0032% to −0.0050% of Z's loss, with every CI below 0.
 - **Transfer.** On the 732 screen, the selected configuration's instant LogLoss changed by −0.0038% [−0.0048, −0.0028]. That is about the same size as its in-sample training gain (−0.0032%).
 - **Go rule.** The screen needed instant ≤ −0.05%; the measured change is about 13× short of that. The curve head did not regress (−0.0012% [−0.0040, +0.0015]).
-- **Diagnosis.** The failure is the attainable size of the gain, not the transfer: the 5-parameter family has almost no headroom on this frozen backbone under this recipe. A 10× larger learning rate made the gates 2-3× larger, and its training gain was only about 1.5× larger.
+- **Diagnosis.** The failure is the size of the gain the tested configurations found, not its transfer. A 10× larger learning rate made the gates 2-3× larger, and its training gain was only about 1.5× larger.
 - **Comparison with EX03.** EX03's G1 screen was +0.0017%; EX04's is −0.0038%. The sign changed, but EX04 changes two things at once (dropout off and a metric-aligned objective), so the change cannot be attributed to either one. Both effects are negligible.
 
 Design: [design.md](design.md) (pre-registered, 4a368e45). Implementation c7fe34a9; proofs 498b6a9c; restart note e6f6c359 ([checks/restart-1.md](checks/restart-1.md)); training report 8f23d991; frozen selection 71e023e6 (committed before any 732 scoring); screen d7ae731a. Run tree `local-ex04-run` f346341b.
@@ -75,7 +77,7 @@ Review-weighted benchmark LogLoss, relative change vs A0 (curve 0.275446, instan
 
 - **Not a target failure in direction.** The gates reduced the training target in every configuration, with every CI below 0.
 - **Not a transfer failure.** The screen gain (−0.0038%) matches the in-sample gain (−0.0032% averaged over the trajectory; −0.0053% in the last tenth). Validation (−0.0061%) agrees as well.
-- **The binding limit is the size of the available improvement.** On this frozen backbone, per-stream constant rescaling of the residual updates can lower binary instant LogLoss by only about 0.005%. More aggressive optimisation (10× lr, no L2) moved the gates further and gained little. Larger gains would need a different parameterisation or recipe, not more of this one.
+- **What limited the outcome is the size of the improvement the tested configurations found.** They lowered binary instant LogLoss by only about 0.005%. The more aggressive configuration (10× lr, no L2) moved the gates further and gained little. This bounds the tested configurations, not every way of training five constant gates.
 - **Caveats** (the design's limitations; none changes the conclusion at this magnitude):
   - it is a combined recipe;
   - the training and validation users are release-training users;
@@ -98,6 +100,8 @@ Review-weighted benchmark LogLoss, relative change vs A0 (curve 0.275446, instan
 
 ## 7. Conclusion
 
-- **No go.** G1 output gates are closed as a model-improvement direction for the release Small: under EX03's recipe and EX04's, the available gain is at most about 0.005-0.01%, 5-15× below the adoption minimum.
-- **No integration.**
-- **No further gate sweep** (G2 variants, larger lr, longer schedules) is warranted without a new hypothesis that addresses the size of the available gain.
+- **Registered no-go; no integration.**
+  - In the tested configurations, G1 output gates on the frozen release Small gave at most about 0.005-0.01% (in-sample, validation and screen). That is 5-15× below the adoption minimum.
+  - Under EX03's recipe they gave none.
+- **This is not a universal limit for five constant gates.** It is the result of these configurations: the recipe in design.md, two learning rates × two L2 strengths, one seed and one user order, one pass, on this backbone.
+- **No further gate sweep is planned** (G2 variants, larger learning rates, longer schedules) without a specific hypothesis about where a larger gain would come from.
