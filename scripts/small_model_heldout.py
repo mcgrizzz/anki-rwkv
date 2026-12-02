@@ -592,6 +592,12 @@ def main():
     if args.users_file:
         wanted = set(json.loads(Path(args.users_file).read_text())["users"])
         users = [u for u in users if u in wanted]
+        if os.environ.get("HELDOUT_USERS_FILE_ONLY") == "1":
+            # EX03 (opt-in): exactly the users of --users-file (e.g. internal validation users outside every pool), in
+            # the pools' order rule (round-robin over history-length deciles); --pool is then ignored. Unset: unchanged.
+            users = sorted(wanted, key=lambda u: (counts[str(u)], u))
+            deciles = [users[len(users) * d // 10: len(users) * (d + 1) // 10] for d in range(10)]
+            users = [g[rank] for rank in range(max(len(g) for g in deciles)) for g in deciles if rank < len(g)]
     if args.max_reviews:
         users = [u for u in users if counts[str(u)] <= args.max_reviews]
     users = users[args.start:args.start + args.count] if args.count else users[args.start:]
