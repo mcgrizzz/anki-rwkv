@@ -1,0 +1,362 @@
+{
+ "method": "EX03 review check 1, part A: trainer forward vs scorer forward with NON-ZERO gates, matched conditions.",
+ "users": [
+  1174,
+  3416,
+  1505
+ ],
+ "windows": [
+  2048,
+  32768
+ ],
+ "tolerance": 0.0001,
+ "results": [
+  {
+   "user": 1174,
+   "reviews": 5915,
+   "model": "A0",
+   "window": 2048,
+   "windows": 3,
+   "seconds": 6.2,
+   "instant": {
+    "reviews": 4429,
+    "same_review_set": true,
+    "max_abs_dp": 2.384185791015625e-07,
+    "max_abs_dp_windows_after_first": 2.384185791015625e-07,
+    "mean_abs_dp": 1.0846995639865624e-08
+   },
+   "ahead": {
+    "reviews": 4429,
+    "same_review_set": true,
+    "max_abs_dp": 4.172325134277344e-07,
+    "max_abs_dp_windows_after_first": 4.172325134277344e-07,
+    "mean_abs_dp": 4.2228928589880075e-08
+   },
+   "pass": true
+  },
+  {
+   "user": 1174,
+   "reviews": 5915,
+   "model": "G1",
+   "window": 2048,
+   "windows": 3,
+   "seconds": 6.4,
+   "instant": {
+    "reviews": 4429,
+    "same_review_set": true,
+    "max_abs_dp": 1.7881393432617188e-07,
+    "max_abs_dp_windows_after_first": 1.7881393432617188e-07,
+    "mean_abs_dp": 9.258973945691747e-09
+   },
+   "ahead": {
+    "reviews": 4429,
+    "same_review_set": true,
+    "max_abs_dp": 3.8743019104003906e-07,
+    "max_abs_dp_windows_after_first": 3.5762786865234375e-07,
+    "mean_abs_dp": 4.168893392480612e-08
+   },
+   "pass": true
+  },
+  {
+   "user": 1174,
+   "reviews": 5915,
+   "model": "G2",
+   "window": 2048,
+   "windows": 3,
+   "seconds": 6.2,
+   "instant": {
+    "reviews": 4429,
+    "same_review_set": true,
+    "max_abs_dp": 2.384185791015625e-07,
+    "max_abs_dp_windows_after_first": 2.384185791015625e-07,
+    "mean_abs_dp": 1.1802500218563463e-08
+   },
+   "ahead": {
+    "reviews": 4429,
+    "same_review_set": true,
+    "max_abs_dp": 4.470348358154297e-07,
+    "max_abs_dp_windows_after_first": 4.470348358154297e-07,
+    "mean_abs_dp": 4.428797366791908e-08
+   },
+   "pass": true
+  },
+  {
+   "user": 3416,
+   "reviews": 49145,
+   "model": "A0",
+   "window": 2048,
+   "windows": 24,
+   "seconds": 70.2,
+   "instant": {
+    "reviews": 42872,
+    "same_review_set": true,
+    "max_abs_dp": 2.384185791015625e-07,
+    "max_abs_dp_windows_after_first": 2.384185791015625e-07,
+    "mean_abs_dp": 2.0896104939683734e-09
+   },
+   "ahead": {
+    "reviews": 42872,
+    "same_review_set": true,
+    "max_abs_dp": 2.980232238769531e-07,
+    "max_abs_dp_windows_after_first": 2.980232238769531e-07,
+    "mean_abs_dp": 2.9227436200565624e-08
+   },
+   "pass": true
+  },
+  {
+   "user": 3416,
+   "reviews": 49145,
+   "model": "A0",
+   "window": 32768,
+   "windows": 2,
+   "seconds": 64.1,
+   "instant": {
+    "reviews": 42872,
+    "same_review_set": true,
+    "max_abs_dp": 1.7881393432617188e-07,
+    "max_abs_dp_windows_after_first": 1.7881393432617188e-07,
+    "mean_abs_dp": 2.03955994321464e-09
+   },
+   "ahead": {
+    "reviews": 42872,
+    "same_review_set": true,
+    "max_abs_dp": 3.5762786865234375e-07,
+    "max_abs_dp_windows_after_first": 2.980232238769531e-07,
+    "mean_abs_dp": 2.9819005904613223e-08
+   },
+   "pass": true
+  },
+  {
+   "user": 3416,
+   "reviews": 49145,
+   "model": "G1",
+   "window": 2048,
+   "windows": 24,
+   "seconds": 68.2,
+   "instant": {
+    "reviews": 42872,
+    "same_review_set": true,
+    "max_abs_dp": 2.980232238769531e-07,
+    "max_abs_dp_windows_after_first": 2.980232238769531e-07,
+    "mean_abs_dp": 1.9547520655485917e-09
+   },
+   "ahead": {
+    "reviews": 42872,
+    "same_review_set": true,
+    "max_abs_dp": 3.5762786865234375e-07,
+    "max_abs_dp_windows_after_first": 3.5762786865234375e-07,
+    "mean_abs_dp": 2.9485335566255e-08
+   },
+   "pass": true
+  },
+  {
+   "user": 3416,
+   "reviews": 49145,
+   "model": "G1",
+   "window": 32768,
+   "windows": 2,
+   "seconds": 63.7,
+   "instant": {
+    "reviews": 42872,
+    "same_review_set": true,
+    "max_abs_dp": 2.384185791015625e-07,
+    "max_abs_dp_windows_after_first": 1.7881393432617188e-07,
+    "mean_abs_dp": 2.1410513377985998e-09
+   },
+   "ahead": {
+    "reviews": 42872,
+    "same_review_set": true,
+    "max_abs_dp": 2.980232238769531e-07,
+    "max_abs_dp_windows_after_first": 2.980232238769531e-07,
+    "mean_abs_dp": 3.012765096759458e-08
+   },
+   "pass": true
+  },
+  {
+   "user": 3416,
+   "reviews": 49145,
+   "model": "G2",
+   "window": 2048,
+   "windows": 24,
+   "seconds": 67.9,
+   "instant": {
+    "reviews": 42872,
+    "same_review_set": true,
+    "max_abs_dp": 2.384185791015625e-07,
+    "max_abs_dp_windows_after_first": 2.384185791015625e-07,
+    "mean_abs_dp": 2.188321302399348e-09
+   },
+   "ahead": {
+    "reviews": 42872,
+    "same_review_set": true,
+    "max_abs_dp": 3.5762786865234375e-07,
+    "max_abs_dp_windows_after_first": 3.5762786865234375e-07,
+    "mean_abs_dp": 2.8780456976473253e-08
+   },
+   "pass": true
+  },
+  {
+   "user": 3416,
+   "reviews": 49145,
+   "model": "G2",
+   "window": 32768,
+   "windows": 2,
+   "seconds": 63.5,
+   "instant": {
+    "reviews": 42872,
+    "same_review_set": true,
+    "max_abs_dp": 2.384185791015625e-07,
+    "max_abs_dp_windows_after_first": 2.384185791015625e-07,
+    "mean_abs_dp": 2.139661044722107e-09
+   },
+   "ahead": {
+    "reviews": 42872,
+    "same_review_set": true,
+    "max_abs_dp": 3.5762786865234375e-07,
+    "max_abs_dp_windows_after_first": 3.5762786865234375e-07,
+    "mean_abs_dp": 2.850448380078947e-08
+   },
+   "pass": true
+  },
+  {
+   "user": 1505,
+   "reviews": 69490,
+   "model": "A0",
+   "window": 2048,
+   "windows": 34,
+   "seconds": 80.7,
+   "instant": {
+    "reviews": 64638,
+    "same_review_set": true,
+    "max_abs_dp": 2.980232238769531e-07,
+    "max_abs_dp_windows_after_first": 2.980232238769531e-07,
+    "mean_abs_dp": 1.8310737202650634e-08
+   },
+   "ahead": {
+    "reviews": 64638,
+    "same_review_set": true,
+    "max_abs_dp": 6.556510925292969e-07,
+    "max_abs_dp_windows_after_first": 6.556510925292969e-07,
+    "mean_abs_dp": 5.4575030280795777e-08
+   },
+   "pass": true
+  },
+  {
+   "user": 1505,
+   "reviews": 69490,
+   "model": "A0",
+   "window": 32768,
+   "windows": 3,
+   "seconds": 68.8,
+   "instant": {
+    "reviews": 64638,
+    "same_review_set": true,
+    "max_abs_dp": 4.172325134277344e-07,
+    "max_abs_dp_windows_after_first": 2.980232238769531e-07,
+    "mean_abs_dp": 1.7936352385997757e-08
+   },
+   "ahead": {
+    "reviews": 64638,
+    "same_review_set": true,
+    "max_abs_dp": 5.960464477539062e-07,
+    "max_abs_dp_windows_after_first": 5.960464477539062e-07,
+    "mean_abs_dp": 5.4237674750580625e-08
+   },
+   "pass": true
+  },
+  {
+   "user": 1505,
+   "reviews": 69490,
+   "model": "G1",
+   "window": 2048,
+   "windows": 34,
+   "seconds": 80.5,
+   "instant": {
+    "reviews": 64638,
+    "same_review_set": true,
+    "max_abs_dp": 2.980232238769531e-07,
+    "max_abs_dp_windows_after_first": 2.980232238769531e-07,
+    "mean_abs_dp": 1.8592909010275708e-08
+   },
+   "ahead": {
+    "reviews": 64638,
+    "same_review_set": true,
+    "max_abs_dp": 5.960464477539062e-07,
+    "max_abs_dp_windows_after_first": 5.960464477539062e-07,
+    "mean_abs_dp": 5.513054161877498e-08
+   },
+   "pass": true
+  },
+  {
+   "user": 1505,
+   "reviews": 69490,
+   "model": "G1",
+   "window": 32768,
+   "windows": 3,
+   "seconds": 69.0,
+   "instant": {
+    "reviews": 64638,
+    "same_review_set": true,
+    "max_abs_dp": 2.980232238769531e-07,
+    "max_abs_dp_windows_after_first": 2.980232238769531e-07,
+    "mean_abs_dp": 1.8048852257011674e-08
+   },
+   "ahead": {
+    "reviews": 64638,
+    "same_review_set": true,
+    "max_abs_dp": 7.152557373046875e-07,
+    "max_abs_dp_windows_after_first": 5.960464477539062e-07,
+    "mean_abs_dp": 5.446291943341369e-08
+   },
+   "pass": true
+  },
+  {
+   "user": 1505,
+   "reviews": 69490,
+   "model": "G2",
+   "window": 2048,
+   "windows": 34,
+   "seconds": 81.7,
+   "instant": {
+    "reviews": 64638,
+    "same_review_set": true,
+    "max_abs_dp": 2.980232238769531e-07,
+    "max_abs_dp_windows_after_first": 2.980232238769531e-07,
+    "mean_abs_dp": 1.8993113469456367e-08
+   },
+   "ahead": {
+    "reviews": 64638,
+    "same_review_set": true,
+    "max_abs_dp": 7.748603820800781e-07,
+    "max_abs_dp_windows_after_first": 7.748603820800781e-07,
+    "mean_abs_dp": 5.5691917127797046e-08
+   },
+   "pass": true
+  },
+  {
+   "user": 1505,
+   "reviews": 69490,
+   "model": "G2",
+   "window": 32768,
+   "windows": 3,
+   "seconds": 84.9,
+   "instant": {
+    "reviews": 64638,
+    "same_review_set": true,
+    "max_abs_dp": 2.980232238769531e-07,
+    "max_abs_dp_windows_after_first": 2.384185791015625e-07,
+    "mean_abs_dp": 1.847118783835901e-08
+   },
+   "ahead": {
+    "reviews": 64638,
+    "same_review_set": true,
+    "max_abs_dp": 6.556510925292969e-07,
+    "max_abs_dp_windows_after_first": 6.556510925292969e-07,
+    "mean_abs_dp": 5.466975033100652e-08
+   },
+   "pass": true
+  }
+ ],
+ "ALL PASS": true,
+ "seconds": 1291.1
+}

@@ -1,8 +1,22 @@
 # EX03 review package: learned per-stream output gates on a frozen release Small
 
-This report is for an independent reviewer. It covers the design, what actually ran, the checks, validation and selection, results, and a critical assessment. It was prepared after the screen, from existing artifacts only. Nothing was retrained or rescored for it. The only new computations are CPU analyses of saved artifacts: `ex03_review_tables.py`, `ex03_scoreproof_recheck.py` and `ex03_a0_repro.py`. Evidence that does not exist is marked **MISSING**.
+This report is for an independent reviewer. It covers the design, what actually ran, the checks, validation and selection, results, and a critical assessment. The first version was prepared after the screen from existing artifacts only (CPU analyses: `ex03_review_tables.py`, `ex03_scoreproof_recheck.py`, `ex03_a0_repro.py`). After an independent review, §7 added the requested checks; nothing was retrained, and they are described there:
+- two focused checks: rescoring with the dump off, and trainer-vs-scorer forwards;
+- a forward-only zero-gate training-loss diagnostic;
+- trainer resume tests from saved snapshots.
 
-**Outcome in one line.** Neither arm passed the pre-registered screen. On the 732 set (723 users, 30.48M benchmark reviews), instant LogLoss changed by **+0.0017% [+0.0008, +0.0026]** for G1 and **+0.0044% [+0.0027, +0.0061]** for G2. The rule required at most −0.05% with the CI upper bound below 0, so both arms were slightly worse than the release model. Confirmation was not run, per the registered rule.
+Evidence that does not exist is marked **MISSING**.
+
+**Outcome in one line.** The two selected checkpoints failed the pre-registered screen under the tested recipe. On the 732 set (723 users, 30.48M benchmark reviews), instant LogLoss changed by **+0.0017% [+0.0008, +0.0026]** for G1 and **+0.0044% [+0.0027, +0.0061]** for G2. The rule required at most −0.05% with the CI upper bound below 0, so both arms were slightly worse than the release model. Confirmation was not run, per the registered rule.
+
+This is a failure of these checkpoints and this recipe. It does not show that useful gating is impossible (§5.6).
+
+**Training context (correction to the design text, §1.1).** Training had a **full-history forward context**: every window after a user's first continues from the carried, detached, deploy-precision state. Only the **backpropagation horizon** was 32,768 reviews. The pre-registered design said "32,768 reviews, not full history"; that was wrong.
+
+**Independent review (2026-12-02).** A reviewer reproduced both configuration selections and all four screen LogLoss changes and CIs. The focused checks and the zero-gate diagnostic that the review asked for are in §7:
+- Gate dump on vs off: **bitwise identical**.
+- Trainer vs scorer forward with non-zero gates on identical inputs: agree within float32 rounding (≤ 7.7e-7), including across carried-state boundaries.
+- A matched zero-gate training-loss diagnostic.
 
 Repository: `https://github.com/mcgrizzz/anki-rwkv` (public fork of JSchoreels/anki-rwkv). Every link below is pinned to a commit hash. Links relative to this file point into the `ex03` branch commit that contains it.
 
@@ -220,11 +234,13 @@ records.setdefault((i, layer), []).append((codes[i][s], windows[i][s], final))  
 ```python
 label_y = kd_alpha * kd_curve + (1.0 - kd_alpha) * label_y                 # curve target
 target  = kd_alpha2 * kd_p2 + (1.0 - kd_alpha2) * one_hot(label_rating)    # 4-way rating target (soft CE)
-loss_avg = (0.5 * ahead_avg          # curve BCE, with Small's own 128-point ahead residual
+loss_avg = (0.5 * ahead_avg          # curve BCE (curve logits + ahead residual; for Small the residual is a constant)
           + 1.0 * immediate_avg      # instant: soft 4-class cross-entropy on query rows
           + 0.5 * ahead_raw_avg      # curve BCE without the residual
           + 1e-5 * w_avg + 1e-4 * ahead_logits_mag_avg + 1e-3 * ahead_logits_diff_avg)
 ```
+
+**Small's curve head.** Small (`w64`, [`variants.py:161-162`](https://github.com/mcgrizzz/anki-rwkv/blob/52609629a0c3bdb5d4f4e18f52e1861d2f6f9a24/expertium/variants.py#L161-L162): `gru_head=3, no_ahead_residual=True`) uses the **three-component GRU curve head**: three predicted (w, S, d) power curves. It has **no learned interpolated ahead residual**. Its ahead logits are zeros and the residual is the constant 1e-5 ([`variant_model.py:230-232`](https://github.com/mcgrizzz/anki-rwkv/blob/52609629a0c3bdb5d4f4e18f52e1861d2f6f9a24/expertium/model/variant_model.py#L230-L232)). So `ahead_avg` and `ahead_raw_avg` are the same BCE up to that constant, and the curve head's weight in the objective is effectively 0.5 + 0.5 = 1.0. Only the *teacher* (Big) has a learned 128-point residual, which is included in its targets (A3).
 
 - **KD alpha = 0.5 for the whole run.** The options record `alpha: 0.9, decay_alpha: 0.5`. Alpha is `decay_alpha` whenever `schedule.decaying(r)` holds, which is `r >= decay_start·total` ([`expertium_options.py:139-140, 213`](https://github.com/mcgrizzz/anki-rwkv/blob/52609629a0c3bdb5d4f4e18f52e1861d2f6f9a24/scripts/expertium_options.py#L139-L140)). Here `decay_start = 0`, so this is true from review 0. That matches the design's "alpha 0.5".
 - **Teacher targets.** These are the SM91s2 replay targets as defined in A3:
@@ -249,6 +265,8 @@ if lam and depth[0] == 0 and stats is not None:
   - pre-head dropout 0.01 ([`variants.py:60-62`](https://github.com/mcgrizzz/anki-rwkv/blob/52609629a0c3bdb5d4f4e18f52e1861d2f6f9a24/expertium/variants.py#L60-L62)).
 
   Dropout masks are seeded per update (`torch.manual_seed(item.seed)`, [`gpu_r01_training.py:728`](https://github.com/mcgrizzz/anki-rwkv/blob/52609629a0c3bdb5d4f4e18f52e1861d2f6f9a24/scripts/gpu_r01_training.py#L728)). So all 8 runs saw identical batches, seeds and masks (verified, §4.3). Scoring has no dropout.
+
+  **Dropout comes before the output gate.** Layer dropout acts inside the layer, on the channel-mixer branch ([`variant_model.py:125, 160-161`](https://github.com/mcgrizzz/anki-rwkv/blob/52609629a0c3bdb5d4f4e18f52e1861d2f6f9a24/expertium/model/variant_model.py#L125)). The gate then scales `y − x`, so during training `y − x` includes the dropout noise of that layer (and the stream dropout of earlier layers), while at scoring it does not.
 - **Precision.** float32 master and bf16 child, as in the release recipe. TF32 was off and `float32_matmul_precision` was "highest".
 
 ### 2.4 Planned vs actual
@@ -319,9 +337,9 @@ Notes on scope and record-keeping:
 - **Proof windows were 256 reviews**, not the production 32,768. Proofs were 3 updates × 2 users. P2 compares only the **first** update; later updates differ by design, because the optimisers differ.
 - **Stale summary, re-checked.** The committed `checks/score-proofs/summary.json` (21:27) was computed from an earlier set of proof rows, written before the TorchScript fix `ba8b5817`. The rows now on disk were rewritten at 21:30-21:31 by the re-run on `ba8b5817`. `summary.json` was not regenerated then. It has now been regenerated as [recheck.json](checks/score-proofs/recheck.json), with the same rule applied to the current rows: ALL PASS.
 - **Queue ticket 000087 exited with code 1.** Its four scoring runs completed; the trailing trainer-smoke step failed. The smoke log of that attempt was overwritten by the re-run, so the error text is **MISSING**. The timing matches the Windows-only host-tuning call that `97529801` makes skippable: the fix was committed 14 s after the failure, and smokes 000088/000089 passed right after it. But the cause is not recorded.
-- **Not checked (MISSING):**
-  - Equality of trained (non-zero) gates between the trainer's forward and the scorer's forward. Only zero gates were checked on both paths.
-  - That `EX03_GATE_DUMP=1` leaves predictions unchanged. By construction the dump computes `a` on a detached side branch and never feeds the forward, but no row-equality test was run. It is a one-minute GPU check: score the G1 checkpoint on the 8 check users with and without the flag.
+- **Added after review** (missing from the first version):
+  - Equality of trained (non-zero) gates between the trainer's forward and the scorer's forward: §7.1.
+  - Scoring with `EX03_GATE_DUMP` on vs off: §7.2.
 
 ### 3.2 All eight configurations on the validation users (100 users, 5,110,380 benchmark reviews)
 
@@ -459,15 +477,23 @@ Sources: [review/checkpoints.json](review/checkpoints.json) (gate values, trajec
 | G2 lr3e-3 lam0 | −0.0860 | +0.0509 | +0.0055 | +0.0853 | −0.0054 | 0.0122 / 0.0100 / 0.0205 / 0.0117 / 0.0109 |
 | G2 lr3e-3 lam1e-3 | −0.0560 | +0.0251 | −0.0004 | +0.0519 | +0.0025 | 0.0119 / 0.0096 / 0.0206 / 0.0110 / 0.0110 |
 
-**Trajectories (G1).** The gates move steadily for about 400-700 users and then change little. For G1 lr3e-4 lam1e-3, note goes −0.0052 (100 users) → −0.0204 (400) → −0.0256 (700) → −0.0254 (944). The 10× learning rate gives similar end values but larger swings on the way: preset goes −0.011 → +0.026 → +0.011.
+**Trajectories (G1).** The gates move mostly during the first 400-700 users and change little afterwards. For G1 lr3e-4 lam1e-3, note goes −0.0052 (100 users) → −0.0204 (400) → −0.0256 (700) → −0.0254 (944). The 10× learning rate gives similar end values but larger swings on the way: preset goes −0.011 → +0.026 → +0.011.
 
-**How far Adam could have moved them.** An Adam step is about lr per coordinate. The schedule's summed lr is about 0.28 for peak 3e-4 (mean lr ≈ 1.1e-4 × 2,570 updates). The selected G1 run moved by at most 0.025, about 10% of what a consistently signed gradient would allow. That is consistent with the gradient sign alternating across updates, i.e. the gates hovering near a stationary point of the *training objective*. It does not show that this point is the optimum of the *evaluation metric*.
+**The plateau does not establish convergence.** It coincides with the learning-rate decay. The lr was:
+
+| Users done | 100 | 300 | 500 | 700 | 800 | 900 |
+|---|---|---|---|---|---|---|
+| lr as share of peak | 86% | 56% | 27% | **9.2%** | 3.1% | **0.5%** |
+
+97.7% of the schedule's summed lr was spent before user 700 (computed from `updates.jsonl`). So after about user 700 the gates could barely move, whether or not they had reached a stationary point.
+
+**How far Adam could have moved them.** An Adam step is about lr per coordinate. The schedule's summed lr is about 0.27 for peak 3e-4. The selected G1 run moved by at most 0.025, about 10% of what a consistently signed gradient would allow. This suggests the gradient sign alternated across updates. It does not show that the gates reached an optimum of the training objective, still less of the evaluation metric.
 
 **Per-update loss.** All 8 runs see identical batches, seeds and dropout masks (checked: same user, offset and seed for every update), so per-update loss differences between runs are paired.
 - The first update's loss is 0.8623297 in all 8 runs (gates at zero).
 - Within G1, the mean paired difference between any run and the selected run is ≤ 4.2e-6 on a loss of about 0.81 (all ten tenths ≤ 1.6e-5). The training objective is nearly flat across the G1 solutions found.
 - Within G2, the lr3e-3 runs have higher training loss than lr3e-4: +0.0071 in the first tenth, shrinking to +0.00007 in the last tenth as the lr anneals. lam has no visible effect (≤ 3e-6).
-- The raw loss falls from about 0.823 (first tenth) to 0.806 (last tenth) in **every** run. This reflects which users fall in which part of the order, not learning: the backbone is frozen, and the shape is identical across runs.
+- The raw loss falls from about 0.823 (first tenth) to 0.806 (last tenth) in **every** run, with the same shape. The backbone is frozen and the runs differ by at most about 1e-5 from one another. Without a matched zero-gate baseline over the whole order, though, the decline **cannot be attributed entirely to user order** rather than to gate learning. The matched zero-gate diagnostic in §7.3 measures the gates' contribution on a stratified sample of the same windows.
 
 **Gradient norms** (total norm of the gate gradients before clipping; CLIP = 0.5):
 
@@ -480,7 +506,7 @@ Sources: [review/checkpoints.json](review/checkpoints.json) (gate values, trajec
 - G2's norm is dominated by ∂L/∂w = Σ ∂L/∂a · x: the residual-stream rows x have large magnitude, so a w step moves `a` much more per unit of lr than a c step does.
 - There were no non-finite losses in any run.
 
-**MISSING: the zero-gate (A0) training loss on the same batches.** Without it, this report cannot say whether the trained gates lowered the training objective relative to a = 0. The paired differences above compare trained runs only. One run with lr = 0 would give it: same batches, seeds and dropout masks, about 44 min of GPU time.
+**Zero-gate (A0) training loss on the same batches.** This was missing from the first version of this report. It is now supplied, on a bounded stratified sample, by the forward-only diagnostic in §7.3.
 
 ### 4.4 Runtime and storage costs
 
@@ -504,7 +530,14 @@ CPU-only work (no GPU-hours): the export recompute verify, validation labels, an
 | G1 | 404.8 | +4.1% |
 | G2 | 407.3 | +4.8% |
 
-These are single runs, so timing noise is unknown. G1 and G2 ran with the gate-dump trace on and A0 without, so the difference **overstates** the gate's own cost; a dump-off timing is **MISSING**. The gate adds 13 elementwise operations per row per forward, plus one 64-d dot product per row per step for G2. It adds no state.
+G1 and G2 above ran with the gate-dump trace on, which A0 did not. The dump-off rescoring (check 2, §7.2) gives the gates' own cost:
+
+| Arm | model_seconds, dump off | vs A0 |
+|---|---|---|
+| G1 | 389.5 | +0.2% |
+| G2 | 403.1 | +3.7% |
+
+These are single runs, so timing noise is unknown. The gate adds 13 elementwise operations per row per forward, plus one 64-d dot product per row per step for G2. It adds no state.
 
 **Storage.**
 - Gates add 20 bytes (G1) or 1,300 bytes (G2) of float32 parameters.
@@ -532,14 +565,25 @@ The design scores the held-out confirmation set "only for arms that pass the scr
 6. Training used dropout, bf16 activations, KD-mixed targets (alpha 0.5) and a 4-class soft instant loss. Evaluation used `w8+s8`, no dropout and binary LogLoss against hard labels. Both are the release recipe's own regimes.
 7. The pipeline reproduces itself: screen A0 equals EX01's scoring of the release model on all 723 users. The selection recomputes identically from the raw rows.
 
-### 5.2 Proposed explanations (not established)
+### 5.2 Objective and dropout: limitations of the tested recipe
 
-Each is a hypothesis that is consistent with the facts. None is tested here.
+These two limitations bear directly on what the result can mean, so they are discussed here explicitly, not only as hypotheses.
 
-- **H1, objective mismatch.** The gates minimise a KD-mixed, 4-class, dual-head training loss. The go rule scores binary instant LogLoss against hard labels. A gate setting that lowers the training loss, for example by moving Small toward Big's ratings, need not lower the evaluation metric.
-  - Consistent with: G1 curve slightly improved on validation while instant got slightly worse.
-  - Test: an lr = 0 run, plus the training-objective value on validation users for A0 and each arm; or gates trained with alpha 0 on a binary instant loss.
-- **H2, train/eval regime gap.** Gates fitted under dropout noise and bf16 activations may be tuned to that regime, for example shrinking residuals by 2-3% to damp dropout noise, and not transfer to the deterministic int8 evaluation.
+**The objective trained is not the metric judged.**
+- **What training optimised:**
+  - a dual-head objective: curve BCE (weight about 1.0, since Small's residual is a constant, §2.3) plus instant soft cross-entropy (weight 1.0);
+  - KD-mixed targets: 0.5 × Big's prediction + 0.5 × the hard label for the curve, and 0.5 × Big's 4 rating probabilities + 0.5 × the one-hot rating for the instant head;
+  - for the instant head, a **four-rating classification** (again / hard / good / easy).
+- **What selection and the go rule judged:** **hard-label binary recall LogLoss** of `p_instant` = 1 − P(again) (and of `p_ahead` for the curve guard).
+
+These differ in three ways: soft vs hard targets; 4 classes vs the binary again/not-again split, where moving probability among hard/good/easy changes the training loss but not the metric; and the relative weight of the two heads. A gate setting can lower the training objective without lowering the metric, and vice versa. The diagnostic in §7.3 measures both on the same training windows.
+
+**Dropout comes before the gate.** Layer dropout acts inside each layer (on the channel-mixer branch), so during training the gated quantity `y − x` contains dropout noise; at scoring it does not (§2.3). The gates were therefore fitted to residuals that are noisier than those they scale at evaluation. This *could* bias them, for example towards shrinking residuals, which is the direction most G1 and G2 multipliers took (0.94-1.00 means). **That the gates compensate for dropout noise is a hypothesis, not a demonstrated explanation.** Nothing here isolates it. Training with dropout off, or evaluating the trained gates' objective with and without dropout, would be needed. §7.3 reports both dropout-on (train-mode) and dropout-off (eval-mode) diagnostic losses, but that measures the effect of dropout on the *loss*, not the reason the gates moved.
+
+### 5.2a Further explanations (not established)
+
+- **H1, objective mismatch** (above). It is consistent with G1's curve improving slightly on validation while instant worsened. §7.3 adds the matched training-objective comparison.
+- **H2, train/eval regime gap** (dropout above; also bf16 activations in training vs int8 weights and state at evaluation).
   - Test: gate training with dropout off.
 - **H3, the effect is small in either direction for this gate family.** Every |Δ| measured (validation and screen, both heads, both arms) is ≤ 0.05%, and most are ≤ 0.01%.
   - The data cannot separate "no useful gating exists" from "this parameterisation and objective cannot find it".
@@ -550,7 +594,11 @@ Each is a hypothesis that is consistent with the facts. None is tested here.
 ### 5.3 Claims this report does **not** make
 
 - **"The backbone is already optimal."** Not tested. EX03 kept the backbone frozen and tried two restricted gate families. It says nothing about what other architectural changes or joint training could gain.
-- **"The gates were under-trained."** Partly addressed, not established. The G1 gates plateau by about 700 users, and a 10× learning rate reaches similar values with an equally flat training loss. That argues against simple under-training *with respect to the training objective*. A longer schedule or a second pass was not tried. The zero-gate training loss (§4.3) is **MISSING**, so whether the gates lowered the training objective at all is not shown.
+- **"The gates were under-trained", or the opposite, "the gates converged."** Neither is established.
+  - The G1 plateau after about 700 users coincides with the lr falling to 9% of peak (0.5% by user 900), so it does not show convergence (§4.3).
+  - A 10× learning rate reaches similar G1 values with a nearly identical training loss. That is weak evidence about the training objective near these points, not a convergence test.
+  - A longer schedule or a second pass was not tried.
+  - Whether the gates lowered the training objective relative to zero gates is measured on a sample in §7.3.
 - **"Gating is ineffective."** Not established. The gates were active and changed predictions; they did not help under this objective and regime. Per-layer (unshared) gates, gates under joint training, and gates trained on the evaluation objective are untested.
 
 ### 5.4 Methodological limitations
@@ -562,7 +610,7 @@ Each is a hypothesis that is consistent with the facts. None is tested here.
 - **Teacher targets were recomputed on this machine's GPUs** (A2), not the RTX 5080 that made the release cache. They were verified within float16 storage bounds against a CPU recompute of 350 users. Cross-hardware drift relative to the release cache is not quantified for this cache. (EX01 A1 discusses such drift for scoring.)
 - **Repeated use of the 732 set** across EX01, EX03 and other work increases the chance of a spurious pass. Here it can only have made a go more likely; there was none.
 - **Slices** are descriptive, with no multiplicity control.
-- **Proof scope** (§3.1): 256-review windows, 2 users, the first update for P2. Trained-gate path equality between trainer and scorer is not tested.
+- **Proof scope** (§3.1): 256-review windows, 2 users, the first update for P2. Trained-gate path equality between trainer and scorer was added after review (§7.1).
 - **Process deviations** (§2.7, §3.1): a scorer-only commit during training, proofs on `ba8b5817`, and a stale score-proof summary (re-checked, passes). None changes the training arithmetic, as shown by the identical `implementation_sha256` and the bitwise frozen backbone.
 
 ### 5.5 Implementation failure modes considered
@@ -578,20 +626,23 @@ Each is a hypothesis that is consistent with the facts. None is tested here.
 | Configurations not identical except lr/lam/arm | `decay.json`/`protocol.json` diff; identical user, offset and seed sequence across all runs' updates | ruled out |
 | Selection computed wrongly or on the wrong users | independent recomputation from rows; user sets checked equal to A0's | ruled out |
 | Screen A0 not the release baseline | equals EX01's release rows on all 723 users | ruled out |
-| Trained gates behave differently in the trainer's forward than in the scorer's | same `ex03_gate` function on both paths; zero-gate identity on both; **no non-zero-gate cross-path test** | **not tested** |
-| Gate dump perturbs predictions | side computation on detached values; **no with/without test** | **not tested** (affects only §4.2 and the timing, since the go decision used rows from the same run) |
+| Trained gates behave differently in the trainer's forward than in the scorer's | §7.1: on identical inputs (float32, no dropout, zero start state, carried state across 2,048- and 32,768-review boundaries), the trainer's carried-state path and the scorer's forward agree within 7.7e-7 for A0, G1 and G2 on every review. The scorer's own pipeline differs only by its random id/day code draw, by the same amount as a change of that draw within the scorer | ruled out |
+| Gate dump perturbs predictions | §7.2: G1 and G2 rescored on all 723 users with the dump off; every row field and all 30,479,310 per-review predictions bitwise identical to the screen run | ruled out |
 | G2 dump reads the wrong rows | the dump computes `a` on the canonical x at the step, and the forward computes it on the gathered x_in of the same canonical rows ([`variant_model.py:449-455`](https://github.com/mcgrizzz/anki-rwkv/blob/ed66bdf3b0e8bde692a4b4fef476b8edd49cec30/expertium/model/variant_model.py#L449-L455)); G1 dump = checkpoint to 4.9e-7 | by construction; G2 not independently tested |
 
-### 5.6 What this experiment rules out, and what remains untested
+### 5.6 What this experiment shows, and what remains untested
 
-**Ruled out (within this regime):** a gain of ≥ 0.05% in instant LogLoss on the 732 set from either gate family:
-- per-stream constant output gates (G1);
-- per-stream affine, input-dependent output gates (G2);
-- in both cases shared across a stream's interleaved layer steps, added to the frozen release Small (SM118) and trained for one pass over 944 users (67.3M reviews);
-- with the release recipe's KD-mixed objective (SM91s2 replay targets, alpha 0.5), dropout on, full-history carried-state forward context and a 32,768-review gradient horizon;
-- with AdamW at peak lr ∈ {3e-4, 3e-3} and L2 lam ∈ {0, 1e-3}.
+**What it shows.** The two **selected checkpoints**, produced by **this recipe**, did not improve instant LogLoss on the 732 set and were slightly worse: +0.0017% and +0.0044%, with CIs excluding a zero effect. The recipe:
+- per-stream constant (G1) or affine, input-dependent (G2) output gates, shared across a stream's interleaved layer steps;
+- added to the frozen release Small (SM118) and trained for one pass over 944 users (67.3M reviews);
+- the release recipe's dual-head KD-mixed objective (SM91s2 replay targets, alpha 0.5, four-rating instant loss), dropout on;
+- full-history carried-state forward context and a 32,768-review gradient horizon;
+- AdamW with peak lr ∈ {3e-4, 3e-3}, L2 lam ∈ {0, 1e-3}, a 64-update warm-up and a `one_minus_sin` decay;
+- selection on 100 validation users.
 
-The observed effects are 0.0017-0.0044% in the wrong direction, with CIs excluding even a zero effect in the favourable direction.
+On validation, none of the other six configurations beat A0 on the instant head either.
+
+**What it does not show.** It is a failure of these checkpoints and this recipe. It does **not** exclude useful gating in general, or for these gate forms under a different objective, regularisation, dropout setting or schedule. It also does not exclude per-layer gates, joint training, or gates on other models.
 
 **Untested:**
 - Joint backbone + gate training and its matched fine-tune control (the separately specified follow-up).
@@ -602,7 +653,159 @@ The observed effects are 0.0017-0.0044% in the wrong direction, with CIs excludi
 - Other models (Tiny, Big).
 - Gate quantisation.
 - The held-out confirmation set.
-- The zero-gate training-loss baseline and the two missing path checks (§3.1).
+
+The zero-gate training-loss baseline and the two path checks listed as missing in the first version are now in §7.
+
+---
+
+## 7. Review follow-up (2026-12-02)
+
+The independent review reproduced both configuration selections and all four screen LogLoss changes and CIs. It asked for two focused checks, a matched zero-gate training-loss diagnostic, and the corrections now made in §2.3, §4.3, §5.2, §5.3 and §5.6. No retraining and no new gate sweep were done. Scratch copies of two runs were *resumed* from saved snapshots only to test trainer reproducibility (§7.3); the original runs were not modified.
+
+### 7.1 Check 1: trainer forward vs scorer forward with non-zero gates
+
+**Part A, matched conditions** ([ex03_path_check.py](ex03_path_check.py), output [checks/path-check/part-a.json](checks/path-check/part-a.json)). This applies the release's own one-lane carry check ([`check_state_carry_lane1.py`](https://github.com/mcgrizzz/anki-rwkv/blob/52609629a0c3bdb5d4f4e18f52e1861d2f6f9a24/scripts/check_state_carry_lane1.py) "D1") to the selected checkpoints.
+- **Inputs:** the trainer's own batch construction (`training_batches`) with the EX03 training options (show-time inputs, deleted cards `neighbour`, one lane), over each user's whole history, identical on both sides.
+- **Precision:** float32 weights and activations on both sides, CPU eager; the carried-state table is float32. The deploy-precision carry and bf16 child are the intended training regime, not a path difference.
+- **Dropout:** off on both sides.
+- **Start state:** zero at the user's first review.
+- **Trainer side:** `CatchUp.loss` through the strided one-lane state carry, the code the trainer runs, with the gate applied in `StateCarry.streams`. It runs window by window, every window after the first starting from the previous window's carried end state.
+- **Scorer side:** one full-history forward through `model.get_loss`, which is `_interleaved_streams` with the gate applied there, the function the scorer calls.
+- **Extraction:** both sides use the scorer's `collect_arrays`, per review.
+- **Coverage:** users 1174, 3416 and 1505 (5,915 / 49,145 / 69,490 reviews). Windows of 2,048 (3, 24 and 34 windows) and the production 32,768 (2 and 3 windows). Models A0, G1 and G2.
+
+| | Max \|Δp\| instant | Max \|Δp\| curve | In windows after the first (carried state) |
+|---|---|---|---|
+| A0, G1, G2; all 15 user × window × model combinations | ≤ 4.2e-7 | ≤ 7.7e-7 | same bounds |
+
+Every review is present on both sides. Tolerance 1e-4 (the release D1 tolerance): **pass**, at float32 rounding level. The gates change predictions by up to 0.012 (G1) and 0.05 (G2) on these users, so the check is sensitive to them.
+
+**Part B, the scorer pipeline itself** ([ex03_path_check_b.py](ex03_path_check_b.py), [checks/path-check/part-b.json](checks/path-check/part-b.json); scorer `fp32` variant, its own batch construction, GPU 1). Compared with part A's full-history forward, the scorer differs by up to 0.021-0.024 even for A0. The gate effects (G − A0) differ by up to 0.0024 (G1) and 0.0046 (G2). **The pre-specified part B criterion (< 1e-4, or < 1e-4 agreement of gate effects) therefore failed.**
+
+The discrepancy was traced before interpreting anything ([checks/path-check/part-b-seed-control.json](checks/path-check/part-b-seed-control.json)):
+- Card, note, deck and preset ids enter the model as **random per-sample codes** ([`rwkv/prepare_batch.py:20-47`](https://github.com/mcgrizzz/anki-rwkv/blob/52609629a0c3bdb5d4f4e18f52e1861d2f6f9a24/rwkv/prepare_batch.py#L20-L47)).
+- The scorer draws them with seed `2025 + user`. The trainer's batch construction seeds them per window and draws them in another order (`batched_id_encodings`).
+- So the same review gets different codes on the two sides.
+
+Rescoring the same users with the scorer alone, changing only the code draw (`--seed-offset 1` vs 0), moves predictions and gate effects by the same amounts:
+
+| | Code draw changed within the scorer | Part B (scorer vs trainer inputs) |
+|---|---|---|
+| Max \|Δp\|, instant / curve (A0) | 0.026 / 0.029 | 0.021 / 0.023 |
+| G1 gate-effect disagreement, instant / curve | 0.0029 / 0.0016 | 0.0024 / 0.0017 |
+| G2 gate-effect disagreement, instant / curve | 0.0048 / 0.0041 | 0.0039 / 0.0046 |
+
+Part B's difference is therefore an **input** difference, the random code draw, present for the release model too. It is not a gate-path discrepancy, and no path was repaired. With identical inputs (part A) the paths agree to rounding.
+
+The go comparison is unaffected: A0 and the arms were scored by the same scorer with the same code draws, and check 2 reproduces their rows exactly. The trained gates were fitted under the trainer's code draws and evaluated under the scorer's. That is the release regime for every model, and it is a source of noise, not bias.
+
+### 7.2 Check 2: scoring with the gate dump on vs off
+
+[ex03-dumpcheck.sh](ex03-dumpcheck.sh), [ex03_dumpcheck.py](ex03_dumpcheck.py), output [checks/dump-off/summary.json](checks/dump-off/summary.json). The selected G1 and G2 checkpoints were rescored on all 723 screen users exactly as in the screen, but without `EX03_GATE_DUMP`:
+- run tree `ed66bdf3`, GPU 0, `w8+s8`, show-time inputs, `--dump` for predictions;
+- the scorer rows are in `checks/dump-off/rows-*.jsonl`.
+
+| Arm | Users | Row fields differing | Benchmark reviews compared | Prediction arrays differing | Max \|Δ\| |
+|---|---|---|---|---|---|
+| G1 | 723 = 723 | none | 30,479,310 | 0 | 0 |
+| G2 | 723 = 723 | none | 30,479,310 | 0 | 0 |
+
+**Pass: bitwise identical.** The trace did not perturb the predictions that entered the go comparison.
+
+### 7.3 Matched zero-gate training-loss diagnostic (forward only)
+
+[ex03_zero_gate_diag.py](ex03_zero_gate_diag.py), [ex03_zero_gate_report.py](ex03_zero_gate_report.py); outputs in [checks/zero-gate-diag/](checks/zero-gate-diag/): `diagnostic.json` (validation, sample), `windows.jsonl` (per window and model: loss components and counts), `summary.json`.
+
+**What it is.** A forward-only replay of the trainer's update forward, with three models on the same windows:
+- **A0:** the G1 start checkpoint, i.e. the release model plus zero gates, bitwise the release model (P2).
+- **G1, G2:** the selected final checkpoints.
+
+It mirrors the trainer:
+- float32 master copied to the bf16 child (gates float32), nvrtc kernels, GPU 1;
+- the trainer's batches from the EX03 folder's options and protocol rows;
+- `torch.manual_seed(item.seed)` before each window, so every model sees the **same dropout masks**;
+- the run's **KD replay targets** through `CatchUp.loss`;
+- each model carrying its **own** state across a user's windows at deploy precision, detached as in training. A user's first window starts from zero; later windows start from that model's previous end state.
+
+Losses are recorded per component and per mode: **train** (dropout on, the trainer's per-update seeds) and **eval** (dropout off). For each window, the trainer's objective excludes the EX03 L2 term, which is constant per model: 7.9e-7 (G1), 1.4e-7 (G2). Hard-label metrics on the same rows are recorded too:
+- binary instant LogLoss of `p_imm` = 1 − P(again) against the 0/1 recall label, on query rows;
+- curve BCE of `p_curve` against the 0/1 label, on curve rows.
+
+**Scope.**
+- **Users:** 100 training users, 10 per history-length decile of the 944, drawn by `random.Random(2026)`. That is 7,705,087 reviews (11.4% of the training reviews) and **all** of their 288 windows: 100 first windows (zero state) and 188 later windows (carried state, 48 users).
+- **Windows:** all 288 match the run's logged (user, offset, reviews, seed).
+- **Gates:** the *final* gates are used for every window. During training each window saw the gates of that moment, so this measures what the trained gates do, not a replay of the trajectory.
+- **Comparison only:** it is training-user, in-sample data at training precision. It is not an evaluation and not comparable in magnitude with the screen (scorer, `w8+s8`, benchmark reviews of other users).
+
+**Harness validation** (before any comparison was read):
+1. A0 reproduces the logged loss of update 1 (user 7112, the first update of every run, zero gates) **bitwise**: 0.8623296618461609.
+2. The users-00900 snapshot master of each selected run, plus its L2 term, reproduces the logged loss of the next update (update 2419, user 7552, non-zero gates) **bitwise**, for G1 and G2.
+3. A zero-gate reference produced by the real trainer at that same window is also reproduced **bitwise** (`ref-7552.json`). To get it, the trainer was resumed from a copy of the users-00900 snapshot with its master replaced by the zero-gate start checkpoint.
+4. The real trainer resumed from the users-00900 snapshots (scratch copies `ex03-review-resume-{g1,g2}`; originals untouched) reproduces **all 152** of its own remaining logged updates **bitwise** for both arms (`checks/resume-*.log`). So the training run is deterministic.
+5. The final user's (7122) 12 windows with the *final* gates differ from the logged losses by 1e-7 to 3.2e-5. During those updates the gates still moved by up to about 1e-7. A probe shows that moving G1's gates by 1e-7 changes that user's first-window loss by 2.7e-5 (bf16 rounding flips), the same order (`probe.json`).
+
+**Harness errors found and fixed during the review** (none affected a reported number):
+- the bf16 conversion of batch inputs was initially missing; the run crashed, nothing was compared;
+- two probes initially reused a user's carried state;
+- the snapshot validation first compared the data loss against a logged loss that includes the L2 term.
+
+**Results: paired differences G − A0** (relative %, 95% CI from a paired user bootstrap, 2,000 resamples, seed 0; all 288 windows):
+
+| Quantity | Mode | A0 | G1 − A0 | G2 − A0 |
+|---|---|---|---|---|
+| **Training objective** (per-update mean) | train (dropout, as trained) | 0.765926 | **−0.0031% [−0.0053, −0.0010]** | −0.0036% [−0.0077, +0.0005] |
+| Curve KD-mixed BCE | train | 0.283081 | −0.0065% [−0.0109, −0.0019] | +0.0012% [−0.0049, +0.0073] |
+| Instant KD-mixed soft 4-class CE | train | 0.471756 | −0.0012% [−0.0029, +0.0004] | −0.0066% [−0.0123, −0.0005] |
+| **Hard binary instant LogLoss** | train | 0.258943 | −0.0005% [−0.0032, +0.0020] | −0.0041% [−0.0105, +0.0011] |
+| Hard curve BCE | train | 0.281708 | −0.0110% [−0.0184, −0.0031] | −0.0047% [−0.0194, +0.0121] |
+| Training objective | eval (no dropout) | 0.747879 | −0.0042% [−0.0077, −0.0011] | −0.0152% [−0.0276, −0.0025] |
+| Curve KD-mixed BCE | eval | 0.281882 | −0.0163% [−0.0228, −0.0099] | −0.0013% [−0.0271, +0.0211] |
+| Instant KD-mixed soft 4-class CE | eval | 0.455260 | +0.0022% [−0.0013, +0.0054] | −0.0121% [−0.0231, −0.0019] |
+| **Hard binary instant LogLoss** | eval | 0.226131 | **+0.0398% [+0.0290, +0.0515]** | **+0.0628% [+0.0269, +0.0996]** |
+| Hard curve BCE | eval | 0.268610 | −0.0013% [−0.0130, +0.0109] | −0.0258% [−0.0636, +0.0064] |
+
+The first-window (zero-state) and later-window (carried-state) splits point the same way; they are in `summary.json`. For example, eval-mode hard binary instant LogLoss is +0.044% / +0.038% for G1 and +0.016% / +0.086% for G2. The `w` regulariser (weight 1e-5) is omitted here.
+
+**What the diagnostic shows (measured).**
+- **The gates did lower the training objective**, by a very small amount: G1 −0.0031% (CI below 0), G2 −0.0036% (CI includes 0), in the dropout-on regime they were trained in.
+  - The gain comes mainly from the curve KD term for G1 and the instant KD term for G2.
+  - So the gates learned something, at a scale of about 3e-5 relative.
+- **The loss decline over the training order is not gate learning.** The decline is −2.1% (0.823 → 0.806) and identical in shape across runs. The final gates' whole effect on the objective is −0.003% to −0.004% on this sample, about 1/600 of the decline. Within this sample's representativeness, the decline is attributable to which users and windows come where in the order, not to the gates.
+- **The objective's gains do not carry over to the selection metric.** On these same training windows, with dropout off:
+  - both gated models **worsen hard-label binary instant LogLoss** (G1 +0.040%, G2 +0.063%, CIs above 0);
+  - their KD training objective is still lower than A0's (−0.004%, −0.015%);
+  - G2 even improves the instant KD soft 4-class CE (−0.012%).
+
+  With dropout on, the hard binary instant change is about zero. The direction is the same as in the screen, though the magnitudes are not comparable (see Scope).
+
+**What it does not show.** It does not isolate *why* the two diverge. The pattern fits both limitations discussed in §5.2:
+- **the objective/metric mismatch:** KD-mixed and 4-class targets improve while the binary hard-label metric worsens;
+- **the dropout regime:** the binary metric is unchanged with dropout on and worse with it off.
+
+The design separates neither:
+- the objective change and the dropout change were not varied one at a time;
+- the four-way comparison here (train/eval × objective/metric) is descriptive;
+- dropout compensation remains a hypothesis.
+
+A separately pre-registered experiment would be needed, for example the candidate G1 arm with dropout off and a binary-recall-aligned objective. It is not launched.
+
+### 7.4 Review status
+
+- **Focused checks:** check 1 passes on matched inputs (part A). Part B's failure is fully explained by the random id/day code draw, an input difference shared by the release model, not a path defect. Check 2 passes bitwise. No affected path was found, so none was repaired.
+- **The qualified no-go stands.** The selected checkpoints of this recipe did not improve the instant head and were slightly worse. The go comparison is verified free of dump perturbation, and the gate code paths agree.
+- **Artifacts:** preserved on branch `ex03`. Per-review arrays (screen and check dumps, path-check prediction files) and checkpoints are kept on the server only.
+- **Review compute:**
+
+  | Item | GPU time |
+  |---|---|
+  | Check 2 rescoring | 26 min |
+  | Path-check scoring (part B and its seed control) | 1.4 min |
+  | Trainer resume tests | 6.5 min |
+  | Zero-gate reference | 3.2 min |
+  | Diagnostic, validation and probes | 12.7 min |
+  | **Total** | **0.84 GPU-hours** (queue records, tickets 206-219) |
+
+  Path-check part A ran on CPU.
 
 ---
 
@@ -618,4 +821,8 @@ The observed effects are 0.0017-0.0044% in the wrong direction, with CIs excludi
 | [checks/](checks/) | Proofs, score proofs (+ `recheck.json`), export status and verify |
 | [train-logs/](train-logs/) | Queue and trainer logs of the 8 runs |
 | [review/](review/) | Tables for this report: `provenance.json`, `checkpoints.json`, `training.json`, `validation.json`, `gates_extended.json`, `costs.json`, `a0_reproduces_ex01.json`; `runs/<folder>/` (decay.json, protocol `full_run`, result.json, label-windows.json, updates.jsonl.gz) |
-| `ex03_*.py`, `*.sh` | All EX03 code: prepare, run, proofs, labels, select, report, gates report, review tables |
+| [checks/path-check/](checks/path-check/) | Check 1: `part-a.json`, `part-b.json`, `part-b-seed-control.json`, scorer rows and logs (per-review prediction files are server-only) |
+| [checks/dump-off/](checks/dump-off/) | Check 2: rows and logs of the dump-off rescoring, `summary.json` |
+| [checks/zero-gate-diag/](checks/zero-gate-diag/) | §7.3 diagnostic: `diagnostic.json`, `windows.jsonl`, `summary.json`, `ref-7552.json`, `probe.json`, `jit-probe.json` |
+| `checks/resume-*.log` | Trainer resume tests (§7.3 validation 3-4) |
+| `ex03_*.py`, `*.sh` | All EX03 code: prepare, run, proofs, labels, select, report, gates report, review tables, and the review checks (`ex03_path_check*.py`, `ex03-pathcheck-b*.sh`, `ex03_dumpcheck.py`, `ex03-dumpcheck.sh`, `ex03_zero_gate_diag.py`, `ex03_zero_gate_report.py`, `ex03-zero-gate-diag.sh`, `ex03_resume_setup.py`, `ex03-resume-test.sh`, `ex03_path_b_where.py`) |

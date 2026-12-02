@@ -1,0 +1,49 @@
+{
+ "method": "EX03 review check 1B control: how much do the scorer's own predictions and gate effects move when only the random\nid/day code draw changes (--seed-offset 1 vs 0; same pipeline, same GPU, fp32)? Compared with part B's\nscorer-vs-trainer-input differences, where the codes are drawn differently (seed per window, batched_id_encodings).",
+ "seed_control": {
+  "instant": {
+   "A0_max_abs_dp": 0.025519251823425293,
+   "G1_max_abs_dp": 0.02552211284637451,
+   "G2_max_abs_dp": 0.025474846363067627,
+   "A0_median_abs_dp": 0.00032705068588256836,
+   "G1_median_abs_dp": 0.00032699108123779297,
+   "G2_median_abs_dp": 0.0003286600112915039,
+   "G1_gate_effect_disagreement_max": 0.002926945686340332,
+   "G2_gate_effect_disagreement_max": 0.00482255220413208,
+   "G1_gate_effect_disagreement_median": 8.225440979003906e-06,
+   "G2_gate_effect_disagreement_median": 1.9788742065429688e-05
+  },
+  "ahead": {
+   "A0_max_abs_dp": 0.029001176357269287,
+   "G1_max_abs_dp": 0.028561413288116455,
+   "G2_max_abs_dp": 0.028674960136413574,
+   "A0_median_abs_dp": 0.0003924369812011719,
+   "G1_median_abs_dp": 0.00039304792881011963,
+   "G2_median_abs_dp": 0.00039184093475341797,
+   "G1_gate_effect_disagreement_max": 0.001565098762512207,
+   "G2_gate_effect_disagreement_max": 0.004086613655090332,
+   "G1_gate_effect_disagreement_median": 9.59634780883789e-06,
+   "G2_gate_effect_disagreement_median": 2.187490463256836e-05
+  }
+ },
+ "part_b": {
+  "instant": {
+   "A0_max_abs_dp": 0.021420657634735107,
+   "G1_max_abs_dp": 0.021320104598999023,
+   "G2_max_abs_dp": 0.021809935569763184,
+   "G1_gate_effect_disagreement_max": 0.0024213790893554688,
+   "G1_gate_effect_max": 0.01164466142654419,
+   "G2_gate_effect_disagreement_max": 0.0038824081420898438,
+   "G2_gate_effect_max": 0.050028443336486816
+  },
+  "ahead": {
+   "A0_max_abs_dp": 0.02347266674041748,
+   "G1_max_abs_dp": 0.02332627773284912,
+   "G2_max_abs_dp": 0.02409687638282776,
+   "G1_gate_effect_disagreement_max": 0.0017356574535369873,
+   "G1_gate_effect_max": 0.013657152652740479,
+   "G2_gate_effect_disagreement_max": 0.00456613302230835,
+   "G2_gate_effect_max": 0.05251246690750122
+  }
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "rule": "rows: every field except checkpoint, dump, model_seconds, parameters, prepare_seconds, provenance_commit, provenance_dirty, scorer, weight_bytes equal; per-review arrays bitwise equal",
+ "G1": {
+  "users_dump_on": 723,
+  "users_dump_off": 723,
+  "same_users": true,
+  "differing_row_fields": [],
+  "npz_files_compared": 723,
+  "npz_files_on_only": 0,
+  "npz_files_off_only": 0,
+  "benchmark_reviews_compared": 30479310,
+  "arrays_differing": [],
+  "arrays_differing_count": 0,
+  "max_abs_difference": 0.0,
+  "model_seconds_dump_on": 404.8,
+  "model_seconds_dump_off": 389.5,
+  "pass": true
+ },
+ "G2": {
+  "users_dump_on": 723,
+  "users_dump_off": 723,
+  "same_users": true,
+  "differing_row_fields": [],
+  "npz_files_compared": 723,
+  "npz_files_on_only": 0,
+  "npz_files_off_only": 0,
+  "benchmark_reviews_compared": 30479310,
+  "arrays_differing": [],
+  "arrays_differing_count": 0,
+  "max_abs_difference": 0.0,
+  "model_seconds_dump_on": 407.3,
+  "model_seconds_dump_off": 403.1,
+  "pass": true
+ },
+ "ALL PASS": true
+}
