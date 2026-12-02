@@ -305,6 +305,36 @@ class VariantSrsRWKV(SrsRWKV):
             torch.nn.init.zeros_(self.p_linear.weight)
             self.p_linear.bias.copy_(torch.tensor([-0.3512, -0.0802, 0.4297, -0.2041]))
 
+        # EX03 (opt-in, EX03_GATES=G1|G2; artifacts/ex/ex03/design.md A1): one output gate per stream on every one of
+        # its interleaved layer steps, out_l = y_l + a_s(x_l) (y_l - x_l). G1: a_s = c_s; G2: a_s = c_s + w_s . x_l.
+        # Zero-initialised (a = 0: the model without gates, bit for bit). With gates on, every other parameter is
+        # frozen (requires_grad False) and the gates stay float32 in the trainer's low-precision child. Unset: no
+        # parameter is added and the forward is the original one.
+        self.ex03_mode = os.environ.get("EX03_GATES", "")
+        if self.ex03_mode:
+            if self.ex03_mode not in ("G1", "G2"):
+                raise ValueError(f"EX03_GATES must be G1 or G2, not {self.ex03_mode!r}")
+            if not self.interleave_on:
+                raise ValueError("EX03 gates are defined on the interleaved layer steps (design A1)")
+            streams = len(self.stream_depths)
+            self.ex03_gate_c = torch.nn.Parameter(torch.zeros(streams))
+            if self.ex03_mode == "G2":
+                self.ex03_gate_w = torch.nn.Parameter(torch.zeros(streams, self.d_model))
+            if "ex03_gate" not in DTYPE_EXCLUDE:
+                DTYPE_EXCLUDE.append("ex03_gate")
+            for name, parameter in self.named_parameters():
+                if not name.startswith("ex03_gate"):
+                    parameter.requires_grad_(False)
+
+    @torch.jit.ignore
+    def _ex03_gate(self, i: int, x_in: torch.Tensor, x_out: torch.Tensor) -> torch.Tensor:
+        """EX03: out = y + a_s(x) (y - x) for stream i, in float32, returned in the layer's dtype."""
+        a = self.ex03_gate_c[i]
+        if self.ex03_mode == "G2":
+            a = (a + torch.matmul(x_in.float(), self.ex03_gate_w[i])).unsqueeze(-1)
+        y = x_out.float()
+        return (y + a * (y - x_in.float())).to(x_out.dtype)
+
     # ---- SM33 grade-order hinge ----
     @torch.jit.ignore
     def _grade_order_penalty(self, out_w: torch.Tensor, out_s_raw: torch.Tensor, out_d_raw: torch.Tensor,
@@ -423,6 +453,8 @@ class VariantSrsRWKV(SrsRWKV):
                 v0_in = torch.empty_like(x_in) if layer == 0 else v0s[i][s]
                 x_out, v0s[i][s] = block.forward(x_in, v0_in, batch_time_shift_selects[i][s].view(-1, length),
                                                  batch_skips[i][s].view(-1, length))
+                if self.ex03_mode:   # EX03 (opt-in): the gate on the representation passed onward
+                    x_out = self._ex03_gate(i, x_in, x_out)
                 outputs.append(x_out.reshape(-1, self.d_model))
             flat = torch.cat(outputs)
             if exact:

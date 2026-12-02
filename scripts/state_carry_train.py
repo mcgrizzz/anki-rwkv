@@ -718,6 +718,8 @@ class StateCarry:
                          else None)  # SM77 learned initial state only
                 x_out, v0s[i][s], final = carry_layer(block, x_in, v0_in, batch_time_shift_selects[i][s].view(-1, length),
                                                       batch_skips[i][s].view(-1, length), init, fresh)
+                if getattr(model, "ex03_mode", ""):   # EX03 (opt-in): gate the onward representation; state writes unchanged
+                    x_out = model._ex03_gate(i, x_in, x_out)
                 records.setdefault((i, layer), []).append((codes[i][s], windows[i][s], final))
                 outputs.append(x_out.reshape(-1, model.d_model))
             if budgeted and self.spec["carry"]:  # SM72: this slot was read for every split above; free the finals now
