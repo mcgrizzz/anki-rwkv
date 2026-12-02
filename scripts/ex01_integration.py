@@ -4,11 +4,11 @@ I-T per user: a 97-value accumulator C[k] of curve log loss over every curve-lab
 EX01_DUMP_CURVE_SCOPE=all) from the user's first review, in review_th order; after every 500 of them
 k* = argmin_k C[k] + 30 (ln θ_k)^2 / 2 (first minimum). Scored on EX01's benchmark reviews, against C0, with:
   IT         latest θ: the θ in force when the review's outcome arrives (EX01's timing)
-  IT_assign  assignment-time θ: the θ in force right after the card's previous answer (the answer's own contribution
-             and any refit it completes come first), i.e. the θ that set the card's interval
+  IT_assign  assignment-time θ: the θ in force just before the card's previous answer, when the card was shown (A5
+             timing correction: that answer's own outcome cannot enter it), i.e. the θ that set the card's interval
 and, for reference, EX01's own protocol on the benchmark reviews only:
   T          EX01's T (recomputed here; in scorer mode it must reproduce the recorded EX01 T rows)
-  T_assign   EX01's T with assignment-time θ (θ after the benchmark reviews up to the previous answer)
+  T_assign   EX01's T with assignment-time θ (θ from the benchmark reviews strictly before the previous answer)
 Curves: "scorer" = EX01's curve (Big: basis mixture + interpolated residual, C0 = the scorer's p_ahead);
 "fork" (Big only) = the release fork's predict_curve, the basis mixture without the residual (C0 = that curve at θ = 1).
 Rows use ex01_fit.py's row format (head "curve"), so ex01_report.py and ex01_paired.py read them.
@@ -117,8 +117,8 @@ def replay_user(args):
     kb_bench = block_choices(L, pen)
     pos_all = np.flatnonzero(m)                        # each benchmark review's position among all fit reviews
     prev = prev_answer_th(data, user, th)
-    n_prev_all = np.searchsorted(th_all, prev, side="right")    # fit reviews up to and including the previous answer
-    n_prev_bench = np.searchsorted(th, prev, side="right")
+    n_prev_all = np.searchsorted(th_all, prev, side="left")    # fit reviews strictly before the previous answer (A5 timing correction)
+    n_prev_bench = np.searchsorted(th, prev, side="left")
     pos_bench = np.arange(len(th))
     ks = {"C0": np.full(len(th), K1),
           "T": kb_bench[pos_bench // BLOCK], "T_assign": kb_bench[n_prev_bench // BLOCK],
@@ -202,9 +202,9 @@ def cmd_selftest(a):
     for r in range(1, len(cid) + 1):
         prev[r] = last.get(cid[r - 1], 0); last[cid[r - 1]] = r
     m = z["bench"].astype(bool); th = th_all[m]
-    seq_it = np.array([k_in_force_before[int(t)] for t in th]); seq_assign = k_after[prev[th]]
+    seq_it = np.array([k_in_force_before[int(t)] for t in th]); seq_assign = np.array([k_in_force_before.get(int(r), K1) for r in prev[th]])
     kb = block_choices(L, pen_t(LAM_T))
-    vec_it = kb[np.flatnonzero(m) // BLOCK]; vec_assign = kb[np.searchsorted(th_all, prev[th], side="right") // BLOCK]
+    vec_it = kb[np.flatnonzero(m) // BLOCK]; vec_assign = kb[np.searchsorted(th_all, prev[th], side="left") // BLOCK]
     ok = bool(np.array_equal(seq_it, vec_it) and np.array_equal(seq_assign, vec_assign))
     print(json.dumps({"selftest": "sequential Accumulator vs vectorized replay", "user": a.user, "fit_reviews": int(len(th_all)),
                       "benchmark": int(m.sum()), "it_equal": bool(np.array_equal(seq_it, vec_it)),

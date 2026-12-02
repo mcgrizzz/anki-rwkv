@@ -117,7 +117,7 @@ The slice "cards with 128+ answers" was implemented as reviews preceded by at le
 **Integration rule I-T (the fork).** Per collection (one user): an accumulator `C[k]` (f64) for the 97 grid values θ_k of EX01 (log2 θ in [-4, 4], steps of 1/12), a count `n` of fit reviews, and the current index `k*` (start: θ = 1).
 - *Fit reviews.* Every answered review (rating 1-4) of a card that already has a curve from an earlier answer in the model's history, in the canonical history order. Its contribution to each `C[k]` is the log loss of "not Again" under the card's stored curve (made at its previous answer) evaluated at the review's actual elapsed seconds, the `t >= 1` clamp on the real time and the time constants scaled by θ_k (as in EX01). Only information available at that answer is used: the stored curve and the outcome.
 - *Refit.* When `n` reaches a multiple of 500: `k* = argmin_k C[k] + 30 (ln θ_k)^2 / 2` (first minimum). The prior 30 is the T prior frozen from the screen (every fold of every model chose 30).
-- *Order within one answer.* The answer's own contribution is added first, then the refit if it completes a block, then the card's new curve and interval are computed. So an interval assigned at an answer uses every outcome up to and including that answer.
+- *Order within one answer.* The answer's own contribution is added first, then the refit if it completes a block, then the card's new curve and interval are computed. So an interval assigned at an answer uses every outcome up to and including that answer. **Corrected in the A5 timing correction below.**
 - *When θ takes effect.* For every curve evaluation after the refit: new intervals (the answered card's interval and the four answer-button previews) and the current retrievability of already scheduled cards (display, retrievability ordering, forecasts).
 - *Existing due dates.* Unchanged. A due date is fixed when its interval is assigned, with the θ in force at that answer; a later θ never moves it. The new θ reaches a card at its next answer.
 
@@ -144,3 +144,11 @@ R3 is a predictive check under the users' historical review times; it does not m
 - *Rows that do not count.* A card's learning start (`card_type == 0`, including a card reset) and rows with negative elapsed time are not fit reviews. After a reset the card has no earlier curve until its next answer. The benchmark data has no such rows, so R3 is unaffected.
 - *Due dates.* Automatic paths never move an existing due date. The explicit, user-triggered "Reschedule with RWKV-Curve" action recomputes due dates from current curves, so with the option on it uses the latest θ, as it already uses the latest model state.
 - *Other devices.* A device answers with its own resident θ. After a sync that brings reviews from elsewhere, the fork restores a checkpoint and replays the canonical suffix, and C, the count and θ are recomputed with it. Until then a device can briefly run on a θ that the canonical history would set differently.
+
+### A5 timing correction (same day, before any R3 result exists)
+
+The fork computes the four answer-button intervals when the card is shown, before the answer, because the interval depends on the grade. The answer's outcome therefore cannot enter the θ that sets that card's interval. Corrected rule:
+- **Order.** At an answer, the interval comes from the θ in force when the card was shown: fitted on the fit reviews strictly before this answer. The answer's own contribution is added afterwards, then the refit if it completes a block. The refit applies from the next curve evaluation.
+- **Assignment-time θ (R3 `IT_assign` and `T_assign`)** is the θ in force just before the card's previous answer: blocks completed by fit reviews strictly before it.
+
+Only this definition changes. With the original wording, a review's assignment-time θ could differ only when the previous answer itself completed a block (about 1 in 500).
