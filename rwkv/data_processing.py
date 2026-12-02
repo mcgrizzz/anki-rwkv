@@ -502,6 +502,12 @@ def ex02_grouping(user_id, section_df):
         col = f"__ex02_{stream}"
         section_df[col] = [f"{e}#{p}" for e, p in zip(ent.tolist(), pieces)]
         out[stream] = col
+        rank_dir = os.environ.get("EX02_RANK_DIR", "")
+        if rank_dir:   # EX02 A2 (opt-in side output): each answered event's rank in its stream scope, for the
+            from pathlib import Path   # position-since-reset report (position = rank mod K); grouping unchanged
+            Path(rank_dir).mkdir(parents=True, exist_ok=True)
+            np.savez(Path(rank_dir) / f"{user_id}_{int(th[answered].min()) if answered.any() else 0}.npz",
+                     review_th=th[answered].astype(np.int64), rank=rank[answered].astype(np.int64), k=np.int64(k))
     seed = os.environ.get("EX02_DECK_RANDOM", "")
     if seed != "":
         decks = section_df.groupby("card_id")["deck_id"].agg(["first", "nunique"])
