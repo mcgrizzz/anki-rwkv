@@ -1,5 +1,7 @@
 # EX03 result: per-stream output gates on a frozen release Small — qualified no go
 
+**Status: closed (2026-12-02).** Qualified no go. The corrected (v2) diagnostic was verified by the independent review, which also reproduced its results; no further checks or retraining for this experiment. A narrower follow-up is pre-registered separately as EX04 (branch `ex04`).
+
 Pre-registered design: [design.md](design.md), with amendments A1-A3 and erratum E1. The full review package, with methods, checks, tables, code excerpts, limitations and the review follow-up, is [REVIEW.md](REVIEW.md).
 
 ## Result
