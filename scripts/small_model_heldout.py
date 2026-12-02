@@ -898,6 +898,15 @@ def main():
             if sod_batch is not None:
                 rows[-1]["start_of_day"] = sod_fields(user, labels, cc.data_path(run), predictions, sod_predictions,
                                                       bench_metrics, getattr(sod_batch, "sod_leading_fixed", None))
+            if args.dump and os.environ.get("EX03_GATE_DUMP") == "1":   # EX03 (opt-in): gate values per benchmark review
+                import numpy as np
+                gkeys, gvals, gsteps = predictions.ex03_gates
+                gset = set(gkeys.tolist())
+                ths = np.array([th for th in labels[0] if th in gset], dtype=np.int64)
+                pos = np.searchsorted(gkeys, ths)
+                (ROOT / args.dump).mkdir(parents=True, exist_ok=True)
+                np.savez(ROOT / args.dump / f"{user}_{label.replace('/', '_')}_gates.npz", review_th=ths,
+                         a=gvals[pos].astype(np.float32), steps=np.array(gsteps, dtype=np.int64))
             if args.dump and os.environ.get("EX01_DUMP_CURVE") == "1":   # EX01 (opt-in): curve head inputs
                 ex01_dump_curve(ROOT / args.dump, user, label, labels, predictions)
             if args.dump and args.dump_scope == "all":   # SM145

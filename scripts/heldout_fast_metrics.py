@@ -90,6 +90,22 @@ def ex01_collect_curve(stats, model):
     return _last_by_key(keys[ahead], cols)
 
 
+def ex03_collect_gates(stats):
+    """EX03: per labelled query row's review_th, the gate value of every layer step (variant_model.EX03_GATE_TRACE)."""
+    from expertium.model import variant_model
+    trace = list(variant_model.EX03_GATE_TRACE)
+    variant_model.EX03_GATE_TRACE.clear()
+    if not trace:
+        raise RuntimeError("EX03_GATE_DUMP=1 but no gate trace (EX03_GATES unset?)")
+    is_query = stats.is_query.bool().reshape(-1).cpu().numpy()
+    has_label = stats.has_label.bool().reshape(-1).cpu().numpy()
+    review_th = stats.label_review_th.reshape(-1).cpu().numpy()
+    rows = np.flatnonzero(is_query & has_label)
+    values = np.stack([a.numpy()[rows] for _, _, a in trace], axis=1)
+    keys, values = _last_by_key(review_th[rows].astype(np.int64), values)
+    return keys, values, [[i, layer] for i, layer, _ in trace]
+
+
 def evaluate_with_arrays(model, batches):
     """full_run_metrics.evaluate_with_predictions with collect_arrays (one batch per user in the scorer)."""
     model.eval()
@@ -114,6 +130,8 @@ def evaluate_with_arrays(model, batches):
         predictions = collect_arrays(stats)
         if os.environ.get("EX01_DUMP_CURVE") == "1":  # EX01 (opt-in): curve head inputs per ahead review
             predictions.curve = ex01_collect_curve(stats, model)
+        if os.environ.get("EX03_GATE_DUMP") == "1":  # EX03 (opt-in): gate values at the query rows
+            predictions.ex03_gates = ex03_collect_gates(stats)
     assert totals["curve_labels"] > 0 and totals["instant_labels"] > 0
     for key in ["curve_log_loss", "curve_raw_log_loss"]:
         totals[key] /= totals["curve_labels"]

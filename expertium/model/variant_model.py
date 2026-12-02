@@ -178,6 +178,11 @@ class VariantRWKV7(RWKV7):
             for layer_id in range(config.layer_offset, config.layer_offset + config.n_layers)])
 
 
+# EX03 (opt-in EX03_GATE_DUMP=1, scorer only): (stream, layer, gate value per canonical row) of every layer step of
+# the last forward; read and cleared by scripts/heldout_fast_metrics.ex03_collect_gates. Unset: never written.
+EX03_GATE_TRACE: list = []
+
+
 def ex03_gate(model, i: int, x_in: torch.Tensor, x_out: torch.Tensor) -> torch.Tensor:
     """EX03 (opt-in, EX03_GATES): stream i's output gate on one layer step, out = y + a_s(x) (y - x), computed in
     float32 and returned in the layer's dtype. A module function (not a method), so the scorer's interleaved loop and
@@ -441,9 +446,17 @@ class VariantSrsRWKV(SrsRWKV):
                     source = fused_gather[i]
                 gather_orders.append(row_order(source, rows))
                 position_orders.append(row_order(fused_positions[i], fused_gather[i].numel()))
+        ex03_trace = bool(self.ex03_mode) and os.environ.get("EX03_GATE_DUMP") == "1"
+        if ex03_trace:
+            EX03_GATE_TRACE.clear()
         for i, layer in self.layer_steps:
             # Scripted ModuleLists have no Python indexing; children are named by position.
             block = getattr(getattr(self.rwkv_modules, str(i)).blocks, str(layer))
+            if ex03_trace:   # EX03 dump: a_s for every canonical row at this step (the gathered rows are these rows)
+                a_rows = self.ex03_gate_c[i].float() * torch.ones(x.size(0), device=x.device)
+                if self.ex03_mode == "G2":
+                    a_rows = a_rows + torch.matmul(x.float(), self.ex03_gate_w[i])
+                EX03_GATE_TRACE.append((int(i), int(layer), a_rows.detach().float().cpu()))
             if exact:
                 inputs = OrderedIndexSelect.apply(x, fused_gather[i], *gather_orders[i]).split(fused_sizes[i])
             else:
