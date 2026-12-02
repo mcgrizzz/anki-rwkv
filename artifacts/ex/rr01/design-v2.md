@@ -1,6 +1,6 @@
 # RR01 v2: randomized interval assignment, early insertion, and the research-metadata pipeline
 
-Status: **design revision with analysis and opt-in dataset plumbing.**
+Status: **design revision with analysis and opt-in dataset plumbing.** E2 implementation details are refined by `e2-implementation.md`, which wins where they differ. Production scheduling behaviour, the client's persistent schema and the donation protocol are unchanged.
 - Production scheduling behaviour, the client's persistent schema and the donation protocol are still unchanged. This document is the proposal for them.
 - It revises `design.md` (v1). Where the two disagree, this document wins. v1 sections not mentioned here still stand.
 
