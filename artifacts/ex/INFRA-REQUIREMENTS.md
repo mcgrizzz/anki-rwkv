@@ -77,3 +77,19 @@ This is a record, not a plan of work: framework development stays out of the exp
     - A generic trimming tool must not silently substitute another recipe's rule.
     - `scripts/sm72_label_windows.py` applies SM72's leak-free rule. Under EX04's show-time recipe it would have trimmed 5 further users whose tails carry labels.
     - Each trim tool should take the rule as an explicit, recorded parameter and refuse a recipe it was not written for.
+
+## Cohorts (lesson from the EX05 cohort audit)
+
+21. **Freshness is per model, so the registry needs each model's training users.**
+    - The same user can be untouched for one model and a training user of another. Users with id < 5000 in the split's train set are unseen by Big but are training users of Small and Tiny.
+    - The EX05 audit had to piece the needed facts together from several sources:
+      - the split `run.json`;
+      - the pool rules in `scripts/eval_pools.py`;
+      - each release manifest's `train_users_from`;
+      - every EX user list;
+      - the prose in `docs/decisions/DECISIONS-full.md`.
+    - Need: a registry entry per model (training users, teacher-target runs on which users) and per examination (cohort, experiment, what was looked at: screen, selection, confirmation, release decision). The query "eligible untouched users for model M" should be answerable by one call.
+    - Undocumented upstream subsets cannot be excluded today, so every design must state that limitation.
+22. **Draw cohorts from ids and counts only, and commit them with the design.**
+    - EX05 drew its selection and confirmation cohorts before any result existed, recorded the rule, seed and sha256, and reserved the remaining eligible users.
+    - The registry should record reserved users, so later experiments do not consume them unknowingly.
