@@ -156,6 +156,34 @@ The coverage grid below (share of reviews in %, with users contributing in brack
   - p = 2% gives 1.6 inserts per day at the median (0.16–7.1). The cap of 10 binds on 5.3% of user-days, and the mean is 2.6 per day.
   - A fixed 5 per day would add +6% workload for the median user and **+60% for the 10th-percentile user**.
 
+### 1.6b Scheduled vs actual intervals on one real fork collection (Phase 0b, done locally)
+
+- **Data:** the author's own collection, on the RWKV fork with FSRS on and a state cache present. The analysis read a copy, and only aggregates are reported here. Script: `scripts/rr01_schedule_local.py`.
+- **Method:** the full revlog is used, so `lastIvl`/`ivl` give the real schedule. The donated `.colpkg` files carry the same columns, and the converter currently drops them (§7).
+- **Scope:** 269,854 graduated review answers from 2021-02 to 2026-12.
+
+| elapsed minus scheduled | all years | since 2026-10-01 (fork period) |
+|---|---|---|
+| early by 8+ days | 0.7% (recall 0.86) | 0.9% |
+| early by 2–7 days | 2.0% (0.85) | 3.0% |
+| early by 1 day | 2.0% (0.82) | 2.6% |
+| on time | 90.4% (0.82) | 89.2% |
+| late by 1 day | 1.9% (0.79) | 2.1% |
+| late by 2–6 days | 2.1% (0.78) | 1.9% |
+| late by 7–29 days | 0.8% (0.61) | 0.3% |
+| late by 30+ days | 0.1% (0.31) | 0.0% |
+
+- **Early answers are common, and almost none are tagged.**
+  - 12,761 answers were early. 12,715 of them are `type = 1` home-deck answers; only 46 are filtered-deck answers.
+  - 1,394 follow a manual or rescheduled row (e.g. helper Advance or Set Due Date). Their due anchor is approximate.
+  - The early share varies a lot by quarter (0.2% to 19%), and it is 5–6.5% in the last two quarters.
+  - In this fork's sources, mechanisms that answer not-yet-due cards from the normal queue include RWKV-Instant future-due picks, the RWKV daily minimum and Grade Now (§4). None of them is distinguishable in the revlog [V]. Which one produced these answers isn't determined here [I].
+- **Consequence 1: tag the existing early-review mechanisms too.** For a fork user, untagged, model-chosen early reviews can already outnumber the planned 2% of research reviews. Comparing "early vs on time" would mix the two. So the research store should also record a *queue reason* for every not-yet-due card the fork presents (Instant pick, daily minimum, Grade Now, research). These are deterministic, not randomized, but they become identifiable (§6.2, decision D10).
+- **Consequence 2: the late region is thin.** Late reviews are rare and short here: 1% are 7 or more days late. Only randomized lengthening (E2) would observe late reviews in a diligent user's collection.
+- **Workload sanity check, today:**
+  - The E1 eligible pool is 4,058 cards.
+  - The collection averaged about 360 graduated reviews a day since October. At p = 2% that is about 7 inserts a day, below the cap of 10.
+
 ### 1.7 Literature (full annotated bibliography in `artifacts/ex/rr01/literature.md`)
 
 - **Scheduler-generated data is mainly an overlap/positivity problem, not unmeasured confounding.**
@@ -327,6 +355,7 @@ JSON: `{"v":1,"ev":[...]}`. Each event is a compact object.
   - Elapsed interval and resulting interval: derivable from the revlog (`id`, `ivl`).
   - Presentation timestamp: revlog `id − time` gives show time.
   - Anything about card content.
+- **Queue reason for non-research early presentations (D10):** `rr01:why:<YYYY-MM>` holds `{rid, why}` for every answer whose card was not due when presented, with `why` ∈ {1 = RWKV-Instant future-due, 2 = RWKV daily minimum, 3 = Grade Now, 4 = other}. It has no propensity and is not randomized. It only stops these answers being confused with ordinary or research ones. Same store, merge and undo rules as events.
 - **Directly randomized vs downstream:** only the research answer itself is tagged. The next review of the same card is identified in analysis from chronology (the first answer of that card after an `rid`).
 - **Enrollment ledger** `rr01:enroll`: an append-only list of `{ts, on|off, pol, pv, mode, p|N, cap, consent}`. It defines when exploration was active, which is how "no record" is interpreted (§6.3).
 - **Selection log:** the record is written inside the answer operation, through a new `CardAnswer` field. `CardAnswer` already carries fork extras: `rwkv_review_kind`, `rwkv_retrievability`, `rwkv_s90` (`scheduler.proto:404-427`). Undo therefore removes the record together with the revlog row.
@@ -502,7 +531,7 @@ Assertions:
 | phase | content | changes production? | gate |
 |---|---|---|---|
 | **0 (done here)** | coverage analysis, literature, source tracing, this design | no | owner review |
-| 0b | D1/D2 sidecars incl. `schedule/` (`ivl`/`lastIvl`); scheduled-vs-actual analysis on donations; fixtures; T1/T2 | dataset build only (additive) | owner approves the sidecar format |
+| 0b | D1/D2 sidecars incl. `schedule/` (`ivl`/`lastIvl`); scheduled-vs-actual analysis on donations (method validated on one collection, §1.6b); fixtures; T1/T2 | dataset build only (additive) | owner approves the sidecar format |
 | 1 | C1–C4 behind opt-in, consent v2, policy registry; dogfood by the fork owner(s) | yes, opt-in | upstream approval of D1–D5; verification suite green |
 | 2 | pilot (§9.1), pre-registered | opt-in | stop rules |
 | 3 | decide: larger cohort / training comparison; E1-S strata; E2 interval extension design (separate consent, R floor at due ≥ 0.7, cap); RWKV-Instant (1b) | per decision | pilot results |
@@ -518,7 +547,7 @@ Assertions:
 5. **Consent scope.** The donate page promises "no add-on data". The research keys must be named in consent v2 before upload.
 6. **Model feedback.** E1 is model-independent by construction. Any model-driven stratum needs logged propensities, a uniform floor and a frozen policy per version.
 7. **Small pilot.** It can support evaluation claims, not training claims (§8.3).
-8. **Interaction with the fork's existing early-review mechanisms.** RWKV-Instant future-due picks, the daily minimum and Grade Now produce untagged model-chosen early reviews. Research analyses must use status 2 vs status 1, not "early vs on-time".
+8. **Interaction with the fork's existing early-review mechanisms (measured in §1.6b: 5–6.5% of one fork user's recent reviews were early).** RWKV-Instant future-due picks, the daily minimum and Grade Now produce untagged model-chosen early reviews. Research analyses must use status 2 vs status 1, not "early vs on-time".
 
 ## 12. Open decisions
 
@@ -533,6 +562,7 @@ Assertions:
 | D7 | Consent text v2 wording; public-tier inclusion of `research_status` | upstream (D-1202-02 owners) |
 | D8 | Whether `RR-EVAL-v1` users stay out of training until Phase 3 | owner |
 | D9 | Pilot recruitment and stop-rule thresholds | owner |
+| D10 | Also record a queue reason for the fork's existing not-yet-due presentations (Instant, daily minimum, Grade Now) | owner, upstream |
 
 ## 13. Paths
 
@@ -552,4 +582,4 @@ Assertions:
   - `rwkv/{data_processing,find_equalize_test_reviews,get_result}.py`, `rwkv/model/srs_model.py`, `expertium/model/srs_model.py`
   - `scripts/{gpu_r01_samples,gpu_batch1,run_full_training}.py`
   - `docs/{DONATIONS_DATASET,DATA_EXPORT}.md`, `docs/decisions/DECISIONS.md`, `pages/donate.html`
-- **This study:** `scripts/rr01_coverage.py`, `scripts/rr01_report.py`, `artifacts/ex/rr01/{coverage-report.md,coverage-summary.json,literature.md}`
+- **This study:** `scripts/rr01_coverage.py`, `scripts/rr01_report.py`, `scripts/rr01_schedule_local.py`, `artifacts/ex/rr01/{coverage-report.md,coverage-summary.json,literature.md}`
