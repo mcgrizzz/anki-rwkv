@@ -320,8 +320,8 @@ class VariantSrsRWKV(SrsRWKV):
             self.ex03_gate_c = torch.nn.Parameter(torch.zeros(streams))
             if self.ex03_mode == "G2":
                 self.ex03_gate_w = torch.nn.Parameter(torch.zeros(streams, self.d_model))
-            if "ex03_gate" not in DTYPE_EXCLUDE:
-                DTYPE_EXCLUDE.append("ex03_gate")
+            if "ex03_gate" not in VARIANT_DTYPE_EXCLUDE:   # root parameters: selective_cast leaves them float32
+                VARIANT_DTYPE_EXCLUDE.append("ex03_gate")
             for name, parameter in self.named_parameters():
                 if not name.startswith("ex03_gate"):
                     parameter.requires_grad_(False)
