@@ -1,0 +1,120 @@
+{
+ "rule": "EX03: the pre-registered configuration selection on the internal validation users (design \"Peak learning rate and\nlam, chosen jointly and separately for G1 and G2\"), from the scorer rows of A0 and every configuration (w8+s8,\nshow-time inputs, GPU 0). Review-weighted benchmark LogLoss = sum_u size_u * LogLoss_u / sum_u size_u.\n  1. Feasible: curve LogLoss <= A0's * (1 + 0.0005).\n  2. Among feasible ones, the best instant LogLoss; tie set = feasible configurations within 1e-4 relative of the best;\n     choose the smaller peak learning rate, then the larger lam.\n  3. No feasible configuration: the arm is unsuccessful (the guard is not relaxed).\nusage: ex03_select.py --rows-dir D --out selection.json   (D/rows-A0.jsonl, D/rows-<folder>.jsonl)\n",
+ "A0": {
+  "users": 100,
+  "curve": 0.27544646048630433,
+  "instant": 0.24475815474289586,
+  "curve_reviews": 5110380
+ },
+ "configurations": {
+  "ex03-g1-lr0.0003-lam0.001": {
+   "arm": "G1",
+   "peak_lr": 0.0003,
+   "lam": 0.001,
+   "curve": 0.2754237425396937,
+   "instant": 0.24476353971915982,
+   "curve_rel_vs_A0": -8.24768144433996e-05,
+   "instant_rel_vs_A0": 2.2001212869104947e-05
+  },
+  "ex03-g1-lr0.0003-lam0": {
+   "arm": "G1",
+   "peak_lr": 0.0003,
+   "lam": 0.0,
+   "curve": 0.2754235402768483,
+   "instant": 0.24476436661461573,
+   "curve_rel_vs_A0": -8.321112355402782e-05,
+   "instant_rel_vs_A0": 2.5379631278799053e-05
+  },
+  "ex03-g1-lr0.003-lam0.001": {
+   "arm": "G1",
+   "peak_lr": 0.003,
+   "lam": 0.001,
+   "curve": 0.2754298467031806,
+   "instant": 0.24476568613586466,
+   "curve_rel_vs_A0": -6.0315834497948195e-05,
+   "instant_rel_vs_A0": 3.077075399882112e-05
+  },
+  "ex03-g1-lr0.003-lam0": {
+   "arm": "G1",
+   "peak_lr": 0.003,
+   "lam": 0.0,
+   "curve": 0.2754298931938525,
+   "instant": 0.24476727567323764,
+   "curve_rel_vs_A0": -6.014705152701527e-05,
+   "instant_rel_vs_A0": 3.726507233792198e-05
+  },
+  "ex03-g2-lr0.0003-lam0.001": {
+   "arm": "G2",
+   "peak_lr": 0.0003,
+   "lam": 0.001,
+   "curve": 0.2755620990855866,
+   "instant": 0.24476054483423934,
+   "curve_rel_vs_A0": 0.00041982241876725723,
+   "instant_rel_vs_A0": 9.765114244997264e-06
+  },
+  "ex03-g2-lr0.0003-lam0": {
+   "arm": "G2",
+   "peak_lr": 0.0003,
+   "lam": 0.0,
+   "curve": 0.27556226386785326,
+   "instant": 0.24476066264837446,
+   "curve_rel_vs_A0": 0.00042042065577629906,
+   "instant_rel_vs_A0": 1.0246463417074025e-05
+  },
+  "ex03-g2-lr0.003-lam0.001": {
+   "arm": "G2",
+   "peak_lr": 0.003,
+   "lam": 0.001,
+   "curve": 0.27557966474019546,
+   "instant": 0.24478559571597414,
+   "curve_rel_vs_A0": 0.00048359399375086376,
+   "instant_rel_vs_A0": 0.00011211464274651917
+  },
+  "ex03-g2-lr0.003-lam0": {
+   "arm": "G2",
+   "peak_lr": 0.003,
+   "lam": 0.0,
+   "curve": 0.2755837532062195,
+   "instant": 0.24478328960370851,
+   "curve_rel_vs_A0": 0.0004984370453435805,
+   "instant_rel_vs_A0": 0.00010269263894002734
+  }
+ },
+ "selected": {
+  "G1": {
+   "status": "selected",
+   "folder": "ex03-g1-lr0.0003-lam0.001",
+   "peak_lr": 0.0003,
+   "lam": 0.001,
+   "feasible": [
+    "ex03-g1-lr0.0003-lam0",
+    "ex03-g1-lr0.0003-lam0.001",
+    "ex03-g1-lr0.003-lam0",
+    "ex03-g1-lr0.003-lam0.001"
+   ],
+   "tie_set": [
+    "ex03-g1-lr0.0003-lam0",
+    "ex03-g1-lr0.0003-lam0.001",
+    "ex03-g1-lr0.003-lam0",
+    "ex03-g1-lr0.003-lam0.001"
+   ]
+  },
+  "G2": {
+   "status": "selected",
+   "folder": "ex03-g2-lr0.0003-lam0.001",
+   "peak_lr": 0.0003,
+   "lam": 0.001,
+   "feasible": [
+    "ex03-g2-lr0.0003-lam0",
+    "ex03-g2-lr0.0003-lam0.001",
+    "ex03-g2-lr0.003-lam0",
+    "ex03-g2-lr0.003-lam0.001"
+   ],
+   "tie_set": [
+    "ex03-g2-lr0.0003-lam0",
+    "ex03-g2-lr0.0003-lam0.001",
+    "ex03-g2-lr0.003-lam0"
+   ]
+  }
+ }
+}

@@ -1,0 +1,1490 @@
+[small-model] CUDA recurrences vs float32 reference, max abs error: {'fork/bits0': 1.7881393432617188e-07, 'fork/bits8': 0.0009304136037826538, 'fork/bits4': 1.4901161193847656e-07, 'K16/bits0': 7.450580596923828e-08, 'K16/bits8': 0.00042257457971572876, 'K16/bits8h': 0.0012838095426559448, 'K16/bits4h': 7.425248622894287e-05, 'K16/bits4hg': 8.940696716308594e-08, 'K32/bits0': 1.1920928955078125e-07, 'K32/bits8': 0.0010427683591842651, 'K32/bits8h': 0.0011486411094665527, 'K32/bits4h': 0.00013078749179840088, 'K32/bits4hg': 1.7881393432617188e-07}
+[small-model] 100 users, 100 to score, grid ['sm118-e26-dec2ep32k-t91s2/w8+s8@e2s-query'], scorer {'metrics': 'array', 'lanes': 1}
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 1/100 user 9590 (4540 reviews) | 6s, 790 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 2/100 user 8002 (7694 reviews) | 6s, 2,070 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 3/100 user 7978 (11013 reviews) | 6s, 3,836 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 4/100 user 5025 (16257 reviews) | 6s, 6,280 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 5/100 user 3314 (21913 reviews) | 7s, 9,266 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 6/100 user 6625 (32790 reviews) | 7s, 13,324 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 7/100 user 2122 (44652 reviews) | 8s, 18,184 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 8/100 user 5442 (64551 reviews) | 8s, 23,957 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 9/100 user 5621 (105723 reviews) | 10s, 30,258 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 10/100 user 9084 (197815 reviews) | 14s, 37,091 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 11/100 user 8614 (5119 reviews) | 14s, 37,131 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 12/100 user 3622 (8048 reviews) | 14s, 37,380 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 13/100 user 3116 (11244 reviews) | 14s, 37,816 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 14/100 user 2940 (16709 reviews) | 14s, 38,400 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 15/100 user 6487 (22620 reviews) | 15s, 39,018 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 16/100 user 848 (33662 reviews) | 15s, 40,131 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 17/100 user 2460 (45800 reviews) | 16s, 41,471 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 18/100 user 2065 (65855 reviews) | 16s, 43,793 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 19/100 user 6665 (107744 reviews) | 18s, 46,094 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 20/100 user 9647 (199390 reviews) | 22s, 47,258 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+[small-model] 21/100 user 6617 (5402 reviews) | 22s, 47,210 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 22/100 user 121 (8223 reviews) | 22s, 47,298 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 23/100 user 7321 (11784 reviews) | 22s, 47,501 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 24/100 user 6415 (16762 reviews) | 22s, 47,768 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 25/100 user 1167 (23482 reviews) | 23s, 48,058 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 26/100 user 6623 (34024 reviews) | 23s, 48,494 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 27/100 user 2211 (46709 reviews) | 24s, 49,385 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 28/100 user 468 (66001 reviews) | 24s, 50,637 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 29/100 user 6931 (117196 reviews) | 26s, 51,674 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 30/100 user 9931 (224242 reviews) | 31s, 51,549 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 31/100 user 3209 (5569 reviews) | 31s, 51,501 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 32/100 user 3372 (8927 reviews) | 31s, 51,571 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 33/100 user 8329 (12456 reviews) | 31s, 51,723 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 34/100 user 398 (17344 reviews) | 31s, 51,909 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 35/100 user 7047 (25697 reviews) | 32s, 52,188 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 36/100 user 8463 (34675 reviews) | 32s, 52,541 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 37/100 user 3787 (48058 reviews) | 33s, 53,172 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 38/100 user 6102 (71659 reviews) | 34s, 53,568 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 39/100 user 5401 (120417 reviews) | 36s, 53,965 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 40/100 user 6266 (236487 reviews) | 39s, 54,797 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 41/100 user 1422 (5753 reviews) | 40s, 54,748 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 42/100 user 4608 (9939 reviews) | 40s, 54,791 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 43/100 user 7505 (13028 reviews) | 40s, 54,912 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+[small-model] 44/100 user 5001 (17459 reviews) | 40s, 55,003 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 45/100 user 7102 (25705 reviews) | 40s, 55,138 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 46/100 user 8190 (34785 reviews) | 41s, 55,453 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 47/100 user 4000 (50027 reviews) | 41s, 55,925 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+[small-model] 48/100 user 3786 (73344 reviews) | 42s, 56,312 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 49/100 user 3682 (122011 reviews) | 44s, 56,924 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 50/100 user 7152 (251947 reviews) | 49s, 55,887 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+[small-model] 51/100 user 3320 (5841 reviews) | 50s, 55,844 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 52/100 user 678 (10265 reviews) | 50s, 55,912 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+[small-model] 53/100 user 1790 (13083 reviews) | 50s, 55,981 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+[small-model] 54/100 user 9846 (17850 reviews) | 50s, 56,081 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 55/100 user 9862 (26050 reviews) | 50s, 56,148 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+[small-model] 56/100 user 4814 (34912 reviews) | 51s, 56,432 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+[small-model] 57/100 user 1238 (52394 reviews) | 52s, 56,715 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 58/100 user 2944 (74752 reviews) | 52s, 57,236 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 59/100 user 4492 (128152 reviews) | 55s, 57,323 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 60/100 user 3035 (357100 reviews) | 62s, 55,861 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 61/100 user 626 (6528 reviews) | 63s, 55,816 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 62/100 user 334 (10508 reviews) | 63s, 55,854 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 63/100 user 767 (13898 reviews) | 63s, 55,919 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 64/100 user 5111 (18183 reviews) | 63s, 55,976 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 65/100 user 3649 (26107 reviews) | 63s, 56,129 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 66/100 user 7657 (37059 reviews) | 64s, 56,247 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 67/100 user 525 (54785 reviews) | 65s, 56,453 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 68/100 user 8643 (78257 reviews) | 66s, 56,778 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 69/100 user 1419 (143959 reviews) | 68s, 57,008 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 70/100 user 6597 (390323 reviews) | 77s, 55,099 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 71/100 user 8421 (7091 reviews) | 78s, 55,058 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 72/100 user 2637 (10548 reviews) | 78s, 55,084 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 73/100 user 2399 (14051 reviews) | 78s, 55,155 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 74/100 user 2319 (18646 reviews) | 78s, 55,194 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+[small-model] 75/100 user 8732 (27014 reviews) | 79s, 55,274 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 76/100 user 8529 (39029 reviews) | 79s, 55,481 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 77/100 user 2707 (54793 reviews) | 80s, 55,672 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 78/100 user 6430 (78580 reviews) | 81s, 56,000 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 79/100 user 8868 (159891 reviews) | 84s, 55,870 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 80/100 user 7420 (427029 reviews) | 93s, 54,733 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 81/100 user 2816 (7314 reviews) | 93s, 54,699 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 82/100 user 4593 (10745 reviews) | 94s, 54,724 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 83/100 user 2406 (14602 reviews) | 94s, 54,757 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 84/100 user 5386 (20593 reviews) | 94s, 54,833 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 85/100 user 7384 (29025 reviews) | 94s, 54,951 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 86/100 user 9663 (41380 reviews) | 95s, 55,062 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 87/100 user 1911 (58048 reviews) | 96s, 55,266 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 88/100 user 652 (94041 reviews) | 97s, 55,434 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 89/100 user 6601 (160545 reviews) | 99s, 55,717 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 90/100 user 1220 (457940 reviews) | 110s, 54,391 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 91/100 user 4002 (7314 reviews) | 110s, 54,366 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 92/100 user 2251 (10786 reviews) | 111s, 54,395 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 93/100 user 660 (15554 reviews) | 111s, 54,429 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 94/100 user 7234 (21257 reviews) | 111s, 54,508 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 95/100 user 3106 (29495 reviews) | 111s, 54,612 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 96/100 user 780 (43042 reviews) | 112s, 54,635 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 97/100 user 395 (62871 reviews) | 113s, 54,877 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 98/100 user 1227 (95828 reviews) | 114s, 55,021 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 99/100 user 5848 (160792 reviews) | 117s, 55,191 review-evals/s
+/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/scripts/small_model_heldout.py:110: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.
+  return wkv_long(r, k, v, w, a, kd, skip, getattr(LongWKV._local, "bits", 0)).to(k.dtype)
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/.venv/lib/python3.12/site-packages/sklearn/metrics/_classification.py:3424: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+[small-model] 100/100 user 474 (622604 reviews) | 132s, 53,504 review-evals/s
