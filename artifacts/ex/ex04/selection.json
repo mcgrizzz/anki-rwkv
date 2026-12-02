@@ -1,0 +1,72 @@
+{
+ "rule": "EX04: the pre-registered configuration selection on the internal validation users (artifacts/ex/ex04/design.md\n\"Selection\"), from the scorer rows of A0, the 4 configurations and the zero-gate control Z (w8+s8, show-time inputs,\nGPU 0). Z (peak lr 0) is not a candidate; its rows must equal A0's in every non-metadata field (P5). Review-weighted benchmark LogLoss = sum_u size_u * LogLoss_u / sum_u size_u.\n  1. Feasible: curve LogLoss <= A0's * (1 + 0.0005).\n  2. Among feasible ones, the best binary instant LogLoss; tie set = feasible configurations within 1e-4 relative of the best;\n     choose the smaller peak learning rate, then the larger lam.\n  3. No feasible configuration: the arm is unsuccessful (the guard is not relaxed).\nusage: ex03_select.py --rows-dir D --out selection.json   (D/rows-A0.jsonl, D/rows-<folder>.jsonl)\n",
+ "A0": {
+  "users": 100,
+  "curve": 0.27544646048630433,
+  "instant": 0.24475815474289586,
+  "curve_reviews": 5110380
+ },
+ "configurations": {
+  "ex04-g1-lr0.0003-lam0.001": {
+   "arm": "G1",
+   "peak_lr": 0.0003,
+   "lam": 0.001,
+   "curve": 0.275428142128374,
+   "instant": 0.24474312051549985,
+   "curve_rel_vs_A0": -6.650424150655976e-05,
+   "instant_rel_vs_A0": -6.142482734361465e-05
+  },
+  "ex04-g1-lr0.0003-lam0": {
+   "arm": "G1",
+   "peak_lr": 0.0003,
+   "lam": 0.0,
+   "curve": 0.27542213279540856,
+   "instant": 0.2447404801707505,
+   "curve_rel_vs_A0": -8.832094212729569e-05,
+   "instant_rel_vs_A0": -7.22123933477592e-05
+  },
+  "ex04-g1-lr0.003-lam0.001": {
+   "arm": "G1",
+   "peak_lr": 0.003,
+   "lam": 0.001,
+   "curve": 0.27543989235829824,
+   "instant": 0.24474395465405702,
+   "curve_rel_vs_A0": -2.3845389025889396e-05,
+   "instant_rel_vs_A0": -5.8016816043449104e-05
+  },
+  "ex04-g1-lr0.003-lam0": {
+   "arm": "G1",
+   "peak_lr": 0.003,
+   "lam": 0.0,
+   "curve": 0.2754098613469057,
+   "instant": 0.2447348915520959,
+   "curve_rel_vs_A0": -0.0001328720628103186,
+   "instant_rel_vs_A0": -9.50456209493078e-05
+  }
+ },
+ "selected": {
+  "G1": {
+   "status": "selected",
+   "folder": "ex04-g1-lr0.0003-lam0.001",
+   "peak_lr": 0.0003,
+   "lam": 0.001,
+   "feasible": [
+    "ex04-g1-lr0.0003-lam0",
+    "ex04-g1-lr0.0003-lam0.001",
+    "ex04-g1-lr0.003-lam0",
+    "ex04-g1-lr0.003-lam0.001"
+   ],
+   "tie_set": [
+    "ex04-g1-lr0.0003-lam0",
+    "ex04-g1-lr0.0003-lam0.001",
+    "ex04-g1-lr0.003-lam0",
+    "ex04-g1-lr0.003-lam0.001"
+   ]
+  }
+ },
+ "P5_Z_equals_A0_rows": {
+  "users": 100,
+  "differing_fields": [],
+  "pass": true
+ }
+}
