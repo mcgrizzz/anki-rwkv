@@ -197,7 +197,7 @@ def ex01_dump_curve(folder, user, label, labels, predictions):
         bench = set(int(t) for t in ths)
         has = np.array([int(k) in d["rating"] for k in keys], dtype=bool)
         ak = keys[has].astype(np.int64)
-        np.savez(folder / f"{user}_{label.replace(/, _)}_curve_all.npz", review_th=ak,
+        np.savez(folder / f"{user}_{label.replace('/', '_')}_curve_all.npz", review_th=ak,
                  bench=np.array([int(k) in bench for k in ak], dtype=bool),
                  y=np.clip(np.array([d["rating"][int(k)] for k in ak]), 0, 1).astype(np.float32),
                  p_ahead=np.array([d["ahead"].get(int(k), np.nan) for k in ak], dtype=np.float32),
