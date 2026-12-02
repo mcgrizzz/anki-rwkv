@@ -41,6 +41,7 @@ ROLL_MS = 4 * 3_600_000    # rollover 4, UTC
 UUID_A = "11111111-2222-4333-8444-555555555555"
 UUID_B = "66666666-7777-4888-9999-aaaaaaaaaaaa"
 UUID_C = "bbbbbbbb-cccc-4ddd-8eee-ffffffffffff"
+UUID_D = "dddddddd-eeee-4fff-8000-111111111111"
 Q_TEST = 0.5               # test policy: arms are matched to the scenario by searching the salt
 
 
@@ -235,6 +236,94 @@ def client_member(path):
     con.close()
 
 
+# donor D: research device devD (log donated in the second snapshot) and devM, a second device of the same collection
+# known only from the synced registry (no log, no coverage): its window [12, 25) is open in the first snapshot and
+# closed in the second.
+CARDS_D = {401: [(0, 3, 0, 1, -600), (2, 3, 1, 4, 1), (6, 3, 1, 10, 4), (30, 3, 1, 20, 10)],
+           402: [(0, 3, 0, 1, -600), (3, 3, 1, 5, 1), (8, 3, 1, 9, 5), (33, 3, 1, 20, 9)],
+           403: [(0, 3, 0, 1, -600), (3, 3, 1, 5, 1), (8, 3, 1, 9, 5), (35, 3, 1, 20, 9)],
+           404: [(0, 3, 0, 1, -600), (2, 3, 1, 5, 1), (6, 3, 1, 8, 5)],
+           405: [(0, 3, 0, 1, -600), (3, 3, 1, 20, 1), (30, 3, 1, 20, 20)],
+           406: [(0, 3, 0, 1, -600), (2, 3, 1, 10, 1), (14, 3, 1, 12, 10), (26, 3, 1, 20, 12)]}
+SALT_D = "d00dd00dd00dd00dd00dd00dd00dd00d"
+# (seq, mech, arm, cid, day, base, assigned ivl, end_reason, base/assigned target, obs_target, obs_flags)
+SCEN_D = [
+    (1, 3, 1, 401, 6, 10, None, 1, (0.9, 0.86), 0.86, 0),    # E2T honoured: no flag; follow-up 24 <= 27: 1
+    (2, 3, 1, 402, 8, 9, None, 1, (0.9, 0.85), 0.9, 0),      # target reset before the observation: flag 8
+    (3, 3, 1, 403, 8, 9, None, 1, (0.9, 0.85), None, 4),     # observed on another device: flag 64; late (2)
+    (4, 2, 1, 404, 6, 5, 8, 0, None, None, None),            # never observed, horizon passed: missing (0)
+    (5, 2, 0, 405, 30, 20, 20, 0, None, None, None),         # control, horizon beyond the data: censored (-1)
+]
+CLIENT_SCHEMA = """
+    create table rr01_meta (key text primary key, value text);
+    create table rr01_devices (device text primary key, windows text, salt text, log integer);
+    create table rr01_coverage (device text, day_ms integer, primary key (device, day_ms));
+    create table rr01_assignments (device text, seq integer, mech integer, policy text, version integer,
+      arm integer, cid integer, prev_rid integer, opp_ms integer, u_select real, u_m real, u_round real,
+      p_select real, a_eff real, m real, base_ivl integer, assigned_ivl integer, counterfactual_ivl integer,
+      max_ivl integer, grade integer, scheduler integer, hold_until_ms integer, pool_size integer, rid integer,
+      outcome integer, end_reason integer, observed_rid integer, status integer, updated_ms integer,
+      payload text, base_target real, assigned_target real, saved_target real, obs_target real, obs_flags integer,
+      primary key (device, seq));"""
+
+
+def windows_d(closed):
+    params = {"q": 0.02, "bands": [[None, 2.0]], "extension_cap_days": 180, "min_base_days": 4}
+    own = [{"from_ms": day_ms(5), "to_ms": None, "policy": p, "version": 1, "params": params} for p in ("E2", "E2T")]
+    other = [{"from_ms": day_ms(12), "to_ms": day_ms(25) if closed else None, "policy": p, "version": 1,
+              "params": params} for p in ("E2", "E2T")]
+    return own, other
+
+
+def member_d(snapshot):
+    """Snapshot 1: devD's log withheld, so the client writes the windows-only member (both devices, log 0).
+    Snapshot 2: devD's log, devM listed from the registry."""
+    def build(path):
+        con = sqlite3.connect(path)
+        con.executescript(CLIENT_SCHEMA)
+        own, other = windows_d(closed=snapshot == 2)
+        meta = [("schema_version", "2"), ("client", "fixture-client"), ("store_schema", "2")]
+        if snapshot == 2:
+            meta += [("consent_text", "rr-consent-v1"), ("salt", SALT_D)]
+        con.executemany("insert into rr01_meta values (?, ?)", meta)
+        con.execute("insert into rr01_devices values ('devM', ?, null, 0)", (json.dumps(other),))
+        if snapshot == 1:
+            con.execute("insert into rr01_devices values ('devD', ?, null, 0)", (json.dumps(own),))
+        else:
+            con.execute("insert into rr01_devices values ('devD', ?, ?, 1)", (json.dumps(own), SALT_D))
+            con.executemany("insert into rr01_coverage values ('devD', ?)", [(day_ms(d),) for d in range(5, 41)])
+            for seq, mech, arm, c, d, base, assigned, end, targets, obs_t, obs_f in SCEN_D:
+                pr = prev_rid(c, d, CARDS_D)
+                u = pol.draw(SALT_D, c, pr, "select")
+                p = max(0.0, u - 1e-9) if arm == 0 else min(1.0, u + 0.01)
+                base_t, assigned_t = targets or (None, None)
+                nxt = [dd for dd, e, *_ in CARDS_D[c] if e and dd > d]
+                obs_rid = rid(nxt[0], c) if end == 1 else None
+                treated = arm == 1
+                con.execute(f"insert into rr01_assignments values ({', '.join('?' * 35)})",
+                            ("devD", seq, mech, "E2T" if mech == 3 else "E2", 1, arm, c, pr, rid(d, c) - 3000, u,
+                             pol.draw(SALT_D, c, pr, "m") if treated else None,
+                             pol.draw(SALT_D, c, pr, "round") if treated else None, p, 2.0 if treated else None,
+                             1.0 if treated else None, base, assigned if (mech == 2 and treated) else None,
+                             assigned if treated else None, 36500, 3, 3 if mech == 3 else 1, None, None, rid(d, c), 1,
+                             end, obs_rid, 0, 200, json.dumps({"base_source": "core"}) if mech == 3 else None,
+                             base_t, assigned_t if treated else None, assigned_t, obs_t, obs_f))
+        con.commit()
+        con.close()
+    return build
+
+
+def expected_rows_d():
+    exp = {(c, d): (1, 0, 0) for c, revs in CARDS_D.items() for d, e, *_ in revs if e}
+    exp.update({(401, 6): (1, 2, 0), (401, 30): (2, 3, 0),
+                (402, 8): (1, 2, 0), (402, 33): (2, 3, 8),
+                (403, 8): (1, 2, 0), (403, 35): (2, 3, 64),
+                (404, 6): (1, 2, 0),
+                (405, 30): (1, 4, 0),
+                (406, 14): (0, 0, 0)})   # inside devM's window: devM has no log, so unknown
+    return exp
+
+
 def expected_rows_c():
     # Outside every enrollment window (days < 5) and on covered days: confirmed not randomized (as donor A).
     exp = {(c, d): (1, 0, 0) for c, revs in CARDS_C.items() for d, e, *_ in revs if e}
@@ -318,6 +407,10 @@ def main():
     package(fb, f"anki-{UUID_B}-20261031T120000Z.colpkg", lambda p: write_collection(p, CARDS_B, card_rows(CARDS_B)))
     package(fb, f"anki-{UUID_C}-20261031T120000Z.colpkg", lambda p: write_collection(p, CARDS_C, card_rows(CARDS_C)),
             client_member)
+    package(fb, f"anki-{UUID_D}-20261001T120000Z.colpkg",
+            lambda p: write_collection(p, CARDS_D, card_rows(CARDS_D, upto=20)), member_d(1))
+    package(fb, f"anki-{UUID_D}-20261106T120000Z.colpkg", lambda p: write_collection(p, CARDS_D, card_rows(CARDS_D)),
+            member_d(2))
 
     base_script = REPO / "scripts" / f"_rr01_base_{args.base_rev.replace('/', '_')}_donations_to_dataset.py"
     blob = subprocess.run(["git", "show", f"{args.base_rev}:scripts/donations_to_dataset.py"], capture_output=True,
@@ -364,7 +457,7 @@ def main():
         rv = pd.read_parquet(out / "revlogs" / f"user_id={user}")
         sc = rs.read_sidecar(out, user, "schedule")
         rr = rs.read_sidecar(out, user, "research")
-        allcards = next(c for c in (CARDS_A, CARDS_B, CARDS_C) if set(rv["card_id"]) <= set(c))
+        allcards = next(c for c in (CARDS_A, CARDS_B, CARDS_C, CARDS_D) if set(rv["card_id"]) <= set(c))
         start = rid(0, 100) - ((rid(0, 100) - ROLL_MS) % DAY)
         day_of = ((rv["review_time"].to_numpy() + 5000 - start) // DAY).astype(int)
         want = {(c, d): (ivl, last) for c, revs in allcards.items() for d, e, _, ivl, last in revs if e}
@@ -422,6 +515,28 @@ def main():
                   == (0.9, 0.86) and int(c1.elapsed_days) == 10 and int(c1.confirm) == 1
                   and int(c2.confirm) == 2 and int(c2.join) == 1 and int(c2.observe_th) > 0
                   and all(int(A.loc[k, "u_check"]) == 1 for k in A.index))
+        elif allcards is CARDS_D:
+            exp = expected_rows_d()
+            gotr = {(int(c), int(d)): (int(s), int(r), int(f)) for c, d, s, r, f in
+                    zip(rv["card_id"], day_of, rr["rr_status"], rr["rr_role"], rr["rr_flags"])}
+            bad = {k: (gotr.get(k), v) for k, v in exp.items() if gotr.get(k) != v}
+            check(f"user {user}: registry-only device unknown, merged windows, E2T observation flags "
+                  f"({len(exp)} rows)", not bad, str(bad)[:600])
+            m = {k: int(v) for k, v in u.to_dict().items() if k.startswith("rr_")}
+            want_acc = dict(rr_assignments=5, rr_treated=4, rr_controls=1, rr_threshold=3, rr_target_overrides=1,
+                            rr_target_unknown=1, rr_missing_outcomes=1, rr_censored=1, rr_u_mismatch=0,
+                            rr_arm_mismatch=0)
+            check(f"user {user}: E2T observation and follow-up accounting",
+                  all(m.get(k) == v for k, v in want_acc.items()),
+                  json.dumps({k: (m.get(k), v) for k, v in want_acc.items() if m.get(k) != v}))
+            A = rs.read_sidecar(out, user, "research_assignments").set_index(["device", "seq"])
+            fu = {int(k[1]): (int(A.loc[k, "horizon_days"]), int(A.loc[k, "follow_up"])) for k in A.index}
+            check(f"user {user}: assignment-time follow-up horizon (both arms) and status",
+                  fu == {1: (27, 1), 2: (25, 1), 3: (25, 2), 4: (17, 0), 5: (50, -1)}, str(fu))
+            d2, d5 = A.loc[("devD", 2)], A.loc[("devD", 5)]
+            check(f"user {user}: observation target and control baseline kept",
+                  float(d2.obs_target) == 0.9 and int(d2.override) == 1 and int(d5.max_ivl) == 36500
+                  and pd.isna(d5.a_eff))
         else:
             check(f"user {user}: no research metadata -> all rows unknown (0), never confirmed ordinary",
                   (rr["rr_status"] == 0).all() and (rr["rr_role"] == 0).all()
@@ -442,6 +557,10 @@ def main():
                                          pol.POLICIES[(c["policy"], c["version"])], c["max_ivl"], c["chosen"]),
                               sort_keys=True) == json.dumps(c["expected"], sort_keys=True) for c in cases)
         check(f"policy test vectors reproduce ({len(cases)} cases)", same)
+    tvec = REPO / "artifacts" / "ex" / "rr01" / "e2t-policy-vectors.json"
+    if tvec.exists():
+        cases = json.loads(tvec.read_text())
+        check(f"E2T policy test vectors reproduce ({len(cases)} cases)", json.dumps(pol.target_vectors()) == json.dumps(cases))
     print("ALL PASS" if ok else "SOME CHECKS FAILED")
     sys.exit(0 if ok else 1)
 

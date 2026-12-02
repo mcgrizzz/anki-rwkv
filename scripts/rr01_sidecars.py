@@ -16,10 +16,15 @@ research/user_id=N/data.parquet   one row per revlogs row
                 applied treated assignment, 4 E2/E2T control opportunity answered, 5 E2/E2T observation of a control
     rr_assign   row index into research_assignments (-1 none); for roles 3/5 the assignment observed
     rr_flags    on roles 3/5: bit 0 manual row (reschedule/forget) in between, bit 1 observed earlier than assigned,
-                bit 2 later than assigned (study days; bits 1-3 only for interval assignments, mech 2), bit 3 override
-                detected (lastIvl of the observation differs
-                from the assigned interval: FSRS or RWKV reschedule, Set Due Date, a sync conflict that dropped the
-                assignment), bit 4 the client recorded an interruption (end_reason 2-5, or 6 on a target assignment), bit 5 observation answered in a filtered deck.
+                bit 2 later than assigned (study days; bits 1-2 only for interval assignments, mech 2), bit 3 override
+                detected (mech 2: lastIvl of the observation differs from the assigned interval: FSRS or RWKV
+                reschedule, Set Due Date, a sync conflict that dropped the assignment; mech 3: the target in force at
+                the observation was not the assigned one: memory-state recompute, reschedule, a provider rule such as
+                Dynamic Desired Retention owning the card's target), bit 4 the client recorded an interruption
+                (end_reason 2-5, or 6 on a target assignment), bit 5 observation answered in a filtered deck,
+                bit 6 (mech 3) target in force unknown: observed on another device or a client without research
+                support (those do not show cards by target retention, so the timing is the base schedule's),
+                bit 7 the deck's scheduler changed between assignment and observation.
                 (Grade Now answers are visible as duration 0 in revlogs.) Manual rows = every ease-0 revlog row:
                 Manual (type 4: Set Due Date, Forget) and Rescheduled (type 5: FSRS reschedule on change).
 
@@ -33,18 +38,28 @@ research_assignments/user_id=N/data.parquet   one row per logged assignment or o
     3 automatic reschedule detected by the client, 4 Instant R-floor escape, 5 card left the enrolled scope,
     6 the user left the study: a randomized due date stays, a randomized target is reset),
     status (0 active, 1 retracted; the client's 2 unconfirmed never reaches the sidecar: see below), updated_ms,
-    payload, base_target / assigned_target (E2T: the target the scheduler would use / the one saved on the card),
+    payload, base_target (the target the scheduler resolved for the chosen grade: E2T, both arms),
+    assigned_target (E2T treated: the randomized target), saved_target (the target the core saved with the answer),
+    obs_target / obs_flags (E2T: the card's target when the observation was answered, and client flags, above),
     derived by the converter: confirm (1 confirmed by the client, 2 joined here), assign_th, observe_th (0 if not observed yet), elapsed_days (study days between the
     two answers), elapsed_secs, last_ivl_at_obs, override (assigned interval != lastIvl at the observation),
     manual_between, u_check (1 if u_select recomputed from the exported salt matches, 0 mismatch, -1 no salt),
-    join (1 rid joined to a kept row of the same card, 0 no rid, -1 rid not in rows, -2 card mismatch)
+    join (1 rid joined to a kept row of the same card, 0 no rid, -1 rid not in rows, -2 card mismatch),
+    horizon_days (follow-up window fixed at assignment and identical for both arms: ceil(a_eff * base_ivl) plus a
+    grace of max(7, 25%); a_eff recomputed from the policy for controls), follow_up (1 observed within the horizon,
+    2 observed after it, 0 missing: horizon ended before the user's last data without an observation, -1 horizon
+    not reached by the end of the data: administratively censored; NaN if the horizon cannot be computed).
+    Outcome analyses should condition on follow_up (or model it), never on observe_th > 0 alone.
 
 Package tables read from each donated collection, or from the package member rr01-research.sqlite that the client
 adds to a campaign package (all optional; scoped to the exported cards):
     rr01_meta(key TEXT PRIMARY KEY, value TEXT)           schema_version (2), consent_text, client, salt
-    rr01_devices(device TEXT PRIMARY KEY, windows TEXT[, salt TEXT])   JSON list of {"from_ms","to_ms"|null,"policy",
-                                                          "version","params"} enrollment windows of this device; the
-                                                          device's own salt (else rr01_meta's)
+    rr01_devices(device TEXT PRIMARY KEY, windows TEXT[, salt TEXT][, log INTEGER])   JSON list of {"from_ms",
+                                                          "to_ms"|null,"policy","version","params"} enrollment windows
+                                                          of the device; its salt (else rr01_meta's); log 0: listed
+                                                          from the collection's synced registry without a log (another
+                                                          device, or the log withheld), so its windows have no
+                                                          coverage and their rows stay unknown
     rr01_coverage(device TEXT, day_ms INTEGER, PRIMARY KEY(device, day_ms))
     rr01_assignments(device TEXT, seq INTEGER, <columns listed in ASSIGN_COLS>, PRIMARY KEY(device, seq))
 Unconfirmed records (client status 2: written before the answer was saved, never confirmed, e.g. a crash) are joined
@@ -74,12 +89,17 @@ SCHEMA_VERSION = 2
 ASSIGN_COLS = ["device", "seq", "mech", "policy", "version", "arm", "cid", "prev_rid", "opp_ms", "u_select", "u_m",
                "u_round", "p_select", "a_eff", "m", "base_ivl", "assigned_ivl", "counterfactual_ivl", "max_ivl",
                "grade", "scheduler", "hold_until_ms", "pool_size", "rid", "outcome", "end_reason", "observed_rid",
-               "status", "updated_ms", "payload", "base_target", "assigned_target"]
+               "status", "updated_ms", "payload", "base_target", "assigned_target", "saved_target", "obs_target",
+               "obs_flags"]
 OUTCOME_APPLIED = 1
 STATUS_RETRACTED, STATUS_UNCONFIRMED = 1, 2
 MECH_E1, MECH_INTERVAL, MECH_THRESHOLD = 1, 2, 3
 CONFIRM_WINDOW_MS = 120_000
 DAY_MS = 86_400_000
+# client obs_flags (closure): the target in force was owned by a provider rule; the deck's scheduler changed;
+# closed from the synced revlog (observed on another device or a client without research support)
+OBS_PROVIDER_TARGET, OBS_SCHEDULER_CHANGED, OBS_RECONCILED = 1, 2, 4
+HORIZON_GRACE_MIN_DAYS, HORIZON_GRACE_FRACTION = 7, 0.25
 
 
 def _table_exists(cur, name):
@@ -130,8 +150,11 @@ def merge_research(parts):
         for dev, wins in p["devices"].items():
             known = devices.setdefault(dev, [])
             for w in wins:
-                if w not in known:
-                    known.append(w)
+                same = [k for k in known if _window_key(k) == _window_key(w)]
+                if not same:
+                    known.append(dict(w))
+                elif w.get("to_ms") is not None and same[0].get("to_ms") is None:
+                    same[0]["to_ms"] = w["to_ms"]  # a window closes once: a closed copy is the later state
         coverage.update(p["coverage"])
         for s in p["assignments"]:
             key = (s["device"], int(s["seq"]))
@@ -142,6 +165,10 @@ def merge_research(parts):
     man = np.unique(np.concatenate(manual), axis=0) if manual else np.zeros((0, 2), np.int64)
     return {"meta": meta, "devices": devices, "salts": salts, "coverage": coverage,
             "assignments": sorted(rec.values(), key=lambda s: (str(s["device"]), int(s["seq"]))), "manual": man}
+
+
+def _window_key(w):
+    return (w.get("from_ms"), w.get("policy"), w.get("version"))
 
 
 def has_research(r):
@@ -157,7 +184,8 @@ def _day_start_ms(t_ms, nda_s):
 def _empty_assignments():
     cols = ASSIGN_COLS[:6] + ["card_id"] + ASSIGN_COLS[7:] + ["confirm", "assign_th", "observe_th", "elapsed_days",
                                                               "elapsed_secs", "last_ivl_at_obs", "override",
-                                                              "manual_between", "u_check", "join"]
+                                                              "manual_between", "u_check", "join", "horizon_days",
+                                                              "follow_up"]
     return pd.DataFrame({c: pd.Series(dtype="object" if c in ("device", "policy", "payload") else "float64")
                          for c in cols})
 
@@ -177,7 +205,8 @@ def build_sidecars(rid, cid, ivl, last_ivl, rtype, review_time, research, nda_s)
     stats = {k: 0 for k in ("assignments", "treated", "controls", "retracted", "no_rid", "not_in_rows",
                             "cid_mismatch", "applied", "observed", "pending", "overrides", "manual_between",
                             "u_mismatch", "arm_mismatch", "e1", "threshold", "unconfirmed_joined",
-                            "unconfirmed_dropped")}
+                            "unconfirmed_dropped", "target_overrides", "target_unknown", "missing_outcomes",
+                            "censored")}
 
     def research_frame():
         return pd.DataFrame({"review_th": th, "rr_status": status, "rr_role": role, "rr_assign": assign,
@@ -196,13 +225,15 @@ def build_sidecars(rid, cid, ivl, last_ivl, rtype, review_time, research, nda_s)
         man_by_card.setdefault(int(mcid), []).append(int(mid))
     salt = research["meta"].get("salt")
     day = _day_start_ms(review_time.astype(np.int64), nda_s) // DAY_MS
+    data_end_day = int(day.max()) if n else 0
     rows, retracted_rows = [], []
     for s in research["assignments"]:
         stats["assignments"] += 1
         a = dict(s)
         a["card_id"] = a.pop("cid")
         a.update(confirm=1, assign_th=0, observe_th=0, elapsed_days=np.nan, elapsed_secs=np.nan,
-                 last_ivl_at_obs=np.nan, override=0, manual_between=0, u_check=-1, join=0)
+                 last_ivl_at_obs=np.nan, override=0, manual_between=0, u_check=-1, join=0, horizon_days=np.nan,
+                 follow_up=np.nan)
         arm, mech = int(a["arm"] or 0), int(a["mech"] or 0)
         stats["treated" if arm == 1 else "controls"] += 1
         stats["e1"] += mech == MECH_E1
@@ -277,12 +308,28 @@ def build_sidecars(rid, cid, ivl, last_ivl, rtype, review_time, research, nda_s)
                             f |= 8
                             a["override"] = 1
                             stats["overrides"] += 1
+                    obs = int(a.get("obs_flags") or 0)
+                    closure = a.get("obs_flags") is not None  # absent: no observation data recorded
+                    if mech == MECH_THRESHOLD and arm == 1 and closure and int(a["end_reason"] or 0) == 1:
+                        if obs & OBS_RECONCILED:
+                            f |= 64
+                            stats["target_unknown"] += 1
+                        elif (obs & OBS_PROVIDER_TARGET or a.get("obs_target") is None
+                              or a.get("assigned_target") is None
+                              or abs(float(a["obs_target"]) - float(a["assigned_target"])) > 5e-4):
+                            f |= 8
+                            a["override"] = 1
+                            stats["target_overrides"] += 1
+                    if obs & OBS_SCHEDULER_CHANGED:
+                        f |= 128
                     end = int(a["end_reason"] or 0)
                     if end in (2, 3, 4, 5) or (end == 6 and mech == MECH_THRESHOLD):
                         f |= 16  # leaving keeps a randomized due date (6 is no interruption for mech 2)
                     if int(rtype[j]) == 3:
                         f |= 32  # observation answered in a filtered deck (review ahead / custom study)
                     flags[j] = f
+        if mech in (MECH_INTERVAL, MECH_THRESHOLD) and a["join"] == 1:
+            _follow_up(a, i, day, data_end_day, stats)
         rows.append(a)
     status[(role == 1) | (role == 3)] = 2
     rest = status == 0
@@ -307,6 +354,27 @@ def build_sidecars(rid, cid, ivl, last_ivl, rtype, review_time, research, nda_s)
         assignments = assignments[_empty_assignments().columns]
     stats["status_counts"] = {str(k): int(v) for k, v in zip(*np.unique(status, return_counts=True))}
     return schedule, research_frame(), assignments, stats
+
+
+def _follow_up(a, i, day, data_end_day, stats):
+    """Assignment-time follow-up horizon (same for both arms) and the follow-up status against the user's data."""
+    a_eff = a.get("a_eff")
+    if a_eff is None or (isinstance(a_eff, float) and np.isnan(a_eff)):
+        a_eff = policy.logged_a_eff(a) if policy is not None else None
+    base = int(a.get("base_ivl") or 0)
+    if a_eff is None or base <= 0:
+        return
+    reach = int(np.ceil(float(a_eff) * base))
+    horizon = reach + max(HORIZON_GRACE_MIN_DAYS, int(np.ceil(HORIZON_GRACE_FRACTION * reach)))
+    a["horizon_days"] = horizon
+    if a["observe_th"]:
+        a["follow_up"] = 1 if a["elapsed_days"] <= horizon else 2
+    elif int(day[i]) + horizon <= data_end_day:
+        a["follow_up"] = 0
+        stats["missing_outcomes"] += 1
+    else:
+        a["follow_up"] = -1
+        stats["censored"] += 1
 
 
 def _answer_after(a, pos, nxt, first, cid):
@@ -409,7 +477,8 @@ def write_user_sidecars(root, user, cid, ids, sched, research, nda_s):
 
 STAT_KEYS = ("assignments", "treated", "controls", "retracted", "no_rid", "not_in_rows", "cid_mismatch", "applied",
              "observed", "pending", "overrides", "manual_between", "u_mismatch", "arm_mismatch", "e1", "threshold",
-             "unconfirmed_joined", "unconfirmed_dropped")
+             "unconfirmed_joined", "unconfirmed_dropped", "target_overrides", "target_unknown", "missing_outcomes",
+             "censored")
 
 
 def meta_columns(stats):

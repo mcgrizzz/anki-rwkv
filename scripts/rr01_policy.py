@@ -14,9 +14,12 @@ Definitions
   The salt is a random 32-hex-digit string per research device (client store, not synced; exported in rr01_meta
   and rr01_devices).
 - Selection: arm = 1 if u_select < q.
-- Range: a_eff = min(a(base), 1 + E / base, max_ivl / base), where a(base) is the band's half-width factor, E the
-  absolute extension cap (days) and max_ivl the preset's maximum interval. The range shrinks symmetrically, so the
-  multiplier stays log-symmetric: P(m) = P(1/m). Not an opportunity if base < min_base or a_eff < A_MIN.
+- Range: a_eff = min(a(base), 1 + E / base, max_ivl / base, base / min_ivl), where a(base) is the band's half-width
+  factor, E the absolute extension cap (days), max_ivl the preset's maximum interval and [min_ivl, max_ivl] also any
+  interval bounds a scheduling add-on sets for the card (Dynamic Desired Retention field rules). The range shrinks
+  symmetrically, so the multiplier stays log-symmetric: P(m) = P(1/m). Not an opportunity if base < min_base,
+  base is outside the bounds, or a_eff < A_MIN. E2T also shrinks it to keep the target inside its bounds
+  (`assign_target`).
 - Multiplier: m = exp((2 u_m - 1) ln a_eff), log-uniform on [1/a_eff, a_eff].
 - Interval: x = m * base; t = floor(x) or floor(x) + 1, upper with probability ln(x / floor x) / ln((floor x + 1) /
   floor x) decided by u_round (log-stochastic rounding: E[ln t] = ln x, so E[ln(t / base)] = E[ln m] = 0). Requires
@@ -42,6 +45,12 @@ POLICIES = {
     # Candidate expansion (not active): [0.25, 4] up to base 90 d, [0.5, 2] above; cap +180 d
     ("E2", 2): {"q": 0.02, "bands": [[90, 4.0], [None, 2.0]], "extension_cap_days": 180, "min_base_days": 4},
 }
+# E2T (RWKV-Instant): the same range on the companion interval, mapped to a target (`assign_target`)
+TARGET_POLICIES = {("E2T", 1): {"q": 0.02, "bands": [[None, 2.0]], "extension_cap_days": 180, "min_base_days": 4}}
+
+
+def policy_params(name, version):
+    return POLICIES.get((name, version)) or TARGET_POLICIES.get((name, version))
 
 
 def draw(salt, cid, prev_rid, stream):
@@ -56,16 +65,17 @@ def band_factor(params, base):
     return 1.0
 
 
-def a_effective(params, base, max_ivl=36500):
+def a_effective(params, base, max_ivl=36500, min_ivl=1):
+    """Half-width factor: the band's, shrunk symmetrically to the absolute cap and to the interval bounds
+    [min_ivl, max_ivl] (the preset's maximum interval, and bounds a scheduling add-on sets for the card)."""
     a = band_factor(params, base)
-    a = min(a, 1 + params["extension_cap_days"] / base, max_ivl / base)
-    return a
+    return min(a, 1 + params["extension_cap_days"] / base, max_ivl / base, base / max(1, min_ivl))
 
 
-def is_opportunity(params, base, max_ivl=36500):
-    if base < params["min_base_days"]:
+def is_opportunity(params, base, max_ivl=36500, min_ivl=1):
+    if base < max(params["min_base_days"], min_ivl) or base > max_ivl:
         return False
-    a = a_effective(params, base, max_ivl)
+    a = a_effective(params, base, max_ivl, min_ivl)
     return a >= A_MIN and base >= a
 
 
@@ -113,25 +123,29 @@ def draw_bits(salt, cid, prev_rid, stream):
     return int.from_bytes(h[:8], "big")
 
 
-def assign_answer(salt, cid, prev_rid, base, params, q=None, max_ivl=36500):
-    """Answer-time assignment for the chosen grade's base interval (what the client implements)."""
+def assign_answer(salt, cid, prev_rid, base, params, q=None, max_ivl=36500, min_ivl=1):
+    """Answer-time assignment for the chosen grade's base interval (what the client implements). min_ivl and
+    max_ivl bound the assigned interval; the range shrinks symmetrically to stay inside them."""
     q = params["q"] if q is None else q
     base = int(base)
     u_sel, u_m, u_r = (draw(salt, cid, prev_rid, k) for k in ("select", "m", "round"))
     rec = {"u_select": u_sel, "u_m": u_m, "u_round": u_r, "p_select": q, "base_ivl": base,
            "bits": {k: str(draw_bits(salt, cid, prev_rid, k)) for k in ("select", "m", "round")},
-           "opportunity": is_opportunity(params, base, max_ivl)}
+           "opportunity": is_opportunity(params, base, max_ivl, min_ivl)}
     if not rec["opportunity"]:
         return rec
-    a = a_effective(params, base, max_ivl)
+    a = a_effective(params, base, max_ivl, min_ivl)
     m = math.exp((2 * u_m - 1) * math.log(a))
-    t = max(1, min(log_round(m * base, u_r), max_ivl))
+    t = max(1, min_ivl, min(log_round(m * base, u_r), max_ivl))
     rec.update(arm=int(u_sel < q), a_eff=a, m=m, counterfactual_ivl=t)
     rec["assigned_ivl"] = t if rec["arm"] == 1 else base
     return rec
 
 
-REFERENCE_DECAY = 0.1542  # FSRS-6 default decay: fixed, so the threshold mapping is model-independent
+# Reference curve shape for E2T: the steepest FSRS-6 decay (lower bound of w20). Fixed, so the mapping is
+# model-independent; and on any power curve with decay >= 0.1 the realized time ratio stays within [1/m, m], so E2T
+# never extends a review beyond what E2's range and +180-day cap allow (flatter curves see a compressed range).
+REFERENCE_DECAY = 0.1
 TARGET_BOUNDS = (0.5, 0.99)
 
 
@@ -143,12 +157,92 @@ def threshold(r0, m, decay=REFERENCE_DECAY):
     return min(max((1.0 + m * x) ** (-decay), TARGET_BOUNDS[0]), TARGET_BOUNDS[1])
 
 
-def round_target(r, u):
-    """Stochastic rounding to the 0.01 grid Anki saves a card's own target on (E[result] = r), with u = u_round."""
+def round_target(r, u, lo=TARGET_BOUNDS[0], hi=TARGET_BOUNDS[1]):
+    """Stochastic rounding to the 0.01 grid Anki saves a card's own target on (E[result] = r), with u = u_round,
+    kept inside [lo, hi] (grid values)."""
     cents = r * 100.0
-    lo = math.floor(cents + 1e-9)
-    out = (lo + (1 if u < cents - lo - 1e-12 else 0)) / 100.0
-    return min(max(out, TARGET_BOUNDS[0]), TARGET_BOUNDS[1])
+    floor = math.floor(cents + 1e-9)
+    out = (floor + (1 if u < cents - floor - 1e-12 else 0)) / 100.0
+    return min(max(out, lo), hi)
+
+
+def target_bounds(lo=None, hi=None):
+    """Allowed targets: TARGET_BOUNDS intersected with user-configured bounds (e.g. a preset's Dynamic DR range),
+    on the 0.01 grid."""
+    lo = TARGET_BOUNDS[0] if lo is None else max(TARGET_BOUNDS[0], lo)
+    hi = TARGET_BOUNDS[1] if hi is None else min(TARGET_BOUNDS[1], hi)
+    return math.ceil(lo * 100 - 1e-9) / 100, math.floor(hi * 100 + 1e-9) / 100
+
+
+def _x(r, decay=REFERENCE_DECAY):
+    return r ** (-1.0 / decay) - 1.0
+
+
+def assign_target(salt, cid, prev_rid, base, r0, params, q=None, max_ivl=36500, min_ivl=1, lo=None, hi=None):
+    """E2T (RWKV-Instant): the target r0 the scheduler resolved for the chosen grade becomes
+    threshold(r0, m), rounded to the saved grid. The range of m shrinks symmetrically so the target stays inside
+    [lo, hi]; the interval caps of E2 apply to the companion interval `base`."""
+    q = params["q"] if q is None else q
+    base = int(base)
+    lo, hi = target_bounds(lo, hi)
+    u_sel, u_m, u_r = (draw(salt, cid, prev_rid, k) for k in ("select", "m", "round"))
+    rec = {"u_select": u_sel, "u_m": u_m, "u_round": u_r, "p_select": q, "base_ivl": base, "base_target": r0,
+           "target_lo": lo, "target_hi": hi,
+           "bits": {k: str(draw_bits(salt, cid, prev_rid, k)) for k in ("select", "m", "round")}}
+    ok = is_opportunity(params, base, max_ivl, min_ivl) and lo < r0 < hi
+    a = min(a_effective(params, base, max_ivl, min_ivl), _x(lo) / _x(r0), _x(r0) / _x(hi)) if ok else 0.0
+    rec["opportunity"] = ok and a >= A_MIN
+    if not rec["opportunity"]:
+        return rec
+    m = math.exp((2 * u_m - 1) * math.log(a))
+    r = round_target(threshold(r0, m), u_r, lo, hi)
+    rec.update(arm=int(u_sel < q), a_eff=a, m=m, counterfactual_target=r)
+    rec["assigned_target"] = r if rec["arm"] == 1 else r0
+    return rec
+
+
+def logged_a_eff(rec):
+    """Half-width factor of a logged opportunity, recomputed from its policy and logged context (base interval,
+    max_ivl, payload min_ivl / target_bounds, base_target): defined identically for both arms, so follow-up criteria
+    built on it are fixed at assignment. None if it cannot be recomputed."""
+    params = policy_params(rec.get("policy"), int(rec.get("version") or 0))
+    base = int(rec.get("base_ivl") or 0)
+    if params is None or base <= 0:
+        return None
+    try:
+        payload = json.loads(rec.get("payload") or "{}")
+    except ValueError:
+        payload = {}
+    max_ivl = int(rec.get("max_ivl") or 36500)
+    min_ivl = int(payload.get("min_ivl") or 1)
+    a = a_effective(params, base, max_ivl, min_ivl)
+    if int(rec.get("mech") or 0) == 3:
+        r0 = rec.get("base_target")
+        if r0 is None:
+            return None
+        lo, hi = target_bounds(*(payload.get("target_bounds") or (None, None)))
+        if not lo < r0 < hi:
+            return None
+        a = min(a, _x(lo) / _x(r0), _x(r0) / _x(hi))
+    return a
+
+
+def target_vectors():
+    """Test vectors for `assign_target` (client: qt/aqt/research/e2t-policy-vectors.json)."""
+    salt = "fedcba9876543210fedcba9876543210"
+    params = {"q": 0.02, "bands": [[None, 2.0]], "extension_cap_days": 180, "min_base_days": 4}
+    cases = []
+    grid = [(0.9, None, None, 20, 36500, 1), (0.8, None, None, 7, 36500, 1), (0.95, None, None, 60, 36500, 1),
+            (0.985, None, None, 30, 36500, 1), (0.9, 0.85, 0.93, 30, 36500, 1), (0.859, 0.3, 0.995, 15, 36500, 1),
+            (0.7, 0.65, None, 400, 365, 1), (0.9, None, None, 3, 36500, 1), (0.9, None, None, 30, 36500, 20),
+            (0.5, None, None, 30, 36500, 1), (0.99, None, None, 30, 36500, 1), (0.9, 0.89, 0.91, 30, 36500, 1)]
+    for i, (r0, lo, hi, base, max_ivl, min_ivl) in enumerate(grid):
+        for q in (0.02, 0.5):
+            cid, prev = 1700000000100 + i, 1712000000000 + 7919 * i
+            cases.append({"q": q, "salt": salt, "cid": cid, "prev_rid": prev, "base": base, "r0": r0, "lo": lo,
+                          "hi": hi, "max_ivl": max_ivl, "min_ivl": min_ivl,
+                          "expected": assign_target(salt, cid, prev, base, r0, params, q, max_ivl, min_ivl, lo, hi)})
+    return cases
 
 
 def answer_vectors():
@@ -224,7 +318,10 @@ def vectors():
 
 
 if __name__ == "__main__":
-    if "--answer-vectors" in sys.argv:
+    if "--target-vectors" in sys.argv:
+        with open(sys.argv[sys.argv.index("--target-vectors") + 1], "w") as f:
+            json.dump(target_vectors(), f, indent=1)
+    elif "--answer-vectors" in sys.argv:
         with open(sys.argv[sys.argv.index("--answer-vectors") + 1], "w") as f:
             json.dump(answer_vectors(), f, indent=1)
     elif "--vectors" in sys.argv:
