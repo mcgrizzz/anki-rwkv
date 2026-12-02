@@ -1,0 +1,11361 @@
+{
+ "rows": [
+  {
+   "user_id": 7112,
+   "available_reviews": 195644,
+   "train_range": [
+    0,
+    195644
+   ],
+   "validation_range": [
+    0,
+    195644
+   ]
+  },
+  {
+   "user_id": 1269,
+   "available_reviews": 12691,
+   "train_range": [
+    0,
+    12691
+   ],
+   "validation_range": [
+    0,
+    12691
+   ]
+  },
+  {
+   "user_id": 3189,
+   "available_reviews": 26299,
+   "train_range": [
+    0,
+    26299
+   ],
+   "validation_range": [
+    0,
+    26299
+   ]
+  },
+  {
+   "user_id": 164,
+   "available_reviews": 231715,
+   "train_range": [
+    0,
+    231715
+   ],
+   "validation_range": [
+    0,
+    231715
+   ]
+  },
+  {
+   "user_id": 9440,
+   "available_reviews": 33158,
+   "train_range": [
+    0,
+    33158
+   ],
+   "validation_range": [
+    0,
+    33158
+   ]
+  },
+  {
+   "user_id": 8784,
+   "available_reviews": 66289,
+   "train_range": [
+    0,
+    66289
+   ],
+   "validation_range": [
+    0,
+    66289
+   ]
+  },
+  {
+   "user_id": 343,
+   "available_reviews": 140900,
+   "train_range": [
+    0,
+    140900
+   ],
+   "validation_range": [
+    0,
+    140900
+   ]
+  },
+  {
+   "user_id": 7639,
+   "available_reviews": 39798,
+   "train_range": [
+    0,
+    39798
+   ],
+   "validation_range": [
+    0,
+    39798
+   ]
+  },
+  {
+   "user_id": 693,
+   "available_reviews": 148320,
+   "train_range": [
+    0,
+    148320
+   ],
+   "validation_range": [
+    0,
+    148320
+   ]
+  },
+  {
+   "user_id": 5155,
+   "available_reviews": 45706,
+   "train_range": [
+    0,
+    45706
+   ],
+   "validation_range": [
+    0,
+    45706
+   ]
+  },
+  {
+   "user_id": 4946,
+   "available_reviews": 8817,
+   "train_range": [
+    0,
+    8817
+   ],
+   "validation_range": [
+    0,
+    8817
+   ]
+  },
+  {
+   "user_id": 1849,
+   "available_reviews": 350601,
+   "train_range": [
+    0,
+    350601
+   ],
+   "validation_range": [
+    0,
+    350601
+   ]
+  },
+  {
+   "user_id": 7355,
+   "available_reviews": 12200,
+   "train_range": [
+    0,
+    12200
+   ],
+   "validation_range": [
+    0,
+    12200
+   ]
+  },
+  {
+   "user_id": 1879,
+   "available_reviews": 52202,
+   "train_range": [
+    0,
+    52202
+   ],
+   "validation_range": [
+    0,
+    52202
+   ]
+  },
+  {
+   "user_id": 7424,
+   "available_reviews": 21713,
+   "train_range": [
+    0,
+    21713
+   ],
+   "validation_range": [
+    0,
+    21713
+   ]
+  },
+  {
+   "user_id": 4949,
+   "available_reviews": 13454,
+   "train_range": [
+    0,
+    13454
+   ],
+   "validation_range": [
+    0,
+    13454
+   ]
+  },
+  {
+   "user_id": 2469,
+   "available_reviews": 43058,
+   "train_range": [
+    0,
+    43058
+   ],
+   "validation_range": [
+    0,
+    43058
+   ]
+  },
+  {
+   "user_id": 2042,
+   "available_reviews": 73125,
+   "train_range": [
+    0,
+    73125
+   ],
+   "validation_range": [
+    0,
+    73125
+   ]
+  },
+  {
+   "user_id": 7989,
+   "available_reviews": 30280,
+   "train_range": [
+    0,
+    30280
+   ],
+   "validation_range": [
+    0,
+    30280
+   ]
+  },
+  {
+   "user_id": 8474,
+   "available_reviews": 46534,
+   "train_range": [
+    0,
+    46534
+   ],
+   "validation_range": [
+    0,
+    46534
+   ]
+  },
+  {
+   "user_id": 1932,
+   "available_reviews": 355544,
+   "train_range": [
+    0,
+    355544
+   ],
+   "validation_range": [
+    0,
+    355544
+   ]
+  },
+  {
+   "user_id": 2726,
+   "available_reviews": 8259,
+   "train_range": [
+    0,
+    8259
+   ],
+   "validation_range": [
+    0,
+    8259
+   ]
+  },
+  {
+   "user_id": 9753,
+   "available_reviews": 48560,
+   "train_range": [
+    0,
+    48560
+   ],
+   "validation_range": [
+    0,
+    48560
+   ]
+  },
+  {
+   "user_id": 6240,
+   "available_reviews": 12384,
+   "train_range": [
+    0,
+    12384
+   ],
+   "validation_range": [
+    0,
+    12384
+   ]
+  },
+  {
+   "user_id": 6037,
+   "available_reviews": 15857,
+   "train_range": [
+    0,
+    15857
+   ],
+   "validation_range": [
+    0,
+    15857
+   ]
+  },
+  {
+   "user_id": 3889,
+   "available_reviews": 6040,
+   "train_range": [
+    0,
+    6040
+   ],
+   "validation_range": [
+    0,
+    6040
+   ]
+  },
+  {
+   "user_id": 925,
+   "available_reviews": 13361,
+   "train_range": [
+    0,
+    13361
+   ],
+   "validation_range": [
+    0,
+    13361
+   ]
+  },
+  {
+   "user_id": 7700,
+   "available_reviews": 81994,
+   "train_range": [
+    0,
+    81994
+   ],
+   "validation_range": [
+    0,
+    81994
+   ]
+  },
+  {
+   "user_id": 2814,
+   "available_reviews": 15492,
+   "train_range": [
+    0,
+    15492
+   ],
+   "validation_range": [
+    0,
+    15492
+   ]
+  },
+  {
+   "user_id": 6076,
+   "available_reviews": 23031,
+   "train_range": [
+    0,
+    23031
+   ],
+   "validation_range": [
+    0,
+    23031
+   ]
+  },
+  {
+   "user_id": 8467,
+   "available_reviews": 38020,
+   "train_range": [
+    0,
+    38020
+   ],
+   "validation_range": [
+    0,
+    38020
+   ]
+  },
+  {
+   "user_id": 3715,
+   "available_reviews": 33136,
+   "train_range": [
+    0,
+    33136
+   ],
+   "validation_range": [
+    0,
+    33136
+   ]
+  },
+  {
+   "user_id": 2430,
+   "available_reviews": 43205,
+   "train_range": [
+    0,
+    43205
+   ],
+   "validation_range": [
+    0,
+    43205
+   ]
+  },
+  {
+   "user_id": 7126,
+   "available_reviews": 25353,
+   "train_range": [
+    0,
+    25353
+   ],
+   "validation_range": [
+    0,
+    25353
+   ]
+  },
+  {
+   "user_id": 6143,
+   "available_reviews": 15585,
+   "train_range": [
+    0,
+    15585
+   ],
+   "validation_range": [
+    0,
+    15585
+   ]
+  },
+  {
+   "user_id": 6214,
+   "available_reviews": 28261,
+   "train_range": [
+    0,
+    28261
+   ],
+   "validation_range": [
+    0,
+    28261
+   ]
+  },
+  {
+   "user_id": 8836,
+   "available_reviews": 52328,
+   "train_range": [
+    0,
+    52328
+   ],
+   "validation_range": [
+    0,
+    52328
+   ]
+  },
+  {
+   "user_id": 4224,
+   "available_reviews": 214716,
+   "train_range": [
+    0,
+    214716
+   ],
+   "validation_range": [
+    0,
+    214716
+   ]
+  },
+  {
+   "user_id": 4393,
+   "available_reviews": 6960,
+   "train_range": [
+    0,
+    6960
+   ],
+   "validation_range": [
+    0,
+    6960
+   ]
+  },
+  {
+   "user_id": 4754,
+   "available_reviews": 60724,
+   "train_range": [
+    0,
+    60724
+   ],
+   "validation_range": [
+    0,
+    60724
+   ]
+  },
+  {
+   "user_id": 7617,
+   "available_reviews": 3864,
+   "train_range": [
+    0,
+    3864
+   ],
+   "validation_range": [
+    0,
+    3864
+   ]
+  },
+  {
+   "user_id": 7296,
+   "available_reviews": 138544,
+   "train_range": [
+    0,
+    138544
+   ],
+   "validation_range": [
+    0,
+    138544
+   ]
+  },
+  {
+   "user_id": 3146,
+   "available_reviews": 5596,
+   "train_range": [
+    0,
+    5596
+   ],
+   "validation_range": [
+    0,
+    5596
+   ]
+  },
+  {
+   "user_id": 7928,
+   "available_reviews": 16253,
+   "train_range": [
+    0,
+    16253
+   ],
+   "validation_range": [
+    0,
+    16253
+   ]
+  },
+  {
+   "user_id": 5787,
+   "available_reviews": 5161,
+   "train_range": [
+    0,
+    5161
+   ],
+   "validation_range": [
+    0,
+    5161
+   ]
+  },
+  {
+   "user_id": 1156,
+   "available_reviews": 15128,
+   "train_range": [
+    0,
+    15128
+   ],
+   "validation_range": [
+    0,
+    15128
+   ]
+  },
+  {
+   "user_id": 4418,
+   "available_reviews": 29334,
+   "train_range": [
+    0,
+    29334
+   ],
+   "validation_range": [
+    0,
+    29334
+   ]
+  },
+  {
+   "user_id": 5928,
+   "available_reviews": 105476,
+   "train_range": [
+    0,
+    105476
+   ],
+   "validation_range": [
+    0,
+    105476
+   ]
+  },
+  {
+   "user_id": 7863,
+   "available_reviews": 7556,
+   "train_range": [
+    0,
+    7556
+   ],
+   "validation_range": [
+    0,
+    7556
+   ]
+  },
+  {
+   "user_id": 2305,
+   "available_reviews": 204708,
+   "train_range": [
+    0,
+    204708
+   ],
+   "validation_range": [
+    0,
+    204708
+   ]
+  },
+  {
+   "user_id": 5198,
+   "available_reviews": 371202,
+   "train_range": [
+    0,
+    371202
+   ],
+   "validation_range": [
+    0,
+    371202
+   ]
+  },
+  {
+   "user_id": 3906,
+   "available_reviews": 6765,
+   "train_range": [
+    0,
+    6765
+   ],
+   "validation_range": [
+    0,
+    6765
+   ]
+  },
+  {
+   "user_id": 8123,
+   "available_reviews": 35782,
+   "train_range": [
+    0,
+    35782
+   ],
+   "validation_range": [
+    0,
+    35782
+   ]
+  },
+  {
+   "user_id": 1142,
+   "available_reviews": 6423,
+   "train_range": [
+    0,
+    6423
+   ],
+   "validation_range": [
+    0,
+    6423
+   ]
+  },
+  {
+   "user_id": 3714,
+   "available_reviews": 4405,
+   "train_range": [
+    0,
+    4405
+   ],
+   "validation_range": [
+    0,
+    4405
+   ]
+  },
+  {
+   "user_id": 7068,
+   "available_reviews": 10705,
+   "train_range": [
+    0,
+    10705
+   ],
+   "validation_range": [
+    0,
+    10705
+   ]
+  },
+  {
+   "user_id": 9951,
+   "available_reviews": 7977,
+   "train_range": [
+    0,
+    7977
+   ],
+   "validation_range": [
+    0,
+    7977
+   ]
+  },
+  {
+   "user_id": 51,
+   "available_reviews": 5178,
+   "train_range": [
+    0,
+    5178
+   ],
+   "validation_range": [
+    0,
+    5178
+   ]
+  },
+  {
+   "user_id": 6504,
+   "available_reviews": 162568,
+   "train_range": [
+    0,
+    162568
+   ],
+   "validation_range": [
+    0,
+    162568
+   ]
+  },
+  {
+   "user_id": 554,
+   "available_reviews": 76590,
+   "train_range": [
+    0,
+    76590
+   ],
+   "validation_range": [
+    0,
+    76590
+   ]
+  },
+  {
+   "user_id": 5922,
+   "available_reviews": 32330,
+   "train_range": [
+    0,
+    32330
+   ],
+   "validation_range": [
+    0,
+    32330
+   ]
+  },
+  {
+   "user_id": 9543,
+   "available_reviews": 115650,
+   "train_range": [
+    0,
+    115650
+   ],
+   "validation_range": [
+    0,
+    115650
+   ]
+  },
+  {
+   "user_id": 543,
+   "available_reviews": 13506,
+   "train_range": [
+    0,
+    13506
+   ],
+   "validation_range": [
+    0,
+    13506
+   ]
+  },
+  {
+   "user_id": 1092,
+   "available_reviews": 59326,
+   "train_range": [
+    0,
+    59326
+   ],
+   "validation_range": [
+    0,
+    59326
+   ]
+  },
+  {
+   "user_id": 9251,
+   "available_reviews": 45278,
+   "train_range": [
+    0,
+    45278
+   ],
+   "validation_range": [
+    0,
+    45278
+   ]
+  },
+  {
+   "user_id": 3437,
+   "available_reviews": 6106,
+   "train_range": [
+    0,
+    6106
+   ],
+   "validation_range": [
+    0,
+    6106
+   ]
+  },
+  {
+   "user_id": 9826,
+   "available_reviews": 294205,
+   "train_range": [
+    0,
+    294205
+   ],
+   "validation_range": [
+    0,
+    294205
+   ]
+  },
+  {
+   "user_id": 34,
+   "available_reviews": 181216,
+   "train_range": [
+    0,
+    181216
+   ],
+   "validation_range": [
+    0,
+    181216
+   ]
+  },
+  {
+   "user_id": 6483,
+   "available_reviews": 136510,
+   "train_range": [
+    0,
+    136510
+   ],
+   "validation_range": [
+    0,
+    136510
+   ]
+  },
+  {
+   "user_id": 2378,
+   "available_reviews": 48995,
+   "train_range": [
+    0,
+    48995
+   ],
+   "validation_range": [
+    0,
+    48995
+   ]
+  },
+  {
+   "user_id": 8539,
+   "available_reviews": 5318,
+   "train_range": [
+    0,
+    5318
+   ],
+   "validation_range": [
+    0,
+    5318
+   ]
+  },
+  {
+   "user_id": 2506,
+   "available_reviews": 85877,
+   "train_range": [
+    0,
+    85877
+   ],
+   "validation_range": [
+    0,
+    85877
+   ]
+  },
+  {
+   "user_id": 2480,
+   "available_reviews": 19322,
+   "train_range": [
+    0,
+    19322
+   ],
+   "validation_range": [
+    0,
+    19322
+   ]
+  },
+  {
+   "user_id": 6693,
+   "available_reviews": 50218,
+   "train_range": [
+    0,
+    50218
+   ],
+   "validation_range": [
+    0,
+    50218
+   ]
+  },
+  {
+   "user_id": 3963,
+   "available_reviews": 51396,
+   "train_range": [
+    0,
+    51396
+   ],
+   "validation_range": [
+    0,
+    51396
+   ]
+  },
+  {
+   "user_id": 5095,
+   "available_reviews": 25414,
+   "train_range": [
+    0,
+    25414
+   ],
+   "validation_range": [
+    0,
+    25414
+   ]
+  },
+  {
+   "user_id": 8759,
+   "available_reviews": 12619,
+   "train_range": [
+    0,
+    12619
+   ],
+   "validation_range": [
+    0,
+    12619
+   ]
+  },
+  {
+   "user_id": 1275,
+   "available_reviews": 10342,
+   "train_range": [
+    0,
+    10342
+   ],
+   "validation_range": [
+    0,
+    10342
+   ]
+  },
+  {
+   "user_id": 160,
+   "available_reviews": 128746,
+   "train_range": [
+    0,
+    128746
+   ],
+   "validation_range": [
+    0,
+    128746
+   ]
+  },
+  {
+   "user_id": 2504,
+   "available_reviews": 110445,
+   "train_range": [
+    0,
+    110445
+   ],
+   "validation_range": [
+    0,
+    110445
+   ]
+  },
+  {
+   "user_id": 1053,
+   "available_reviews": 11870,
+   "train_range": [
+    0,
+    11870
+   ],
+   "validation_range": [
+    0,
+    11870
+   ]
+  },
+  {
+   "user_id": 4339,
+   "available_reviews": 20194,
+   "train_range": [
+    0,
+    20194
+   ],
+   "validation_range": [
+    0,
+    20194
+   ]
+  },
+  {
+   "user_id": 4314,
+   "available_reviews": 28995,
+   "train_range": [
+    0,
+    28995
+   ],
+   "validation_range": [
+    0,
+    28995
+   ]
+  },
+  {
+   "user_id": 1918,
+   "available_reviews": 30540,
+   "train_range": [
+    0,
+    30540
+   ],
+   "validation_range": [
+    0,
+    30540
+   ]
+  },
+  {
+   "user_id": 8923,
+   "available_reviews": 30904,
+   "train_range": [
+    0,
+    30904
+   ],
+   "validation_range": [
+    0,
+    30904
+   ]
+  },
+  {
+   "user_id": 2717,
+   "available_reviews": 4222,
+   "train_range": [
+    0,
+    4222
+   ],
+   "validation_range": [
+    0,
+    4222
+   ]
+  },
+  {
+   "user_id": 2455,
+   "available_reviews": 6569,
+   "train_range": [
+    0,
+    6569
+   ],
+   "validation_range": [
+    0,
+    6569
+   ]
+  },
+  {
+   "user_id": 7440,
+   "available_reviews": 33296,
+   "train_range": [
+    0,
+    33296
+   ],
+   "validation_range": [
+    0,
+    33296
+   ]
+  },
+  {
+   "user_id": 9566,
+   "available_reviews": 76083,
+   "train_range": [
+    0,
+    76083
+   ],
+   "validation_range": [
+    0,
+    76083
+   ]
+  },
+  {
+   "user_id": 8696,
+   "available_reviews": 11216,
+   "train_range": [
+    0,
+    11216
+   ],
+   "validation_range": [
+    0,
+    11216
+   ]
+  },
+  {
+   "user_id": 78,
+   "available_reviews": 101230,
+   "train_range": [
+    0,
+    101230
+   ],
+   "validation_range": [
+    0,
+    101230
+   ]
+  },
+  {
+   "user_id": 6031,
+   "available_reviews": 5680,
+   "train_range": [
+    0,
+    5680
+   ],
+   "validation_range": [
+    0,
+    5680
+   ]
+  },
+  {
+   "user_id": 8475,
+   "available_reviews": 44132,
+   "train_range": [
+    0,
+    44132
+   ],
+   "validation_range": [
+    0,
+    44132
+   ]
+  },
+  {
+   "user_id": 9725,
+   "available_reviews": 9913,
+   "train_range": [
+    0,
+    9913
+   ],
+   "validation_range": [
+    0,
+    9913
+   ]
+  },
+  {
+   "user_id": 2269,
+   "available_reviews": 28145,
+   "train_range": [
+    0,
+    28145
+   ],
+   "validation_range": [
+    0,
+    28145
+   ]
+  },
+  {
+   "user_id": 8378,
+   "available_reviews": 264521,
+   "train_range": [
+    0,
+    264521
+   ],
+   "validation_range": [
+    0,
+    264521
+   ]
+  },
+  {
+   "user_id": 3952,
+   "available_reviews": 5551,
+   "train_range": [
+    0,
+    5551
+   ],
+   "validation_range": [
+    0,
+    5551
+   ]
+  },
+  {
+   "user_id": 4275,
+   "available_reviews": 79918,
+   "train_range": [
+    0,
+    79918
+   ],
+   "validation_range": [
+    0,
+    79918
+   ]
+  },
+  {
+   "user_id": 8941,
+   "available_reviews": 13448,
+   "train_range": [
+    0,
+    13448
+   ],
+   "validation_range": [
+    0,
+    13448
+   ]
+  },
+  {
+   "user_id": 2621,
+   "available_reviews": 7251,
+   "train_range": [
+    0,
+    7251
+   ],
+   "validation_range": [
+    0,
+    7251
+   ]
+  },
+  {
+   "user_id": 5016,
+   "available_reviews": 8718,
+   "train_range": [
+    0,
+    8718
+   ],
+   "validation_range": [
+    0,
+    8718
+   ]
+  },
+  {
+   "user_id": 5231,
+   "available_reviews": 113760,
+   "train_range": [
+    0,
+    113760
+   ],
+   "validation_range": [
+    0,
+    113760
+   ]
+  },
+  {
+   "user_id": 5960,
+   "available_reviews": 87587,
+   "train_range": [
+    0,
+    87587
+   ],
+   "validation_range": [
+    0,
+    87587
+   ]
+  },
+  {
+   "user_id": 744,
+   "available_reviews": 76932,
+   "train_range": [
+    0,
+    76932
+   ],
+   "validation_range": [
+    0,
+    76932
+   ]
+  },
+  {
+   "user_id": 1843,
+   "available_reviews": 11862,
+   "train_range": [
+    0,
+    11862
+   ],
+   "validation_range": [
+    0,
+    11862
+   ]
+  },
+  {
+   "user_id": 3819,
+   "available_reviews": 75069,
+   "train_range": [
+    0,
+    75069
+   ],
+   "validation_range": [
+    0,
+    75069
+   ]
+  },
+  {
+   "user_id": 5591,
+   "available_reviews": 12943,
+   "train_range": [
+    0,
+    12943
+   ],
+   "validation_range": [
+    0,
+    12943
+   ]
+  },
+  {
+   "user_id": 9148,
+   "available_reviews": 7777,
+   "train_range": [
+    0,
+    7777
+   ],
+   "validation_range": [
+    0,
+    7777
+   ]
+  },
+  {
+   "user_id": 8701,
+   "available_reviews": 236316,
+   "train_range": [
+    0,
+    236316
+   ],
+   "validation_range": [
+    0,
+    236316
+   ]
+  },
+  {
+   "user_id": 7884,
+   "available_reviews": 6382,
+   "train_range": [
+    0,
+    6382
+   ],
+   "validation_range": [
+    0,
+    6382
+   ]
+  },
+  {
+   "user_id": 1006,
+   "available_reviews": 33424,
+   "train_range": [
+    0,
+    33424
+   ],
+   "validation_range": [
+    0,
+    33424
+   ]
+  },
+  {
+   "user_id": 7684,
+   "available_reviews": 15452,
+   "train_range": [
+    0,
+    15452
+   ],
+   "validation_range": [
+    0,
+    15452
+   ]
+  },
+  {
+   "user_id": 8727,
+   "available_reviews": 31645,
+   "train_range": [
+    0,
+    31645
+   ],
+   "validation_range": [
+    0,
+    31645
+   ]
+  },
+  {
+   "user_id": 2381,
+   "available_reviews": 125772,
+   "train_range": [
+    0,
+    125772
+   ],
+   "validation_range": [
+    0,
+    125772
+   ]
+  },
+  {
+   "user_id": 8970,
+   "available_reviews": 32427,
+   "train_range": [
+    0,
+    32427
+   ],
+   "validation_range": [
+    0,
+    32427
+   ]
+  },
+  {
+   "user_id": 4751,
+   "available_reviews": 17124,
+   "train_range": [
+    0,
+    17124
+   ],
+   "validation_range": [
+    0,
+    17124
+   ]
+  },
+  {
+   "user_id": 6234,
+   "available_reviews": 27034,
+   "train_range": [
+    0,
+    27034
+   ],
+   "validation_range": [
+    0,
+    27034
+   ]
+  },
+  {
+   "user_id": 4208,
+   "available_reviews": 26861,
+   "train_range": [
+    0,
+    26861
+   ],
+   "validation_range": [
+    0,
+    26861
+   ]
+  },
+  {
+   "user_id": 9257,
+   "available_reviews": 138878,
+   "train_range": [
+    0,
+    138878
+   ],
+   "validation_range": [
+    0,
+    138878
+   ]
+  },
+  {
+   "user_id": 5349,
+   "available_reviews": 75295,
+   "train_range": [
+    0,
+    75295
+   ],
+   "validation_range": [
+    0,
+    75295
+   ]
+  },
+  {
+   "user_id": 5146,
+   "available_reviews": 8938,
+   "train_range": [
+    0,
+    8938
+   ],
+   "validation_range": [
+    0,
+    8938
+   ]
+  },
+  {
+   "user_id": 6877,
+   "available_reviews": 48042,
+   "train_range": [
+    0,
+    48042
+   ],
+   "validation_range": [
+    0,
+    48042
+   ]
+  },
+  {
+   "user_id": 7826,
+   "available_reviews": 110543,
+   "train_range": [
+    0,
+    110543
+   ],
+   "validation_range": [
+    0,
+    110543
+   ]
+  },
+  {
+   "user_id": 1088,
+   "available_reviews": 10042,
+   "train_range": [
+    0,
+    10042
+   ],
+   "validation_range": [
+    0,
+    10042
+   ]
+  },
+  {
+   "user_id": 6352,
+   "available_reviews": 33287,
+   "train_range": [
+    0,
+    33287
+   ],
+   "validation_range": [
+    0,
+    33287
+   ]
+  },
+  {
+   "user_id": 2975,
+   "available_reviews": 134893,
+   "train_range": [
+    0,
+    134893
+   ],
+   "validation_range": [
+    0,
+    134893
+   ]
+  },
+  {
+   "user_id": 1312,
+   "available_reviews": 5409,
+   "train_range": [
+    0,
+    5409
+   ],
+   "validation_range": [
+    0,
+    5409
+   ]
+  },
+  {
+   "user_id": 8737,
+   "available_reviews": 17219,
+   "train_range": [
+    0,
+    17219
+   ],
+   "validation_range": [
+    0,
+    17219
+   ]
+  },
+  {
+   "user_id": 2133,
+   "available_reviews": 25110,
+   "train_range": [
+    0,
+    25110
+   ],
+   "validation_range": [
+    0,
+    25110
+   ]
+  },
+  {
+   "user_id": 3713,
+   "available_reviews": 7102,
+   "train_range": [
+    0,
+    7102
+   ],
+   "validation_range": [
+    0,
+    7102
+   ]
+  },
+  {
+   "user_id": 7264,
+   "available_reviews": 9073,
+   "train_range": [
+    0,
+    9073
+   ],
+   "validation_range": [
+    0,
+    9073
+   ]
+  },
+  {
+   "user_id": 1093,
+   "available_reviews": 11217,
+   "train_range": [
+    0,
+    11217
+   ],
+   "validation_range": [
+    0,
+    11217
+   ]
+  },
+  {
+   "user_id": 335,
+   "available_reviews": 9310,
+   "train_range": [
+    0,
+    9310
+   ],
+   "validation_range": [
+    0,
+    9310
+   ]
+  },
+  {
+   "user_id": 1541,
+   "available_reviews": 69213,
+   "train_range": [
+    0,
+    69213
+   ],
+   "validation_range": [
+    0,
+    69213
+   ]
+  },
+  {
+   "user_id": 4550,
+   "available_reviews": 67264,
+   "train_range": [
+    0,
+    67264
+   ],
+   "validation_range": [
+    0,
+    67264
+   ]
+  },
+  {
+   "user_id": 5131,
+   "available_reviews": 15659,
+   "train_range": [
+    0,
+    15659
+   ],
+   "validation_range": [
+    0,
+    15659
+   ]
+  },
+  {
+   "user_id": 9812,
+   "available_reviews": 118292,
+   "train_range": [
+    0,
+    118292
+   ],
+   "validation_range": [
+    0,
+    118292
+   ]
+  },
+  {
+   "user_id": 8176,
+   "available_reviews": 52244,
+   "train_range": [
+    0,
+    52244
+   ],
+   "validation_range": [
+    0,
+    52244
+   ]
+  },
+  {
+   "user_id": 4304,
+   "available_reviews": 4971,
+   "train_range": [
+    0,
+    4971
+   ],
+   "validation_range": [
+    0,
+    4971
+   ]
+  },
+  {
+   "user_id": 4626,
+   "available_reviews": 6626,
+   "train_range": [
+    0,
+    6626
+   ],
+   "validation_range": [
+    0,
+    6626
+   ]
+  },
+  {
+   "user_id": 8020,
+   "available_reviews": 61968,
+   "train_range": [
+    0,
+    61968
+   ],
+   "validation_range": [
+    0,
+    61968
+   ]
+  },
+  {
+   "user_id": 8565,
+   "available_reviews": 33537,
+   "train_range": [
+    0,
+    33537
+   ],
+   "validation_range": [
+    0,
+    33537
+   ]
+  },
+  {
+   "user_id": 1304,
+   "available_reviews": 34279,
+   "train_range": [
+    0,
+    34279
+   ],
+   "validation_range": [
+    0,
+    34279
+   ]
+  },
+  {
+   "user_id": 7351,
+   "available_reviews": 13990,
+   "train_range": [
+    0,
+    13990
+   ],
+   "validation_range": [
+    0,
+    13990
+   ]
+  },
+  {
+   "user_id": 4638,
+   "available_reviews": 39308,
+   "train_range": [
+    0,
+    39308
+   ],
+   "validation_range": [
+    0,
+    39308
+   ]
+  },
+  {
+   "user_id": 9750,
+   "available_reviews": 59619,
+   "train_range": [
+    0,
+    59619
+   ],
+   "validation_range": [
+    0,
+    59619
+   ]
+  },
+  {
+   "user_id": 534,
+   "available_reviews": 30656,
+   "train_range": [
+    0,
+    30656
+   ],
+   "validation_range": [
+    0,
+    30656
+   ]
+  },
+  {
+   "user_id": 8403,
+   "available_reviews": 13315,
+   "train_range": [
+    0,
+    13315
+   ],
+   "validation_range": [
+    0,
+    13315
+   ]
+  },
+  {
+   "user_id": 3378,
+   "available_reviews": 21415,
+   "train_range": [
+    0,
+    21415
+   ],
+   "validation_range": [
+    0,
+    21415
+   ]
+  },
+  {
+   "user_id": 1400,
+   "available_reviews": 80710,
+   "train_range": [
+    0,
+    80710
+   ],
+   "validation_range": [
+    0,
+    80710
+   ]
+  },
+  {
+   "user_id": 6906,
+   "available_reviews": 5401,
+   "train_range": [
+    0,
+    5401
+   ],
+   "validation_range": [
+    0,
+    5401
+   ]
+  },
+  {
+   "user_id": 4668,
+   "available_reviews": 27141,
+   "train_range": [
+    0,
+    27141
+   ],
+   "validation_range": [
+    0,
+    27141
+   ]
+  },
+  {
+   "user_id": 5395,
+   "available_reviews": 275102,
+   "train_range": [
+    0,
+    275102
+   ],
+   "validation_range": [
+    0,
+    275102
+   ]
+  },
+  {
+   "user_id": 2072,
+   "available_reviews": 453743,
+   "train_range": [
+    0,
+    453743
+   ],
+   "validation_range": [
+    0,
+    453743
+   ]
+  },
+  {
+   "user_id": 6082,
+   "available_reviews": 96457,
+   "train_range": [
+    0,
+    96457
+   ],
+   "validation_range": [
+    0,
+    96457
+   ]
+  },
+  {
+   "user_id": 2245,
+   "available_reviews": 543161,
+   "train_range": [
+    0,
+    543161
+   ],
+   "validation_range": [
+    0,
+    543161
+   ]
+  },
+  {
+   "user_id": 4816,
+   "available_reviews": 14139,
+   "train_range": [
+    0,
+    14139
+   ],
+   "validation_range": [
+    0,
+    14139
+   ]
+  },
+  {
+   "user_id": 7403,
+   "available_reviews": 83311,
+   "train_range": [
+    0,
+    83311
+   ],
+   "validation_range": [
+    0,
+    83311
+   ]
+  },
+  {
+   "user_id": 1752,
+   "available_reviews": 32610,
+   "train_range": [
+    0,
+    32610
+   ],
+   "validation_range": [
+    0,
+    32610
+   ]
+  },
+  {
+   "user_id": 317,
+   "available_reviews": 7102,
+   "train_range": [
+    0,
+    7102
+   ],
+   "validation_range": [
+    0,
+    7102
+   ]
+  },
+  {
+   "user_id": 2081,
+   "available_reviews": 125971,
+   "train_range": [
+    0,
+    125971
+   ],
+   "validation_range": [
+    0,
+    125971
+   ]
+  },
+  {
+   "user_id": 2864,
+   "available_reviews": 63055,
+   "train_range": [
+    0,
+    63055
+   ],
+   "validation_range": [
+    0,
+    63055
+   ]
+  },
+  {
+   "user_id": 9299,
+   "available_reviews": 60417,
+   "train_range": [
+    0,
+    60417
+   ],
+   "validation_range": [
+    0,
+    60417
+   ]
+  },
+  {
+   "user_id": 8217,
+   "available_reviews": 5944,
+   "train_range": [
+    0,
+    5944
+   ],
+   "validation_range": [
+    0,
+    5944
+   ]
+  },
+  {
+   "user_id": 9567,
+   "available_reviews": 40814,
+   "train_range": [
+    0,
+    40814
+   ],
+   "validation_range": [
+    0,
+    40814
+   ]
+  },
+  {
+   "user_id": 1796,
+   "available_reviews": 77263,
+   "train_range": [
+    0,
+    77263
+   ],
+   "validation_range": [
+    0,
+    77263
+   ]
+  },
+  {
+   "user_id": 2795,
+   "available_reviews": 7387,
+   "train_range": [
+    0,
+    7387
+   ],
+   "validation_range": [
+    0,
+    7387
+   ]
+  },
+  {
+   "user_id": 7508,
+   "available_reviews": 58429,
+   "train_range": [
+    0,
+    58429
+   ],
+   "validation_range": [
+    0,
+    58429
+   ]
+  },
+  {
+   "user_id": 2655,
+   "available_reviews": 22949,
+   "train_range": [
+    0,
+    22949
+   ],
+   "validation_range": [
+    0,
+    22949
+   ]
+  },
+  {
+   "user_id": 1247,
+   "available_reviews": 5412,
+   "train_range": [
+    0,
+    5412
+   ],
+   "validation_range": [
+    0,
+    5412
+   ]
+  },
+  {
+   "user_id": 9967,
+   "available_reviews": 50510,
+   "train_range": [
+    0,
+    50510
+   ],
+   "validation_range": [
+    0,
+    50510
+   ]
+  },
+  {
+   "user_id": 9535,
+   "available_reviews": 282157,
+   "train_range": [
+    0,
+    282157
+   ],
+   "validation_range": [
+    0,
+    282157
+   ]
+  },
+  {
+   "user_id": 5285,
+   "available_reviews": 42021,
+   "train_range": [
+    0,
+    42021
+   ],
+   "validation_range": [
+    0,
+    42021
+   ]
+  },
+  {
+   "user_id": 5023,
+   "available_reviews": 30463,
+   "train_range": [
+    0,
+    30463
+   ],
+   "validation_range": [
+    0,
+    30463
+   ]
+  },
+  {
+   "user_id": 8927,
+   "available_reviews": 12632,
+   "train_range": [
+    0,
+    12632
+   ],
+   "validation_range": [
+    0,
+    12632
+   ]
+  },
+  {
+   "user_id": 9852,
+   "available_reviews": 39364,
+   "train_range": [
+    0,
+    39364
+   ],
+   "validation_range": [
+    0,
+    39364
+   ]
+  },
+  {
+   "user_id": 1556,
+   "available_reviews": 38492,
+   "train_range": [
+    0,
+    38492
+   ],
+   "validation_range": [
+    0,
+    38492
+   ]
+  },
+  {
+   "user_id": 1626,
+   "available_reviews": 15911,
+   "train_range": [
+    0,
+    15911
+   ],
+   "validation_range": [
+    0,
+    15911
+   ]
+  },
+  {
+   "user_id": 8837,
+   "available_reviews": 82740,
+   "train_range": [
+    0,
+    82740
+   ],
+   "validation_range": [
+    0,
+    82740
+   ]
+  },
+  {
+   "user_id": 6182,
+   "available_reviews": 15610,
+   "train_range": [
+    0,
+    15610
+   ],
+   "validation_range": [
+    0,
+    15610
+   ]
+  },
+  {
+   "user_id": 7012,
+   "available_reviews": 111097,
+   "train_range": [
+    0,
+    111097
+   ],
+   "validation_range": [
+    0,
+    111097
+   ]
+  },
+  {
+   "user_id": 1938,
+   "available_reviews": 151324,
+   "train_range": [
+    0,
+    151324
+   ],
+   "validation_range": [
+    0,
+    151324
+   ]
+  },
+  {
+   "user_id": 5226,
+   "available_reviews": 89772,
+   "train_range": [
+    0,
+    89772
+   ],
+   "validation_range": [
+    0,
+    89772
+   ]
+  },
+  {
+   "user_id": 8085,
+   "available_reviews": 6969,
+   "train_range": [
+    0,
+    6969
+   ],
+   "validation_range": [
+    0,
+    6969
+   ]
+  },
+  {
+   "user_id": 5503,
+   "available_reviews": 25694,
+   "train_range": [
+    0,
+    25694
+   ],
+   "validation_range": [
+    0,
+    25694
+   ]
+  },
+  {
+   "user_id": 4717,
+   "available_reviews": 94858,
+   "train_range": [
+    0,
+    94858
+   ],
+   "validation_range": [
+    0,
+    94858
+   ]
+  },
+  {
+   "user_id": 5515,
+   "available_reviews": 19247,
+   "train_range": [
+    0,
+    19247
+   ],
+   "validation_range": [
+    0,
+    19247
+   ]
+  },
+  {
+   "user_id": 5017,
+   "available_reviews": 14806,
+   "train_range": [
+    0,
+    14806
+   ],
+   "validation_range": [
+    0,
+    14806
+   ]
+  },
+  {
+   "user_id": 2837,
+   "available_reviews": 60212,
+   "train_range": [
+    0,
+    60212
+   ],
+   "validation_range": [
+    0,
+    60212
+   ]
+  },
+  {
+   "user_id": 1281,
+   "available_reviews": 644255,
+   "train_range": [
+    0,
+    644255
+   ],
+   "validation_range": [
+    0,
+    644255
+   ]
+  },
+  {
+   "user_id": 9372,
+   "available_reviews": 23769,
+   "train_range": [
+    0,
+    23769
+   ],
+   "validation_range": [
+    0,
+    23769
+   ]
+  },
+  {
+   "user_id": 8543,
+   "available_reviews": 12268,
+   "train_range": [
+    0,
+    12268
+   ],
+   "validation_range": [
+    0,
+    12268
+   ]
+  },
+  {
+   "user_id": 577,
+   "available_reviews": 60954,
+   "train_range": [
+    0,
+    60954
+   ],
+   "validation_range": [
+    0,
+    60954
+   ]
+  },
+  {
+   "user_id": 5559,
+   "available_reviews": 18749,
+   "train_range": [
+    0,
+    18749
+   ],
+   "validation_range": [
+    0,
+    18749
+   ]
+  },
+  {
+   "user_id": 987,
+   "available_reviews": 25220,
+   "train_range": [
+    0,
+    25220
+   ],
+   "validation_range": [
+    0,
+    25220
+   ]
+  },
+  {
+   "user_id": 3925,
+   "available_reviews": 20981,
+   "train_range": [
+    0,
+    20981
+   ],
+   "validation_range": [
+    0,
+    20981
+   ]
+  },
+  {
+   "user_id": 8025,
+   "available_reviews": 18884,
+   "train_range": [
+    0,
+    18884
+   ],
+   "validation_range": [
+    0,
+    18884
+   ]
+  },
+  {
+   "user_id": 1024,
+   "available_reviews": 149299,
+   "train_range": [
+    0,
+    149299
+   ],
+   "validation_range": [
+    0,
+    149299
+   ]
+  },
+  {
+   "user_id": 4082,
+   "available_reviews": 9014,
+   "train_range": [
+    0,
+    9014
+   ],
+   "validation_range": [
+    0,
+    9014
+   ]
+  },
+  {
+   "user_id": 2711,
+   "available_reviews": 75680,
+   "train_range": [
+    0,
+    75680
+   ],
+   "validation_range": [
+    0,
+    75680
+   ]
+  },
+  {
+   "user_id": 7358,
+   "available_reviews": 15651,
+   "train_range": [
+    0,
+    15651
+   ],
+   "validation_range": [
+    0,
+    15651
+   ]
+  },
+  {
+   "user_id": 5049,
+   "available_reviews": 63589,
+   "train_range": [
+    0,
+    63589
+   ],
+   "validation_range": [
+    0,
+    63589
+   ]
+  },
+  {
+   "user_id": 6459,
+   "available_reviews": 10028,
+   "train_range": [
+    0,
+    10028
+   ],
+   "validation_range": [
+    0,
+    10028
+   ]
+  },
+  {
+   "user_id": 8412,
+   "available_reviews": 30843,
+   "train_range": [
+    0,
+    30843
+   ],
+   "validation_range": [
+    0,
+    30843
+   ]
+  },
+  {
+   "user_id": 607,
+   "available_reviews": 5867,
+   "train_range": [
+    0,
+    5867
+   ],
+   "validation_range": [
+    0,
+    5867
+   ]
+  },
+  {
+   "user_id": 8448,
+   "available_reviews": 120905,
+   "train_range": [
+    0,
+    120905
+   ],
+   "validation_range": [
+    0,
+    120905
+   ]
+  },
+  {
+   "user_id": 947,
+   "available_reviews": 31026,
+   "train_range": [
+    0,
+    31026
+   ],
+   "validation_range": [
+    0,
+    31026
+   ]
+  },
+  {
+   "user_id": 7844,
+   "available_reviews": 85898,
+   "train_range": [
+    0,
+    85898
+   ],
+   "validation_range": [
+    0,
+    85898
+   ]
+  },
+  {
+   "user_id": 6327,
+   "available_reviews": 43628,
+   "train_range": [
+    0,
+    43628
+   ],
+   "validation_range": [
+    0,
+    43628
+   ]
+  },
+  {
+   "user_id": 7710,
+   "available_reviews": 37888,
+   "train_range": [
+    0,
+    37888
+   ],
+   "validation_range": [
+    0,
+    37888
+   ]
+  },
+  {
+   "user_id": 5458,
+   "available_reviews": 13781,
+   "train_range": [
+    0,
+    13781
+   ],
+   "validation_range": [
+    0,
+    13781
+   ]
+  },
+  {
+   "user_id": 4367,
+   "available_reviews": 29096,
+   "train_range": [
+    0,
+    29096
+   ],
+   "validation_range": [
+    0,
+    29096
+   ]
+  },
+  {
+   "user_id": 5514,
+   "available_reviews": 18892,
+   "train_range": [
+    0,
+    18892
+   ],
+   "validation_range": [
+    0,
+    18892
+   ]
+  },
+  {
+   "user_id": 3696,
+   "available_reviews": 8387,
+   "train_range": [
+    0,
+    8387
+   ],
+   "validation_range": [
+    0,
+    8387
+   ]
+  },
+  {
+   "user_id": 2120,
+   "available_reviews": 12471,
+   "train_range": [
+    0,
+    12471
+   ],
+   "validation_range": [
+    0,
+    12471
+   ]
+  },
+  {
+   "user_id": 225,
+   "available_reviews": 8506,
+   "train_range": [
+    0,
+    8506
+   ],
+   "validation_range": [
+    0,
+    8506
+   ]
+  },
+  {
+   "user_id": 5529,
+   "available_reviews": 28507,
+   "train_range": [
+    0,
+    28507
+   ],
+   "validation_range": [
+    0,
+    28507
+   ]
+  },
+  {
+   "user_id": 7991,
+   "available_reviews": 39008,
+   "train_range": [
+    0,
+    39008
+   ],
+   "validation_range": [
+    0,
+    39008
+   ]
+  },
+  {
+   "user_id": 8622,
+   "available_reviews": 13363,
+   "train_range": [
+    0,
+    13363
+   ],
+   "validation_range": [
+    0,
+    13363
+   ]
+  },
+  {
+   "user_id": 4386,
+   "available_reviews": 13777,
+   "train_range": [
+    0,
+    13777
+   ],
+   "validation_range": [
+    0,
+    13777
+   ]
+  },
+  {
+   "user_id": 180,
+   "available_reviews": 399885,
+   "train_range": [
+    0,
+    399885
+   ],
+   "validation_range": [
+    0,
+    399885
+   ]
+  },
+  {
+   "user_id": 9060,
+   "available_reviews": 70397,
+   "train_range": [
+    0,
+    70397
+   ],
+   "validation_range": [
+    0,
+    70397
+   ]
+  },
+  {
+   "user_id": 4297,
+   "available_reviews": 11580,
+   "train_range": [
+    0,
+    11580
+   ],
+   "validation_range": [
+    0,
+    11580
+   ]
+  },
+  {
+   "user_id": 7610,
+   "available_reviews": 98188,
+   "train_range": [
+    0,
+    98188
+   ],
+   "validation_range": [
+    0,
+    98188
+   ]
+  },
+  {
+   "user_id": 5606,
+   "available_reviews": 15169,
+   "train_range": [
+    0,
+    15169
+   ],
+   "validation_range": [
+    0,
+    15169
+   ]
+  },
+  {
+   "user_id": 8301,
+   "available_reviews": 23965,
+   "train_range": [
+    0,
+    23965
+   ],
+   "validation_range": [
+    0,
+    23965
+   ]
+  },
+  {
+   "user_id": 6247,
+   "available_reviews": 23541,
+   "train_range": [
+    0,
+    23541
+   ],
+   "validation_range": [
+    0,
+    23541
+   ]
+  },
+  {
+   "user_id": 6263,
+   "available_reviews": 50815,
+   "train_range": [
+    0,
+    50815
+   ],
+   "validation_range": [
+    0,
+    50815
+   ]
+  },
+  {
+   "user_id": 8817,
+   "available_reviews": 158938,
+   "train_range": [
+    0,
+    158938
+   ],
+   "validation_range": [
+    0,
+    158938
+   ]
+  },
+  {
+   "user_id": 1696,
+   "available_reviews": 39443,
+   "train_range": [
+    0,
+    39443
+   ],
+   "validation_range": [
+    0,
+    39443
+   ]
+  },
+  {
+   "user_id": 7686,
+   "available_reviews": 81417,
+   "train_range": [
+    0,
+    81417
+   ],
+   "validation_range": [
+    0,
+    81417
+   ]
+  },
+  {
+   "user_id": 7217,
+   "available_reviews": 73355,
+   "train_range": [
+    0,
+    73355
+   ],
+   "validation_range": [
+    0,
+    73355
+   ]
+  },
+  {
+   "user_id": 2897,
+   "available_reviews": 225637,
+   "train_range": [
+    0,
+    225637
+   ],
+   "validation_range": [
+    0,
+    225637
+   ]
+  },
+  {
+   "user_id": 2488,
+   "available_reviews": 20194,
+   "train_range": [
+    0,
+    20194
+   ],
+   "validation_range": [
+    0,
+    20194
+   ]
+  },
+  {
+   "user_id": 5148,
+   "available_reviews": 52021,
+   "train_range": [
+    0,
+    52021
+   ],
+   "validation_range": [
+    0,
+    52021
+   ]
+  },
+  {
+   "user_id": 9402,
+   "available_reviews": 40277,
+   "train_range": [
+    0,
+    40277
+   ],
+   "validation_range": [
+    0,
+    40277
+   ]
+  },
+  {
+   "user_id": 9608,
+   "available_reviews": 42478,
+   "train_range": [
+    0,
+    42478
+   ],
+   "validation_range": [
+    0,
+    42478
+   ]
+  },
+  {
+   "user_id": 9145,
+   "available_reviews": 143558,
+   "train_range": [
+    0,
+    143558
+   ],
+   "validation_range": [
+    0,
+    143558
+   ]
+  },
+  {
+   "user_id": 2590,
+   "available_reviews": 48293,
+   "train_range": [
+    0,
+    48293
+   ],
+   "validation_range": [
+    0,
+    48293
+   ]
+  },
+  {
+   "user_id": 2946,
+   "available_reviews": 30684,
+   "train_range": [
+    0,
+    30684
+   ],
+   "validation_range": [
+    0,
+    30684
+   ]
+  },
+  {
+   "user_id": 5798,
+   "available_reviews": 7106,
+   "train_range": [
+    0,
+    7106
+   ],
+   "validation_range": [
+    0,
+    7106
+   ]
+  },
+  {
+   "user_id": 2505,
+   "available_reviews": 35763,
+   "train_range": [
+    0,
+    35763
+   ],
+   "validation_range": [
+    0,
+    35763
+   ]
+  },
+  {
+   "user_id": 7160,
+   "available_reviews": 224895,
+   "train_range": [
+    0,
+    224895
+   ],
+   "validation_range": [
+    0,
+    224895
+   ]
+  },
+  {
+   "user_id": 9945,
+   "available_reviews": 105256,
+   "train_range": [
+    0,
+    105256
+   ],
+   "validation_range": [
+    0,
+    105256
+   ]
+  },
+  {
+   "user_id": 9755,
+   "available_reviews": 5057,
+   "train_range": [
+    0,
+    5057
+   ],
+   "validation_range": [
+    0,
+    5057
+   ]
+  },
+  {
+   "user_id": 9829,
+   "available_reviews": 5637,
+   "train_range": [
+    0,
+    5637
+   ],
+   "validation_range": [
+    0,
+    5637
+   ]
+  },
+  {
+   "user_id": 497,
+   "available_reviews": 89952,
+   "train_range": [
+    0,
+    89952
+   ],
+   "validation_range": [
+    0,
+    89952
+   ]
+  },
+  {
+   "user_id": 953,
+   "available_reviews": 493833,
+   "train_range": [
+    0,
+    493833
+   ],
+   "validation_range": [
+    0,
+    493833
+   ]
+  },
+  {
+   "user_id": 8111,
+   "available_reviews": 4248,
+   "train_range": [
+    0,
+    4248
+   ],
+   "validation_range": [
+    0,
+    4248
+   ]
+  },
+  {
+   "user_id": 8861,
+   "available_reviews": 372730,
+   "train_range": [
+    0,
+    372730
+   ],
+   "validation_range": [
+    0,
+    372730
+   ]
+  },
+  {
+   "user_id": 9456,
+   "available_reviews": 58639,
+   "train_range": [
+    0,
+    58639
+   ],
+   "validation_range": [
+    0,
+    58639
+   ]
+  },
+  {
+   "user_id": 5856,
+   "available_reviews": 30116,
+   "train_range": [
+    0,
+    30116
+   ],
+   "validation_range": [
+    0,
+    30116
+   ]
+  },
+  {
+   "user_id": 6375,
+   "available_reviews": 124706,
+   "train_range": [
+    0,
+    124706
+   ],
+   "validation_range": [
+    0,
+    124706
+   ]
+  },
+  {
+   "user_id": 4709,
+   "available_reviews": 114083,
+   "train_range": [
+    0,
+    114083
+   ],
+   "validation_range": [
+    0,
+    114083
+   ]
+  },
+  {
+   "user_id": 9859,
+   "available_reviews": 4546,
+   "train_range": [
+    0,
+    4546
+   ],
+   "validation_range": [
+    0,
+    4546
+   ]
+  },
+  {
+   "user_id": 1755,
+   "available_reviews": 47878,
+   "train_range": [
+    0,
+    47878
+   ],
+   "validation_range": [
+    0,
+    47878
+   ]
+  },
+  {
+   "user_id": 5994,
+   "available_reviews": 68482,
+   "train_range": [
+    0,
+    68482
+   ],
+   "validation_range": [
+    0,
+    68482
+   ]
+  },
+  {
+   "user_id": 462,
+   "available_reviews": 13072,
+   "train_range": [
+    0,
+    13072
+   ],
+   "validation_range": [
+    0,
+    13072
+   ]
+  },
+  {
+   "user_id": 4101,
+   "available_reviews": 6881,
+   "train_range": [
+    0,
+    6881
+   ],
+   "validation_range": [
+    0,
+    6881
+   ]
+  },
+  {
+   "user_id": 3791,
+   "available_reviews": 10378,
+   "train_range": [
+    0,
+    10378
+   ],
+   "validation_range": [
+    0,
+    10378
+   ]
+  },
+  {
+   "user_id": 7066,
+   "available_reviews": 115143,
+   "train_range": [
+    0,
+    115143
+   ],
+   "validation_range": [
+    0,
+    115143
+   ]
+  },
+  {
+   "user_id": 2000,
+   "available_reviews": 68951,
+   "train_range": [
+    0,
+    68951
+   ],
+   "validation_range": [
+    0,
+    68951
+   ]
+  },
+  {
+   "user_id": 1791,
+   "available_reviews": 9984,
+   "train_range": [
+    0,
+    9984
+   ],
+   "validation_range": [
+    0,
+    9984
+   ]
+  },
+  {
+   "user_id": 4791,
+   "available_reviews": 46269,
+   "train_range": [
+    0,
+    46269
+   ],
+   "validation_range": [
+    0,
+    46269
+   ]
+  },
+  {
+   "user_id": 1121,
+   "available_reviews": 14822,
+   "train_range": [
+    0,
+    14822
+   ],
+   "validation_range": [
+    0,
+    14822
+   ]
+  },
+  {
+   "user_id": 423,
+   "available_reviews": 24744,
+   "train_range": [
+    0,
+    24744
+   ],
+   "validation_range": [
+    0,
+    24744
+   ]
+  },
+  {
+   "user_id": 8624,
+   "available_reviews": 90599,
+   "train_range": [
+    0,
+    90599
+   ],
+   "validation_range": [
+    0,
+    90599
+   ]
+  },
+  {
+   "user_id": 9209,
+   "available_reviews": 55519,
+   "train_range": [
+    0,
+    55519
+   ],
+   "validation_range": [
+    0,
+    55519
+   ]
+  },
+  {
+   "user_id": 6244,
+   "available_reviews": 63360,
+   "train_range": [
+    0,
+    63360
+   ],
+   "validation_range": [
+    0,
+    63360
+   ]
+  },
+  {
+   "user_id": 9985,
+   "available_reviews": 5631,
+   "train_range": [
+    0,
+    5631
+   ],
+   "validation_range": [
+    0,
+    5631
+   ]
+  },
+  {
+   "user_id": 1994,
+   "available_reviews": 100169,
+   "train_range": [
+    0,
+    100169
+   ],
+   "validation_range": [
+    0,
+    100169
+   ]
+  },
+  {
+   "user_id": 9741,
+   "available_reviews": 48537,
+   "train_range": [
+    0,
+    48537
+   ],
+   "validation_range": [
+    0,
+    48537
+   ]
+  },
+  {
+   "user_id": 869,
+   "available_reviews": 13897,
+   "train_range": [
+    0,
+    13897
+   ],
+   "validation_range": [
+    0,
+    13897
+   ]
+  },
+  {
+   "user_id": 6349,
+   "available_reviews": 15937,
+   "train_range": [
+    0,
+    15937
+   ],
+   "validation_range": [
+    0,
+    15937
+   ]
+  },
+  {
+   "user_id": 8441,
+   "available_reviews": 443956,
+   "train_range": [
+    0,
+    443956
+   ],
+   "validation_range": [
+    0,
+    443956
+   ]
+  },
+  {
+   "user_id": 9782,
+   "available_reviews": 29252,
+   "train_range": [
+    0,
+    29252
+   ],
+   "validation_range": [
+    0,
+    29252
+   ]
+  },
+  {
+   "user_id": 6134,
+   "available_reviews": 142688,
+   "train_range": [
+    0,
+    142688
+   ],
+   "validation_range": [
+    0,
+    142688
+   ]
+  },
+  {
+   "user_id": 5441,
+   "available_reviews": 7347,
+   "train_range": [
+    0,
+    7347
+   ],
+   "validation_range": [
+    0,
+    7347
+   ]
+  },
+  {
+   "user_id": 1488,
+   "available_reviews": 83227,
+   "train_range": [
+    0,
+    83227
+   ],
+   "validation_range": [
+    0,
+    83227
+   ]
+  },
+  {
+   "user_id": 508,
+   "available_reviews": 12182,
+   "train_range": [
+    0,
+    12182
+   ],
+   "validation_range": [
+    0,
+    12182
+   ]
+  },
+  {
+   "user_id": 2313,
+   "available_reviews": 40117,
+   "train_range": [
+    0,
+    40117
+   ],
+   "validation_range": [
+    0,
+    40117
+   ]
+  },
+  {
+   "user_id": 3322,
+   "available_reviews": 144414,
+   "train_range": [
+    0,
+    144414
+   ],
+   "validation_range": [
+    0,
+    144414
+   ]
+  },
+  {
+   "user_id": 3205,
+   "available_reviews": 9933,
+   "train_range": [
+    0,
+    9933
+   ],
+   "validation_range": [
+    0,
+    9933
+   ]
+  },
+  {
+   "user_id": 3039,
+   "available_reviews": 320747,
+   "train_range": [
+    0,
+    320747
+   ],
+   "validation_range": [
+    0,
+    320747
+   ]
+  },
+  {
+   "user_id": 4012,
+   "available_reviews": 39811,
+   "train_range": [
+    0,
+    39811
+   ],
+   "validation_range": [
+    0,
+    39811
+   ]
+  },
+  {
+   "user_id": 7533,
+   "available_reviews": 76664,
+   "train_range": [
+    0,
+    76664
+   ],
+   "validation_range": [
+    0,
+    76664
+   ]
+  },
+  {
+   "user_id": 2866,
+   "available_reviews": 18622,
+   "train_range": [
+    0,
+    18622
+   ],
+   "validation_range": [
+    0,
+    18622
+   ]
+  },
+  {
+   "user_id": 478,
+   "available_reviews": 27226,
+   "train_range": [
+    0,
+    27226
+   ],
+   "validation_range": [
+    0,
+    27226
+   ]
+  },
+  {
+   "user_id": 8319,
+   "available_reviews": 13800,
+   "train_range": [
+    0,
+    13800
+   ],
+   "validation_range": [
+    0,
+    13800
+   ]
+  },
+  {
+   "user_id": 7746,
+   "available_reviews": 22330,
+   "train_range": [
+    0,
+    22330
+   ],
+   "validation_range": [
+    0,
+    22330
+   ]
+  },
+  {
+   "user_id": 8115,
+   "available_reviews": 8394,
+   "train_range": [
+    0,
+    8394
+   ],
+   "validation_range": [
+    0,
+    8394
+   ]
+  },
+  {
+   "user_id": 5396,
+   "available_reviews": 10772,
+   "train_range": [
+    0,
+    10772
+   ],
+   "validation_range": [
+    0,
+    10772
+   ]
+  },
+  {
+   "user_id": 3311,
+   "available_reviews": 50656,
+   "train_range": [
+    0,
+    50656
+   ],
+   "validation_range": [
+    0,
+    50656
+   ]
+  },
+  {
+   "user_id": 9735,
+   "available_reviews": 11985,
+   "train_range": [
+    0,
+    11985
+   ],
+   "validation_range": [
+    0,
+    11985
+   ]
+  },
+  {
+   "user_id": 9480,
+   "available_reviews": 131671,
+   "train_range": [
+    0,
+    131671
+   ],
+   "validation_range": [
+    0,
+    131671
+   ]
+  },
+  {
+   "user_id": 3180,
+   "available_reviews": 94064,
+   "train_range": [
+    0,
+    94064
+   ],
+   "validation_range": [
+    0,
+    94064
+   ]
+  },
+  {
+   "user_id": 6644,
+   "available_reviews": 48460,
+   "train_range": [
+    0,
+    48460
+   ],
+   "validation_range": [
+    0,
+    48460
+   ]
+  },
+  {
+   "user_id": 7075,
+   "available_reviews": 31886,
+   "train_range": [
+    0,
+    31886
+   ],
+   "validation_range": [
+    0,
+    31886
+   ]
+  },
+  {
+   "user_id": 7381,
+   "available_reviews": 5330,
+   "train_range": [
+    0,
+    5330
+   ],
+   "validation_range": [
+    0,
+    5330
+   ]
+  },
+  {
+   "user_id": 1937,
+   "available_reviews": 5656,
+   "train_range": [
+    0,
+    5656
+   ],
+   "validation_range": [
+    0,
+    5656
+   ]
+  },
+  {
+   "user_id": 3259,
+   "available_reviews": 133190,
+   "train_range": [
+    0,
+    133190
+   ],
+   "validation_range": [
+    0,
+    133190
+   ]
+  },
+  {
+   "user_id": 7580,
+   "available_reviews": 20369,
+   "train_range": [
+    0,
+    20369
+   ],
+   "validation_range": [
+    0,
+    20369
+   ]
+  },
+  {
+   "user_id": 4795,
+   "available_reviews": 6131,
+   "train_range": [
+    0,
+    6131
+   ],
+   "validation_range": [
+    0,
+    6131
+   ]
+  },
+  {
+   "user_id": 2576,
+   "available_reviews": 11783,
+   "train_range": [
+    0,
+    11783
+   ],
+   "validation_range": [
+    0,
+    11783
+   ]
+  },
+  {
+   "user_id": 533,
+   "available_reviews": 36241,
+   "train_range": [
+    0,
+    36241
+   ],
+   "validation_range": [
+    0,
+    36241
+   ]
+  },
+  {
+   "user_id": 8700,
+   "available_reviews": 24800,
+   "train_range": [
+    0,
+    24800
+   ],
+   "validation_range": [
+    0,
+    24800
+   ]
+  },
+  {
+   "user_id": 7801,
+   "available_reviews": 20662,
+   "train_range": [
+    0,
+    20662
+   ],
+   "validation_range": [
+    0,
+    20662
+   ]
+  },
+  {
+   "user_id": 566,
+   "available_reviews": 46719,
+   "train_range": [
+    0,
+    46719
+   ],
+   "validation_range": [
+    0,
+    46719
+   ]
+  },
+  {
+   "user_id": 8633,
+   "available_reviews": 19958,
+   "train_range": [
+    0,
+    19958
+   ],
+   "validation_range": [
+    0,
+    19958
+   ]
+  },
+  {
+   "user_id": 8312,
+   "available_reviews": 26623,
+   "train_range": [
+    0,
+    26623
+   ],
+   "validation_range": [
+    0,
+    26623
+   ]
+  },
+  {
+   "user_id": 7320,
+   "available_reviews": 14199,
+   "train_range": [
+    0,
+    14199
+   ],
+   "validation_range": [
+    0,
+    14199
+   ]
+  },
+  {
+   "user_id": 5321,
+   "available_reviews": 4071,
+   "train_range": [
+    0,
+    4071
+   ],
+   "validation_range": [
+    0,
+    4071
+   ]
+  },
+  {
+   "user_id": 4185,
+   "available_reviews": 12726,
+   "train_range": [
+    0,
+    12726
+   ],
+   "validation_range": [
+    0,
+    12726
+   ]
+  },
+  {
+   "user_id": 635,
+   "available_reviews": 23147,
+   "train_range": [
+    0,
+    23147
+   ],
+   "validation_range": [
+    0,
+    23147
+   ]
+  },
+  {
+   "user_id": 8845,
+   "available_reviews": 16010,
+   "train_range": [
+    0,
+    16010
+   ],
+   "validation_range": [
+    0,
+    16010
+   ]
+  },
+  {
+   "user_id": 8468,
+   "available_reviews": 88208,
+   "train_range": [
+    0,
+    88208
+   ],
+   "validation_range": [
+    0,
+    88208
+   ]
+  },
+  {
+   "user_id": 1230,
+   "available_reviews": 91151,
+   "train_range": [
+    0,
+    91151
+   ],
+   "validation_range": [
+    0,
+    91151
+   ]
+  },
+  {
+   "user_id": 6634,
+   "available_reviews": 8607,
+   "train_range": [
+    0,
+    8607
+   ],
+   "validation_range": [
+    0,
+    8607
+   ]
+  },
+  {
+   "user_id": 3840,
+   "available_reviews": 19659,
+   "train_range": [
+    0,
+    19659
+   ],
+   "validation_range": [
+    0,
+    19659
+   ]
+  },
+  {
+   "user_id": 5940,
+   "available_reviews": 217273,
+   "train_range": [
+    0,
+    217273
+   ],
+   "validation_range": [
+    0,
+    217273
+   ]
+  },
+  {
+   "user_id": 2150,
+   "available_reviews": 114565,
+   "train_range": [
+    0,
+    114565
+   ],
+   "validation_range": [
+    0,
+    114565
+   ]
+  },
+  {
+   "user_id": 8683,
+   "available_reviews": 54591,
+   "train_range": [
+    0,
+    54591
+   ],
+   "validation_range": [
+    0,
+    54591
+   ]
+  },
+  {
+   "user_id": 2001,
+   "available_reviews": 16448,
+   "train_range": [
+    0,
+    16448
+   ],
+   "validation_range": [
+    0,
+    16448
+   ]
+  },
+  {
+   "user_id": 8419,
+   "available_reviews": 10199,
+   "train_range": [
+    0,
+    10199
+   ],
+   "validation_range": [
+    0,
+    10199
+   ]
+  },
+  {
+   "user_id": 2889,
+   "available_reviews": 10451,
+   "train_range": [
+    0,
+    10451
+   ],
+   "validation_range": [
+    0,
+    10451
+   ]
+  },
+  {
+   "user_id": 8886,
+   "available_reviews": 6887,
+   "train_range": [
+    0,
+    6887
+   ],
+   "validation_range": [
+    0,
+    6887
+   ]
+  },
+  {
+   "user_id": 9070,
+   "available_reviews": 8793,
+   "train_range": [
+    0,
+    8793
+   ],
+   "validation_range": [
+    0,
+    8793
+   ]
+  },
+  {
+   "user_id": 7189,
+   "available_reviews": 7595,
+   "train_range": [
+    0,
+    7595
+   ],
+   "validation_range": [
+    0,
+    7595
+   ]
+  },
+  {
+   "user_id": 924,
+   "available_reviews": 5740,
+   "train_range": [
+    0,
+    5740
+   ],
+   "validation_range": [
+    0,
+    5740
+   ]
+  },
+  {
+   "user_id": 7603,
+   "available_reviews": 5728,
+   "train_range": [
+    0,
+    5728
+   ],
+   "validation_range": [
+    0,
+    5728
+   ]
+  },
+  {
+   "user_id": 7688,
+   "available_reviews": 83672,
+   "train_range": [
+    0,
+    83672
+   ],
+   "validation_range": [
+    0,
+    83672
+   ]
+  },
+  {
+   "user_id": 5769,
+   "available_reviews": 62570,
+   "train_range": [
+    0,
+    62570
+   ],
+   "validation_range": [
+    0,
+    62570
+   ]
+  },
+  {
+   "user_id": 4470,
+   "available_reviews": 5867,
+   "train_range": [
+    0,
+    5867
+   ],
+   "validation_range": [
+    0,
+    5867
+   ]
+  },
+  {
+   "user_id": 158,
+   "available_reviews": 16575,
+   "train_range": [
+    0,
+    16575
+   ],
+   "validation_range": [
+    0,
+    16575
+   ]
+  },
+  {
+   "user_id": 3803,
+   "available_reviews": 74963,
+   "train_range": [
+    0,
+    74963
+   ],
+   "validation_range": [
+    0,
+    74963
+   ]
+  },
+  {
+   "user_id": 185,
+   "available_reviews": 25400,
+   "train_range": [
+    0,
+    25400
+   ],
+   "validation_range": [
+    0,
+    25400
+   ]
+  },
+  {
+   "user_id": 3427,
+   "available_reviews": 13642,
+   "train_range": [
+    0,
+    13642
+   ],
+   "validation_range": [
+    0,
+    13642
+   ]
+  },
+  {
+   "user_id": 6285,
+   "available_reviews": 173480,
+   "train_range": [
+    0,
+    173480
+   ],
+   "validation_range": [
+    0,
+    173480
+   ]
+  },
+  {
+   "user_id": 8483,
+   "available_reviews": 5560,
+   "train_range": [
+    0,
+    5560
+   ],
+   "validation_range": [
+    0,
+    5560
+   ]
+  },
+  {
+   "user_id": 7927,
+   "available_reviews": 436271,
+   "train_range": [
+    0,
+    436271
+   ],
+   "validation_range": [
+    0,
+    436271
+   ]
+  },
+  {
+   "user_id": 3487,
+   "available_reviews": 70816,
+   "train_range": [
+    0,
+    70816
+   ],
+   "validation_range": [
+    0,
+    70816
+   ]
+  },
+  {
+   "user_id": 8052,
+   "available_reviews": 4329,
+   "train_range": [
+    0,
+    4329
+   ],
+   "validation_range": [
+    0,
+    4329
+   ]
+  },
+  {
+   "user_id": 1585,
+   "available_reviews": 66197,
+   "train_range": [
+    0,
+    66197
+   ],
+   "validation_range": [
+    0,
+    66197
+   ]
+  },
+  {
+   "user_id": 1183,
+   "available_reviews": 50713,
+   "train_range": [
+    0,
+    50713
+   ],
+   "validation_range": [
+    0,
+    50713
+   ]
+  },
+  {
+   "user_id": 4383,
+   "available_reviews": 6556,
+   "train_range": [
+    0,
+    6556
+   ],
+   "validation_range": [
+    0,
+    6556
+   ]
+  },
+  {
+   "user_id": 7682,
+   "available_reviews": 29945,
+   "train_range": [
+    0,
+    29945
+   ],
+   "validation_range": [
+    0,
+    29945
+   ]
+  },
+  {
+   "user_id": 9887,
+   "available_reviews": 28080,
+   "train_range": [
+    0,
+    28080
+   ],
+   "validation_range": [
+    0,
+    28080
+   ]
+  },
+  {
+   "user_id": 7818,
+   "available_reviews": 62928,
+   "train_range": [
+    0,
+    62928
+   ],
+   "validation_range": [
+    0,
+    62928
+   ]
+  },
+  {
+   "user_id": 1898,
+   "available_reviews": 27755,
+   "train_range": [
+    0,
+    27755
+   ],
+   "validation_range": [
+    0,
+    27755
+   ]
+  },
+  {
+   "user_id": 805,
+   "available_reviews": 15474,
+   "train_range": [
+    0,
+    15474
+   ],
+   "validation_range": [
+    0,
+    15474
+   ]
+  },
+  {
+   "user_id": 4819,
+   "available_reviews": 59537,
+   "train_range": [
+    0,
+    59537
+   ],
+   "validation_range": [
+    0,
+    59537
+   ]
+  },
+  {
+   "user_id": 1652,
+   "available_reviews": 306555,
+   "train_range": [
+    0,
+    306555
+   ],
+   "validation_range": [
+    0,
+    306555
+   ]
+  },
+  {
+   "user_id": 3631,
+   "available_reviews": 13919,
+   "train_range": [
+    0,
+    13919
+   ],
+   "validation_range": [
+    0,
+    13919
+   ]
+  },
+  {
+   "user_id": 7501,
+   "available_reviews": 131590,
+   "train_range": [
+    0,
+    131590
+   ],
+   "validation_range": [
+    0,
+    131590
+   ]
+  },
+  {
+   "user_id": 2076,
+   "available_reviews": 5574,
+   "train_range": [
+    0,
+    5574
+   ],
+   "validation_range": [
+    0,
+    5574
+   ]
+  },
+  {
+   "user_id": 5764,
+   "available_reviews": 182656,
+   "train_range": [
+    0,
+    182656
+   ],
+   "validation_range": [
+    0,
+    182656
+   ]
+  },
+  {
+   "user_id": 5259,
+   "available_reviews": 28015,
+   "train_range": [
+    0,
+    28015
+   ],
+   "validation_range": [
+    0,
+    28015
+   ]
+  },
+  {
+   "user_id": 703,
+   "available_reviews": 9194,
+   "train_range": [
+    0,
+    9194
+   ],
+   "validation_range": [
+    0,
+    9194
+   ]
+  },
+  {
+   "user_id": 7119,
+   "available_reviews": 26018,
+   "train_range": [
+    0,
+    26018
+   ],
+   "validation_range": [
+    0,
+    26018
+   ]
+  },
+  {
+   "user_id": 6021,
+   "available_reviews": 29301,
+   "train_range": [
+    0,
+    29301
+   ],
+   "validation_range": [
+    0,
+    29301
+   ]
+  },
+  {
+   "user_id": 8104,
+   "available_reviews": 85292,
+   "train_range": [
+    0,
+    85292
+   ],
+   "validation_range": [
+    0,
+    85292
+   ]
+  },
+  {
+   "user_id": 8632,
+   "available_reviews": 2641,
+   "train_range": [
+    0,
+    2641
+   ],
+   "validation_range": [
+    0,
+    2641
+   ]
+  },
+  {
+   "user_id": 406,
+   "available_reviews": 27964,
+   "train_range": [
+    0,
+    27964
+   ],
+   "validation_range": [
+    0,
+    27964
+   ]
+  },
+  {
+   "user_id": 126,
+   "available_reviews": 65732,
+   "train_range": [
+    0,
+    65732
+   ],
+   "validation_range": [
+    0,
+    65732
+   ]
+  },
+  {
+   "user_id": 1208,
+   "available_reviews": 30269,
+   "train_range": [
+    0,
+    30269
+   ],
+   "validation_range": [
+    0,
+    30269
+   ]
+  },
+  {
+   "user_id": 7618,
+   "available_reviews": 8183,
+   "train_range": [
+    0,
+    8183
+   ],
+   "validation_range": [
+    0,
+    8183
+   ]
+  },
+  {
+   "user_id": 9214,
+   "available_reviews": 7210,
+   "train_range": [
+    0,
+    7210
+   ],
+   "validation_range": [
+    0,
+    7210
+   ]
+  },
+  {
+   "user_id": 3907,
+   "available_reviews": 6500,
+   "train_range": [
+    0,
+    6500
+   ],
+   "validation_range": [
+    0,
+    6500
+   ]
+  },
+  {
+   "user_id": 7416,
+   "available_reviews": 23590,
+   "train_range": [
+    0,
+    23590
+   ],
+   "validation_range": [
+    0,
+    23590
+   ]
+  },
+  {
+   "user_id": 5288,
+   "available_reviews": 12128,
+   "train_range": [
+    0,
+    12128
+   ],
+   "validation_range": [
+    0,
+    12128
+   ]
+  },
+  {
+   "user_id": 6564,
+   "available_reviews": 12328,
+   "train_range": [
+    0,
+    12328
+   ],
+   "validation_range": [
+    0,
+    12328
+   ]
+  },
+  {
+   "user_id": 7463,
+   "available_reviews": 168863,
+   "train_range": [
+    0,
+    168863
+   ],
+   "validation_range": [
+    0,
+    168863
+   ]
+  },
+  {
+   "user_id": 2164,
+   "available_reviews": 38393,
+   "train_range": [
+    0,
+    38393
+   ],
+   "validation_range": [
+    0,
+    38393
+   ]
+  },
+  {
+   "user_id": 8752,
+   "available_reviews": 18025,
+   "train_range": [
+    0,
+    18025
+   ],
+   "validation_range": [
+    0,
+    18025
+   ]
+  },
+  {
+   "user_id": 1679,
+   "available_reviews": 6879,
+   "train_range": [
+    0,
+    6879
+   ],
+   "validation_range": [
+    0,
+    6879
+   ]
+  },
+  {
+   "user_id": 2682,
+   "available_reviews": 48273,
+   "train_range": [
+    0,
+    48273
+   ],
+   "validation_range": [
+    0,
+    48273
+   ]
+  },
+  {
+   "user_id": 3910,
+   "available_reviews": 13500,
+   "train_range": [
+    0,
+    13500
+   ],
+   "validation_range": [
+    0,
+    13500
+   ]
+  },
+  {
+   "user_id": 6282,
+   "available_reviews": 84560,
+   "train_range": [
+    0,
+    84560
+   ],
+   "validation_range": [
+    0,
+    84560
+   ]
+  },
+  {
+   "user_id": 3185,
+   "available_reviews": 4480,
+   "train_range": [
+    0,
+    4480
+   ],
+   "validation_range": [
+    0,
+    4480
+   ]
+  },
+  {
+   "user_id": 5519,
+   "available_reviews": 5521,
+   "train_range": [
+    0,
+    5521
+   ],
+   "validation_range": [
+    0,
+    5521
+   ]
+  },
+  {
+   "user_id": 8902,
+   "available_reviews": 2834738,
+   "train_range": [
+    0,
+    2834738
+   ],
+   "validation_range": [
+    0,
+    2834738
+   ]
+  },
+  {
+   "user_id": 2166,
+   "available_reviews": 8312,
+   "train_range": [
+    0,
+    8312
+   ],
+   "validation_range": [
+    0,
+    8312
+   ]
+  },
+  {
+   "user_id": 7520,
+   "available_reviews": 45842,
+   "train_range": [
+    0,
+    45842
+   ],
+   "validation_range": [
+    0,
+    45842
+   ]
+  },
+  {
+   "user_id": 2686,
+   "available_reviews": 11862,
+   "train_range": [
+    0,
+    11862
+   ],
+   "validation_range": [
+    0,
+    11862
+   ]
+  },
+  {
+   "user_id": 735,
+   "available_reviews": 53988,
+   "train_range": [
+    0,
+    53988
+   ],
+   "validation_range": [
+    0,
+    53988
+   ]
+  },
+  {
+   "user_id": 7361,
+   "available_reviews": 24400,
+   "train_range": [
+    0,
+    24400
+   ],
+   "validation_range": [
+    0,
+    24400
+   ]
+  },
+  {
+   "user_id": 386,
+   "available_reviews": 56000,
+   "train_range": [
+    0,
+    56000
+   ],
+   "validation_range": [
+    0,
+    56000
+   ]
+  },
+  {
+   "user_id": 4448,
+   "available_reviews": 48295,
+   "train_range": [
+    0,
+    48295
+   ],
+   "validation_range": [
+    0,
+    48295
+   ]
+  },
+  {
+   "user_id": 8031,
+   "available_reviews": 50967,
+   "train_range": [
+    0,
+    50967
+   ],
+   "validation_range": [
+    0,
+    50967
+   ]
+  },
+  {
+   "user_id": 6879,
+   "available_reviews": 8048,
+   "train_range": [
+    0,
+    8048
+   ],
+   "validation_range": [
+    0,
+    8048
+   ]
+  },
+  {
+   "user_id": 130,
+   "available_reviews": 20339,
+   "train_range": [
+    0,
+    20339
+   ],
+   "validation_range": [
+    0,
+    20339
+   ]
+  },
+  {
+   "user_id": 6620,
+   "available_reviews": 6488,
+   "train_range": [
+    0,
+    6488
+   ],
+   "validation_range": [
+    0,
+    6488
+   ]
+  },
+  {
+   "user_id": 2257,
+   "available_reviews": 50830,
+   "train_range": [
+    0,
+    50830
+   ],
+   "validation_range": [
+    0,
+    50830
+   ]
+  },
+  {
+   "user_id": 1543,
+   "available_reviews": 23542,
+   "train_range": [
+    0,
+    23542
+   ],
+   "validation_range": [
+    0,
+    23542
+   ]
+  },
+  {
+   "user_id": 5041,
+   "available_reviews": 31717,
+   "train_range": [
+    0,
+    31717
+   ],
+   "validation_range": [
+    0,
+    31717
+   ]
+  },
+  {
+   "user_id": 4462,
+   "available_reviews": 161226,
+   "train_range": [
+    0,
+    161226
+   ],
+   "validation_range": [
+    0,
+    161226
+   ]
+  },
+  {
+   "user_id": 63,
+   "available_reviews": 44737,
+   "train_range": [
+    0,
+    44737
+   ],
+   "validation_range": [
+    0,
+    44737
+   ]
+  },
+  {
+   "user_id": 7566,
+   "available_reviews": 22050,
+   "train_range": [
+    0,
+    22050
+   ],
+   "validation_range": [
+    0,
+    22050
+   ]
+  },
+  {
+   "user_id": 6187,
+   "available_reviews": 31221,
+   "train_range": [
+    0,
+    31221
+   ],
+   "validation_range": [
+    0,
+    31221
+   ]
+  },
+  {
+   "user_id": 7364,
+   "available_reviews": 76984,
+   "train_range": [
+    0,
+    76984
+   ],
+   "validation_range": [
+    0,
+    76984
+   ]
+  },
+  {
+   "user_id": 101,
+   "available_reviews": 37122,
+   "train_range": [
+    0,
+    37122
+   ],
+   "validation_range": [
+    0,
+    37122
+   ]
+  },
+  {
+   "user_id": 1192,
+   "available_reviews": 16733,
+   "train_range": [
+    0,
+    16733
+   ],
+   "validation_range": [
+    0,
+    16733
+   ]
+  },
+  {
+   "user_id": 9254,
+   "available_reviews": 24203,
+   "train_range": [
+    0,
+    24203
+   ],
+   "validation_range": [
+    0,
+    24203
+   ]
+  },
+  {
+   "user_id": 2607,
+   "available_reviews": 690703,
+   "train_range": [
+    0,
+    690703
+   ],
+   "validation_range": [
+    0,
+    690703
+   ]
+  },
+  {
+   "user_id": 9078,
+   "available_reviews": 36185,
+   "train_range": [
+    0,
+    36185
+   ],
+   "validation_range": [
+    0,
+    36185
+   ]
+  },
+  {
+   "user_id": 80,
+   "available_reviews": 73906,
+   "train_range": [
+    0,
+    73906
+   ],
+   "validation_range": [
+    0,
+    73906
+   ]
+  },
+  {
+   "user_id": 8783,
+   "available_reviews": 71889,
+   "train_range": [
+    0,
+    71889
+   ],
+   "validation_range": [
+    0,
+    71889
+   ]
+  },
+  {
+   "user_id": 6990,
+   "available_reviews": 17906,
+   "train_range": [
+    0,
+    17906
+   ],
+   "validation_range": [
+    0,
+    17906
+   ]
+  },
+  {
+   "user_id": 1388,
+   "available_reviews": 10244,
+   "train_range": [
+    0,
+    10244
+   ],
+   "validation_range": [
+    0,
+    10244
+   ]
+  },
+  {
+   "user_id": 4469,
+   "available_reviews": 23824,
+   "train_range": [
+    0,
+    23824
+   ],
+   "validation_range": [
+    0,
+    23824
+   ]
+  },
+  {
+   "user_id": 2138,
+   "available_reviews": 10873,
+   "train_range": [
+    0,
+    10873
+   ],
+   "validation_range": [
+    0,
+    10873
+   ]
+  },
+  {
+   "user_id": 6961,
+   "available_reviews": 12956,
+   "train_range": [
+    0,
+    12956
+   ],
+   "validation_range": [
+    0,
+    12956
+   ]
+  },
+  {
+   "user_id": 6081,
+   "available_reviews": 24432,
+   "train_range": [
+    0,
+    24432
+   ],
+   "validation_range": [
+    0,
+    24432
+   ]
+  },
+  {
+   "user_id": 9696,
+   "available_reviews": 23448,
+   "train_range": [
+    0,
+    23448
+   ],
+   "validation_range": [
+    0,
+    23448
+   ]
+  },
+  {
+   "user_id": 4459,
+   "available_reviews": 134755,
+   "train_range": [
+    0,
+    134755
+   ],
+   "validation_range": [
+    0,
+    134755
+   ]
+  },
+  {
+   "user_id": 9882,
+   "available_reviews": 126113,
+   "train_range": [
+    0,
+    126113
+   ],
+   "validation_range": [
+    0,
+    126113
+   ]
+  },
+  {
+   "user_id": 3582,
+   "available_reviews": 91340,
+   "train_range": [
+    0,
+    91340
+   ],
+   "validation_range": [
+    0,
+    91340
+   ]
+  },
+  {
+   "user_id": 7435,
+   "available_reviews": 65950,
+   "train_range": [
+    0,
+    65950
+   ],
+   "validation_range": [
+    0,
+    65950
+   ]
+  },
+  {
+   "user_id": 964,
+   "available_reviews": 14102,
+   "train_range": [
+    0,
+    14102
+   ],
+   "validation_range": [
+    0,
+    14102
+   ]
+  },
+  {
+   "user_id": 8156,
+   "available_reviews": 55369,
+   "train_range": [
+    0,
+    55369
+   ],
+   "validation_range": [
+    0,
+    55369
+   ]
+  },
+  {
+   "user_id": 8770,
+   "available_reviews": 314502,
+   "train_range": [
+    0,
+    314502
+   ],
+   "validation_range": [
+    0,
+    314502
+   ]
+  },
+  {
+   "user_id": 5692,
+   "available_reviews": 11541,
+   "train_range": [
+    0,
+    11541
+   ],
+   "validation_range": [
+    0,
+    11541
+   ]
+  },
+  {
+   "user_id": 1326,
+   "available_reviews": 30744,
+   "train_range": [
+    0,
+    30744
+   ],
+   "validation_range": [
+    0,
+    30744
+   ]
+  },
+  {
+   "user_id": 9261,
+   "available_reviews": 14811,
+   "train_range": [
+    0,
+    14811
+   ],
+   "validation_range": [
+    0,
+    14811
+   ]
+  },
+  {
+   "user_id": 4415,
+   "available_reviews": 97448,
+   "train_range": [
+    0,
+    97448
+   ],
+   "validation_range": [
+    0,
+    97448
+   ]
+  },
+  {
+   "user_id": 2609,
+   "available_reviews": 12256,
+   "train_range": [
+    0,
+    12256
+   ],
+   "validation_range": [
+    0,
+    12256
+   ]
+  },
+  {
+   "user_id": 5212,
+   "available_reviews": 20113,
+   "train_range": [
+    0,
+    20113
+   ],
+   "validation_range": [
+    0,
+    20113
+   ]
+  },
+  {
+   "user_id": 4126,
+   "available_reviews": 47134,
+   "train_range": [
+    0,
+    47134
+   ],
+   "validation_range": [
+    0,
+    47134
+   ]
+  },
+  {
+   "user_id": 1061,
+   "available_reviews": 9124,
+   "train_range": [
+    0,
+    9124
+   ],
+   "validation_range": [
+    0,
+    9124
+   ]
+  },
+  {
+   "user_id": 9974,
+   "available_reviews": 612118,
+   "train_range": [
+    0,
+    612118
+   ],
+   "validation_range": [
+    0,
+    612118
+   ]
+  },
+  {
+   "user_id": 4786,
+   "available_reviews": 49034,
+   "train_range": [
+    0,
+    49034
+   ],
+   "validation_range": [
+    0,
+    49034
+   ]
+  },
+  {
+   "user_id": 8215,
+   "available_reviews": 425091,
+   "train_range": [
+    0,
+    425091
+   ],
+   "validation_range": [
+    0,
+    425091
+   ]
+  },
+  {
+   "user_id": 5261,
+   "available_reviews": 13303,
+   "train_range": [
+    0,
+    13303
+   ],
+   "validation_range": [
+    0,
+    13303
+   ]
+  },
+  {
+   "user_id": 7392,
+   "available_reviews": 173746,
+   "train_range": [
+    0,
+    173746
+   ],
+   "validation_range": [
+    0,
+    173746
+   ]
+  },
+  {
+   "user_id": 8122,
+   "available_reviews": 9498,
+   "train_range": [
+    0,
+    9498
+   ],
+   "validation_range": [
+    0,
+    9498
+   ]
+  },
+  {
+   "user_id": 3119,
+   "available_reviews": 399114,
+   "train_range": [
+    0,
+    399114
+   ],
+   "validation_range": [
+    0,
+    399114
+   ]
+  },
+  {
+   "user_id": 2587,
+   "available_reviews": 18058,
+   "train_range": [
+    0,
+    18058
+   ],
+   "validation_range": [
+    0,
+    18058
+   ]
+  },
+  {
+   "user_id": 2947,
+   "available_reviews": 39958,
+   "train_range": [
+    0,
+    39958
+   ],
+   "validation_range": [
+    0,
+    39958
+   ]
+  },
+  {
+   "user_id": 4037,
+   "available_reviews": 18688,
+   "train_range": [
+    0,
+    18688
+   ],
+   "validation_range": [
+    0,
+    18688
+   ]
+  },
+  {
+   "user_id": 5537,
+   "available_reviews": 45269,
+   "train_range": [
+    0,
+    45269
+   ],
+   "validation_range": [
+    0,
+    45269
+   ]
+  },
+  {
+   "user_id": 4997,
+   "available_reviews": 37390,
+   "train_range": [
+    0,
+    37390
+   ],
+   "validation_range": [
+    0,
+    37390
+   ]
+  },
+  {
+   "user_id": 1682,
+   "available_reviews": 257022,
+   "train_range": [
+    0,
+    257022
+   ],
+   "validation_range": [
+    0,
+    257022
+   ]
+  },
+  {
+   "user_id": 6525,
+   "available_reviews": 7504,
+   "train_range": [
+    0,
+    7504
+   ],
+   "validation_range": [
+    0,
+    7504
+   ]
+  },
+  {
+   "user_id": 4065,
+   "available_reviews": 14542,
+   "train_range": [
+    0,
+    14542
+   ],
+   "validation_range": [
+    0,
+    14542
+   ]
+  },
+  {
+   "user_id": 7376,
+   "available_reviews": 140537,
+   "train_range": [
+    0,
+    140537
+   ],
+   "validation_range": [
+    0,
+    140537
+   ]
+  },
+  {
+   "user_id": 7407,
+   "available_reviews": 16677,
+   "train_range": [
+    0,
+    16677
+   ],
+   "validation_range": [
+    0,
+    16677
+   ]
+  },
+  {
+   "user_id": 5820,
+   "available_reviews": 9429,
+   "train_range": [
+    0,
+    9429
+   ],
+   "validation_range": [
+    0,
+    9429
+   ]
+  },
+  {
+   "user_id": 7931,
+   "available_reviews": 4964,
+   "train_range": [
+    0,
+    4964
+   ],
+   "validation_range": [
+    0,
+    4964
+   ]
+  },
+  {
+   "user_id": 2220,
+   "available_reviews": 6969,
+   "train_range": [
+    0,
+    6969
+   ],
+   "validation_range": [
+    0,
+    6969
+   ]
+  },
+  {
+   "user_id": 6114,
+   "available_reviews": 13153,
+   "train_range": [
+    0,
+    13153
+   ],
+   "validation_range": [
+    0,
+    13153
+   ]
+  },
+  {
+   "user_id": 1074,
+   "available_reviews": 16138,
+   "train_range": [
+    0,
+    16138
+   ],
+   "validation_range": [
+    0,
+    16138
+   ]
+  },
+  {
+   "user_id": 8113,
+   "available_reviews": 131484,
+   "train_range": [
+    0,
+    131484
+   ],
+   "validation_range": [
+    0,
+    131484
+   ]
+  },
+  {
+   "user_id": 5462,
+   "available_reviews": 38171,
+   "train_range": [
+    0,
+    38171
+   ],
+   "validation_range": [
+    0,
+    38171
+   ]
+  },
+  {
+   "user_id": 6911,
+   "available_reviews": 31176,
+   "train_range": [
+    0,
+    31176
+   ],
+   "validation_range": [
+    0,
+    31176
+   ]
+  },
+  {
+   "user_id": 7820,
+   "available_reviews": 116261,
+   "train_range": [
+    0,
+    116261
+   ],
+   "validation_range": [
+    0,
+    116261
+   ]
+  },
+  {
+   "user_id": 1929,
+   "available_reviews": 92152,
+   "train_range": [
+    0,
+    92152
+   ],
+   "validation_range": [
+    0,
+    92152
+   ]
+  },
+  {
+   "user_id": 7615,
+   "available_reviews": 8667,
+   "train_range": [
+    0,
+    8667
+   ],
+   "validation_range": [
+    0,
+    8667
+   ]
+  },
+  {
+   "user_id": 135,
+   "available_reviews": 130685,
+   "train_range": [
+    0,
+    130685
+   ],
+   "validation_range": [
+    0,
+    130685
+   ]
+  },
+  {
+   "user_id": 7734,
+   "available_reviews": 40343,
+   "train_range": [
+    0,
+    40343
+   ],
+   "validation_range": [
+    0,
+    40343
+   ]
+  },
+  {
+   "user_id": 6423,
+   "available_reviews": 13011,
+   "train_range": [
+    0,
+    13011
+   ],
+   "validation_range": [
+    0,
+    13011
+   ]
+  },
+  {
+   "user_id": 4899,
+   "available_reviews": 47587,
+   "train_range": [
+    0,
+    47587
+   ],
+   "validation_range": [
+    0,
+    47587
+   ]
+  },
+  {
+   "user_id": 9742,
+   "available_reviews": 50393,
+   "train_range": [
+    0,
+    50393
+   ],
+   "validation_range": [
+    0,
+    50393
+   ]
+  },
+  {
+   "user_id": 8920,
+   "available_reviews": 35602,
+   "train_range": [
+    0,
+    35602
+   ],
+   "validation_range": [
+    0,
+    35602
+   ]
+  },
+  {
+   "user_id": 9710,
+   "available_reviews": 39856,
+   "train_range": [
+    0,
+    39856
+   ],
+   "validation_range": [
+    0,
+    39856
+   ]
+  },
+  {
+   "user_id": 6796,
+   "available_reviews": 11397,
+   "train_range": [
+    0,
+    11397
+   ],
+   "validation_range": [
+    0,
+    11397
+   ]
+  },
+  {
+   "user_id": 7386,
+   "available_reviews": 16227,
+   "train_range": [
+    0,
+    16227
+   ],
+   "validation_range": [
+    0,
+    16227
+   ]
+  },
+  {
+   "user_id": 2373,
+   "available_reviews": 27032,
+   "train_range": [
+    0,
+    27032
+   ],
+   "validation_range": [
+    0,
+    27032
+   ]
+  },
+  {
+   "user_id": 2890,
+   "available_reviews": 736338,
+   "train_range": [
+    0,
+    736338
+   ],
+   "validation_range": [
+    0,
+    736338
+   ]
+  },
+  {
+   "user_id": 8734,
+   "available_reviews": 170258,
+   "train_range": [
+    0,
+    170258
+   ],
+   "validation_range": [
+    0,
+    170258
+   ]
+  },
+  {
+   "user_id": 6040,
+   "available_reviews": 5134,
+   "train_range": [
+    0,
+    5134
+   ],
+   "validation_range": [
+    0,
+    5134
+   ]
+  },
+  {
+   "user_id": 7060,
+   "available_reviews": 11188,
+   "train_range": [
+    0,
+    11188
+   ],
+   "validation_range": [
+    0,
+    11188
+   ]
+  },
+  {
+   "user_id": 8618,
+   "available_reviews": 5321,
+   "train_range": [
+    0,
+    5321
+   ],
+   "validation_range": [
+    0,
+    5321
+   ]
+  },
+  {
+   "user_id": 4955,
+   "available_reviews": 264348,
+   "train_range": [
+    0,
+    264348
+   ],
+   "validation_range": [
+    0,
+    264348
+   ]
+  },
+  {
+   "user_id": 645,
+   "available_reviews": 9028,
+   "train_range": [
+    0,
+    9028
+   ],
+   "validation_range": [
+    0,
+    9028
+   ]
+  },
+  {
+   "user_id": 7406,
+   "available_reviews": 68379,
+   "train_range": [
+    0,
+    68379
+   ],
+   "validation_range": [
+    0,
+    68379
+   ]
+  },
+  {
+   "user_id": 7201,
+   "available_reviews": 23728,
+   "train_range": [
+    0,
+    23728
+   ],
+   "validation_range": [
+    0,
+    23728
+   ]
+  },
+  {
+   "user_id": 7821,
+   "available_reviews": 39459,
+   "train_range": [
+    0,
+    39459
+   ],
+   "validation_range": [
+    0,
+    39459
+   ]
+  },
+  {
+   "user_id": 8645,
+   "available_reviews": 13110,
+   "train_range": [
+    0,
+    13110
+   ],
+   "validation_range": [
+    0,
+    13110
+   ]
+  },
+  {
+   "user_id": 7861,
+   "available_reviews": 6448,
+   "train_range": [
+    0,
+    6448
+   ],
+   "validation_range": [
+    0,
+    6448
+   ]
+  },
+  {
+   "user_id": 4616,
+   "available_reviews": 9671,
+   "train_range": [
+    0,
+    9671
+   ],
+   "validation_range": [
+    0,
+    9671
+   ]
+  },
+  {
+   "user_id": 4156,
+   "available_reviews": 134208,
+   "train_range": [
+    0,
+    134208
+   ],
+   "validation_range": [
+    0,
+    134208
+   ]
+  },
+  {
+   "user_id": 8664,
+   "available_reviews": 36581,
+   "train_range": [
+    0,
+    36581
+   ],
+   "validation_range": [
+    0,
+    36581
+   ]
+  },
+  {
+   "user_id": 6276,
+   "available_reviews": 29268,
+   "train_range": [
+    0,
+    29268
+   ],
+   "validation_range": [
+    0,
+    29268
+   ]
+  },
+  {
+   "user_id": 8757,
+   "available_reviews": 284084,
+   "train_range": [
+    0,
+    284084
+   ],
+   "validation_range": [
+    0,
+    284084
+   ]
+  },
+  {
+   "user_id": 4325,
+   "available_reviews": 18646,
+   "train_range": [
+    0,
+    18646
+   ],
+   "validation_range": [
+    0,
+    18646
+   ]
+  },
+  {
+   "user_id": 5666,
+   "available_reviews": 230943,
+   "train_range": [
+    0,
+    230943
+   ],
+   "validation_range": [
+    0,
+    230943
+   ]
+  },
+  {
+   "user_id": 9629,
+   "available_reviews": 9465,
+   "train_range": [
+    0,
+    9465
+   ],
+   "validation_range": [
+    0,
+    9465
+   ]
+  },
+  {
+   "user_id": 6357,
+   "available_reviews": 14072,
+   "train_range": [
+    0,
+    14072
+   ],
+   "validation_range": [
+    0,
+    14072
+   ]
+  },
+  {
+   "user_id": 5405,
+   "available_reviews": 6494,
+   "train_range": [
+    0,
+    6494
+   ],
+   "validation_range": [
+    0,
+    6494
+   ]
+  },
+  {
+   "user_id": 4333,
+   "available_reviews": 32216,
+   "train_range": [
+    0,
+    32216
+   ],
+   "validation_range": [
+    0,
+    32216
+   ]
+  },
+  {
+   "user_id": 9047,
+   "available_reviews": 61530,
+   "train_range": [
+    0,
+    61530
+   ],
+   "validation_range": [
+    0,
+    61530
+   ]
+  },
+  {
+   "user_id": 9367,
+   "available_reviews": 68597,
+   "train_range": [
+    0,
+    68597
+   ],
+   "validation_range": [
+    0,
+    68597
+   ]
+  },
+  {
+   "user_id": 5870,
+   "available_reviews": 229662,
+   "train_range": [
+    0,
+    229662
+   ],
+   "validation_range": [
+    0,
+    229662
+   ]
+  },
+  {
+   "user_id": 5230,
+   "available_reviews": 52194,
+   "train_range": [
+    0,
+    52194
+   ],
+   "validation_range": [
+    0,
+    52194
+   ]
+  },
+  {
+   "user_id": 371,
+   "available_reviews": 155730,
+   "train_range": [
+    0,
+    155730
+   ],
+   "validation_range": [
+    0,
+    155730
+   ]
+  },
+  {
+   "user_id": 1297,
+   "available_reviews": 310766,
+   "train_range": [
+    0,
+    310766
+   ],
+   "validation_range": [
+    0,
+    310766
+   ]
+  },
+  {
+   "user_id": 8404,
+   "available_reviews": 6701,
+   "train_range": [
+    0,
+    6701
+   ],
+   "validation_range": [
+    0,
+    6701
+   ]
+  },
+  {
+   "user_id": 1758,
+   "available_reviews": 18947,
+   "train_range": [
+    0,
+    18947
+   ],
+   "validation_range": [
+    0,
+    18947
+   ]
+  },
+  {
+   "user_id": 4076,
+   "available_reviews": 29528,
+   "train_range": [
+    0,
+    29528
+   ],
+   "validation_range": [
+    0,
+    29528
+   ]
+  },
+  {
+   "user_id": 6660,
+   "available_reviews": 15389,
+   "train_range": [
+    0,
+    15389
+   ],
+   "validation_range": [
+    0,
+    15389
+   ]
+  },
+  {
+   "user_id": 7031,
+   "available_reviews": 248477,
+   "train_range": [
+    0,
+    248477
+   ],
+   "validation_range": [
+    0,
+    248477
+   ]
+  },
+  {
+   "user_id": 3092,
+   "available_reviews": 147046,
+   "train_range": [
+    0,
+    147046
+   ],
+   "validation_range": [
+    0,
+    147046
+   ]
+  },
+  {
+   "user_id": 6370,
+   "available_reviews": 19034,
+   "train_range": [
+    0,
+    19034
+   ],
+   "validation_range": [
+    0,
+    19034
+   ]
+  },
+  {
+   "user_id": 1201,
+   "available_reviews": 20945,
+   "train_range": [
+    0,
+    20945
+   ],
+   "validation_range": [
+    0,
+    20945
+   ]
+  },
+  {
+   "user_id": 7690,
+   "available_reviews": 10265,
+   "train_range": [
+    0,
+    10265
+   ],
+   "validation_range": [
+    0,
+    10265
+   ]
+  },
+  {
+   "user_id": 9445,
+   "available_reviews": 55069,
+   "train_range": [
+    0,
+    55069
+   ],
+   "validation_range": [
+    0,
+    55069
+   ]
+  },
+  {
+   "user_id": 9498,
+   "available_reviews": 38762,
+   "train_range": [
+    0,
+    38762
+   ],
+   "validation_range": [
+    0,
+    38762
+   ]
+  },
+  {
+   "user_id": 3529,
+   "available_reviews": 62989,
+   "train_range": [
+    0,
+    62989
+   ],
+   "validation_range": [
+    0,
+    62989
+   ]
+  },
+  {
+   "user_id": 6804,
+   "available_reviews": 8986,
+   "train_range": [
+    0,
+    8986
+   ],
+   "validation_range": [
+    0,
+    8986
+   ]
+  },
+  {
+   "user_id": 9253,
+   "available_reviews": 14669,
+   "train_range": [
+    0,
+    14669
+   ],
+   "validation_range": [
+    0,
+    14669
+   ]
+  },
+  {
+   "user_id": 3736,
+   "available_reviews": 95903,
+   "train_range": [
+    0,
+    95903
+   ],
+   "validation_range": [
+    0,
+    95903
+   ]
+  },
+  {
+   "user_id": 9328,
+   "available_reviews": 3665,
+   "train_range": [
+    0,
+    3665
+   ],
+   "validation_range": [
+    0,
+    3665
+   ]
+  },
+  {
+   "user_id": 5512,
+   "available_reviews": 107496,
+   "train_range": [
+    0,
+    107496
+   ],
+   "validation_range": [
+    0,
+    107496
+   ]
+  },
+  {
+   "user_id": 3802,
+   "available_reviews": 58002,
+   "train_range": [
+    0,
+    58002
+   ],
+   "validation_range": [
+    0,
+    58002
+   ]
+  },
+  {
+   "user_id": 4047,
+   "available_reviews": 36482,
+   "train_range": [
+    0,
+    36482
+   ],
+   "validation_range": [
+    0,
+    36482
+   ]
+  },
+  {
+   "user_id": 7167,
+   "available_reviews": 10134,
+   "train_range": [
+    0,
+    10134
+   ],
+   "validation_range": [
+    0,
+    10134
+   ]
+  },
+  {
+   "user_id": 6868,
+   "available_reviews": 7718,
+   "train_range": [
+    0,
+    7718
+   ],
+   "validation_range": [
+    0,
+    7718
+   ]
+  },
+  {
+   "user_id": 2067,
+   "available_reviews": 54735,
+   "train_range": [
+    0,
+    54735
+   ],
+   "validation_range": [
+    0,
+    54735
+   ]
+  },
+  {
+   "user_id": 689,
+   "available_reviews": 90200,
+   "train_range": [
+    0,
+    90200
+   ],
+   "validation_range": [
+    0,
+    90200
+   ]
+  },
+  {
+   "user_id": 7966,
+   "available_reviews": 15963,
+   "train_range": [
+    0,
+    15963
+   ],
+   "validation_range": [
+    0,
+    15963
+   ]
+  },
+  {
+   "user_id": 5422,
+   "available_reviews": 203839,
+   "train_range": [
+    0,
+    203839
+   ],
+   "validation_range": [
+    0,
+    203839
+   ]
+  },
+  {
+   "user_id": 9865,
+   "available_reviews": 44559,
+   "train_range": [
+    0,
+    44559
+   ],
+   "validation_range": [
+    0,
+    44559
+   ]
+  },
+  {
+   "user_id": 9505,
+   "available_reviews": 11767,
+   "train_range": [
+    0,
+    11767
+   ],
+   "validation_range": [
+    0,
+    11767
+   ]
+  },
+  {
+   "user_id": 46,
+   "available_reviews": 7819,
+   "train_range": [
+    0,
+    7819
+   ],
+   "validation_range": [
+    0,
+    7819
+   ]
+  },
+  {
+   "user_id": 6637,
+   "available_reviews": 34562,
+   "train_range": [
+    0,
+    34562
+   ],
+   "validation_range": [
+    0,
+    34562
+   ]
+  },
+  {
+   "user_id": 7310,
+   "available_reviews": 12676,
+   "train_range": [
+    0,
+    12676
+   ],
+   "validation_range": [
+    0,
+    12676
+   ]
+  },
+  {
+   "user_id": 1613,
+   "available_reviews": 7075,
+   "train_range": [
+    0,
+    7075
+   ],
+   "validation_range": [
+    0,
+    7075
+   ]
+  },
+  {
+   "user_id": 6863,
+   "available_reviews": 18531,
+   "train_range": [
+    0,
+    18531
+   ],
+   "validation_range": [
+    0,
+    18531
+   ]
+  },
+  {
+   "user_id": 4468,
+   "available_reviews": 96048,
+   "train_range": [
+    0,
+    96048
+   ],
+   "validation_range": [
+    0,
+    96048
+   ]
+  },
+  {
+   "user_id": 4623,
+   "available_reviews": 6465,
+   "train_range": [
+    0,
+    6465
+   ],
+   "validation_range": [
+    0,
+    6465
+   ]
+  },
+  {
+   "user_id": 4804,
+   "available_reviews": 31835,
+   "train_range": [
+    0,
+    31835
+   ],
+   "validation_range": [
+    0,
+    31835
+   ]
+  },
+  {
+   "user_id": 9770,
+   "available_reviews": 69210,
+   "train_range": [
+    0,
+    69210
+   ],
+   "validation_range": [
+    0,
+    69210
+   ]
+  },
+  {
+   "user_id": 9704,
+   "available_reviews": 7023,
+   "train_range": [
+    0,
+    7023
+   ],
+   "validation_range": [
+    0,
+    7023
+   ]
+  },
+  {
+   "user_id": 6292,
+   "available_reviews": 57940,
+   "train_range": [
+    0,
+    57940
+   ],
+   "validation_range": [
+    0,
+    57940
+   ]
+  },
+  {
+   "user_id": 6692,
+   "available_reviews": 7676,
+   "train_range": [
+    0,
+    7676
+   ],
+   "validation_range": [
+    0,
+    7676
+   ]
+  },
+  {
+   "user_id": 9266,
+   "available_reviews": 19830,
+   "train_range": [
+    0,
+    19830
+   ],
+   "validation_range": [
+    0,
+    19830
+   ]
+  },
+  {
+   "user_id": 9200,
+   "available_reviews": 14491,
+   "train_range": [
+    0,
+    14491
+   ],
+   "validation_range": [
+    0,
+    14491
+   ]
+  },
+  {
+   "user_id": 6057,
+   "available_reviews": 14208,
+   "train_range": [
+    0,
+    14208
+   ],
+   "validation_range": [
+    0,
+    14208
+   ]
+  },
+  {
+   "user_id": 6078,
+   "available_reviews": 7848,
+   "train_range": [
+    0,
+    7848
+   ],
+   "validation_range": [
+    0,
+    7848
+   ]
+  },
+  {
+   "user_id": 4409,
+   "available_reviews": 31264,
+   "train_range": [
+    0,
+    31264
+   ],
+   "validation_range": [
+    0,
+    31264
+   ]
+  },
+  {
+   "user_id": 8471,
+   "available_reviews": 15927,
+   "train_range": [
+    0,
+    15927
+   ],
+   "validation_range": [
+    0,
+    15927
+   ]
+  },
+  {
+   "user_id": 3867,
+   "available_reviews": 251024,
+   "train_range": [
+    0,
+    251024
+   ],
+   "validation_range": [
+    0,
+    251024
+   ]
+  },
+  {
+   "user_id": 5911,
+   "available_reviews": 11281,
+   "train_range": [
+    0,
+    11281
+   ],
+   "validation_range": [
+    0,
+    11281
+   ]
+  },
+  {
+   "user_id": 9588,
+   "available_reviews": 8681,
+   "train_range": [
+    0,
+    8681
+   ],
+   "validation_range": [
+    0,
+    8681
+   ]
+  },
+  {
+   "user_id": 7133,
+   "available_reviews": 7295,
+   "train_range": [
+    0,
+    7295
+   ],
+   "validation_range": [
+    0,
+    7295
+   ]
+  },
+  {
+   "user_id": 3441,
+   "available_reviews": 25437,
+   "train_range": [
+    0,
+    25437
+   ],
+   "validation_range": [
+    0,
+    25437
+   ]
+  },
+  {
+   "user_id": 7689,
+   "available_reviews": 272156,
+   "train_range": [
+    0,
+    272156
+   ],
+   "validation_range": [
+    0,
+    272156
+   ]
+  },
+  {
+   "user_id": 2916,
+   "available_reviews": 21954,
+   "train_range": [
+    0,
+    21954
+   ],
+   "validation_range": [
+    0,
+    21954
+   ]
+  },
+  {
+   "user_id": 8630,
+   "available_reviews": 40068,
+   "train_range": [
+    0,
+    40068
+   ],
+   "validation_range": [
+    0,
+    40068
+   ]
+  },
+  {
+   "user_id": 3462,
+   "available_reviews": 22709,
+   "train_range": [
+    0,
+    22709
+   ],
+   "validation_range": [
+    0,
+    22709
+   ]
+  },
+  {
+   "user_id": 8623,
+   "available_reviews": 48769,
+   "train_range": [
+    0,
+    48769
+   ],
+   "validation_range": [
+    0,
+    48769
+   ]
+  },
+  {
+   "user_id": 2718,
+   "available_reviews": 33169,
+   "train_range": [
+    0,
+    33169
+   ],
+   "validation_range": [
+    0,
+    33169
+   ]
+  },
+  {
+   "user_id": 8763,
+   "available_reviews": 141423,
+   "train_range": [
+    0,
+    141423
+   ],
+   "validation_range": [
+    0,
+    141423
+   ]
+  },
+  {
+   "user_id": 5876,
+   "available_reviews": 8507,
+   "train_range": [
+    0,
+    8507
+   ],
+   "validation_range": [
+    0,
+    8507
+   ]
+  },
+  {
+   "user_id": 7728,
+   "available_reviews": 23669,
+   "train_range": [
+    0,
+    23669
+   ],
+   "validation_range": [
+    0,
+    23669
+   ]
+  },
+  {
+   "user_id": 3773,
+   "available_reviews": 51588,
+   "train_range": [
+    0,
+    51588
+   ],
+   "validation_range": [
+    0,
+    51588
+   ]
+  },
+  {
+   "user_id": 5079,
+   "available_reviews": 344929,
+   "train_range": [
+    0,
+    344929
+   ],
+   "validation_range": [
+    0,
+    344929
+   ]
+  },
+  {
+   "user_id": 2199,
+   "available_reviews": 11684,
+   "train_range": [
+    0,
+    11684
+   ],
+   "validation_range": [
+    0,
+    11684
+   ]
+  },
+  {
+   "user_id": 5026,
+   "available_reviews": 158923,
+   "train_range": [
+    0,
+    158923
+   ],
+   "validation_range": [
+    0,
+    158923
+   ]
+  },
+  {
+   "user_id": 2909,
+   "available_reviews": 112332,
+   "train_range": [
+    0,
+    112332
+   ],
+   "validation_range": [
+    0,
+    112332
+   ]
+  },
+  {
+   "user_id": 3030,
+   "available_reviews": 138550,
+   "train_range": [
+    0,
+    138550
+   ],
+   "validation_range": [
+    0,
+    138550
+   ]
+  },
+  {
+   "user_id": 8875,
+   "available_reviews": 129266,
+   "train_range": [
+    0,
+    129266
+   ],
+   "validation_range": [
+    0,
+    129266
+   ]
+  },
+  {
+   "user_id": 6010,
+   "available_reviews": 5853,
+   "train_range": [
+    0,
+    5853
+   ],
+   "validation_range": [
+    0,
+    5853
+   ]
+  },
+  {
+   "user_id": 7862,
+   "available_reviews": 211478,
+   "train_range": [
+    0,
+    211478
+   ],
+   "validation_range": [
+    0,
+    211478
+   ]
+  },
+  {
+   "user_id": 1013,
+   "available_reviews": 35398,
+   "train_range": [
+    0,
+    35398
+   ],
+   "validation_range": [
+    0,
+    35398
+   ]
+  },
+  {
+   "user_id": 6934,
+   "available_reviews": 12729,
+   "train_range": [
+    0,
+    12729
+   ],
+   "validation_range": [
+    0,
+    12729
+   ]
+  },
+  {
+   "user_id": 400,
+   "available_reviews": 19440,
+   "train_range": [
+    0,
+    19440
+   ],
+   "validation_range": [
+    0,
+    19440
+   ]
+  },
+  {
+   "user_id": 109,
+   "available_reviews": 24376,
+   "train_range": [
+    0,
+    24376
+   ],
+   "validation_range": [
+    0,
+    24376
+   ]
+  },
+  {
+   "user_id": 8284,
+   "available_reviews": 8813,
+   "train_range": [
+    0,
+    8813
+   ],
+   "validation_range": [
+    0,
+    8813
+   ]
+  },
+  {
+   "user_id": 6785,
+   "available_reviews": 45695,
+   "train_range": [
+    0,
+    45695
+   ],
+   "validation_range": [
+    0,
+    45695
+   ]
+  },
+  {
+   "user_id": 5387,
+   "available_reviews": 8801,
+   "train_range": [
+    0,
+    8801
+   ],
+   "validation_range": [
+    0,
+    8801
+   ]
+  },
+  {
+   "user_id": 9165,
+   "available_reviews": 122219,
+   "train_range": [
+    0,
+    122219
+   ],
+   "validation_range": [
+    0,
+    122219
+   ]
+  },
+  {
+   "user_id": 5858,
+   "available_reviews": 8473,
+   "train_range": [
+    0,
+    8473
+   ],
+   "validation_range": [
+    0,
+    8473
+   ]
+  },
+  {
+   "user_id": 2954,
+   "available_reviews": 103368,
+   "train_range": [
+    0,
+    103368
+   ],
+   "validation_range": [
+    0,
+    103368
+   ]
+  },
+  {
+   "user_id": 2564,
+   "available_reviews": 12882,
+   "train_range": [
+    0,
+    12882
+   ],
+   "validation_range": [
+    0,
+    12882
+   ]
+  },
+  {
+   "user_id": 6723,
+   "available_reviews": 6492,
+   "train_range": [
+    0,
+    6492
+   ],
+   "validation_range": [
+    0,
+    6492
+   ]
+  },
+  {
+   "user_id": 7541,
+   "available_reviews": 18482,
+   "train_range": [
+    0,
+    18482
+   ],
+   "validation_range": [
+    0,
+    18482
+   ]
+  },
+  {
+   "user_id": 9536,
+   "available_reviews": 119144,
+   "train_range": [
+    0,
+    119144
+   ],
+   "validation_range": [
+    0,
+    119144
+   ]
+  },
+  {
+   "user_id": 854,
+   "available_reviews": 9232,
+   "train_range": [
+    0,
+    9232
+   ],
+   "validation_range": [
+    0,
+    9232
+   ]
+  },
+  {
+   "user_id": 4667,
+   "available_reviews": 19358,
+   "train_range": [
+    0,
+    19358
+   ],
+   "validation_range": [
+    0,
+    19358
+   ]
+  },
+  {
+   "user_id": 3514,
+   "available_reviews": 48389,
+   "train_range": [
+    0,
+    48389
+   ],
+   "validation_range": [
+    0,
+    48389
+   ]
+  },
+  {
+   "user_id": 447,
+   "available_reviews": 209732,
+   "train_range": [
+    0,
+    209732
+   ],
+   "validation_range": [
+    0,
+    209732
+   ]
+  },
+  {
+   "user_id": 1953,
+   "available_reviews": 21630,
+   "train_range": [
+    0,
+    21630
+   ],
+   "validation_range": [
+    0,
+    21630
+   ]
+  },
+  {
+   "user_id": 5874,
+   "available_reviews": 56295,
+   "train_range": [
+    0,
+    56295
+   ],
+   "validation_range": [
+    0,
+    56295
+   ]
+  },
+  {
+   "user_id": 6141,
+   "available_reviews": 37996,
+   "train_range": [
+    0,
+    37996
+   ],
+   "validation_range": [
+    0,
+    37996
+   ]
+  },
+  {
+   "user_id": 9680,
+   "available_reviews": 43561,
+   "train_range": [
+    0,
+    43561
+   ],
+   "validation_range": [
+    0,
+    43561
+   ]
+  },
+  {
+   "user_id": 3240,
+   "available_reviews": 26854,
+   "train_range": [
+    0,
+    26854
+   ],
+   "validation_range": [
+    0,
+    26854
+   ]
+  },
+  {
+   "user_id": 8765,
+   "available_reviews": 60701,
+   "train_range": [
+    0,
+    60701
+   ],
+   "validation_range": [
+    0,
+    60701
+   ]
+  },
+  {
+   "user_id": 2855,
+   "available_reviews": 390870,
+   "train_range": [
+    0,
+    390870
+   ],
+   "validation_range": [
+    0,
+    390870
+   ]
+  },
+  {
+   "user_id": 3750,
+   "available_reviews": 257940,
+   "train_range": [
+    0,
+    257940
+   ],
+   "validation_range": [
+    0,
+    257940
+   ]
+  },
+  {
+   "user_id": 4497,
+   "available_reviews": 24094,
+   "train_range": [
+    0,
+    24094
+   ],
+   "validation_range": [
+    0,
+    24094
+   ]
+  },
+  {
+   "user_id": 4902,
+   "available_reviews": 26500,
+   "train_range": [
+    0,
+    26500
+   ],
+   "validation_range": [
+    0,
+    26500
+   ]
+  },
+  {
+   "user_id": 9377,
+   "available_reviews": 49389,
+   "train_range": [
+    0,
+    49389
+   ],
+   "validation_range": [
+    0,
+    49389
+   ]
+  },
+  {
+   "user_id": 6056,
+   "available_reviews": 29953,
+   "train_range": [
+    0,
+    29953
+   ],
+   "validation_range": [
+    0,
+    29953
+   ]
+  },
+  {
+   "user_id": 2432,
+   "available_reviews": 7584,
+   "train_range": [
+    0,
+    7584
+   ],
+   "validation_range": [
+    0,
+    7584
+   ]
+  },
+  {
+   "user_id": 4189,
+   "available_reviews": 8785,
+   "train_range": [
+    0,
+    8785
+   ],
+   "validation_range": [
+    0,
+    8785
+   ]
+  },
+  {
+   "user_id": 5733,
+   "available_reviews": 9107,
+   "train_range": [
+    0,
+    9107
+   ],
+   "validation_range": [
+    0,
+    9107
+   ]
+  },
+  {
+   "user_id": 9044,
+   "available_reviews": 44609,
+   "train_range": [
+    0,
+    44609
+   ],
+   "validation_range": [
+    0,
+    44609
+   ]
+  },
+  {
+   "user_id": 3278,
+   "available_reviews": 507538,
+   "train_range": [
+    0,
+    507538
+   ],
+   "validation_range": [
+    0,
+    507538
+   ]
+  },
+  {
+   "user_id": 7864,
+   "available_reviews": 23598,
+   "train_range": [
+    0,
+    23598
+   ],
+   "validation_range": [
+    0,
+    23598
+   ]
+  },
+  {
+   "user_id": 7140,
+   "available_reviews": 5184,
+   "train_range": [
+    0,
+    5184
+   ],
+   "validation_range": [
+    0,
+    5184
+   ]
+  },
+  {
+   "user_id": 5724,
+   "available_reviews": 33987,
+   "train_range": [
+    0,
+    33987
+   ],
+   "validation_range": [
+    0,
+    33987
+   ]
+  },
+  {
+   "user_id": 3299,
+   "available_reviews": 104858,
+   "train_range": [
+    0,
+    104858
+   ],
+   "validation_range": [
+    0,
+    104858
+   ]
+  },
+  {
+   "user_id": 2099,
+   "available_reviews": 65785,
+   "train_range": [
+    0,
+    65785
+   ],
+   "validation_range": [
+    0,
+    65785
+   ]
+  },
+  {
+   "user_id": 4288,
+   "available_reviews": 43588,
+   "train_range": [
+    0,
+    43588
+   ],
+   "validation_range": [
+    0,
+    43588
+   ]
+  },
+  {
+   "user_id": 6736,
+   "available_reviews": 144920,
+   "train_range": [
+    0,
+    144920
+   ],
+   "validation_range": [
+    0,
+    144920
+   ]
+  },
+  {
+   "user_id": 8548,
+   "available_reviews": 4969,
+   "train_range": [
+    0,
+    4969
+   ],
+   "validation_range": [
+    0,
+    4969
+   ]
+  },
+  {
+   "user_id": 4030,
+   "available_reviews": 68447,
+   "train_range": [
+    0,
+    68447
+   ],
+   "validation_range": [
+    0,
+    68447
+   ]
+  },
+  {
+   "user_id": 6469,
+   "available_reviews": 6863,
+   "train_range": [
+    0,
+    6863
+   ],
+   "validation_range": [
+    0,
+    6863
+   ]
+  },
+  {
+   "user_id": 241,
+   "available_reviews": 33005,
+   "train_range": [
+    0,
+    33005
+   ],
+   "validation_range": [
+    0,
+    33005
+   ]
+  },
+  {
+   "user_id": 9244,
+   "available_reviews": 25493,
+   "train_range": [
+    0,
+    25493
+   ],
+   "validation_range": [
+    0,
+    25493
+   ]
+  },
+  {
+   "user_id": 4750,
+   "available_reviews": 600396,
+   "train_range": [
+    0,
+    600396
+   ],
+   "validation_range": [
+    0,
+    600396
+   ]
+  },
+  {
+   "user_id": 2447,
+   "available_reviews": 18063,
+   "train_range": [
+    0,
+    18063
+   ],
+   "validation_range": [
+    0,
+    18063
+   ]
+  },
+  {
+   "user_id": 8680,
+   "available_reviews": 36824,
+   "train_range": [
+    0,
+    36824
+   ],
+   "validation_range": [
+    0,
+    36824
+   ]
+  },
+  {
+   "user_id": 6794,
+   "available_reviews": 32871,
+   "train_range": [
+    0,
+    32871
+   ],
+   "validation_range": [
+    0,
+    32871
+   ]
+  },
+  {
+   "user_id": 6619,
+   "available_reviews": 10592,
+   "train_range": [
+    0,
+    10592
+   ],
+   "validation_range": [
+    0,
+    10592
+   ]
+  },
+  {
+   "user_id": 7173,
+   "available_reviews": 28950,
+   "train_range": [
+    0,
+    28950
+   ],
+   "validation_range": [
+    0,
+    28950
+   ]
+  },
+  {
+   "user_id": 8533,
+   "available_reviews": 18129,
+   "train_range": [
+    0,
+    18129
+   ],
+   "validation_range": [
+    0,
+    18129
+   ]
+  },
+  {
+   "user_id": 4249,
+   "available_reviews": 8161,
+   "train_range": [
+    0,
+    8161
+   ],
+   "validation_range": [
+    0,
+    8161
+   ]
+  },
+  {
+   "user_id": 7915,
+   "available_reviews": 77576,
+   "train_range": [
+    0,
+    77576
+   ],
+   "validation_range": [
+    0,
+    77576
+   ]
+  },
+  {
+   "user_id": 958,
+   "available_reviews": 15909,
+   "train_range": [
+    0,
+    15909
+   ],
+   "validation_range": [
+    0,
+    15909
+   ]
+  },
+  {
+   "user_id": 5759,
+   "available_reviews": 14333,
+   "train_range": [
+    0,
+    14333
+   ],
+   "validation_range": [
+    0,
+    14333
+   ]
+  },
+  {
+   "user_id": 2905,
+   "available_reviews": 58022,
+   "train_range": [
+    0,
+    58022
+   ],
+   "validation_range": [
+    0,
+    58022
+   ]
+  },
+  {
+   "user_id": 9376,
+   "available_reviews": 6477,
+   "train_range": [
+    0,
+    6477
+   ],
+   "validation_range": [
+    0,
+    6477
+   ]
+  },
+  {
+   "user_id": 1886,
+   "available_reviews": 15542,
+   "train_range": [
+    0,
+    15542
+   ],
+   "validation_range": [
+    0,
+    15542
+   ]
+  },
+  {
+   "user_id": 9701,
+   "available_reviews": 67488,
+   "train_range": [
+    0,
+    67488
+   ],
+   "validation_range": [
+    0,
+    67488
+   ]
+  },
+  {
+   "user_id": 8726,
+   "available_reviews": 123119,
+   "train_range": [
+    0,
+    123119
+   ],
+   "validation_range": [
+    0,
+    123119
+   ]
+  },
+  {
+   "user_id": 9275,
+   "available_reviews": 84874,
+   "train_range": [
+    0,
+    84874
+   ],
+   "validation_range": [
+    0,
+    84874
+   ]
+  },
+  {
+   "user_id": 483,
+   "available_reviews": 11655,
+   "train_range": [
+    0,
+    11655
+   ],
+   "validation_range": [
+    0,
+    11655
+   ]
+  },
+  {
+   "user_id": 8534,
+   "available_reviews": 32920,
+   "train_range": [
+    0,
+    32920
+   ],
+   "validation_range": [
+    0,
+    32920
+   ]
+  },
+  {
+   "user_id": 4823,
+   "available_reviews": 204427,
+   "train_range": [
+    0,
+    204427
+   ],
+   "validation_range": [
+    0,
+    204427
+   ]
+  },
+  {
+   "user_id": 8375,
+   "available_reviews": 63707,
+   "train_range": [
+    0,
+    63707
+   ],
+   "validation_range": [
+    0,
+    63707
+   ]
+  },
+  {
+   "user_id": 3776,
+   "available_reviews": 85854,
+   "train_range": [
+    0,
+    85854
+   ],
+   "validation_range": [
+    0,
+    85854
+   ]
+  },
+  {
+   "user_id": 6265,
+   "available_reviews": 297783,
+   "train_range": [
+    0,
+    297783
+   ],
+   "validation_range": [
+    0,
+    297783
+   ]
+  },
+  {
+   "user_id": 3171,
+   "available_reviews": 10258,
+   "train_range": [
+    0,
+    10258
+   ],
+   "validation_range": [
+    0,
+    10258
+   ]
+  },
+  {
+   "user_id": 8097,
+   "available_reviews": 39242,
+   "train_range": [
+    0,
+    39242
+   ],
+   "validation_range": [
+    0,
+    39242
+   ]
+  },
+  {
+   "user_id": 1407,
+   "available_reviews": 178566,
+   "train_range": [
+    0,
+    178566
+   ],
+   "validation_range": [
+    0,
+    178566
+   ]
+  },
+  {
+   "user_id": 3680,
+   "available_reviews": 7945,
+   "train_range": [
+    0,
+    7945
+   ],
+   "validation_range": [
+    0,
+    7945
+   ]
+  },
+  {
+   "user_id": 5548,
+   "available_reviews": 5789,
+   "train_range": [
+    0,
+    5789
+   ],
+   "validation_range": [
+    0,
+    5789
+   ]
+  },
+  {
+   "user_id": 3959,
+   "available_reviews": 7022,
+   "train_range": [
+    0,
+    7022
+   ],
+   "validation_range": [
+    0,
+    7022
+   ]
+  },
+  {
+   "user_id": 3090,
+   "available_reviews": 27766,
+   "train_range": [
+    0,
+    27766
+   ],
+   "validation_range": [
+    0,
+    27766
+   ]
+  },
+  {
+   "user_id": 8736,
+   "available_reviews": 136732,
+   "train_range": [
+    0,
+    136732
+   ],
+   "validation_range": [
+    0,
+    136732
+   ]
+  },
+  {
+   "user_id": 6161,
+   "available_reviews": 95699,
+   "train_range": [
+    0,
+    95699
+   ],
+   "validation_range": [
+    0,
+    95699
+   ]
+  },
+  {
+   "user_id": 8745,
+   "available_reviews": 65560,
+   "train_range": [
+    0,
+    65560
+   ],
+   "validation_range": [
+    0,
+    65560
+   ]
+  },
+  {
+   "user_id": 7994,
+   "available_reviews": 107909,
+   "train_range": [
+    0,
+    107909
+   ],
+   "validation_range": [
+    0,
+    107909
+   ]
+  },
+  {
+   "user_id": 1598,
+   "available_reviews": 264795,
+   "train_range": [
+    0,
+    264795
+   ],
+   "validation_range": [
+    0,
+    264795
+   ]
+  },
+  {
+   "user_id": 8998,
+   "available_reviews": 6392,
+   "train_range": [
+    0,
+    6392
+   ],
+   "validation_range": [
+    0,
+    6392
+   ]
+  },
+  {
+   "user_id": 9938,
+   "available_reviews": 47209,
+   "train_range": [
+    0,
+    47209
+   ],
+   "validation_range": [
+    0,
+    47209
+   ]
+  },
+  {
+   "user_id": 154,
+   "available_reviews": 19675,
+   "train_range": [
+    0,
+    19675
+   ],
+   "validation_range": [
+    0,
+    19675
+   ]
+  },
+  {
+   "user_id": 8001,
+   "available_reviews": 431480,
+   "train_range": [
+    0,
+    431480
+   ],
+   "validation_range": [
+    0,
+    431480
+   ]
+  },
+  {
+   "user_id": 1025,
+   "available_reviews": 10706,
+   "train_range": [
+    0,
+    10706
+   ],
+   "validation_range": [
+    0,
+    10706
+   ]
+  },
+  {
+   "user_id": 4892,
+   "available_reviews": 50282,
+   "train_range": [
+    0,
+    50282
+   ],
+   "validation_range": [
+    0,
+    50282
+   ]
+  },
+  {
+   "user_id": 1450,
+   "available_reviews": 18844,
+   "train_range": [
+    0,
+    18844
+   ],
+   "validation_range": [
+    0,
+    18844
+   ]
+  },
+  {
+   "user_id": 2720,
+   "available_reviews": 52120,
+   "train_range": [
+    0,
+    52120
+   ],
+   "validation_range": [
+    0,
+    52120
+   ]
+  },
+  {
+   "user_id": 2671,
+   "available_reviews": 134433,
+   "train_range": [
+    0,
+    134433
+   ],
+   "validation_range": [
+    0,
+    134433
+   ]
+  },
+  {
+   "user_id": 8650,
+   "available_reviews": 516809,
+   "train_range": [
+    0,
+    516809
+   ],
+   "validation_range": [
+    0,
+    516809
+   ]
+  },
+  {
+   "user_id": 3028,
+   "available_reviews": 11189,
+   "train_range": [
+    0,
+    11189
+   ],
+   "validation_range": [
+    0,
+    11189
+   ]
+  },
+  {
+   "user_id": 9240,
+   "available_reviews": 5752,
+   "train_range": [
+    0,
+    5752
+   ],
+   "validation_range": [
+    0,
+    5752
+   ]
+  },
+  {
+   "user_id": 3531,
+   "available_reviews": 45509,
+   "train_range": [
+    0,
+    45509
+   ],
+   "validation_range": [
+    0,
+    45509
+   ]
+  },
+  {
+   "user_id": 7203,
+   "available_reviews": 24040,
+   "train_range": [
+    0,
+    24040
+   ],
+   "validation_range": [
+    0,
+    24040
+   ]
+  },
+  {
+   "user_id": 7970,
+   "available_reviews": 54797,
+   "train_range": [
+    0,
+    54797
+   ],
+   "validation_range": [
+    0,
+    54797
+   ]
+  },
+  {
+   "user_id": 5214,
+   "available_reviews": 16817,
+   "train_range": [
+    0,
+    16817
+   ],
+   "validation_range": [
+    0,
+    16817
+   ]
+  },
+  {
+   "user_id": 9907,
+   "available_reviews": 99176,
+   "train_range": [
+    0,
+    99176
+   ],
+   "validation_range": [
+    0,
+    99176
+   ]
+  },
+  {
+   "user_id": 5301,
+   "available_reviews": 38116,
+   "train_range": [
+    0,
+    38116
+   ],
+   "validation_range": [
+    0,
+    38116
+   ]
+  },
+  {
+   "user_id": 2657,
+   "available_reviews": 146174,
+   "train_range": [
+    0,
+    146174
+   ],
+   "validation_range": [
+    0,
+    146174
+   ]
+  },
+  {
+   "user_id": 6385,
+   "available_reviews": 28309,
+   "train_range": [
+    0,
+    28309
+   ],
+   "validation_range": [
+    0,
+    28309
+   ]
+  },
+  {
+   "user_id": 5668,
+   "available_reviews": 76762,
+   "train_range": [
+    0,
+    76762
+   ],
+   "validation_range": [
+    0,
+    76762
+   ]
+  },
+  {
+   "user_id": 6374,
+   "available_reviews": 23419,
+   "train_range": [
+    0,
+    23419
+   ],
+   "validation_range": [
+    0,
+    23419
+   ]
+  },
+  {
+   "user_id": 4683,
+   "available_reviews": 43191,
+   "train_range": [
+    0,
+    43191
+   ],
+   "validation_range": [
+    0,
+    43191
+   ]
+  },
+  {
+   "user_id": 1852,
+   "available_reviews": 10907,
+   "train_range": [
+    0,
+    10907
+   ],
+   "validation_range": [
+    0,
+    10907
+   ]
+  },
+  {
+   "user_id": 8878,
+   "available_reviews": 66572,
+   "train_range": [
+    0,
+    66572
+   ],
+   "validation_range": [
+    0,
+    66572
+   ]
+  },
+  {
+   "user_id": 3302,
+   "available_reviews": 120990,
+   "train_range": [
+    0,
+    120990
+   ],
+   "validation_range": [
+    0,
+    120990
+   ]
+  },
+  {
+   "user_id": 5215,
+   "available_reviews": 90630,
+   "train_range": [
+    0,
+    90630
+   ],
+   "validation_range": [
+    0,
+    90630
+   ]
+  },
+  {
+   "user_id": 5196,
+   "available_reviews": 27253,
+   "train_range": [
+    0,
+    27253
+   ],
+   "validation_range": [
+    0,
+    27253
+   ]
+  },
+  {
+   "user_id": 9912,
+   "available_reviews": 82764,
+   "train_range": [
+    0,
+    82764
+   ],
+   "validation_range": [
+    0,
+    82764
+   ]
+  },
+  {
+   "user_id": 2023,
+   "available_reviews": 20782,
+   "train_range": [
+    0,
+    20782
+   ],
+   "validation_range": [
+    0,
+    20782
+   ]
+  },
+  {
+   "user_id": 5599,
+   "available_reviews": 32782,
+   "train_range": [
+    0,
+    32768
+   ],
+   "validation_range": [
+    0,
+    32782
+   ]
+  },
+  {
+   "user_id": 6510,
+   "available_reviews": 5584,
+   "train_range": [
+    0,
+    5584
+   ],
+   "validation_range": [
+    0,
+    5584
+   ]
+  },
+  {
+   "user_id": 9734,
+   "available_reviews": 247307,
+   "train_range": [
+    0,
+    247307
+   ],
+   "validation_range": [
+    0,
+    247307
+   ]
+  },
+  {
+   "user_id": 675,
+   "available_reviews": 37178,
+   "train_range": [
+    0,
+    37178
+   ],
+   "validation_range": [
+    0,
+    37178
+   ]
+  },
+  {
+   "user_id": 1197,
+   "available_reviews": 167031,
+   "train_range": [
+    0,
+    167031
+   ],
+   "validation_range": [
+    0,
+    167031
+   ]
+  },
+  {
+   "user_id": 9642,
+   "available_reviews": 18720,
+   "train_range": [
+    0,
+    18720
+   ],
+   "validation_range": [
+    0,
+    18720
+   ]
+  },
+  {
+   "user_id": 8606,
+   "available_reviews": 13690,
+   "train_range": [
+    0,
+    13690
+   ],
+   "validation_range": [
+    0,
+    13690
+   ]
+  },
+  {
+   "user_id": 8938,
+   "available_reviews": 24547,
+   "train_range": [
+    0,
+    24547
+   ],
+   "validation_range": [
+    0,
+    24547
+   ]
+  },
+  {
+   "user_id": 7578,
+   "available_reviews": 226949,
+   "train_range": [
+    0,
+    226949
+   ],
+   "validation_range": [
+    0,
+    226949
+   ]
+  },
+  {
+   "user_id": 3838,
+   "available_reviews": 11122,
+   "train_range": [
+    0,
+    11122
+   ],
+   "validation_range": [
+    0,
+    11122
+   ]
+  },
+  {
+   "user_id": 4831,
+   "available_reviews": 80076,
+   "train_range": [
+    0,
+    80076
+   ],
+   "validation_range": [
+    0,
+    80076
+   ]
+  },
+  {
+   "user_id": 1910,
+   "available_reviews": 21412,
+   "train_range": [
+    0,
+    21412
+   ],
+   "validation_range": [
+    0,
+    21412
+   ]
+  },
+  {
+   "user_id": 9616,
+   "available_reviews": 28718,
+   "train_range": [
+    0,
+    28718
+   ],
+   "validation_range": [
+    0,
+    28718
+   ]
+  },
+  {
+   "user_id": 588,
+   "available_reviews": 68730,
+   "train_range": [
+    0,
+    68730
+   ],
+   "validation_range": [
+    0,
+    68730
+   ]
+  },
+  {
+   "user_id": 1255,
+   "available_reviews": 117253,
+   "train_range": [
+    0,
+    117253
+   ],
+   "validation_range": [
+    0,
+    117253
+   ]
+  },
+  {
+   "user_id": 471,
+   "available_reviews": 37199,
+   "train_range": [
+    0,
+    37199
+   ],
+   "validation_range": [
+    0,
+    37199
+   ]
+  },
+  {
+   "user_id": 3809,
+   "available_reviews": 38255,
+   "train_range": [
+    0,
+    38255
+   ],
+   "validation_range": [
+    0,
+    38255
+   ]
+  },
+  {
+   "user_id": 1344,
+   "available_reviews": 10499,
+   "train_range": [
+    0,
+    10499
+   ],
+   "validation_range": [
+    0,
+    10499
+   ]
+  },
+  {
+   "user_id": 338,
+   "available_reviews": 8004,
+   "train_range": [
+    0,
+    8004
+   ],
+   "validation_range": [
+    0,
+    8004
+   ]
+  },
+  {
+   "user_id": 8497,
+   "available_reviews": 212609,
+   "train_range": [
+    0,
+    212609
+   ],
+   "validation_range": [
+    0,
+    212609
+   ]
+  },
+  {
+   "user_id": 7041,
+   "available_reviews": 90343,
+   "train_range": [
+    0,
+    90343
+   ],
+   "validation_range": [
+    0,
+    90343
+   ]
+  },
+  {
+   "user_id": 8890,
+   "available_reviews": 7691,
+   "train_range": [
+    0,
+    7691
+   ],
+   "validation_range": [
+    0,
+    7691
+   ]
+  },
+  {
+   "user_id": 6502,
+   "available_reviews": 42849,
+   "train_range": [
+    0,
+    42849
+   ],
+   "validation_range": [
+    0,
+    42849
+   ]
+  },
+  {
+   "user_id": 8171,
+   "available_reviews": 28500,
+   "train_range": [
+    0,
+    28500
+   ],
+   "validation_range": [
+    0,
+    28500
+   ]
+  },
+  {
+   "user_id": 5653,
+   "available_reviews": 9278,
+   "train_range": [
+    0,
+    9278
+   ],
+   "validation_range": [
+    0,
+    9278
+   ]
+  },
+  {
+   "user_id": 6048,
+   "available_reviews": 181058,
+   "train_range": [
+    0,
+    181058
+   ],
+   "validation_range": [
+    0,
+    181058
+   ]
+  },
+  {
+   "user_id": 236,
+   "available_reviews": 26478,
+   "train_range": [
+    0,
+    26478
+   ],
+   "validation_range": [
+    0,
+    26478
+   ]
+  },
+  {
+   "user_id": 9428,
+   "available_reviews": 16011,
+   "train_range": [
+    0,
+    16011
+   ],
+   "validation_range": [
+    0,
+    16011
+   ]
+  },
+  {
+   "user_id": 6541,
+   "available_reviews": 115645,
+   "train_range": [
+    0,
+    115645
+   ],
+   "validation_range": [
+    0,
+    115645
+   ]
+  },
+  {
+   "user_id": 1788,
+   "available_reviews": 8528,
+   "train_range": [
+    0,
+    8528
+   ],
+   "validation_range": [
+    0,
+    8528
+   ]
+  },
+  {
+   "user_id": 4187,
+   "available_reviews": 554617,
+   "train_range": [
+    0,
+    554617
+   ],
+   "validation_range": [
+    0,
+    554617
+   ]
+  },
+  {
+   "user_id": 4214,
+   "available_reviews": 12001,
+   "train_range": [
+    0,
+    12001
+   ],
+   "validation_range": [
+    0,
+    12001
+   ]
+  },
+  {
+   "user_id": 403,
+   "available_reviews": 37079,
+   "train_range": [
+    0,
+    37079
+   ],
+   "validation_range": [
+    0,
+    37079
+   ]
+  },
+  {
+   "user_id": 1992,
+   "available_reviews": 13019,
+   "train_range": [
+    0,
+    13019
+   ],
+   "validation_range": [
+    0,
+    13019
+   ]
+  },
+  {
+   "user_id": 4943,
+   "available_reviews": 9551,
+   "train_range": [
+    0,
+    9551
+   ],
+   "validation_range": [
+    0,
+    9551
+   ]
+  },
+  {
+   "user_id": 2685,
+   "available_reviews": 33043,
+   "train_range": [
+    0,
+    33043
+   ],
+   "validation_range": [
+    0,
+    33043
+   ]
+  },
+  {
+   "user_id": 9515,
+   "available_reviews": 42343,
+   "train_range": [
+    0,
+    42343
+   ],
+   "validation_range": [
+    0,
+    42343
+   ]
+  },
+  {
+   "user_id": 1973,
+   "available_reviews": 214946,
+   "train_range": [
+    0,
+    214946
+   ],
+   "validation_range": [
+    0,
+    214946
+   ]
+  },
+  {
+   "user_id": 4720,
+   "available_reviews": 113746,
+   "train_range": [
+    0,
+    113746
+   ],
+   "validation_range": [
+    0,
+    113746
+   ]
+  },
+  {
+   "user_id": 3694,
+   "available_reviews": 14491,
+   "train_range": [
+    0,
+    14491
+   ],
+   "validation_range": [
+    0,
+    14491
+   ]
+  },
+  {
+   "user_id": 835,
+   "available_reviews": 28239,
+   "train_range": [
+    0,
+    28239
+   ],
+   "validation_range": [
+    0,
+    28239
+   ]
+  },
+  {
+   "user_id": 41,
+   "available_reviews": 86713,
+   "train_range": [
+    0,
+    86713
+   ],
+   "validation_range": [
+    0,
+    86713
+   ]
+  },
+  {
+   "user_id": 6839,
+   "available_reviews": 17643,
+   "train_range": [
+    0,
+    17643
+   ],
+   "validation_range": [
+    0,
+    17643
+   ]
+  },
+  {
+   "user_id": 7749,
+   "available_reviews": 19457,
+   "train_range": [
+    0,
+    19457
+   ],
+   "validation_range": [
+    0,
+    19457
+   ]
+  },
+  {
+   "user_id": 8980,
+   "available_reviews": 516968,
+   "train_range": [
+    0,
+    516968
+   ],
+   "validation_range": [
+    0,
+    516968
+   ]
+  },
+  {
+   "user_id": 217,
+   "available_reviews": 46560,
+   "train_range": [
+    0,
+    46560
+   ],
+   "validation_range": [
+    0,
+    46560
+   ]
+  },
+  {
+   "user_id": 1627,
+   "available_reviews": 23528,
+   "train_range": [
+    0,
+    23528
+   ],
+   "validation_range": [
+    0,
+    23528
+   ]
+  },
+  {
+   "user_id": 3391,
+   "available_reviews": 5011,
+   "train_range": [
+    0,
+    5011
+   ],
+   "validation_range": [
+    0,
+    5011
+   ]
+  },
+  {
+   "user_id": 7216,
+   "available_reviews": 197585,
+   "train_range": [
+    0,
+    197585
+   ],
+   "validation_range": [
+    0,
+    197585
+   ]
+  },
+  {
+   "user_id": 5448,
+   "available_reviews": 14730,
+   "train_range": [
+    0,
+    14730
+   ],
+   "validation_range": [
+    0,
+    14730
+   ]
+  },
+  {
+   "user_id": 3964,
+   "available_reviews": 49123,
+   "train_range": [
+    0,
+    49123
+   ],
+   "validation_range": [
+    0,
+    49123
+   ]
+  },
+  {
+   "user_id": 8432,
+   "available_reviews": 56815,
+   "train_range": [
+    0,
+    56815
+   ],
+   "validation_range": [
+    0,
+    56815
+   ]
+  },
+  {
+   "user_id": 2828,
+   "available_reviews": 180254,
+   "train_range": [
+    0,
+    180254
+   ],
+   "validation_range": [
+    0,
+    180254
+   ]
+  },
+  {
+   "user_id": 337,
+   "available_reviews": 71128,
+   "train_range": [
+    0,
+    71128
+   ],
+   "validation_range": [
+    0,
+    71128
+   ]
+  },
+  {
+   "user_id": 9262,
+   "available_reviews": 22662,
+   "train_range": [
+    0,
+    22662
+   ],
+   "validation_range": [
+    0,
+    22662
+   ]
+  },
+  {
+   "user_id": 7043,
+   "available_reviews": 142617,
+   "train_range": [
+    0,
+    142617
+   ],
+   "validation_range": [
+    0,
+    142617
+   ]
+  },
+  {
+   "user_id": 8762,
+   "available_reviews": 24061,
+   "train_range": [
+    0,
+    24061
+   ],
+   "validation_range": [
+    0,
+    24061
+   ]
+  },
+  {
+   "user_id": 7349,
+   "available_reviews": 7820,
+   "train_range": [
+    0,
+    7820
+   ],
+   "validation_range": [
+    0,
+    7820
+   ]
+  },
+  {
+   "user_id": 4307,
+   "available_reviews": 56692,
+   "train_range": [
+    0,
+    56692
+   ],
+   "validation_range": [
+    0,
+    56692
+   ]
+  },
+  {
+   "user_id": 6255,
+   "available_reviews": 8457,
+   "train_range": [
+    0,
+    8457
+   ],
+   "validation_range": [
+    0,
+    8457
+   ]
+  },
+  {
+   "user_id": 1448,
+   "available_reviews": 5025,
+   "train_range": [
+    0,
+    5025
+   ],
+   "validation_range": [
+    0,
+    5025
+   ]
+  },
+  {
+   "user_id": 5173,
+   "available_reviews": 61296,
+   "train_range": [
+    0,
+    61296
+   ],
+   "validation_range": [
+    0,
+    61296
+   ]
+  },
+  {
+   "user_id": 1466,
+   "available_reviews": 20184,
+   "train_range": [
+    0,
+    20184
+   ],
+   "validation_range": [
+    0,
+    20184
+   ]
+  },
+  {
+   "user_id": 2982,
+   "available_reviews": 133995,
+   "train_range": [
+    0,
+    133995
+   ],
+   "validation_range": [
+    0,
+    133995
+   ]
+  },
+  {
+   "user_id": 1049,
+   "available_reviews": 12233,
+   "train_range": [
+    0,
+    12233
+   ],
+   "validation_range": [
+    0,
+    12233
+   ]
+  },
+  {
+   "user_id": 7536,
+   "available_reviews": 11360,
+   "train_range": [
+    0,
+    11360
+   ],
+   "validation_range": [
+    0,
+    11360
+   ]
+  },
+  {
+   "user_id": 1996,
+   "available_reviews": 1115836,
+   "train_range": [
+    0,
+    1115836
+   ],
+   "validation_range": [
+    0,
+    1115836
+   ]
+  },
+  {
+   "user_id": 5316,
+   "available_reviews": 35768,
+   "train_range": [
+    0,
+    35768
+   ],
+   "validation_range": [
+    0,
+    35768
+   ]
+  },
+  {
+   "user_id": 2209,
+   "available_reviews": 6091,
+   "train_range": [
+    0,
+    6091
+   ],
+   "validation_range": [
+    0,
+    6091
+   ]
+  },
+  {
+   "user_id": 9900,
+   "available_reviews": 192237,
+   "train_range": [
+    0,
+    192237
+   ],
+   "validation_range": [
+    0,
+    192237
+   ]
+  },
+  {
+   "user_id": 1438,
+   "available_reviews": 32846,
+   "train_range": [
+    0,
+    32846
+   ],
+   "validation_range": [
+    0,
+    32846
+   ]
+  },
+  {
+   "user_id": 7071,
+   "available_reviews": 207053,
+   "train_range": [
+    0,
+    207053
+   ],
+   "validation_range": [
+    0,
+    207053
+   ]
+  },
+  {
+   "user_id": 8187,
+   "available_reviews": 71495,
+   "train_range": [
+    0,
+    71495
+   ],
+   "validation_range": [
+    0,
+    71495
+   ]
+  },
+  {
+   "user_id": 3216,
+   "available_reviews": 250859,
+   "train_range": [
+    0,
+    250859
+   ],
+   "validation_range": [
+    0,
+    250859
+   ]
+  },
+  {
+   "user_id": 846,
+   "available_reviews": 10081,
+   "train_range": [
+    0,
+    10081
+   ],
+   "validation_range": [
+    0,
+    10081
+   ]
+  },
+  {
+   "user_id": 2234,
+   "available_reviews": 101277,
+   "train_range": [
+    0,
+    101277
+   ],
+   "validation_range": [
+    0,
+    101277
+   ]
+  },
+  {
+   "user_id": 8151,
+   "available_reviews": 5342,
+   "train_range": [
+    0,
+    5342
+   ],
+   "validation_range": [
+    0,
+    5342
+   ]
+  },
+  {
+   "user_id": 1546,
+   "available_reviews": 43232,
+   "train_range": [
+    0,
+    43232
+   ],
+   "validation_range": [
+    0,
+    43232
+   ]
+  },
+  {
+   "user_id": 3931,
+   "available_reviews": 5968,
+   "train_range": [
+    0,
+    5968
+   ],
+   "validation_range": [
+    0,
+    5968
+   ]
+  },
+  {
+   "user_id": 2141,
+   "available_reviews": 6948,
+   "train_range": [
+    0,
+    6948
+   ],
+   "validation_range": [
+    0,
+    6948
+   ]
+  },
+  {
+   "user_id": 482,
+   "available_reviews": 5999,
+   "train_range": [
+    0,
+    5999
+   ],
+   "validation_range": [
+    0,
+    5999
+   ]
+  },
+  {
+   "user_id": 520,
+   "available_reviews": 15927,
+   "train_range": [
+    0,
+    15927
+   ],
+   "validation_range": [
+    0,
+    15927
+   ]
+  },
+  {
+   "user_id": 4253,
+   "available_reviews": 35241,
+   "train_range": [
+    0,
+    35241
+   ],
+   "validation_range": [
+    0,
+    35241
+   ]
+  },
+  {
+   "user_id": 7372,
+   "available_reviews": 16789,
+   "train_range": [
+    0,
+    16789
+   ],
+   "validation_range": [
+    0,
+    16789
+   ]
+  },
+  {
+   "user_id": 585,
+   "available_reviews": 16438,
+   "train_range": [
+    0,
+    16438
+   ],
+   "validation_range": [
+    0,
+    16438
+   ]
+  },
+  {
+   "user_id": 7490,
+   "available_reviews": 239126,
+   "train_range": [
+    0,
+    239126
+   ],
+   "validation_range": [
+    0,
+    239126
+   ]
+  },
+  {
+   "user_id": 1274,
+   "available_reviews": 11615,
+   "train_range": [
+    0,
+    11615
+   ],
+   "validation_range": [
+    0,
+    11615
+   ]
+  },
+  {
+   "user_id": 1967,
+   "available_reviews": 195851,
+   "train_range": [
+    0,
+    195851
+   ],
+   "validation_range": [
+    0,
+    195851
+   ]
+  },
+  {
+   "user_id": 7394,
+   "available_reviews": 32470,
+   "train_range": [
+    0,
+    32470
+   ],
+   "validation_range": [
+    0,
+    32470
+   ]
+  },
+  {
+   "user_id": 1567,
+   "available_reviews": 7039,
+   "train_range": [
+    0,
+    7039
+   ],
+   "validation_range": [
+    0,
+    7039
+   ]
+  },
+  {
+   "user_id": 9487,
+   "available_reviews": 154105,
+   "train_range": [
+    0,
+    154105
+   ],
+   "validation_range": [
+    0,
+    154105
+   ]
+  },
+  {
+   "user_id": 3458,
+   "available_reviews": 12173,
+   "train_range": [
+    0,
+    12173
+   ],
+   "validation_range": [
+    0,
+    12173
+   ]
+  },
+  {
+   "user_id": 3082,
+   "available_reviews": 123320,
+   "train_range": [
+    0,
+    123320
+   ],
+   "validation_range": [
+    0,
+    123320
+   ]
+  },
+  {
+   "user_id": 690,
+   "available_reviews": 33342,
+   "train_range": [
+    0,
+    33342
+   ],
+   "validation_range": [
+    0,
+    33342
+   ]
+  },
+  {
+   "user_id": 6023,
+   "available_reviews": 11439,
+   "train_range": [
+    0,
+    11439
+   ],
+   "validation_range": [
+    0,
+    11439
+   ]
+  },
+  {
+   "user_id": 5228,
+   "available_reviews": 7491,
+   "train_range": [
+    0,
+    7491
+   ],
+   "validation_range": [
+    0,
+    7491
+   ]
+  },
+  {
+   "user_id": 8183,
+   "available_reviews": 232234,
+   "train_range": [
+    0,
+    232234
+   ],
+   "validation_range": [
+    0,
+    232234
+   ]
+  },
+  {
+   "user_id": 3978,
+   "available_reviews": 26285,
+   "train_range": [
+    0,
+    26285
+   ],
+   "validation_range": [
+    0,
+    26285
+   ]
+  },
+  {
+   "user_id": 5983,
+   "available_reviews": 5715,
+   "train_range": [
+    0,
+    5715
+   ],
+   "validation_range": [
+    0,
+    5715
+   ]
+  },
+  {
+   "user_id": 8164,
+   "available_reviews": 122159,
+   "train_range": [
+    0,
+    122159
+   ],
+   "validation_range": [
+    0,
+    122159
+   ]
+  },
+  {
+   "user_id": 1871,
+   "available_reviews": 113763,
+   "train_range": [
+    0,
+    113763
+   ],
+   "validation_range": [
+    0,
+    113763
+   ]
+  },
+  {
+   "user_id": 7949,
+   "available_reviews": 81636,
+   "train_range": [
+    0,
+    81636
+   ],
+   "validation_range": [
+    0,
+    81636
+   ]
+  },
+  {
+   "user_id": 5031,
+   "available_reviews": 15705,
+   "train_range": [
+    0,
+    15705
+   ],
+   "validation_range": [
+    0,
+    15705
+   ]
+  },
+  {
+   "user_id": 3980,
+   "available_reviews": 24796,
+   "train_range": [
+    0,
+    24796
+   ],
+   "validation_range": [
+    0,
+    24796
+   ]
+  },
+  {
+   "user_id": 3763,
+   "available_reviews": 52335,
+   "train_range": [
+    0,
+    52335
+   ],
+   "validation_range": [
+    0,
+    52335
+   ]
+  },
+  {
+   "user_id": 6973,
+   "available_reviews": 65293,
+   "train_range": [
+    0,
+    65293
+   ],
+   "validation_range": [
+    0,
+    65293
+   ]
+  },
+  {
+   "user_id": 5963,
+   "available_reviews": 26875,
+   "train_range": [
+    0,
+    26875
+   ],
+   "validation_range": [
+    0,
+    26875
+   ]
+  },
+  {
+   "user_id": 4822,
+   "available_reviews": 16109,
+   "train_range": [
+    0,
+    16109
+   ],
+   "validation_range": [
+    0,
+    16109
+   ]
+  },
+  {
+   "user_id": 8476,
+   "available_reviews": 70682,
+   "train_range": [
+    0,
+    70682
+   ],
+   "validation_range": [
+    0,
+    70682
+   ]
+  },
+  {
+   "user_id": 4889,
+   "available_reviews": 51358,
+   "train_range": [
+    0,
+    51358
+   ],
+   "validation_range": [
+    0,
+    51358
+   ]
+  },
+  {
+   "user_id": 2462,
+   "available_reviews": 124278,
+   "train_range": [
+    0,
+    124278
+   ],
+   "validation_range": [
+    0,
+    124278
+   ]
+  },
+  {
+   "user_id": 5331,
+   "available_reviews": 4951,
+   "train_range": [
+    0,
+    4951
+   ],
+   "validation_range": [
+    0,
+    4951
+   ]
+  },
+  {
+   "user_id": 3743,
+   "available_reviews": 15868,
+   "train_range": [
+    0,
+    15868
+   ],
+   "validation_range": [
+    0,
+    15868
+   ]
+  },
+  {
+   "user_id": 5483,
+   "available_reviews": 21734,
+   "train_range": [
+    0,
+    21734
+   ],
+   "validation_range": [
+    0,
+    21734
+   ]
+  },
+  {
+   "user_id": 5417,
+   "available_reviews": 89248,
+   "train_range": [
+    0,
+    89248
+   ],
+   "validation_range": [
+    0,
+    89248
+   ]
+  },
+  {
+   "user_id": 5696,
+   "available_reviews": 7385,
+   "train_range": [
+    0,
+    7385
+   ],
+   "validation_range": [
+    0,
+    7385
+   ]
+  },
+  {
+   "user_id": 2217,
+   "available_reviews": 18711,
+   "train_range": [
+    0,
+    18711
+   ],
+   "validation_range": [
+    0,
+    18711
+   ]
+  },
+  {
+   "user_id": 6258,
+   "available_reviews": 51725,
+   "train_range": [
+    0,
+    51725
+   ],
+   "validation_range": [
+    0,
+    51725
+   ]
+  },
+  {
+   "user_id": 9777,
+   "available_reviews": 72267,
+   "train_range": [
+    0,
+    72267
+   ],
+   "validation_range": [
+    0,
+    72267
+   ]
+  },
+  {
+   "user_id": 1129,
+   "available_reviews": 9294,
+   "train_range": [
+    0,
+    9294
+   ],
+   "validation_range": [
+    0,
+    9294
+   ]
+  },
+  {
+   "user_id": 7570,
+   "available_reviews": 8053,
+   "train_range": [
+    0,
+    8053
+   ],
+   "validation_range": [
+    0,
+    8053
+   ]
+  },
+  {
+   "user_id": 2777,
+   "available_reviews": 32791,
+   "train_range": [
+    0,
+    32791
+   ],
+   "validation_range": [
+    0,
+    32791
+   ]
+  },
+  {
+   "user_id": 4048,
+   "available_reviews": 164834,
+   "train_range": [
+    0,
+    164834
+   ],
+   "validation_range": [
+    0,
+    164834
+   ]
+  },
+  {
+   "user_id": 1735,
+   "available_reviews": 54515,
+   "train_range": [
+    0,
+    54515
+   ],
+   "validation_range": [
+    0,
+    54515
+   ]
+  },
+  {
+   "user_id": 2484,
+   "available_reviews": 45581,
+   "train_range": [
+    0,
+    45581
+   ],
+   "validation_range": [
+    0,
+    45581
+   ]
+  },
+  {
+   "user_id": 967,
+   "available_reviews": 36948,
+   "train_range": [
+    0,
+    36948
+   ],
+   "validation_range": [
+    0,
+    36948
+   ]
+  },
+  {
+   "user_id": 5648,
+   "available_reviews": 47932,
+   "train_range": [
+    0,
+    47932
+   ],
+   "validation_range": [
+    0,
+    47932
+   ]
+  },
+  {
+   "user_id": 8357,
+   "available_reviews": 57194,
+   "train_range": [
+    0,
+    57194
+   ],
+   "validation_range": [
+    0,
+    57194
+   ]
+  },
+  {
+   "user_id": 5735,
+   "available_reviews": 73907,
+   "train_range": [
+    0,
+    73907
+   ],
+   "validation_range": [
+    0,
+    73907
+   ]
+  },
+  {
+   "user_id": 5139,
+   "available_reviews": 11017,
+   "train_range": [
+    0,
+    11017
+   ],
+   "validation_range": [
+    0,
+    11017
+   ]
+  },
+  {
+   "user_id": 1820,
+   "available_reviews": 44695,
+   "train_range": [
+    0,
+    44695
+   ],
+   "validation_range": [
+    0,
+    44695
+   ]
+  },
+  {
+   "user_id": 6450,
+   "available_reviews": 7887,
+   "train_range": [
+    0,
+    7887
+   ],
+   "validation_range": [
+    0,
+    7887
+   ]
+  },
+  {
+   "user_id": 1964,
+   "available_reviews": 34464,
+   "train_range": [
+    0,
+    34464
+   ],
+   "validation_range": [
+    0,
+    34464
+   ]
+  },
+  {
+   "user_id": 2173,
+   "available_reviews": 49340,
+   "train_range": [
+    0,
+    49340
+   ],
+   "validation_range": [
+    0,
+    49340
+   ]
+  },
+  {
+   "user_id": 9625,
+   "available_reviews": 22941,
+   "train_range": [
+    0,
+    22941
+   ],
+   "validation_range": [
+    0,
+    22941
+   ]
+  },
+  {
+   "user_id": 142,
+   "available_reviews": 585427,
+   "train_range": [
+    0,
+    585427
+   ],
+   "validation_range": [
+    0,
+    585427
+   ]
+  },
+  {
+   "user_id": 1939,
+   "available_reviews": 42798,
+   "train_range": [
+    0,
+    42798
+   ],
+   "validation_range": [
+    0,
+    42798
+   ]
+  },
+  {
+   "user_id": 7495,
+   "available_reviews": 16512,
+   "train_range": [
+    0,
+    16512
+   ],
+   "validation_range": [
+    0,
+    16512
+   ]
+  },
+  {
+   "user_id": 84,
+   "available_reviews": 50610,
+   "train_range": [
+    0,
+    50610
+   ],
+   "validation_range": [
+    0,
+    50610
+   ]
+  },
+  {
+   "user_id": 440,
+   "available_reviews": 146490,
+   "train_range": [
+    0,
+    146490
+   ],
+   "validation_range": [
+    0,
+    146490
+   ]
+  },
+  {
+   "user_id": 8626,
+   "available_reviews": 28920,
+   "train_range": [
+    0,
+    28920
+   ],
+   "validation_range": [
+    0,
+    28920
+   ]
+  },
+  {
+   "user_id": 2750,
+   "available_reviews": 38732,
+   "train_range": [
+    0,
+    38732
+   ],
+   "validation_range": [
+    0,
+    38732
+   ]
+  },
+  {
+   "user_id": 1816,
+   "available_reviews": 41790,
+   "train_range": [
+    0,
+    41790
+   ],
+   "validation_range": [
+    0,
+    41790
+   ]
+  },
+  {
+   "user_id": 3078,
+   "available_reviews": 8763,
+   "train_range": [
+    0,
+    8763
+   ],
+   "validation_range": [
+    0,
+    8763
+   ]
+  },
+  {
+   "user_id": 2436,
+   "available_reviews": 6053,
+   "train_range": [
+    0,
+    6053
+   ],
+   "validation_range": [
+    0,
+    6053
+   ]
+  },
+  {
+   "user_id": 5773,
+   "available_reviews": 26912,
+   "train_range": [
+    0,
+    26912
+   ],
+   "validation_range": [
+    0,
+    26912
+   ]
+  },
+  {
+   "user_id": 1618,
+   "available_reviews": 127721,
+   "train_range": [
+    0,
+    127721
+   ],
+   "validation_range": [
+    0,
+    127721
+   ]
+  },
+  {
+   "user_id": 8922,
+   "available_reviews": 151868,
+   "train_range": [
+    0,
+    151868
+   ],
+   "validation_range": [
+    0,
+    151868
+   ]
+  },
+  {
+   "user_id": 8666,
+   "available_reviews": 62951,
+   "train_range": [
+    0,
+    62951
+   ],
+   "validation_range": [
+    0,
+    62951
+   ]
+  },
+  {
+   "user_id": 2446,
+   "available_reviews": 21051,
+   "train_range": [
+    0,
+    21051
+   ],
+   "validation_range": [
+    0,
+    21051
+   ]
+  },
+  {
+   "user_id": 1082,
+   "available_reviews": 22488,
+   "train_range": [
+    0,
+    22488
+   ],
+   "validation_range": [
+    0,
+    22488
+   ]
+  },
+  {
+   "user_id": 1115,
+   "available_reviews": 53912,
+   "train_range": [
+    0,
+    53912
+   ],
+   "validation_range": [
+    0,
+    53912
+   ]
+  },
+  {
+   "user_id": 8679,
+   "available_reviews": 14062,
+   "train_range": [
+    0,
+    14062
+   ],
+   "validation_range": [
+    0,
+    14062
+   ]
+  },
+  {
+   "user_id": 8501,
+   "available_reviews": 62771,
+   "train_range": [
+    0,
+    62771
+   ],
+   "validation_range": [
+    0,
+    62771
+   ]
+  },
+  {
+   "user_id": 3355,
+   "available_reviews": 421400,
+   "train_range": [
+    0,
+    421400
+   ],
+   "validation_range": [
+    0,
+    421400
+   ]
+  },
+  {
+   "user_id": 7441,
+   "available_reviews": 61893,
+   "train_range": [
+    0,
+    61893
+   ],
+   "validation_range": [
+    0,
+    61893
+   ]
+  },
+  {
+   "user_id": 2304,
+   "available_reviews": 162582,
+   "train_range": [
+    0,
+    162582
+   ],
+   "validation_range": [
+    0,
+    162582
+   ]
+  },
+  {
+   "user_id": 1711,
+   "available_reviews": 25975,
+   "train_range": [
+    0,
+    25975
+   ],
+   "validation_range": [
+    0,
+    25975
+   ]
+  },
+  {
+   "user_id": 9905,
+   "available_reviews": 51508,
+   "train_range": [
+    0,
+    51508
+   ],
+   "validation_range": [
+    0,
+    51508
+   ]
+  },
+  {
+   "user_id": 2372,
+   "available_reviews": 12173,
+   "train_range": [
+    0,
+    12173
+   ],
+   "validation_range": [
+    0,
+    12173
+   ]
+  },
+  {
+   "user_id": 4610,
+   "available_reviews": 14017,
+   "train_range": [
+    0,
+    14017
+   ],
+   "validation_range": [
+    0,
+    14017
+   ]
+  },
+  {
+   "user_id": 1763,
+   "available_reviews": 42632,
+   "train_range": [
+    0,
+    42632
+   ],
+   "validation_range": [
+    0,
+    42632
+   ]
+  },
+  {
+   "user_id": 9641,
+   "available_reviews": 301846,
+   "train_range": [
+    0,
+    301846
+   ],
+   "validation_range": [
+    0,
+    301846
+   ]
+  },
+  {
+   "user_id": 8704,
+   "available_reviews": 6215,
+   "train_range": [
+    0,
+    6215
+   ],
+   "validation_range": [
+    0,
+    6215
+   ]
+  },
+  {
+   "user_id": 3459,
+   "available_reviews": 15369,
+   "train_range": [
+    0,
+    15369
+   ],
+   "validation_range": [
+    0,
+    15369
+   ]
+  },
+  {
+   "user_id": 5390,
+   "available_reviews": 314010,
+   "train_range": [
+    0,
+    314010
+   ],
+   "validation_range": [
+    0,
+    314010
+   ]
+  },
+  {
+   "user_id": 381,
+   "available_reviews": 17772,
+   "train_range": [
+    0,
+    17772
+   ],
+   "validation_range": [
+    0,
+    17772
+   ]
+  },
+  {
+   "user_id": 7675,
+   "available_reviews": 15990,
+   "train_range": [
+    0,
+    15990
+   ],
+   "validation_range": [
+    0,
+    15990
+   ]
+  },
+  {
+   "user_id": 2524,
+   "available_reviews": 17816,
+   "train_range": [
+    0,
+    17816
+   ],
+   "validation_range": [
+    0,
+    17816
+   ]
+  },
+  {
+   "user_id": 4960,
+   "available_reviews": 20058,
+   "train_range": [
+    0,
+    20058
+   ],
+   "validation_range": [
+    0,
+    20058
+   ]
+  },
+  {
+   "user_id": 9129,
+   "available_reviews": 12511,
+   "train_range": [
+    0,
+    12511
+   ],
+   "validation_range": [
+    0,
+    12511
+   ]
+  },
+  {
+   "user_id": 6869,
+   "available_reviews": 17346,
+   "train_range": [
+    0,
+    17346
+   ],
+   "validation_range": [
+    0,
+    17346
+   ]
+  },
+  {
+   "user_id": 3538,
+   "available_reviews": 22613,
+   "train_range": [
+    0,
+    22613
+   ],
+   "validation_range": [
+    0,
+    22613
+   ]
+  },
+  {
+   "user_id": 1395,
+   "available_reviews": 7696,
+   "train_range": [
+    0,
+    7696
+   ],
+   "validation_range": [
+    0,
+    7696
+   ]
+  },
+  {
+   "user_id": 4097,
+   "available_reviews": 6719,
+   "train_range": [
+    0,
+    6719
+   ],
+   "validation_range": [
+    0,
+    6719
+   ]
+  },
+  {
+   "user_id": 3823,
+   "available_reviews": 16719,
+   "train_range": [
+    0,
+    16719
+   ],
+   "validation_range": [
+    0,
+    16719
+   ]
+  },
+  {
+   "user_id": 7210,
+   "available_reviews": 18620,
+   "train_range": [
+    0,
+    18620
+   ],
+   "validation_range": [
+    0,
+    18620
+   ]
+  },
+  {
+   "user_id": 9691,
+   "available_reviews": 89171,
+   "train_range": [
+    0,
+    89171
+   ],
+   "validation_range": [
+    0,
+    89171
+   ]
+  },
+  {
+   "user_id": 6743,
+   "available_reviews": 23664,
+   "train_range": [
+    0,
+    23664
+   ],
+   "validation_range": [
+    0,
+    23664
+   ]
+  },
+  {
+   "user_id": 1908,
+   "available_reviews": 77207,
+   "train_range": [
+    0,
+    77207
+   ],
+   "validation_range": [
+    0,
+    77207
+   ]
+  },
+  {
+   "user_id": 8507,
+   "available_reviews": 6241,
+   "train_range": [
+    0,
+    6241
+   ],
+   "validation_range": [
+    0,
+    6241
+   ]
+  },
+  {
+   "user_id": 9183,
+   "available_reviews": 11308,
+   "train_range": [
+    0,
+    11308
+   ],
+   "validation_range": [
+    0,
+    11308
+   ]
+  },
+  {
+   "user_id": 9071,
+   "available_reviews": 19412,
+   "train_range": [
+    0,
+    19412
+   ],
+   "validation_range": [
+    0,
+    19412
+   ]
+  },
+  {
+   "user_id": 6740,
+   "available_reviews": 29806,
+   "train_range": [
+    0,
+    29806
+   ],
+   "validation_range": [
+    0,
+    29806
+   ]
+  },
+  {
+   "user_id": 1776,
+   "available_reviews": 5143,
+   "train_range": [
+    0,
+    5143
+   ],
+   "validation_range": [
+    0,
+    5143
+   ]
+  },
+  {
+   "user_id": 4739,
+   "available_reviews": 42317,
+   "train_range": [
+    0,
+    42317
+   ],
+   "validation_range": [
+    0,
+    42317
+   ]
+  },
+  {
+   "user_id": 353,
+   "available_reviews": 31129,
+   "train_range": [
+    0,
+    31129
+   ],
+   "validation_range": [
+    0,
+    31129
+   ]
+  },
+  {
+   "user_id": 6694,
+   "available_reviews": 20513,
+   "train_range": [
+    0,
+    20513
+   ],
+   "validation_range": [
+    0,
+    20513
+   ]
+  },
+  {
+   "user_id": 3111,
+   "available_reviews": 22152,
+   "train_range": [
+    0,
+    22152
+   ],
+   "validation_range": [
+    0,
+    22152
+   ]
+  },
+  {
+   "user_id": 345,
+   "available_reviews": 19238,
+   "train_range": [
+    0,
+    19238
+   ],
+   "validation_range": [
+    0,
+    19238
+   ]
+  },
+  {
+   "user_id": 8839,
+   "available_reviews": 291439,
+   "train_range": [
+    0,
+    291439
+   ],
+   "validation_range": [
+    0,
+    291439
+   ]
+  },
+  {
+   "user_id": 7215,
+   "available_reviews": 36736,
+   "train_range": [
+    0,
+    36736
+   ],
+   "validation_range": [
+    0,
+    36736
+   ]
+  },
+  {
+   "user_id": 8354,
+   "available_reviews": 5771,
+   "train_range": [
+    0,
+    5771
+   ],
+   "validation_range": [
+    0,
+    5771
+   ]
+  },
+  {
+   "user_id": 8199,
+   "available_reviews": 171503,
+   "train_range": [
+    0,
+    171503
+   ],
+   "validation_range": [
+    0,
+    171503
+   ]
+  },
+  {
+   "user_id": 2047,
+   "available_reviews": 36244,
+   "train_range": [
+    0,
+    36244
+   ],
+   "validation_range": [
+    0,
+    36244
+   ]
+  },
+  {
+   "user_id": 4163,
+   "available_reviews": 255517,
+   "train_range": [
+    0,
+    255517
+   ],
+   "validation_range": [
+    0,
+    255517
+   ]
+  },
+  {
+   "user_id": 9703,
+   "available_reviews": 60627,
+   "train_range": [
+    0,
+    60627
+   ],
+   "validation_range": [
+    0,
+    60627
+   ]
+  },
+  {
+   "user_id": 9176,
+   "available_reviews": 8140,
+   "train_range": [
+    0,
+    8140
+   ],
+   "validation_range": [
+    0,
+    8140
+   ]
+  },
+  {
+   "user_id": 4371,
+   "available_reviews": 7932,
+   "train_range": [
+    0,
+    7932
+   ],
+   "validation_range": [
+    0,
+    7932
+   ]
+  },
+  {
+   "user_id": 6115,
+   "available_reviews": 3369,
+   "train_range": [
+    0,
+    3369
+   ],
+   "validation_range": [
+    0,
+    3369
+   ]
+  },
+  {
+   "user_id": 8962,
+   "available_reviews": 482467,
+   "train_range": [
+    0,
+    482467
+   ],
+   "validation_range": [
+    0,
+    482467
+   ]
+  },
+  {
+   "user_id": 7881,
+   "available_reviews": 126843,
+   "train_range": [
+    0,
+    126843
+   ],
+   "validation_range": [
+    0,
+    126843
+   ]
+  },
+  {
+   "user_id": 4053,
+   "available_reviews": 33933,
+   "train_range": [
+    0,
+    33933
+   ],
+   "validation_range": [
+    0,
+    33933
+   ]
+  },
+  {
+   "user_id": 2599,
+   "available_reviews": 15585,
+   "train_range": [
+    0,
+    15585
+   ],
+   "validation_range": [
+    0,
+    15585
+   ]
+  },
+  {
+   "user_id": 8761,
+   "available_reviews": 7891,
+   "train_range": [
+    0,
+    7891
+   ],
+   "validation_range": [
+    0,
+    7891
+   ]
+  },
+  {
+   "user_id": 9686,
+   "available_reviews": 6977,
+   "train_range": [
+    0,
+    6977
+   ],
+   "validation_range": [
+    0,
+    6977
+   ]
+  },
+  {
+   "user_id": 6414,
+   "available_reviews": 42436,
+   "train_range": [
+    0,
+    42436
+   ],
+   "validation_range": [
+    0,
+    42436
+   ]
+  },
+  {
+   "user_id": 9610,
+   "available_reviews": 38508,
+   "train_range": [
+    0,
+    38508
+   ],
+   "validation_range": [
+    0,
+    38508
+   ]
+  },
+  {
+   "user_id": 6778,
+   "available_reviews": 64551,
+   "train_range": [
+    0,
+    64551
+   ],
+   "validation_range": [
+    0,
+    64551
+   ]
+  },
+  {
+   "user_id": 4387,
+   "available_reviews": 36586,
+   "train_range": [
+    0,
+    36586
+   ],
+   "validation_range": [
+    0,
+    36586
+   ]
+  },
+  {
+   "user_id": 5995,
+   "available_reviews": 266435,
+   "train_range": [
+    0,
+    266435
+   ],
+   "validation_range": [
+    0,
+    266435
+   ]
+  },
+  {
+   "user_id": 4032,
+   "available_reviews": 100573,
+   "train_range": [
+    0,
+    100573
+   ],
+   "validation_range": [
+    0,
+    100573
+   ]
+  },
+  {
+   "user_id": 2974,
+   "available_reviews": 50435,
+   "train_range": [
+    0,
+    50435
+   ],
+   "validation_range": [
+    0,
+    50435
+   ]
+  },
+  {
+   "user_id": 1840,
+   "available_reviews": 44649,
+   "train_range": [
+    0,
+    44649
+   ],
+   "validation_range": [
+    0,
+    44649
+   ]
+  },
+  {
+   "user_id": 1306,
+   "available_reviews": 9040,
+   "train_range": [
+    0,
+    9040
+   ],
+   "validation_range": [
+    0,
+    9040
+   ]
+  },
+  {
+   "user_id": 2512,
+   "available_reviews": 9667,
+   "train_range": [
+    0,
+    9667
+   ],
+   "validation_range": [
+    0,
+    9667
+   ]
+  },
+  {
+   "user_id": 3368,
+   "available_reviews": 5858,
+   "train_range": [
+    0,
+    5858
+   ],
+   "validation_range": [
+    0,
+    5858
+   ]
+  },
+  {
+   "user_id": 1789,
+   "available_reviews": 56463,
+   "train_range": [
+    0,
+    56463
+   ],
+   "validation_range": [
+    0,
+    56463
+   ]
+  },
+  {
+   "user_id": 8158,
+   "available_reviews": 17983,
+   "train_range": [
+    0,
+    17983
+   ],
+   "validation_range": [
+    0,
+    17983
+   ]
+  },
+  {
+   "user_id": 7267,
+   "available_reviews": 70001,
+   "train_range": [
+    0,
+    70001
+   ],
+   "validation_range": [
+    0,
+    70001
+   ]
+  },
+  {
+   "user_id": 9503,
+   "available_reviews": 31267,
+   "train_range": [
+    0,
+    31267
+   ],
+   "validation_range": [
+    0,
+    31267
+   ]
+  },
+  {
+   "user_id": 7769,
+   "available_reviews": 34080,
+   "train_range": [
+    0,
+    34080
+   ],
+   "validation_range": [
+    0,
+    34080
+   ]
+  },
+  {
+   "user_id": 5149,
+   "available_reviews": 35619,
+   "train_range": [
+    0,
+    35619
+   ],
+   "validation_range": [
+    0,
+    35619
+   ]
+  },
+  {
+   "user_id": 1522,
+   "available_reviews": 7849,
+   "train_range": [
+    0,
+    7849
+   ],
+   "validation_range": [
+    0,
+    7849
+   ]
+  },
+  {
+   "user_id": 7552,
+   "available_reviews": 15543,
+   "train_range": [
+    0,
+    15543
+   ],
+   "validation_range": [
+    0,
+    15543
+   ]
+  },
+  {
+   "user_id": 167,
+   "available_reviews": 487261,
+   "train_range": [
+    0,
+    487261
+   ],
+   "validation_range": [
+    0,
+    487261
+   ]
+  },
+  {
+   "user_id": 9107,
+   "available_reviews": 10477,
+   "train_range": [
+    0,
+    10477
+   ],
+   "validation_range": [
+    0,
+    10477
+   ]
+  },
+  {
+   "user_id": 5969,
+   "available_reviews": 56864,
+   "train_range": [
+    0,
+    56864
+   ],
+   "validation_range": [
+    0,
+    56864
+   ]
+  },
+  {
+   "user_id": 3481,
+   "available_reviews": 22694,
+   "train_range": [
+    0,
+    22694
+   ],
+   "validation_range": [
+    0,
+    22694
+   ]
+  },
+  {
+   "user_id": 2117,
+   "available_reviews": 305951,
+   "train_range": [
+    0,
+    305951
+   ],
+   "validation_range": [
+    0,
+    305951
+   ]
+  },
+  {
+   "user_id": 5081,
+   "available_reviews": 27201,
+   "train_range": [
+    0,
+    27201
+   ],
+   "validation_range": [
+    0,
+    27201
+   ]
+  },
+  {
+   "user_id": 1695,
+   "available_reviews": 8929,
+   "train_range": [
+    0,
+    8929
+   ],
+   "validation_range": [
+    0,
+    8929
+   ]
+  },
+  {
+   "user_id": 8599,
+   "available_reviews": 64918,
+   "train_range": [
+    0,
+    64918
+   ],
+   "validation_range": [
+    0,
+    64918
+   ]
+  },
+  {
+   "user_id": 9804,
+   "available_reviews": 242068,
+   "train_range": [
+    0,
+    242068
+   ],
+   "validation_range": [
+    0,
+    242068
+   ]
+  },
+  {
+   "user_id": 9349,
+   "available_reviews": 14768,
+   "train_range": [
+    0,
+    14768
+   ],
+   "validation_range": [
+    0,
+    14768
+   ]
+  },
+  {
+   "user_id": 4500,
+   "available_reviews": 56371,
+   "train_range": [
+    0,
+    56371
+   ],
+   "validation_range": [
+    0,
+    56371
+   ]
+  },
+  {
+   "user_id": 4382,
+   "available_reviews": 116634,
+   "train_range": [
+    0,
+    116634
+   ],
+   "validation_range": [
+    0,
+    116634
+   ]
+  },
+  {
+   "user_id": 3064,
+   "available_reviews": 49862,
+   "train_range": [
+    0,
+    49862
+   ],
+   "validation_range": [
+    0,
+    49862
+   ]
+  },
+  {
+   "user_id": 4139,
+   "available_reviews": 29901,
+   "train_range": [
+    0,
+    29901
+   ],
+   "validation_range": [
+    0,
+    29901
+   ]
+  },
+  {
+   "user_id": 7857,
+   "available_reviews": 65869,
+   "train_range": [
+    0,
+    65869
+   ],
+   "validation_range": [
+    0,
+    65869
+   ]
+  },
+  {
+   "user_id": 4519,
+   "available_reviews": 18037,
+   "train_range": [
+    0,
+    18037
+   ],
+   "validation_range": [
+    0,
+    18037
+   ]
+  },
+  {
+   "user_id": 6104,
+   "available_reviews": 644634,
+   "train_range": [
+    0,
+    644634
+   ],
+   "validation_range": [
+    0,
+    644634
+   ]
+  },
+  {
+   "user_id": 4867,
+   "available_reviews": 16104,
+   "train_range": [
+    0,
+    16104
+   ],
+   "validation_range": [
+    0,
+    16104
+   ]
+  },
+  {
+   "user_id": 151,
+   "available_reviews": 7597,
+   "train_range": [
+    0,
+    7597
+   ],
+   "validation_range": [
+    0,
+    7597
+   ]
+  },
+  {
+   "user_id": 3660,
+   "available_reviews": 96033,
+   "train_range": [
+    0,
+    96033
+   ],
+   "validation_range": [
+    0,
+    96033
+   ]
+  },
+  {
+   "user_id": 85,
+   "available_reviews": 24487,
+   "train_range": [
+    0,
+    24487
+   ],
+   "validation_range": [
+    0,
+    24487
+   ]
+  },
+  {
+   "user_id": 4223,
+   "available_reviews": 61322,
+   "train_range": [
+    0,
+    61322
+   ],
+   "validation_range": [
+    0,
+    61322
+   ]
+  },
+  {
+   "user_id": 6409,
+   "available_reviews": 32805,
+   "train_range": [
+    0,
+    32805
+   ],
+   "validation_range": [
+    0,
+    32805
+   ]
+  },
+  {
+   "user_id": 9325,
+   "available_reviews": 79493,
+   "train_range": [
+    0,
+    79493
+   ],
+   "validation_range": [
+    0,
+    79493
+   ]
+  },
+  {
+   "user_id": 3625,
+   "available_reviews": 19290,
+   "train_range": [
+    0,
+    19290
+   ],
+   "validation_range": [
+    0,
+    19290
+   ]
+  },
+  {
+   "user_id": 8118,
+   "available_reviews": 49093,
+   "train_range": [
+    0,
+    49093
+   ],
+   "validation_range": [
+    0,
+    49093
+   ]
+  },
+  {
+   "user_id": 131,
+   "available_reviews": 49939,
+   "train_range": [
+    0,
+    49939
+   ],
+   "validation_range": [
+    0,
+    49939
+   ]
+  },
+  {
+   "user_id": 7021,
+   "available_reviews": 16595,
+   "train_range": [
+    0,
+    16595
+   ],
+   "validation_range": [
+    0,
+    16595
+   ]
+  },
+  {
+   "user_id": 7875,
+   "available_reviews": 12493,
+   "train_range": [
+    0,
+    12493
+   ],
+   "validation_range": [
+    0,
+    12493
+   ]
+  },
+  {
+   "user_id": 3007,
+   "available_reviews": 37825,
+   "train_range": [
+    0,
+    37825
+   ],
+   "validation_range": [
+    0,
+    37825
+   ]
+  },
+  {
+   "user_id": 7631,
+   "available_reviews": 78935,
+   "train_range": [
+    0,
+    78935
+   ],
+   "validation_range": [
+    0,
+    78935
+   ]
+  },
+  {
+   "user_id": 9346,
+   "available_reviews": 39965,
+   "train_range": [
+    0,
+    39965
+   ],
+   "validation_range": [
+    0,
+    39965
+   ]
+  },
+  {
+   "user_id": 9640,
+   "available_reviews": 154755,
+   "train_range": [
+    0,
+    154755
+   ],
+   "validation_range": [
+    0,
+    154755
+   ]
+  },
+  {
+   "user_id": 1113,
+   "available_reviews": 73553,
+   "train_range": [
+    0,
+    73553
+   ],
+   "validation_range": [
+    0,
+    73553
+   ]
+  },
+  {
+   "user_id": 7842,
+   "available_reviews": 27601,
+   "train_range": [
+    0,
+    27601
+   ],
+   "validation_range": [
+    0,
+    27601
+   ]
+  },
+  {
+   "user_id": 9544,
+   "available_reviews": 617814,
+   "train_range": [
+    0,
+    617814
+   ],
+   "validation_range": [
+    0,
+    617814
+   ]
+  },
+  {
+   "user_id": 5355,
+   "available_reviews": 23614,
+   "train_range": [
+    0,
+    23614
+   ],
+   "validation_range": [
+    0,
+    23614
+   ]
+  },
+  {
+   "user_id": 3131,
+   "available_reviews": 31218,
+   "train_range": [
+    0,
+    31218
+   ],
+   "validation_range": [
+    0,
+    31218
+   ]
+  },
+  {
+   "user_id": 7922,
+   "available_reviews": 5720,
+   "train_range": [
+    0,
+    5720
+   ],
+   "validation_range": [
+    0,
+    5720
+   ]
+  },
+  {
+   "user_id": 2862,
+   "available_reviews": 13773,
+   "train_range": [
+    0,
+    13773
+   ],
+   "validation_range": [
+    0,
+    13773
+   ]
+  },
+  {
+   "user_id": 7905,
+   "available_reviews": 36341,
+   "train_range": [
+    0,
+    36341
+   ],
+   "validation_range": [
+    0,
+    36341
+   ]
+  },
+  {
+   "user_id": 8956,
+   "available_reviews": 82805,
+   "train_range": [
+    0,
+    82805
+   ],
+   "validation_range": [
+    0,
+    82805
+   ]
+  },
+  {
+   "user_id": 7122,
+   "available_reviews": 365703,
+   "train_range": [
+    0,
+    365703
+   ],
+   "validation_range": [
+    0,
+    365703
+   ]
+  }
+ ],
+ "evaluation_rows": [],
+ "dataset_path": "/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/data/anki-revlogs-10k",
+ "dataset_revision": "75299740cff05894ef42d7ad990666691efdd2da",
+ "training": {
+  "epochs": 1,
+  "chunk_reviews": 32768,
+  "gpu_memory_fraction": 0.8
+ },
+ "execution_mode": {
+  "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+ },
+ "full_run": {
+  "epoch": 0,
+  "evaluate": false,
+  "init_master": "/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/artifacts/small-model/ex03-start/G1/master.pth",
+  "optimizer_state": "fresh (EX03: AdamW over the gate parameters only, weight_decay 0; ex03_run.py)",
+  "update_offset": 0,
+  "lr_schedule": {
+   "peak": 0.0003,
+   "warmup_updates": 64,
+   "decay_start": 0.0,
+   "decay_end": 1.0,
+   "shape": "one_minus_sin",
+   "final": 0.0
+  },
+  "evaluation_set": "none",
+  "snapshot_users": 100,
+  "control_dir": "artifacts/small-model/ex03-g1-lr0.0003-lam0/control"
+ }
+}

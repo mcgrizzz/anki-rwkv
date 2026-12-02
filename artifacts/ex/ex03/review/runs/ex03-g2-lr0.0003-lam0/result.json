@@ -1,0 +1,3995 @@
+{
+  "model": "expertium",
+  "track": "E89-F65e-F77a",
+  "options": {
+    "prefetch_users": true,
+    "preparation_workers": 5,
+    "gpu_packed_features": true,
+    "packed_ipc": true,
+    "async_transfer": true,
+    "batched_id_encodings": true,
+    "grouped_sync": true,
+    "main_threads": 1,
+    "bulk_transfer": true,
+    "parallel_evaluation": true,
+    "exact_shift": true,
+    "batch_chunks": 1,
+    "gpu_memory_fraction": 0.8,
+    "fast_samples": true,
+    "prestart_pool": true,
+    "deferred_reads": true,
+    "shared_shift_orders": true,
+    "stream_launches": true,
+    "sync_free_loss": true,
+    "columnar_samples": true,
+    "skip_uninitialized_fill": true,
+    "host_placement": "physical",
+    "process_qos": true,
+    "deferred_read_depth": 2,
+    "bookkeeping_stride": 8,
+    "lean_step_reset": true,
+    "wddm_flush": true,
+    "architecture": "w64",
+    "distillation": {
+      "teacher": "/mnt/bulk/ML/anki-rwkv-work/weights/rwkv-family-2026-11-28/rwkv-big-two-head/rwkv-big-two-head/master.pth",
+      "alpha": 0.9,
+      "decay_alpha": 0.5,
+      "kd_source": "replay",
+      "replay": "/mnt/bulk/ML/anki-rwkv-work/cache/kd-replay/sm91s2-big-showtime-ex03-944-neighbour-e2s"
+    },
+    "chunk_reviews": 32768,
+    "state_carry": {
+      "lanes": "strided"
+    },
+    "training_seed": 2025,
+    "optimizer": "expertium-iter53",
+    "show_time_intervals": true
+  },
+  "config": {
+    "MODEL": "expertium",
+    "DTYPE": "bfloat16",
+    "WKV_BACKEND": "nvrtc",
+    "SEED": 2025,
+    "BATCH_CHUNKS": 1,
+    "CHUNK_REVIEWS": 32768,
+    "PREFETCH_WORKERS": 5,
+    "PREFETCH_BATCHES": 10,
+    "CPU_THREADS": 4,
+    "EPOCHS": 1,
+    "DATA_PATH": "/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/data/anki-revlogs-10k",
+    "DATASET_REVISION": "75299740cff05894ef42d7ad990666691efdd2da",
+    "GPU_MEMORY_FRACTION": 0.8,
+    "PEAK_LR": 0.0007,
+    "WARMUP_STEPS": 5
+  },
+  "torch": "2.9.1+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "training_dropout": "enabled",
+  "device_used_at_start_mib": 559.25,
+  "master_dtype": "float32",
+  "float32_matmul_precision": "highest",
+  "cuda_matmul_allow_tf32": false,
+  "rss_sampling": "process tree at user transitions; sampled maximum, not continuous peak",
+  "provenance": {
+    "captured_utc": "2026-12-02T04:00:22.364371+00:00",
+    "git_commit": "52609629a0c3bdb5d4f4e18f52e1861d2f6f9a24",
+    "git_dirty": false,
+    "git_status_porcelain_z": "",
+    "source_tree_sha256": "3fed9f58c26cbf5e28da018e4caf1602eb1052eeec34d1229265119214846cac",
+    "source_archive": "artifacts/sources/experiment-sources/3fed9f58c26cbf5e28da018e4caf1602eb1052eeec34d1229265119214846cac/source.zip",
+    "source_paths": [
+      "rwkv",
+      "expertium",
+      "scripts",
+      "configs",
+      "pyproject.toml",
+      "uv.lock",
+      "justfile",
+      "upstream.json"
+    ]
+  },
+  "status": "complete",
+  "smoke_only": false,
+  "implementation_sha256": "dbcbb07886efa2616f00a164357279373eb69c831b10442c8629a6ee7be32baf",
+  "started_utc": "2026-12-02T04:00:22.930556+00:00",
+  "training_users": 944,
+  "evaluation_users": 0,
+  "progress_users": 944,
+  "updates": 2570,
+  "review_presentations": 67310673,
+  "training_curve_labels": 58721188,
+  "training_instant_labels": 58721188,
+  "hierarchical_padded_positions": 892759889,
+  "peak_process_tree_rss_mib": 10386.74609375,
+  "gpu_copy_milliseconds": 2417.5716552734375,
+  "gpu_copy_overlap_training_milliseconds": 0.0,
+  "initial_parameter_sha256": "c87a63aefaa5c2297bdb78869e73a7523fd966d0c661cec6f630b9bceab5cd37",
+  "expertium_catch_up": {
+    "keys": [
+      "architecture",
+      "distillation",
+      "optimizer"
+    ],
+    "architecture": {
+      "name": "w64",
+      "parameters": 331836
+    },
+    "lr_schedule": {
+      "peak": 0.0003,
+      "warmup_updates": 64,
+      "decay_start": 0.0,
+      "decay_end": 1.0,
+      "shape": "one_minus_sin",
+      "final": 0.0,
+      "total_reviews": 67310673
+    },
+    "optimizer": "expertium-iter53",
+    "deleted_cards": "neighbour",
+    "distillation": {
+      "teacher": "/mnt/bulk/ML/anki-rwkv-work/weights/rwkv-family-2026-11-28/rwkv-big-two-head/rwkv-big-two-head/master.pth",
+      "teacher_sha256": "67ee8e9b0d0169733242c40646e0d2e5637845a25775762002ffc4e6396f9590",
+      "teacher_parameters": null,
+      "alpha": 0.9,
+      "decay_alpha": 0.5,
+      "kd_source": "replay",
+      "replay": "/mnt/bulk/ML/anki-rwkv-work/cache/kd-replay/sm91s2-big-showtime-ex03-944-neighbour-e2s",
+      "replay_manifest_sha256": "5f4659f1d5f7d79c14e63afdf22628d6ba82049be534fa0b8b33b7bf75e4d619",
+      "replay_teacher_precision": "float32 weights, float32 state (compress_quant fork path, state_bits 0)"
+    },
+    "state_carry": {
+      "precision": "deploy",
+      "carry": true,
+      "lanes": "strided",
+      "mode": "strided lanes (v2): update u holds window u of every lane; lane starts from zero",
+      "stats": {
+        "users": 944,
+        "updates": 2570,
+        "streams_calls": 2570,
+        "peak_table_bytes": 682104849
+      }
+    }
+  },
+  "discarded_primer_seconds": 12.528881386853755,
+  "model_setup_seconds": 3.1474538119509816,
+  "warmup_job_workers": 1,
+  "prestarted_worker_pids": [
+    932045,
+    932048,
+    932049,
+    932050,
+    932051
+  ],
+  "prestarted_workers": 5,
+  "pool_ready_wait_seconds": 0.00029752030968666077,
+  "pool_prestart_seconds": 12.597323863767087,
+  "host_tuning_skipped": {
+    "reason": "RWKV_HOST_TUNING=skip",
+    "platform": "linux",
+    "host_placement": "physical",
+    "process_qos": true
+  },
+  "training_started_utc": "2026-12-02T04:00:38.010445+00:00",
+  "nvrtc_max_timesteps": 131072,
+  "deferred_read_depth": 2,
+  "lean_step_reset": {
+    "master_parameters": 2,
+    "child_parameters": 422
+  },
+  "bookkeeping_stride": 8,
+  "rss_sampling_skipped_processes": 0,
+  "training_elapsed_seconds": 2561.8673508362845,
+  "latest_snapshot": {
+    "reason": "periodic",
+    "utc": "2026-12-02T04:41:18.533083+00:00",
+    "progress_users": 900,
+    "folder": "artifacts/small-model/ex03-g2-lr0.0003-lam0/expertium/E89-F65e-F77a/snapshots/users-00900"
+  },
+  "training_seconds": 2611.018014789559,
+  "training_gc": {
+    "generation_0": {
+      "collections": 7241,
+      "seconds": 1.014151781797409
+    },
+    "generation_1": {
+      "collections": 659,
+      "seconds": 0.42258200515061617
+    },
+    "generation_2": {
+      "collections": 18,
+      "seconds": 2.4272933546453714
+    }
+  },
+  "cold_training_seconds": 2611.018014789559,
+  "reviews_per_second": 25779.47475610392,
+  "cold_reviews_per_second": 25779.47475610392,
+  "coverage": {
+    "7112": {
+      "reviews": 195644,
+      "updates": 6
+    },
+    "1269": {
+      "reviews": 12691,
+      "updates": 1
+    },
+    "3189": {
+      "reviews": 26299,
+      "updates": 1
+    },
+    "164": {
+      "reviews": 231715,
+      "updates": 8
+    },
+    "9440": {
+      "reviews": 33158,
+      "updates": 2
+    },
+    "8784": {
+      "reviews": 66289,
+      "updates": 3
+    },
+    "343": {
+      "reviews": 140900,
+      "updates": 5
+    },
+    "7639": {
+      "reviews": 39798,
+      "updates": 2
+    },
+    "693": {
+      "reviews": 148320,
+      "updates": 5
+    },
+    "5155": {
+      "reviews": 45706,
+      "updates": 2
+    },
+    "4946": {
+      "reviews": 8817,
+      "updates": 1
+    },
+    "1849": {
+      "reviews": 350601,
+      "updates": 11
+    },
+    "7355": {
+      "reviews": 12200,
+      "updates": 1
+    },
+    "1879": {
+      "reviews": 52202,
+      "updates": 2
+    },
+    "7424": {
+      "reviews": 21713,
+      "updates": 1
+    },
+    "4949": {
+      "reviews": 13454,
+      "updates": 1
+    },
+    "2469": {
+      "reviews": 43058,
+      "updates": 2
+    },
+    "2042": {
+      "reviews": 73125,
+      "updates": 3
+    },
+    "7989": {
+      "reviews": 30280,
+      "updates": 1
+    },
+    "8474": {
+      "reviews": 46534,
+      "updates": 2
+    },
+    "1932": {
+      "reviews": 355544,
+      "updates": 11
+    },
+    "2726": {
+      "reviews": 8259,
+      "updates": 1
+    },
+    "9753": {
+      "reviews": 48560,
+      "updates": 2
+    },
+    "6240": {
+      "reviews": 12384,
+      "updates": 1
+    },
+    "6037": {
+      "reviews": 15857,
+      "updates": 1
+    },
+    "3889": {
+      "reviews": 6040,
+      "updates": 1
+    },
+    "925": {
+      "reviews": 13361,
+      "updates": 1
+    },
+    "7700": {
+      "reviews": 81994,
+      "updates": 3
+    },
+    "2814": {
+      "reviews": 15492,
+      "updates": 1
+    },
+    "6076": {
+      "reviews": 23031,
+      "updates": 1
+    },
+    "8467": {
+      "reviews": 38020,
+      "updates": 2
+    },
+    "3715": {
+      "reviews": 33136,
+      "updates": 2
+    },
+    "2430": {
+      "reviews": 43205,
+      "updates": 2
+    },
+    "7126": {
+      "reviews": 25353,
+      "updates": 1
+    },
+    "6143": {
+      "reviews": 15585,
+      "updates": 1
+    },
+    "6214": {
+      "reviews": 28261,
+      "updates": 1
+    },
+    "8836": {
+      "reviews": 52328,
+      "updates": 2
+    },
+    "4224": {
+      "reviews": 214716,
+      "updates": 7
+    },
+    "4393": {
+      "reviews": 6960,
+      "updates": 1
+    },
+    "4754": {
+      "reviews": 60724,
+      "updates": 2
+    },
+    "7617": {
+      "reviews": 3864,
+      "updates": 1
+    },
+    "7296": {
+      "reviews": 138544,
+      "updates": 5
+    },
+    "3146": {
+      "reviews": 5596,
+      "updates": 1
+    },
+    "7928": {
+      "reviews": 16253,
+      "updates": 1
+    },
+    "5787": {
+      "reviews": 5161,
+      "updates": 1
+    },
+    "1156": {
+      "reviews": 15128,
+      "updates": 1
+    },
+    "4418": {
+      "reviews": 29334,
+      "updates": 1
+    },
+    "5928": {
+      "reviews": 105476,
+      "updates": 4
+    },
+    "7863": {
+      "reviews": 7556,
+      "updates": 1
+    },
+    "2305": {
+      "reviews": 204708,
+      "updates": 7
+    },
+    "5198": {
+      "reviews": 371202,
+      "updates": 12
+    },
+    "3906": {
+      "reviews": 6765,
+      "updates": 1
+    },
+    "8123": {
+      "reviews": 35782,
+      "updates": 2
+    },
+    "1142": {
+      "reviews": 6423,
+      "updates": 1
+    },
+    "3714": {
+      "reviews": 4405,
+      "updates": 1
+    },
+    "7068": {
+      "reviews": 10705,
+      "updates": 1
+    },
+    "9951": {
+      "reviews": 7977,
+      "updates": 1
+    },
+    "51": {
+      "reviews": 5178,
+      "updates": 1
+    },
+    "6504": {
+      "reviews": 162568,
+      "updates": 5
+    },
+    "554": {
+      "reviews": 76590,
+      "updates": 3
+    },
+    "5922": {
+      "reviews": 32330,
+      "updates": 1
+    },
+    "9543": {
+      "reviews": 115650,
+      "updates": 4
+    },
+    "543": {
+      "reviews": 13506,
+      "updates": 1
+    },
+    "1092": {
+      "reviews": 59326,
+      "updates": 2
+    },
+    "9251": {
+      "reviews": 45278,
+      "updates": 2
+    },
+    "3437": {
+      "reviews": 6106,
+      "updates": 1
+    },
+    "9826": {
+      "reviews": 294205,
+      "updates": 9
+    },
+    "34": {
+      "reviews": 181216,
+      "updates": 6
+    },
+    "6483": {
+      "reviews": 136510,
+      "updates": 5
+    },
+    "2378": {
+      "reviews": 48995,
+      "updates": 2
+    },
+    "8539": {
+      "reviews": 5318,
+      "updates": 1
+    },
+    "2506": {
+      "reviews": 85877,
+      "updates": 3
+    },
+    "2480": {
+      "reviews": 19322,
+      "updates": 1
+    },
+    "6693": {
+      "reviews": 50218,
+      "updates": 2
+    },
+    "3963": {
+      "reviews": 51396,
+      "updates": 2
+    },
+    "5095": {
+      "reviews": 25414,
+      "updates": 1
+    },
+    "8759": {
+      "reviews": 12619,
+      "updates": 1
+    },
+    "1275": {
+      "reviews": 10342,
+      "updates": 1
+    },
+    "160": {
+      "reviews": 128746,
+      "updates": 4
+    },
+    "2504": {
+      "reviews": 110445,
+      "updates": 4
+    },
+    "1053": {
+      "reviews": 11870,
+      "updates": 1
+    },
+    "4339": {
+      "reviews": 20194,
+      "updates": 1
+    },
+    "4314": {
+      "reviews": 28995,
+      "updates": 1
+    },
+    "1918": {
+      "reviews": 30540,
+      "updates": 1
+    },
+    "8923": {
+      "reviews": 30904,
+      "updates": 1
+    },
+    "2717": {
+      "reviews": 4222,
+      "updates": 1
+    },
+    "2455": {
+      "reviews": 6569,
+      "updates": 1
+    },
+    "7440": {
+      "reviews": 33296,
+      "updates": 2
+    },
+    "9566": {
+      "reviews": 76083,
+      "updates": 3
+    },
+    "8696": {
+      "reviews": 11216,
+      "updates": 1
+    },
+    "78": {
+      "reviews": 101230,
+      "updates": 4
+    },
+    "6031": {
+      "reviews": 5680,
+      "updates": 1
+    },
+    "8475": {
+      "reviews": 44132,
+      "updates": 2
+    },
+    "9725": {
+      "reviews": 9913,
+      "updates": 1
+    },
+    "2269": {
+      "reviews": 28145,
+      "updates": 1
+    },
+    "8378": {
+      "reviews": 264521,
+      "updates": 9
+    },
+    "3952": {
+      "reviews": 5551,
+      "updates": 1
+    },
+    "4275": {
+      "reviews": 79918,
+      "updates": 3
+    },
+    "8941": {
+      "reviews": 13448,
+      "updates": 1
+    },
+    "2621": {
+      "reviews": 7251,
+      "updates": 1
+    },
+    "5016": {
+      "reviews": 8718,
+      "updates": 1
+    },
+    "5231": {
+      "reviews": 113760,
+      "updates": 4
+    },
+    "5960": {
+      "reviews": 87587,
+      "updates": 3
+    },
+    "744": {
+      "reviews": 76932,
+      "updates": 3
+    },
+    "1843": {
+      "reviews": 11862,
+      "updates": 1
+    },
+    "3819": {
+      "reviews": 75069,
+      "updates": 3
+    },
+    "5591": {
+      "reviews": 12943,
+      "updates": 1
+    },
+    "9148": {
+      "reviews": 7777,
+      "updates": 1
+    },
+    "8701": {
+      "reviews": 236316,
+      "updates": 8
+    },
+    "7884": {
+      "reviews": 6382,
+      "updates": 1
+    },
+    "1006": {
+      "reviews": 33424,
+      "updates": 2
+    },
+    "7684": {
+      "reviews": 15452,
+      "updates": 1
+    },
+    "8727": {
+      "reviews": 31645,
+      "updates": 1
+    },
+    "2381": {
+      "reviews": 125772,
+      "updates": 4
+    },
+    "8970": {
+      "reviews": 32427,
+      "updates": 1
+    },
+    "4751": {
+      "reviews": 17124,
+      "updates": 1
+    },
+    "6234": {
+      "reviews": 27034,
+      "updates": 1
+    },
+    "4208": {
+      "reviews": 26861,
+      "updates": 1
+    },
+    "9257": {
+      "reviews": 138878,
+      "updates": 5
+    },
+    "5349": {
+      "reviews": 75295,
+      "updates": 3
+    },
+    "5146": {
+      "reviews": 8938,
+      "updates": 1
+    },
+    "6877": {
+      "reviews": 48042,
+      "updates": 2
+    },
+    "7826": {
+      "reviews": 110543,
+      "updates": 4
+    },
+    "1088": {
+      "reviews": 10042,
+      "updates": 1
+    },
+    "6352": {
+      "reviews": 33287,
+      "updates": 2
+    },
+    "2975": {
+      "reviews": 134893,
+      "updates": 5
+    },
+    "1312": {
+      "reviews": 5409,
+      "updates": 1
+    },
+    "8737": {
+      "reviews": 17219,
+      "updates": 1
+    },
+    "2133": {
+      "reviews": 25110,
+      "updates": 1
+    },
+    "3713": {
+      "reviews": 7102,
+      "updates": 1
+    },
+    "7264": {
+      "reviews": 9073,
+      "updates": 1
+    },
+    "1093": {
+      "reviews": 11217,
+      "updates": 1
+    },
+    "335": {
+      "reviews": 9310,
+      "updates": 1
+    },
+    "1541": {
+      "reviews": 69213,
+      "updates": 3
+    },
+    "4550": {
+      "reviews": 67264,
+      "updates": 3
+    },
+    "5131": {
+      "reviews": 15659,
+      "updates": 1
+    },
+    "9812": {
+      "reviews": 118292,
+      "updates": 4
+    },
+    "8176": {
+      "reviews": 52244,
+      "updates": 2
+    },
+    "4304": {
+      "reviews": 4971,
+      "updates": 1
+    },
+    "4626": {
+      "reviews": 6626,
+      "updates": 1
+    },
+    "8020": {
+      "reviews": 61968,
+      "updates": 2
+    },
+    "8565": {
+      "reviews": 33537,
+      "updates": 2
+    },
+    "1304": {
+      "reviews": 34279,
+      "updates": 2
+    },
+    "7351": {
+      "reviews": 13990,
+      "updates": 1
+    },
+    "4638": {
+      "reviews": 39308,
+      "updates": 2
+    },
+    "9750": {
+      "reviews": 59619,
+      "updates": 2
+    },
+    "534": {
+      "reviews": 30656,
+      "updates": 1
+    },
+    "8403": {
+      "reviews": 13315,
+      "updates": 1
+    },
+    "3378": {
+      "reviews": 21415,
+      "updates": 1
+    },
+    "1400": {
+      "reviews": 80710,
+      "updates": 3
+    },
+    "6906": {
+      "reviews": 5401,
+      "updates": 1
+    },
+    "4668": {
+      "reviews": 27141,
+      "updates": 1
+    },
+    "5395": {
+      "reviews": 275102,
+      "updates": 9
+    },
+    "2072": {
+      "reviews": 453743,
+      "updates": 14
+    },
+    "6082": {
+      "reviews": 96457,
+      "updates": 3
+    },
+    "2245": {
+      "reviews": 543161,
+      "updates": 17
+    },
+    "4816": {
+      "reviews": 14139,
+      "updates": 1
+    },
+    "7403": {
+      "reviews": 83311,
+      "updates": 3
+    },
+    "1752": {
+      "reviews": 32610,
+      "updates": 1
+    },
+    "317": {
+      "reviews": 7102,
+      "updates": 1
+    },
+    "2081": {
+      "reviews": 125971,
+      "updates": 4
+    },
+    "2864": {
+      "reviews": 63055,
+      "updates": 2
+    },
+    "9299": {
+      "reviews": 60417,
+      "updates": 2
+    },
+    "8217": {
+      "reviews": 5944,
+      "updates": 1
+    },
+    "9567": {
+      "reviews": 40814,
+      "updates": 2
+    },
+    "1796": {
+      "reviews": 77263,
+      "updates": 3
+    },
+    "2795": {
+      "reviews": 7387,
+      "updates": 1
+    },
+    "7508": {
+      "reviews": 58429,
+      "updates": 2
+    },
+    "2655": {
+      "reviews": 22949,
+      "updates": 1
+    },
+    "1247": {
+      "reviews": 5412,
+      "updates": 1
+    },
+    "9967": {
+      "reviews": 50510,
+      "updates": 2
+    },
+    "9535": {
+      "reviews": 282157,
+      "updates": 9
+    },
+    "5285": {
+      "reviews": 42021,
+      "updates": 2
+    },
+    "5023": {
+      "reviews": 30463,
+      "updates": 1
+    },
+    "8927": {
+      "reviews": 12632,
+      "updates": 1
+    },
+    "9852": {
+      "reviews": 39364,
+      "updates": 2
+    },
+    "1556": {
+      "reviews": 38492,
+      "updates": 2
+    },
+    "1626": {
+      "reviews": 15911,
+      "updates": 1
+    },
+    "8837": {
+      "reviews": 82740,
+      "updates": 3
+    },
+    "6182": {
+      "reviews": 15610,
+      "updates": 1
+    },
+    "7012": {
+      "reviews": 111097,
+      "updates": 4
+    },
+    "1938": {
+      "reviews": 151324,
+      "updates": 5
+    },
+    "5226": {
+      "reviews": 89772,
+      "updates": 3
+    },
+    "8085": {
+      "reviews": 6969,
+      "updates": 1
+    },
+    "5503": {
+      "reviews": 25694,
+      "updates": 1
+    },
+    "4717": {
+      "reviews": 94858,
+      "updates": 3
+    },
+    "5515": {
+      "reviews": 19247,
+      "updates": 1
+    },
+    "5017": {
+      "reviews": 14806,
+      "updates": 1
+    },
+    "2837": {
+      "reviews": 60212,
+      "updates": 2
+    },
+    "1281": {
+      "reviews": 644255,
+      "updates": 20
+    },
+    "9372": {
+      "reviews": 23769,
+      "updates": 1
+    },
+    "8543": {
+      "reviews": 12268,
+      "updates": 1
+    },
+    "577": {
+      "reviews": 60954,
+      "updates": 2
+    },
+    "5559": {
+      "reviews": 18749,
+      "updates": 1
+    },
+    "987": {
+      "reviews": 25220,
+      "updates": 1
+    },
+    "3925": {
+      "reviews": 20981,
+      "updates": 1
+    },
+    "8025": {
+      "reviews": 18884,
+      "updates": 1
+    },
+    "1024": {
+      "reviews": 149299,
+      "updates": 5
+    },
+    "4082": {
+      "reviews": 9014,
+      "updates": 1
+    },
+    "2711": {
+      "reviews": 75680,
+      "updates": 3
+    },
+    "7358": {
+      "reviews": 15651,
+      "updates": 1
+    },
+    "5049": {
+      "reviews": 63589,
+      "updates": 2
+    },
+    "6459": {
+      "reviews": 10028,
+      "updates": 1
+    },
+    "8412": {
+      "reviews": 30843,
+      "updates": 1
+    },
+    "607": {
+      "reviews": 5867,
+      "updates": 1
+    },
+    "8448": {
+      "reviews": 120905,
+      "updates": 4
+    },
+    "947": {
+      "reviews": 31026,
+      "updates": 1
+    },
+    "7844": {
+      "reviews": 85898,
+      "updates": 3
+    },
+    "6327": {
+      "reviews": 43628,
+      "updates": 2
+    },
+    "7710": {
+      "reviews": 37888,
+      "updates": 2
+    },
+    "5458": {
+      "reviews": 13781,
+      "updates": 1
+    },
+    "4367": {
+      "reviews": 29096,
+      "updates": 1
+    },
+    "5514": {
+      "reviews": 18892,
+      "updates": 1
+    },
+    "3696": {
+      "reviews": 8387,
+      "updates": 1
+    },
+    "2120": {
+      "reviews": 12471,
+      "updates": 1
+    },
+    "225": {
+      "reviews": 8506,
+      "updates": 1
+    },
+    "5529": {
+      "reviews": 28507,
+      "updates": 1
+    },
+    "7991": {
+      "reviews": 39008,
+      "updates": 2
+    },
+    "8622": {
+      "reviews": 13363,
+      "updates": 1
+    },
+    "4386": {
+      "reviews": 13777,
+      "updates": 1
+    },
+    "180": {
+      "reviews": 399885,
+      "updates": 13
+    },
+    "9060": {
+      "reviews": 70397,
+      "updates": 3
+    },
+    "4297": {
+      "reviews": 11580,
+      "updates": 1
+    },
+    "7610": {
+      "reviews": 98188,
+      "updates": 3
+    },
+    "5606": {
+      "reviews": 15169,
+      "updates": 1
+    },
+    "8301": {
+      "reviews": 23965,
+      "updates": 1
+    },
+    "6247": {
+      "reviews": 23541,
+      "updates": 1
+    },
+    "6263": {
+      "reviews": 50815,
+      "updates": 2
+    },
+    "8817": {
+      "reviews": 158938,
+      "updates": 5
+    },
+    "1696": {
+      "reviews": 39443,
+      "updates": 2
+    },
+    "7686": {
+      "reviews": 81417,
+      "updates": 3
+    },
+    "7217": {
+      "reviews": 73355,
+      "updates": 3
+    },
+    "2897": {
+      "reviews": 225637,
+      "updates": 7
+    },
+    "2488": {
+      "reviews": 20194,
+      "updates": 1
+    },
+    "5148": {
+      "reviews": 52021,
+      "updates": 2
+    },
+    "9402": {
+      "reviews": 40277,
+      "updates": 2
+    },
+    "9608": {
+      "reviews": 42478,
+      "updates": 2
+    },
+    "9145": {
+      "reviews": 143558,
+      "updates": 5
+    },
+    "2590": {
+      "reviews": 48293,
+      "updates": 2
+    },
+    "2946": {
+      "reviews": 30684,
+      "updates": 1
+    },
+    "5798": {
+      "reviews": 7106,
+      "updates": 1
+    },
+    "2505": {
+      "reviews": 35763,
+      "updates": 2
+    },
+    "7160": {
+      "reviews": 224895,
+      "updates": 7
+    },
+    "9945": {
+      "reviews": 105256,
+      "updates": 4
+    },
+    "9755": {
+      "reviews": 5057,
+      "updates": 1
+    },
+    "9829": {
+      "reviews": 5637,
+      "updates": 1
+    },
+    "497": {
+      "reviews": 89952,
+      "updates": 3
+    },
+    "953": {
+      "reviews": 493833,
+      "updates": 16
+    },
+    "8111": {
+      "reviews": 4248,
+      "updates": 1
+    },
+    "8861": {
+      "reviews": 372730,
+      "updates": 12
+    },
+    "9456": {
+      "reviews": 58639,
+      "updates": 2
+    },
+    "5856": {
+      "reviews": 30116,
+      "updates": 1
+    },
+    "6375": {
+      "reviews": 124706,
+      "updates": 4
+    },
+    "4709": {
+      "reviews": 114083,
+      "updates": 4
+    },
+    "9859": {
+      "reviews": 4546,
+      "updates": 1
+    },
+    "1755": {
+      "reviews": 47878,
+      "updates": 2
+    },
+    "5994": {
+      "reviews": 68482,
+      "updates": 3
+    },
+    "462": {
+      "reviews": 13072,
+      "updates": 1
+    },
+    "4101": {
+      "reviews": 6881,
+      "updates": 1
+    },
+    "3791": {
+      "reviews": 10378,
+      "updates": 1
+    },
+    "7066": {
+      "reviews": 115143,
+      "updates": 4
+    },
+    "2000": {
+      "reviews": 68951,
+      "updates": 3
+    },
+    "1791": {
+      "reviews": 9984,
+      "updates": 1
+    },
+    "4791": {
+      "reviews": 46269,
+      "updates": 2
+    },
+    "1121": {
+      "reviews": 14822,
+      "updates": 1
+    },
+    "423": {
+      "reviews": 24744,
+      "updates": 1
+    },
+    "8624": {
+      "reviews": 90599,
+      "updates": 3
+    },
+    "9209": {
+      "reviews": 55519,
+      "updates": 2
+    },
+    "6244": {
+      "reviews": 63360,
+      "updates": 2
+    },
+    "9985": {
+      "reviews": 5631,
+      "updates": 1
+    },
+    "1994": {
+      "reviews": 100169,
+      "updates": 4
+    },
+    "9741": {
+      "reviews": 48537,
+      "updates": 2
+    },
+    "869": {
+      "reviews": 13897,
+      "updates": 1
+    },
+    "6349": {
+      "reviews": 15937,
+      "updates": 1
+    },
+    "8441": {
+      "reviews": 443956,
+      "updates": 14
+    },
+    "9782": {
+      "reviews": 29252,
+      "updates": 1
+    },
+    "6134": {
+      "reviews": 142688,
+      "updates": 5
+    },
+    "5441": {
+      "reviews": 7347,
+      "updates": 1
+    },
+    "1488": {
+      "reviews": 83227,
+      "updates": 3
+    },
+    "508": {
+      "reviews": 12182,
+      "updates": 1
+    },
+    "2313": {
+      "reviews": 40117,
+      "updates": 2
+    },
+    "3322": {
+      "reviews": 144414,
+      "updates": 5
+    },
+    "3205": {
+      "reviews": 9933,
+      "updates": 1
+    },
+    "3039": {
+      "reviews": 320747,
+      "updates": 10
+    },
+    "4012": {
+      "reviews": 39811,
+      "updates": 2
+    },
+    "7533": {
+      "reviews": 76664,
+      "updates": 3
+    },
+    "2866": {
+      "reviews": 18622,
+      "updates": 1
+    },
+    "478": {
+      "reviews": 27226,
+      "updates": 1
+    },
+    "8319": {
+      "reviews": 13800,
+      "updates": 1
+    },
+    "7746": {
+      "reviews": 22330,
+      "updates": 1
+    },
+    "8115": {
+      "reviews": 8394,
+      "updates": 1
+    },
+    "5396": {
+      "reviews": 10772,
+      "updates": 1
+    },
+    "3311": {
+      "reviews": 50656,
+      "updates": 2
+    },
+    "9735": {
+      "reviews": 11985,
+      "updates": 1
+    },
+    "9480": {
+      "reviews": 131671,
+      "updates": 5
+    },
+    "3180": {
+      "reviews": 94064,
+      "updates": 3
+    },
+    "6644": {
+      "reviews": 48460,
+      "updates": 2
+    },
+    "7075": {
+      "reviews": 31886,
+      "updates": 1
+    },
+    "7381": {
+      "reviews": 5330,
+      "updates": 1
+    },
+    "1937": {
+      "reviews": 5656,
+      "updates": 1
+    },
+    "3259": {
+      "reviews": 133190,
+      "updates": 5
+    },
+    "7580": {
+      "reviews": 20369,
+      "updates": 1
+    },
+    "4795": {
+      "reviews": 6131,
+      "updates": 1
+    },
+    "2576": {
+      "reviews": 11783,
+      "updates": 1
+    },
+    "533": {
+      "reviews": 36241,
+      "updates": 2
+    },
+    "8700": {
+      "reviews": 24800,
+      "updates": 1
+    },
+    "7801": {
+      "reviews": 20662,
+      "updates": 1
+    },
+    "566": {
+      "reviews": 46719,
+      "updates": 2
+    },
+    "8633": {
+      "reviews": 19958,
+      "updates": 1
+    },
+    "8312": {
+      "reviews": 26623,
+      "updates": 1
+    },
+    "7320": {
+      "reviews": 14199,
+      "updates": 1
+    },
+    "5321": {
+      "reviews": 4071,
+      "updates": 1
+    },
+    "4185": {
+      "reviews": 12726,
+      "updates": 1
+    },
+    "635": {
+      "reviews": 23147,
+      "updates": 1
+    },
+    "8845": {
+      "reviews": 16010,
+      "updates": 1
+    },
+    "8468": {
+      "reviews": 88208,
+      "updates": 3
+    },
+    "1230": {
+      "reviews": 91151,
+      "updates": 3
+    },
+    "6634": {
+      "reviews": 8607,
+      "updates": 1
+    },
+    "3840": {
+      "reviews": 19659,
+      "updates": 1
+    },
+    "5940": {
+      "reviews": 217273,
+      "updates": 7
+    },
+    "2150": {
+      "reviews": 114565,
+      "updates": 4
+    },
+    "8683": {
+      "reviews": 54591,
+      "updates": 2
+    },
+    "2001": {
+      "reviews": 16448,
+      "updates": 1
+    },
+    "8419": {
+      "reviews": 10199,
+      "updates": 1
+    },
+    "2889": {
+      "reviews": 10451,
+      "updates": 1
+    },
+    "8886": {
+      "reviews": 6887,
+      "updates": 1
+    },
+    "9070": {
+      "reviews": 8793,
+      "updates": 1
+    },
+    "7189": {
+      "reviews": 7595,
+      "updates": 1
+    },
+    "924": {
+      "reviews": 5740,
+      "updates": 1
+    },
+    "7603": {
+      "reviews": 5728,
+      "updates": 1
+    },
+    "7688": {
+      "reviews": 83672,
+      "updates": 3
+    },
+    "5769": {
+      "reviews": 62570,
+      "updates": 2
+    },
+    "4470": {
+      "reviews": 5867,
+      "updates": 1
+    },
+    "158": {
+      "reviews": 16575,
+      "updates": 1
+    },
+    "3803": {
+      "reviews": 74963,
+      "updates": 3
+    },
+    "185": {
+      "reviews": 25400,
+      "updates": 1
+    },
+    "3427": {
+      "reviews": 13642,
+      "updates": 1
+    },
+    "6285": {
+      "reviews": 173480,
+      "updates": 6
+    },
+    "8483": {
+      "reviews": 5560,
+      "updates": 1
+    },
+    "7927": {
+      "reviews": 436271,
+      "updates": 14
+    },
+    "3487": {
+      "reviews": 70816,
+      "updates": 3
+    },
+    "8052": {
+      "reviews": 4329,
+      "updates": 1
+    },
+    "1585": {
+      "reviews": 66197,
+      "updates": 3
+    },
+    "1183": {
+      "reviews": 50713,
+      "updates": 2
+    },
+    "4383": {
+      "reviews": 6556,
+      "updates": 1
+    },
+    "7682": {
+      "reviews": 29945,
+      "updates": 1
+    },
+    "9887": {
+      "reviews": 28080,
+      "updates": 1
+    },
+    "7818": {
+      "reviews": 62928,
+      "updates": 2
+    },
+    "1898": {
+      "reviews": 27755,
+      "updates": 1
+    },
+    "805": {
+      "reviews": 15474,
+      "updates": 1
+    },
+    "4819": {
+      "reviews": 59537,
+      "updates": 2
+    },
+    "1652": {
+      "reviews": 306555,
+      "updates": 10
+    },
+    "3631": {
+      "reviews": 13919,
+      "updates": 1
+    },
+    "7501": {
+      "reviews": 131590,
+      "updates": 5
+    },
+    "2076": {
+      "reviews": 5574,
+      "updates": 1
+    },
+    "5764": {
+      "reviews": 182656,
+      "updates": 6
+    },
+    "5259": {
+      "reviews": 28015,
+      "updates": 1
+    },
+    "703": {
+      "reviews": 9194,
+      "updates": 1
+    },
+    "7119": {
+      "reviews": 26018,
+      "updates": 1
+    },
+    "6021": {
+      "reviews": 29301,
+      "updates": 1
+    },
+    "8104": {
+      "reviews": 85292,
+      "updates": 3
+    },
+    "8632": {
+      "reviews": 2641,
+      "updates": 1
+    },
+    "406": {
+      "reviews": 27964,
+      "updates": 1
+    },
+    "126": {
+      "reviews": 65732,
+      "updates": 3
+    },
+    "1208": {
+      "reviews": 30269,
+      "updates": 1
+    },
+    "7618": {
+      "reviews": 8183,
+      "updates": 1
+    },
+    "9214": {
+      "reviews": 7210,
+      "updates": 1
+    },
+    "3907": {
+      "reviews": 6500,
+      "updates": 1
+    },
+    "7416": {
+      "reviews": 23590,
+      "updates": 1
+    },
+    "5288": {
+      "reviews": 12128,
+      "updates": 1
+    },
+    "6564": {
+      "reviews": 12328,
+      "updates": 1
+    },
+    "7463": {
+      "reviews": 168863,
+      "updates": 6
+    },
+    "2164": {
+      "reviews": 38393,
+      "updates": 2
+    },
+    "8752": {
+      "reviews": 18025,
+      "updates": 1
+    },
+    "1679": {
+      "reviews": 6879,
+      "updates": 1
+    },
+    "2682": {
+      "reviews": 48273,
+      "updates": 2
+    },
+    "3910": {
+      "reviews": 13500,
+      "updates": 1
+    },
+    "6282": {
+      "reviews": 84560,
+      "updates": 3
+    },
+    "3185": {
+      "reviews": 4480,
+      "updates": 1
+    },
+    "5519": {
+      "reviews": 5521,
+      "updates": 1
+    },
+    "8902": {
+      "reviews": 2834738,
+      "updates": 87
+    },
+    "2166": {
+      "reviews": 8312,
+      "updates": 1
+    },
+    "7520": {
+      "reviews": 45842,
+      "updates": 2
+    },
+    "2686": {
+      "reviews": 11862,
+      "updates": 1
+    },
+    "735": {
+      "reviews": 53988,
+      "updates": 2
+    },
+    "7361": {
+      "reviews": 24400,
+      "updates": 1
+    },
+    "386": {
+      "reviews": 56000,
+      "updates": 2
+    },
+    "4448": {
+      "reviews": 48295,
+      "updates": 2
+    },
+    "8031": {
+      "reviews": 50967,
+      "updates": 2
+    },
+    "6879": {
+      "reviews": 8048,
+      "updates": 1
+    },
+    "130": {
+      "reviews": 20339,
+      "updates": 1
+    },
+    "6620": {
+      "reviews": 6488,
+      "updates": 1
+    },
+    "2257": {
+      "reviews": 50830,
+      "updates": 2
+    },
+    "1543": {
+      "reviews": 23542,
+      "updates": 1
+    },
+    "5041": {
+      "reviews": 31717,
+      "updates": 1
+    },
+    "4462": {
+      "reviews": 161226,
+      "updates": 5
+    },
+    "63": {
+      "reviews": 44737,
+      "updates": 2
+    },
+    "7566": {
+      "reviews": 22050,
+      "updates": 1
+    },
+    "6187": {
+      "reviews": 31221,
+      "updates": 1
+    },
+    "7364": {
+      "reviews": 76984,
+      "updates": 3
+    },
+    "101": {
+      "reviews": 37122,
+      "updates": 2
+    },
+    "1192": {
+      "reviews": 16733,
+      "updates": 1
+    },
+    "9254": {
+      "reviews": 24203,
+      "updates": 1
+    },
+    "2607": {
+      "reviews": 690703,
+      "updates": 22
+    },
+    "9078": {
+      "reviews": 36185,
+      "updates": 2
+    },
+    "80": {
+      "reviews": 73906,
+      "updates": 3
+    },
+    "8783": {
+      "reviews": 71889,
+      "updates": 3
+    },
+    "6990": {
+      "reviews": 17906,
+      "updates": 1
+    },
+    "1388": {
+      "reviews": 10244,
+      "updates": 1
+    },
+    "4469": {
+      "reviews": 23824,
+      "updates": 1
+    },
+    "2138": {
+      "reviews": 10873,
+      "updates": 1
+    },
+    "6961": {
+      "reviews": 12956,
+      "updates": 1
+    },
+    "6081": {
+      "reviews": 24432,
+      "updates": 1
+    },
+    "9696": {
+      "reviews": 23448,
+      "updates": 1
+    },
+    "4459": {
+      "reviews": 134755,
+      "updates": 5
+    },
+    "9882": {
+      "reviews": 126113,
+      "updates": 4
+    },
+    "3582": {
+      "reviews": 91340,
+      "updates": 3
+    },
+    "7435": {
+      "reviews": 65950,
+      "updates": 3
+    },
+    "964": {
+      "reviews": 14102,
+      "updates": 1
+    },
+    "8156": {
+      "reviews": 55369,
+      "updates": 2
+    },
+    "8770": {
+      "reviews": 314502,
+      "updates": 10
+    },
+    "5692": {
+      "reviews": 11541,
+      "updates": 1
+    },
+    "1326": {
+      "reviews": 30744,
+      "updates": 1
+    },
+    "9261": {
+      "reviews": 14811,
+      "updates": 1
+    },
+    "4415": {
+      "reviews": 97448,
+      "updates": 3
+    },
+    "2609": {
+      "reviews": 12256,
+      "updates": 1
+    },
+    "5212": {
+      "reviews": 20113,
+      "updates": 1
+    },
+    "4126": {
+      "reviews": 47134,
+      "updates": 2
+    },
+    "1061": {
+      "reviews": 9124,
+      "updates": 1
+    },
+    "9974": {
+      "reviews": 612118,
+      "updates": 19
+    },
+    "4786": {
+      "reviews": 49034,
+      "updates": 2
+    },
+    "8215": {
+      "reviews": 425091,
+      "updates": 13
+    },
+    "5261": {
+      "reviews": 13303,
+      "updates": 1
+    },
+    "7392": {
+      "reviews": 173746,
+      "updates": 6
+    },
+    "8122": {
+      "reviews": 9498,
+      "updates": 1
+    },
+    "3119": {
+      "reviews": 399114,
+      "updates": 13
+    },
+    "2587": {
+      "reviews": 18058,
+      "updates": 1
+    },
+    "2947": {
+      "reviews": 39958,
+      "updates": 2
+    },
+    "4037": {
+      "reviews": 18688,
+      "updates": 1
+    },
+    "5537": {
+      "reviews": 45269,
+      "updates": 2
+    },
+    "4997": {
+      "reviews": 37390,
+      "updates": 2
+    },
+    "1682": {
+      "reviews": 257022,
+      "updates": 8
+    },
+    "6525": {
+      "reviews": 7504,
+      "updates": 1
+    },
+    "4065": {
+      "reviews": 14542,
+      "updates": 1
+    },
+    "7376": {
+      "reviews": 140537,
+      "updates": 5
+    },
+    "7407": {
+      "reviews": 16677,
+      "updates": 1
+    },
+    "5820": {
+      "reviews": 9429,
+      "updates": 1
+    },
+    "7931": {
+      "reviews": 4964,
+      "updates": 1
+    },
+    "2220": {
+      "reviews": 6969,
+      "updates": 1
+    },
+    "6114": {
+      "reviews": 13153,
+      "updates": 1
+    },
+    "1074": {
+      "reviews": 16138,
+      "updates": 1
+    },
+    "8113": {
+      "reviews": 131484,
+      "updates": 5
+    },
+    "5462": {
+      "reviews": 38171,
+      "updates": 2
+    },
+    "6911": {
+      "reviews": 31176,
+      "updates": 1
+    },
+    "7820": {
+      "reviews": 116261,
+      "updates": 4
+    },
+    "1929": {
+      "reviews": 92152,
+      "updates": 3
+    },
+    "7615": {
+      "reviews": 8667,
+      "updates": 1
+    },
+    "135": {
+      "reviews": 130685,
+      "updates": 4
+    },
+    "7734": {
+      "reviews": 40343,
+      "updates": 2
+    },
+    "6423": {
+      "reviews": 13011,
+      "updates": 1
+    },
+    "4899": {
+      "reviews": 47587,
+      "updates": 2
+    },
+    "9742": {
+      "reviews": 50393,
+      "updates": 2
+    },
+    "8920": {
+      "reviews": 35602,
+      "updates": 2
+    },
+    "9710": {
+      "reviews": 39856,
+      "updates": 2
+    },
+    "6796": {
+      "reviews": 11397,
+      "updates": 1
+    },
+    "7386": {
+      "reviews": 16227,
+      "updates": 1
+    },
+    "2373": {
+      "reviews": 27032,
+      "updates": 1
+    },
+    "2890": {
+      "reviews": 736338,
+      "updates": 23
+    },
+    "8734": {
+      "reviews": 170258,
+      "updates": 6
+    },
+    "6040": {
+      "reviews": 5134,
+      "updates": 1
+    },
+    "7060": {
+      "reviews": 11188,
+      "updates": 1
+    },
+    "8618": {
+      "reviews": 5321,
+      "updates": 1
+    },
+    "4955": {
+      "reviews": 264348,
+      "updates": 9
+    },
+    "645": {
+      "reviews": 9028,
+      "updates": 1
+    },
+    "7406": {
+      "reviews": 68379,
+      "updates": 3
+    },
+    "7201": {
+      "reviews": 23728,
+      "updates": 1
+    },
+    "7821": {
+      "reviews": 39459,
+      "updates": 2
+    },
+    "8645": {
+      "reviews": 13110,
+      "updates": 1
+    },
+    "7861": {
+      "reviews": 6448,
+      "updates": 1
+    },
+    "4616": {
+      "reviews": 9671,
+      "updates": 1
+    },
+    "4156": {
+      "reviews": 134208,
+      "updates": 5
+    },
+    "8664": {
+      "reviews": 36581,
+      "updates": 2
+    },
+    "6276": {
+      "reviews": 29268,
+      "updates": 1
+    },
+    "8757": {
+      "reviews": 284084,
+      "updates": 9
+    },
+    "4325": {
+      "reviews": 18646,
+      "updates": 1
+    },
+    "5666": {
+      "reviews": 230943,
+      "updates": 8
+    },
+    "9629": {
+      "reviews": 9465,
+      "updates": 1
+    },
+    "6357": {
+      "reviews": 14072,
+      "updates": 1
+    },
+    "5405": {
+      "reviews": 6494,
+      "updates": 1
+    },
+    "4333": {
+      "reviews": 32216,
+      "updates": 1
+    },
+    "9047": {
+      "reviews": 61530,
+      "updates": 2
+    },
+    "9367": {
+      "reviews": 68597,
+      "updates": 3
+    },
+    "5870": {
+      "reviews": 229662,
+      "updates": 8
+    },
+    "5230": {
+      "reviews": 52194,
+      "updates": 2
+    },
+    "371": {
+      "reviews": 155730,
+      "updates": 5
+    },
+    "1297": {
+      "reviews": 310766,
+      "updates": 10
+    },
+    "8404": {
+      "reviews": 6701,
+      "updates": 1
+    },
+    "1758": {
+      "reviews": 18947,
+      "updates": 1
+    },
+    "4076": {
+      "reviews": 29528,
+      "updates": 1
+    },
+    "6660": {
+      "reviews": 15389,
+      "updates": 1
+    },
+    "7031": {
+      "reviews": 248477,
+      "updates": 8
+    },
+    "3092": {
+      "reviews": 147046,
+      "updates": 5
+    },
+    "6370": {
+      "reviews": 19034,
+      "updates": 1
+    },
+    "1201": {
+      "reviews": 20945,
+      "updates": 1
+    },
+    "7690": {
+      "reviews": 10265,
+      "updates": 1
+    },
+    "9445": {
+      "reviews": 55069,
+      "updates": 2
+    },
+    "9498": {
+      "reviews": 38762,
+      "updates": 2
+    },
+    "3529": {
+      "reviews": 62989,
+      "updates": 2
+    },
+    "6804": {
+      "reviews": 8986,
+      "updates": 1
+    },
+    "9253": {
+      "reviews": 14669,
+      "updates": 1
+    },
+    "3736": {
+      "reviews": 95903,
+      "updates": 3
+    },
+    "9328": {
+      "reviews": 3665,
+      "updates": 1
+    },
+    "5512": {
+      "reviews": 107496,
+      "updates": 4
+    },
+    "3802": {
+      "reviews": 58002,
+      "updates": 2
+    },
+    "4047": {
+      "reviews": 36482,
+      "updates": 2
+    },
+    "7167": {
+      "reviews": 10134,
+      "updates": 1
+    },
+    "6868": {
+      "reviews": 7718,
+      "updates": 1
+    },
+    "2067": {
+      "reviews": 54735,
+      "updates": 2
+    },
+    "689": {
+      "reviews": 90200,
+      "updates": 3
+    },
+    "7966": {
+      "reviews": 15963,
+      "updates": 1
+    },
+    "5422": {
+      "reviews": 203839,
+      "updates": 7
+    },
+    "9865": {
+      "reviews": 44559,
+      "updates": 2
+    },
+    "9505": {
+      "reviews": 11767,
+      "updates": 1
+    },
+    "46": {
+      "reviews": 7819,
+      "updates": 1
+    },
+    "6637": {
+      "reviews": 34562,
+      "updates": 2
+    },
+    "7310": {
+      "reviews": 12676,
+      "updates": 1
+    },
+    "1613": {
+      "reviews": 7075,
+      "updates": 1
+    },
+    "6863": {
+      "reviews": 18531,
+      "updates": 1
+    },
+    "4468": {
+      "reviews": 96048,
+      "updates": 3
+    },
+    "4623": {
+      "reviews": 6465,
+      "updates": 1
+    },
+    "4804": {
+      "reviews": 31835,
+      "updates": 1
+    },
+    "9770": {
+      "reviews": 69210,
+      "updates": 3
+    },
+    "9704": {
+      "reviews": 7023,
+      "updates": 1
+    },
+    "6292": {
+      "reviews": 57940,
+      "updates": 2
+    },
+    "6692": {
+      "reviews": 7676,
+      "updates": 1
+    },
+    "9266": {
+      "reviews": 19830,
+      "updates": 1
+    },
+    "9200": {
+      "reviews": 14491,
+      "updates": 1
+    },
+    "6057": {
+      "reviews": 14208,
+      "updates": 1
+    },
+    "6078": {
+      "reviews": 7848,
+      "updates": 1
+    },
+    "4409": {
+      "reviews": 31264,
+      "updates": 1
+    },
+    "8471": {
+      "reviews": 15927,
+      "updates": 1
+    },
+    "3867": {
+      "reviews": 251024,
+      "updates": 8
+    },
+    "5911": {
+      "reviews": 11281,
+      "updates": 1
+    },
+    "9588": {
+      "reviews": 8681,
+      "updates": 1
+    },
+    "7133": {
+      "reviews": 7295,
+      "updates": 1
+    },
+    "3441": {
+      "reviews": 25437,
+      "updates": 1
+    },
+    "7689": {
+      "reviews": 272156,
+      "updates": 9
+    },
+    "2916": {
+      "reviews": 21954,
+      "updates": 1
+    },
+    "8630": {
+      "reviews": 40068,
+      "updates": 2
+    },
+    "3462": {
+      "reviews": 22709,
+      "updates": 1
+    },
+    "8623": {
+      "reviews": 48769,
+      "updates": 2
+    },
+    "2718": {
+      "reviews": 33169,
+      "updates": 2
+    },
+    "8763": {
+      "reviews": 141423,
+      "updates": 5
+    },
+    "5876": {
+      "reviews": 8507,
+      "updates": 1
+    },
+    "7728": {
+      "reviews": 23669,
+      "updates": 1
+    },
+    "3773": {
+      "reviews": 51588,
+      "updates": 2
+    },
+    "5079": {
+      "reviews": 344929,
+      "updates": 11
+    },
+    "2199": {
+      "reviews": 11684,
+      "updates": 1
+    },
+    "5026": {
+      "reviews": 158923,
+      "updates": 5
+    },
+    "2909": {
+      "reviews": 112332,
+      "updates": 4
+    },
+    "3030": {
+      "reviews": 138550,
+      "updates": 5
+    },
+    "8875": {
+      "reviews": 129266,
+      "updates": 4
+    },
+    "6010": {
+      "reviews": 5853,
+      "updates": 1
+    },
+    "7862": {
+      "reviews": 211478,
+      "updates": 7
+    },
+    "1013": {
+      "reviews": 35398,
+      "updates": 2
+    },
+    "6934": {
+      "reviews": 12729,
+      "updates": 1
+    },
+    "400": {
+      "reviews": 19440,
+      "updates": 1
+    },
+    "109": {
+      "reviews": 24376,
+      "updates": 1
+    },
+    "8284": {
+      "reviews": 8813,
+      "updates": 1
+    },
+    "6785": {
+      "reviews": 45695,
+      "updates": 2
+    },
+    "5387": {
+      "reviews": 8801,
+      "updates": 1
+    },
+    "9165": {
+      "reviews": 122219,
+      "updates": 4
+    },
+    "5858": {
+      "reviews": 8473,
+      "updates": 1
+    },
+    "2954": {
+      "reviews": 103368,
+      "updates": 4
+    },
+    "2564": {
+      "reviews": 12882,
+      "updates": 1
+    },
+    "6723": {
+      "reviews": 6492,
+      "updates": 1
+    },
+    "7541": {
+      "reviews": 18482,
+      "updates": 1
+    },
+    "9536": {
+      "reviews": 119144,
+      "updates": 4
+    },
+    "854": {
+      "reviews": 9232,
+      "updates": 1
+    },
+    "4667": {
+      "reviews": 19358,
+      "updates": 1
+    },
+    "3514": {
+      "reviews": 48389,
+      "updates": 2
+    },
+    "447": {
+      "reviews": 209732,
+      "updates": 7
+    },
+    "1953": {
+      "reviews": 21630,
+      "updates": 1
+    },
+    "5874": {
+      "reviews": 56295,
+      "updates": 2
+    },
+    "6141": {
+      "reviews": 37996,
+      "updates": 2
+    },
+    "9680": {
+      "reviews": 43561,
+      "updates": 2
+    },
+    "3240": {
+      "reviews": 26854,
+      "updates": 1
+    },
+    "8765": {
+      "reviews": 60701,
+      "updates": 2
+    },
+    "2855": {
+      "reviews": 390870,
+      "updates": 12
+    },
+    "3750": {
+      "reviews": 257940,
+      "updates": 8
+    },
+    "4497": {
+      "reviews": 24094,
+      "updates": 1
+    },
+    "4902": {
+      "reviews": 26500,
+      "updates": 1
+    },
+    "9377": {
+      "reviews": 49389,
+      "updates": 2
+    },
+    "6056": {
+      "reviews": 29953,
+      "updates": 1
+    },
+    "2432": {
+      "reviews": 7584,
+      "updates": 1
+    },
+    "4189": {
+      "reviews": 8785,
+      "updates": 1
+    },
+    "5733": {
+      "reviews": 9107,
+      "updates": 1
+    },
+    "9044": {
+      "reviews": 44609,
+      "updates": 2
+    },
+    "3278": {
+      "reviews": 507538,
+      "updates": 16
+    },
+    "7864": {
+      "reviews": 23598,
+      "updates": 1
+    },
+    "7140": {
+      "reviews": 5184,
+      "updates": 1
+    },
+    "5724": {
+      "reviews": 33987,
+      "updates": 2
+    },
+    "3299": {
+      "reviews": 104858,
+      "updates": 4
+    },
+    "2099": {
+      "reviews": 65785,
+      "updates": 3
+    },
+    "4288": {
+      "reviews": 43588,
+      "updates": 2
+    },
+    "6736": {
+      "reviews": 144920,
+      "updates": 5
+    },
+    "8548": {
+      "reviews": 4969,
+      "updates": 1
+    },
+    "4030": {
+      "reviews": 68447,
+      "updates": 3
+    },
+    "6469": {
+      "reviews": 6863,
+      "updates": 1
+    },
+    "241": {
+      "reviews": 33005,
+      "updates": 2
+    },
+    "9244": {
+      "reviews": 25493,
+      "updates": 1
+    },
+    "4750": {
+      "reviews": 600396,
+      "updates": 19
+    },
+    "2447": {
+      "reviews": 18063,
+      "updates": 1
+    },
+    "8680": {
+      "reviews": 36824,
+      "updates": 2
+    },
+    "6794": {
+      "reviews": 32871,
+      "updates": 2
+    },
+    "6619": {
+      "reviews": 10592,
+      "updates": 1
+    },
+    "7173": {
+      "reviews": 28950,
+      "updates": 1
+    },
+    "8533": {
+      "reviews": 18129,
+      "updates": 1
+    },
+    "4249": {
+      "reviews": 8161,
+      "updates": 1
+    },
+    "7915": {
+      "reviews": 77576,
+      "updates": 3
+    },
+    "958": {
+      "reviews": 15909,
+      "updates": 1
+    },
+    "5759": {
+      "reviews": 14333,
+      "updates": 1
+    },
+    "2905": {
+      "reviews": 58022,
+      "updates": 2
+    },
+    "9376": {
+      "reviews": 6477,
+      "updates": 1
+    },
+    "1886": {
+      "reviews": 15542,
+      "updates": 1
+    },
+    "9701": {
+      "reviews": 67488,
+      "updates": 3
+    },
+    "8726": {
+      "reviews": 123119,
+      "updates": 4
+    },
+    "9275": {
+      "reviews": 84874,
+      "updates": 3
+    },
+    "483": {
+      "reviews": 11655,
+      "updates": 1
+    },
+    "8534": {
+      "reviews": 32920,
+      "updates": 2
+    },
+    "4823": {
+      "reviews": 204427,
+      "updates": 7
+    },
+    "8375": {
+      "reviews": 63707,
+      "updates": 2
+    },
+    "3776": {
+      "reviews": 85854,
+      "updates": 3
+    },
+    "6265": {
+      "reviews": 297783,
+      "updates": 10
+    },
+    "3171": {
+      "reviews": 10258,
+      "updates": 1
+    },
+    "8097": {
+      "reviews": 39242,
+      "updates": 2
+    },
+    "1407": {
+      "reviews": 178566,
+      "updates": 6
+    },
+    "3680": {
+      "reviews": 7945,
+      "updates": 1
+    },
+    "5548": {
+      "reviews": 5789,
+      "updates": 1
+    },
+    "3959": {
+      "reviews": 7022,
+      "updates": 1
+    },
+    "3090": {
+      "reviews": 27766,
+      "updates": 1
+    },
+    "8736": {
+      "reviews": 136732,
+      "updates": 5
+    },
+    "6161": {
+      "reviews": 95699,
+      "updates": 3
+    },
+    "8745": {
+      "reviews": 65560,
+      "updates": 3
+    },
+    "7994": {
+      "reviews": 107909,
+      "updates": 4
+    },
+    "1598": {
+      "reviews": 264795,
+      "updates": 9
+    },
+    "8998": {
+      "reviews": 6392,
+      "updates": 1
+    },
+    "9938": {
+      "reviews": 47209,
+      "updates": 2
+    },
+    "154": {
+      "reviews": 19675,
+      "updates": 1
+    },
+    "8001": {
+      "reviews": 431480,
+      "updates": 14
+    },
+    "1025": {
+      "reviews": 10706,
+      "updates": 1
+    },
+    "4892": {
+      "reviews": 50282,
+      "updates": 2
+    },
+    "1450": {
+      "reviews": 18844,
+      "updates": 1
+    },
+    "2720": {
+      "reviews": 52120,
+      "updates": 2
+    },
+    "2671": {
+      "reviews": 134433,
+      "updates": 5
+    },
+    "8650": {
+      "reviews": 516809,
+      "updates": 16
+    },
+    "3028": {
+      "reviews": 11189,
+      "updates": 1
+    },
+    "9240": {
+      "reviews": 5752,
+      "updates": 1
+    },
+    "3531": {
+      "reviews": 45509,
+      "updates": 2
+    },
+    "7203": {
+      "reviews": 24040,
+      "updates": 1
+    },
+    "7970": {
+      "reviews": 54797,
+      "updates": 2
+    },
+    "5214": {
+      "reviews": 16817,
+      "updates": 1
+    },
+    "9907": {
+      "reviews": 99176,
+      "updates": 4
+    },
+    "5301": {
+      "reviews": 38116,
+      "updates": 2
+    },
+    "2657": {
+      "reviews": 146174,
+      "updates": 5
+    },
+    "6385": {
+      "reviews": 28309,
+      "updates": 1
+    },
+    "5668": {
+      "reviews": 76762,
+      "updates": 3
+    },
+    "6374": {
+      "reviews": 23419,
+      "updates": 1
+    },
+    "4683": {
+      "reviews": 43191,
+      "updates": 2
+    },
+    "1852": {
+      "reviews": 10907,
+      "updates": 1
+    },
+    "8878": {
+      "reviews": 66572,
+      "updates": 3
+    },
+    "3302": {
+      "reviews": 120990,
+      "updates": 4
+    },
+    "5215": {
+      "reviews": 90630,
+      "updates": 3
+    },
+    "5196": {
+      "reviews": 27253,
+      "updates": 1
+    },
+    "9912": {
+      "reviews": 82764,
+      "updates": 3
+    },
+    "2023": {
+      "reviews": 20782,
+      "updates": 1
+    },
+    "5599": {
+      "reviews": 32768,
+      "updates": 1
+    },
+    "6510": {
+      "reviews": 5584,
+      "updates": 1
+    },
+    "9734": {
+      "reviews": 247307,
+      "updates": 8
+    },
+    "675": {
+      "reviews": 37178,
+      "updates": 2
+    },
+    "1197": {
+      "reviews": 167031,
+      "updates": 6
+    },
+    "9642": {
+      "reviews": 18720,
+      "updates": 1
+    },
+    "8606": {
+      "reviews": 13690,
+      "updates": 1
+    },
+    "8938": {
+      "reviews": 24547,
+      "updates": 1
+    },
+    "7578": {
+      "reviews": 226949,
+      "updates": 7
+    },
+    "3838": {
+      "reviews": 11122,
+      "updates": 1
+    },
+    "4831": {
+      "reviews": 80076,
+      "updates": 3
+    },
+    "1910": {
+      "reviews": 21412,
+      "updates": 1
+    },
+    "9616": {
+      "reviews": 28718,
+      "updates": 1
+    },
+    "588": {
+      "reviews": 68730,
+      "updates": 3
+    },
+    "1255": {
+      "reviews": 117253,
+      "updates": 4
+    },
+    "471": {
+      "reviews": 37199,
+      "updates": 2
+    },
+    "3809": {
+      "reviews": 38255,
+      "updates": 2
+    },
+    "1344": {
+      "reviews": 10499,
+      "updates": 1
+    },
+    "338": {
+      "reviews": 8004,
+      "updates": 1
+    },
+    "8497": {
+      "reviews": 212609,
+      "updates": 7
+    },
+    "7041": {
+      "reviews": 90343,
+      "updates": 3
+    },
+    "8890": {
+      "reviews": 7691,
+      "updates": 1
+    },
+    "6502": {
+      "reviews": 42849,
+      "updates": 2
+    },
+    "8171": {
+      "reviews": 28500,
+      "updates": 1
+    },
+    "5653": {
+      "reviews": 9278,
+      "updates": 1
+    },
+    "6048": {
+      "reviews": 181058,
+      "updates": 6
+    },
+    "236": {
+      "reviews": 26478,
+      "updates": 1
+    },
+    "9428": {
+      "reviews": 16011,
+      "updates": 1
+    },
+    "6541": {
+      "reviews": 115645,
+      "updates": 4
+    },
+    "1788": {
+      "reviews": 8528,
+      "updates": 1
+    },
+    "4187": {
+      "reviews": 554617,
+      "updates": 17
+    },
+    "4214": {
+      "reviews": 12001,
+      "updates": 1
+    },
+    "403": {
+      "reviews": 37079,
+      "updates": 2
+    },
+    "1992": {
+      "reviews": 13019,
+      "updates": 1
+    },
+    "4943": {
+      "reviews": 9551,
+      "updates": 1
+    },
+    "2685": {
+      "reviews": 33043,
+      "updates": 2
+    },
+    "9515": {
+      "reviews": 42343,
+      "updates": 2
+    },
+    "1973": {
+      "reviews": 214946,
+      "updates": 7
+    },
+    "4720": {
+      "reviews": 113746,
+      "updates": 4
+    },
+    "3694": {
+      "reviews": 14491,
+      "updates": 1
+    },
+    "835": {
+      "reviews": 28239,
+      "updates": 1
+    },
+    "41": {
+      "reviews": 86713,
+      "updates": 3
+    },
+    "6839": {
+      "reviews": 17643,
+      "updates": 1
+    },
+    "7749": {
+      "reviews": 19457,
+      "updates": 1
+    },
+    "8980": {
+      "reviews": 516968,
+      "updates": 16
+    },
+    "217": {
+      "reviews": 46560,
+      "updates": 2
+    },
+    "1627": {
+      "reviews": 23528,
+      "updates": 1
+    },
+    "3391": {
+      "reviews": 5011,
+      "updates": 1
+    },
+    "7216": {
+      "reviews": 197585,
+      "updates": 7
+    },
+    "5448": {
+      "reviews": 14730,
+      "updates": 1
+    },
+    "3964": {
+      "reviews": 49123,
+      "updates": 2
+    },
+    "8432": {
+      "reviews": 56815,
+      "updates": 2
+    },
+    "2828": {
+      "reviews": 180254,
+      "updates": 6
+    },
+    "337": {
+      "reviews": 71128,
+      "updates": 3
+    },
+    "9262": {
+      "reviews": 22662,
+      "updates": 1
+    },
+    "7043": {
+      "reviews": 142617,
+      "updates": 5
+    },
+    "8762": {
+      "reviews": 24061,
+      "updates": 1
+    },
+    "7349": {
+      "reviews": 7820,
+      "updates": 1
+    },
+    "4307": {
+      "reviews": 56692,
+      "updates": 2
+    },
+    "6255": {
+      "reviews": 8457,
+      "updates": 1
+    },
+    "1448": {
+      "reviews": 5025,
+      "updates": 1
+    },
+    "5173": {
+      "reviews": 61296,
+      "updates": 2
+    },
+    "1466": {
+      "reviews": 20184,
+      "updates": 1
+    },
+    "2982": {
+      "reviews": 133995,
+      "updates": 5
+    },
+    "1049": {
+      "reviews": 12233,
+      "updates": 1
+    },
+    "7536": {
+      "reviews": 11360,
+      "updates": 1
+    },
+    "1996": {
+      "reviews": 1115836,
+      "updates": 35
+    },
+    "5316": {
+      "reviews": 35768,
+      "updates": 2
+    },
+    "2209": {
+      "reviews": 6091,
+      "updates": 1
+    },
+    "9900": {
+      "reviews": 192237,
+      "updates": 6
+    },
+    "1438": {
+      "reviews": 32846,
+      "updates": 2
+    },
+    "7071": {
+      "reviews": 207053,
+      "updates": 7
+    },
+    "8187": {
+      "reviews": 71495,
+      "updates": 3
+    },
+    "3216": {
+      "reviews": 250859,
+      "updates": 8
+    },
+    "846": {
+      "reviews": 10081,
+      "updates": 1
+    },
+    "2234": {
+      "reviews": 101277,
+      "updates": 4
+    },
+    "8151": {
+      "reviews": 5342,
+      "updates": 1
+    },
+    "1546": {
+      "reviews": 43232,
+      "updates": 2
+    },
+    "3931": {
+      "reviews": 5968,
+      "updates": 1
+    },
+    "2141": {
+      "reviews": 6948,
+      "updates": 1
+    },
+    "482": {
+      "reviews": 5999,
+      "updates": 1
+    },
+    "520": {
+      "reviews": 15927,
+      "updates": 1
+    },
+    "4253": {
+      "reviews": 35241,
+      "updates": 2
+    },
+    "7372": {
+      "reviews": 16789,
+      "updates": 1
+    },
+    "585": {
+      "reviews": 16438,
+      "updates": 1
+    },
+    "7490": {
+      "reviews": 239126,
+      "updates": 8
+    },
+    "1274": {
+      "reviews": 11615,
+      "updates": 1
+    },
+    "1967": {
+      "reviews": 195851,
+      "updates": 6
+    },
+    "7394": {
+      "reviews": 32470,
+      "updates": 1
+    },
+    "1567": {
+      "reviews": 7039,
+      "updates": 1
+    },
+    "9487": {
+      "reviews": 154105,
+      "updates": 5
+    },
+    "3458": {
+      "reviews": 12173,
+      "updates": 1
+    },
+    "3082": {
+      "reviews": 123320,
+      "updates": 4
+    },
+    "690": {
+      "reviews": 33342,
+      "updates": 2
+    },
+    "6023": {
+      "reviews": 11439,
+      "updates": 1
+    },
+    "5228": {
+      "reviews": 7491,
+      "updates": 1
+    },
+    "8183": {
+      "reviews": 232234,
+      "updates": 8
+    },
+    "3978": {
+      "reviews": 26285,
+      "updates": 1
+    },
+    "5983": {
+      "reviews": 5715,
+      "updates": 1
+    },
+    "8164": {
+      "reviews": 122159,
+      "updates": 4
+    },
+    "1871": {
+      "reviews": 113763,
+      "updates": 4
+    },
+    "7949": {
+      "reviews": 81636,
+      "updates": 3
+    },
+    "5031": {
+      "reviews": 15705,
+      "updates": 1
+    },
+    "3980": {
+      "reviews": 24796,
+      "updates": 1
+    },
+    "3763": {
+      "reviews": 52335,
+      "updates": 2
+    },
+    "6973": {
+      "reviews": 65293,
+      "updates": 2
+    },
+    "5963": {
+      "reviews": 26875,
+      "updates": 1
+    },
+    "4822": {
+      "reviews": 16109,
+      "updates": 1
+    },
+    "8476": {
+      "reviews": 70682,
+      "updates": 3
+    },
+    "4889": {
+      "reviews": 51358,
+      "updates": 2
+    },
+    "2462": {
+      "reviews": 124278,
+      "updates": 4
+    },
+    "5331": {
+      "reviews": 4951,
+      "updates": 1
+    },
+    "3743": {
+      "reviews": 15868,
+      "updates": 1
+    },
+    "5483": {
+      "reviews": 21734,
+      "updates": 1
+    },
+    "5417": {
+      "reviews": 89248,
+      "updates": 3
+    },
+    "5696": {
+      "reviews": 7385,
+      "updates": 1
+    },
+    "2217": {
+      "reviews": 18711,
+      "updates": 1
+    },
+    "6258": {
+      "reviews": 51725,
+      "updates": 2
+    },
+    "9777": {
+      "reviews": 72267,
+      "updates": 3
+    },
+    "1129": {
+      "reviews": 9294,
+      "updates": 1
+    },
+    "7570": {
+      "reviews": 8053,
+      "updates": 1
+    },
+    "2777": {
+      "reviews": 32791,
+      "updates": 2
+    },
+    "4048": {
+      "reviews": 164834,
+      "updates": 6
+    },
+    "1735": {
+      "reviews": 54515,
+      "updates": 2
+    },
+    "2484": {
+      "reviews": 45581,
+      "updates": 2
+    },
+    "967": {
+      "reviews": 36948,
+      "updates": 2
+    },
+    "5648": {
+      "reviews": 47932,
+      "updates": 2
+    },
+    "8357": {
+      "reviews": 57194,
+      "updates": 2
+    },
+    "5735": {
+      "reviews": 73907,
+      "updates": 3
+    },
+    "5139": {
+      "reviews": 11017,
+      "updates": 1
+    },
+    "1820": {
+      "reviews": 44695,
+      "updates": 2
+    },
+    "6450": {
+      "reviews": 7887,
+      "updates": 1
+    },
+    "1964": {
+      "reviews": 34464,
+      "updates": 2
+    },
+    "2173": {
+      "reviews": 49340,
+      "updates": 2
+    },
+    "9625": {
+      "reviews": 22941,
+      "updates": 1
+    },
+    "142": {
+      "reviews": 585427,
+      "updates": 18
+    },
+    "1939": {
+      "reviews": 42798,
+      "updates": 2
+    },
+    "7495": {
+      "reviews": 16512,
+      "updates": 1
+    },
+    "84": {
+      "reviews": 50610,
+      "updates": 2
+    },
+    "440": {
+      "reviews": 146490,
+      "updates": 5
+    },
+    "8626": {
+      "reviews": 28920,
+      "updates": 1
+    },
+    "2750": {
+      "reviews": 38732,
+      "updates": 2
+    },
+    "1816": {
+      "reviews": 41790,
+      "updates": 2
+    },
+    "3078": {
+      "reviews": 8763,
+      "updates": 1
+    },
+    "2436": {
+      "reviews": 6053,
+      "updates": 1
+    },
+    "5773": {
+      "reviews": 26912,
+      "updates": 1
+    },
+    "1618": {
+      "reviews": 127721,
+      "updates": 4
+    },
+    "8922": {
+      "reviews": 151868,
+      "updates": 5
+    },
+    "8666": {
+      "reviews": 62951,
+      "updates": 2
+    },
+    "2446": {
+      "reviews": 21051,
+      "updates": 1
+    },
+    "1082": {
+      "reviews": 22488,
+      "updates": 1
+    },
+    "1115": {
+      "reviews": 53912,
+      "updates": 2
+    },
+    "8679": {
+      "reviews": 14062,
+      "updates": 1
+    },
+    "8501": {
+      "reviews": 62771,
+      "updates": 2
+    },
+    "3355": {
+      "reviews": 421400,
+      "updates": 13
+    },
+    "7441": {
+      "reviews": 61893,
+      "updates": 2
+    },
+    "2304": {
+      "reviews": 162582,
+      "updates": 5
+    },
+    "1711": {
+      "reviews": 25975,
+      "updates": 1
+    },
+    "9905": {
+      "reviews": 51508,
+      "updates": 2
+    },
+    "2372": {
+      "reviews": 12173,
+      "updates": 1
+    },
+    "4610": {
+      "reviews": 14017,
+      "updates": 1
+    },
+    "1763": {
+      "reviews": 42632,
+      "updates": 2
+    },
+    "9641": {
+      "reviews": 301846,
+      "updates": 10
+    },
+    "8704": {
+      "reviews": 6215,
+      "updates": 1
+    },
+    "3459": {
+      "reviews": 15369,
+      "updates": 1
+    },
+    "5390": {
+      "reviews": 314010,
+      "updates": 10
+    },
+    "381": {
+      "reviews": 17772,
+      "updates": 1
+    },
+    "7675": {
+      "reviews": 15990,
+      "updates": 1
+    },
+    "2524": {
+      "reviews": 17816,
+      "updates": 1
+    },
+    "4960": {
+      "reviews": 20058,
+      "updates": 1
+    },
+    "9129": {
+      "reviews": 12511,
+      "updates": 1
+    },
+    "6869": {
+      "reviews": 17346,
+      "updates": 1
+    },
+    "3538": {
+      "reviews": 22613,
+      "updates": 1
+    },
+    "1395": {
+      "reviews": 7696,
+      "updates": 1
+    },
+    "4097": {
+      "reviews": 6719,
+      "updates": 1
+    },
+    "3823": {
+      "reviews": 16719,
+      "updates": 1
+    },
+    "7210": {
+      "reviews": 18620,
+      "updates": 1
+    },
+    "9691": {
+      "reviews": 89171,
+      "updates": 3
+    },
+    "6743": {
+      "reviews": 23664,
+      "updates": 1
+    },
+    "1908": {
+      "reviews": 77207,
+      "updates": 3
+    },
+    "8507": {
+      "reviews": 6241,
+      "updates": 1
+    },
+    "9183": {
+      "reviews": 11308,
+      "updates": 1
+    },
+    "9071": {
+      "reviews": 19412,
+      "updates": 1
+    },
+    "6740": {
+      "reviews": 29806,
+      "updates": 1
+    },
+    "1776": {
+      "reviews": 5143,
+      "updates": 1
+    },
+    "4739": {
+      "reviews": 42317,
+      "updates": 2
+    },
+    "353": {
+      "reviews": 31129,
+      "updates": 1
+    },
+    "6694": {
+      "reviews": 20513,
+      "updates": 1
+    },
+    "3111": {
+      "reviews": 22152,
+      "updates": 1
+    },
+    "345": {
+      "reviews": 19238,
+      "updates": 1
+    },
+    "8839": {
+      "reviews": 291439,
+      "updates": 9
+    },
+    "7215": {
+      "reviews": 36736,
+      "updates": 2
+    },
+    "8354": {
+      "reviews": 5771,
+      "updates": 1
+    },
+    "8199": {
+      "reviews": 171503,
+      "updates": 6
+    },
+    "2047": {
+      "reviews": 36244,
+      "updates": 2
+    },
+    "4163": {
+      "reviews": 255517,
+      "updates": 8
+    },
+    "9703": {
+      "reviews": 60627,
+      "updates": 2
+    },
+    "9176": {
+      "reviews": 8140,
+      "updates": 1
+    },
+    "4371": {
+      "reviews": 7932,
+      "updates": 1
+    },
+    "6115": {
+      "reviews": 3369,
+      "updates": 1
+    },
+    "8962": {
+      "reviews": 482467,
+      "updates": 15
+    },
+    "7881": {
+      "reviews": 126843,
+      "updates": 4
+    },
+    "4053": {
+      "reviews": 33933,
+      "updates": 2
+    },
+    "2599": {
+      "reviews": 15585,
+      "updates": 1
+    },
+    "8761": {
+      "reviews": 7891,
+      "updates": 1
+    },
+    "9686": {
+      "reviews": 6977,
+      "updates": 1
+    },
+    "6414": {
+      "reviews": 42436,
+      "updates": 2
+    },
+    "9610": {
+      "reviews": 38508,
+      "updates": 2
+    },
+    "6778": {
+      "reviews": 64551,
+      "updates": 2
+    },
+    "4387": {
+      "reviews": 36586,
+      "updates": 2
+    },
+    "5995": {
+      "reviews": 266435,
+      "updates": 9
+    },
+    "4032": {
+      "reviews": 100573,
+      "updates": 4
+    },
+    "2974": {
+      "reviews": 50435,
+      "updates": 2
+    },
+    "1840": {
+      "reviews": 44649,
+      "updates": 2
+    },
+    "1306": {
+      "reviews": 9040,
+      "updates": 1
+    },
+    "2512": {
+      "reviews": 9667,
+      "updates": 1
+    },
+    "3368": {
+      "reviews": 5858,
+      "updates": 1
+    },
+    "1789": {
+      "reviews": 56463,
+      "updates": 2
+    },
+    "8158": {
+      "reviews": 17983,
+      "updates": 1
+    },
+    "7267": {
+      "reviews": 70001,
+      "updates": 3
+    },
+    "9503": {
+      "reviews": 31267,
+      "updates": 1
+    },
+    "7769": {
+      "reviews": 34080,
+      "updates": 2
+    },
+    "5149": {
+      "reviews": 35619,
+      "updates": 2
+    },
+    "1522": {
+      "reviews": 7849,
+      "updates": 1
+    },
+    "7552": {
+      "reviews": 15543,
+      "updates": 1
+    },
+    "167": {
+      "reviews": 487261,
+      "updates": 15
+    },
+    "9107": {
+      "reviews": 10477,
+      "updates": 1
+    },
+    "5969": {
+      "reviews": 56864,
+      "updates": 2
+    },
+    "3481": {
+      "reviews": 22694,
+      "updates": 1
+    },
+    "2117": {
+      "reviews": 305951,
+      "updates": 10
+    },
+    "5081": {
+      "reviews": 27201,
+      "updates": 1
+    },
+    "1695": {
+      "reviews": 8929,
+      "updates": 1
+    },
+    "8599": {
+      "reviews": 64918,
+      "updates": 2
+    },
+    "9804": {
+      "reviews": 242068,
+      "updates": 8
+    },
+    "9349": {
+      "reviews": 14768,
+      "updates": 1
+    },
+    "4500": {
+      "reviews": 56371,
+      "updates": 2
+    },
+    "4382": {
+      "reviews": 116634,
+      "updates": 4
+    },
+    "3064": {
+      "reviews": 49862,
+      "updates": 2
+    },
+    "4139": {
+      "reviews": 29901,
+      "updates": 1
+    },
+    "7857": {
+      "reviews": 65869,
+      "updates": 3
+    },
+    "4519": {
+      "reviews": 18037,
+      "updates": 1
+    },
+    "6104": {
+      "reviews": 644634,
+      "updates": 20
+    },
+    "4867": {
+      "reviews": 16104,
+      "updates": 1
+    },
+    "151": {
+      "reviews": 7597,
+      "updates": 1
+    },
+    "3660": {
+      "reviews": 96033,
+      "updates": 3
+    },
+    "85": {
+      "reviews": 24487,
+      "updates": 1
+    },
+    "4223": {
+      "reviews": 61322,
+      "updates": 2
+    },
+    "6409": {
+      "reviews": 32805,
+      "updates": 2
+    },
+    "9325": {
+      "reviews": 79493,
+      "updates": 3
+    },
+    "3625": {
+      "reviews": 19290,
+      "updates": 1
+    },
+    "8118": {
+      "reviews": 49093,
+      "updates": 2
+    },
+    "131": {
+      "reviews": 49939,
+      "updates": 2
+    },
+    "7021": {
+      "reviews": 16595,
+      "updates": 1
+    },
+    "7875": {
+      "reviews": 12493,
+      "updates": 1
+    },
+    "3007": {
+      "reviews": 37825,
+      "updates": 2
+    },
+    "7631": {
+      "reviews": 78935,
+      "updates": 3
+    },
+    "9346": {
+      "reviews": 39965,
+      "updates": 2
+    },
+    "9640": {
+      "reviews": 154755,
+      "updates": 5
+    },
+    "1113": {
+      "reviews": 73553,
+      "updates": 3
+    },
+    "7842": {
+      "reviews": 27601,
+      "updates": 1
+    },
+    "9544": {
+      "reviews": 617814,
+      "updates": 19
+    },
+    "5355": {
+      "reviews": 23614,
+      "updates": 1
+    },
+    "3131": {
+      "reviews": 31218,
+      "updates": 1
+    },
+    "7922": {
+      "reviews": 5720,
+      "updates": 1
+    },
+    "2862": {
+      "reviews": 13773,
+      "updates": 1
+    },
+    "7905": {
+      "reviews": 36341,
+      "updates": 2
+    },
+    "8956": {
+      "reviews": 82805,
+      "updates": 3
+    },
+    "7122": {
+      "reviews": 365703,
+      "updates": 12
+    }
+  },
+  "peak_allocated_mib": 5784.4677734375,
+  "peak_reserved_mib": 8588.0,
+  "allocator_stats": {
+    "num_alloc_retries": 0,
+    "num_ooms": 0,
+    "num_device_alloc": 553,
+    "num_device_free": 47
+  },
+  "trained_parameter_sha256": "4b7db8542082f3fee6e2b606cbcb3117db1d9a50e11e035b881f9e358a171cc4",
+  "update_offset_end": 2570,
+  "case_elapsed_seconds": 2626.947313399054
+}

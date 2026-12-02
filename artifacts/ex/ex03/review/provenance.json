@@ -1,0 +1,402 @@
+{
+ "release_small_master": {
+  "path": "/mnt/bulk/ML/anki-rwkv-work/weights/rwkv-family-2026-11-28/rwkv-small-two-head/rwkv-small-two-head/master.pth",
+  "sha256": "b4fe1175d25a7e6abff70e87ac0af1f4d76db9622d54f7cb53196fbf35117eb6"
+ },
+ "teacher_big_master": {
+  "path": "/mnt/bulk/ML/anki-rwkv-work/weights/rwkv-family-2026-11-28/rwkv-big-two-head/rwkv-big-two-head/master.pth",
+  "sha256": "67ee8e9b0d0169733242c40646e0d2e5637845a25775762002ffc4e6396f9590"
+ },
+ "start_masters": {
+  "G1": "b54bad7c75dc544baffbd7c8f9e43431964d0ed5f9d95c0132f51eef6b0bd55e",
+  "G2": "b58816e9a5f6782fece54ce7ffc050c84080713bc2465434b92bce4710cb9388"
+ },
+ "user_lists": {
+  "users-train-sm171.json": {
+   "users": 944,
+   "sha256": "15b416de5a5ec395a1c8024dc8589d3e74e42d40faf64a7eaf0bd937f1085feb"
+  },
+  "users-val-ex03.json": {
+   "users": 100,
+   "sha256": "9fc040c47bdd69c9061c1fb7fefea9e3bf624ee3cd9c72fe345c4d3322b5e7a6"
+  },
+  "eval-users-732-fit.json": {
+   "users": 723,
+   "sha256": "17092f6fefe487ec89f41ed9586d8023416715b4fcffb201872a045ec598fd73"
+  },
+  "users-heldout-small-tiny.json": {
+   "users": 765,
+   "sha256": "acf38ccc5f9b24b5a21d0f52402313a171e9c8f8292e506c1d880e7dea93c175"
+  }
+ },
+ "runs": {
+  "ex03-g1-lr0.0003-lam0": {
+   "arm": "G1",
+   "peak_lr": 0.0003,
+   "lam": 0.0,
+   "git_commit": "97529801fb2f237b3609e77f2ad9e06f3b23bd43",
+   "git_dirty": false,
+   "source_tree_sha256": "da11e0d444b4b3a91ee8b4c082cccba53cdaa4408cc56c539fa902ab05b5eac1",
+   "implementation_sha256": "dbcbb07886efa2616f00a164357279373eb69c831b10442c8629a6ee7be32baf",
+   "start_master_sha256": "b54bad7c75dc544baffbd7c8f9e43431964d0ed5f9d95c0132f51eef6b0bd55e",
+   "release_master_sha256_recorded": "b4fe1175d25a7e6abff70e87ac0af1f4d76db9622d54f7cb53196fbf35117eb6",
+   "initial_parameter_sha256": "e0ca82a64299862e008b11fc50c06257859f8cf012aae53dfd2991a7a8d7bab8",
+   "trained_parameter_sha256": "927f9e28ecc012bb0a4a280d11aa1134bcdfeb86853c0ccef661c3fdff2d6989",
+   "final_master_sha256": "d4df482ac5a83c781ca4b68c6b6a9c76bdac12f52c14a2d6da6f9a66d60baf57",
+   "status": "complete",
+   "updates": 2570,
+   "review_presentations": 67310673,
+   "training_dropout": "enabled",
+   "master_dtype": "float32",
+   "child_dtype": "bfloat16",
+   "lr_schedule": {
+    "peak": 0.0003,
+    "warmup_updates": 64,
+    "decay_start": 0.0,
+    "decay_end": 1.0,
+    "shape": "one_minus_sin",
+    "final": 0.0,
+    "total_reviews": 67310673
+   },
+   "distillation": {
+    "alpha": 0.9,
+    "decay_alpha": 0.5,
+    "kd_source": "replay",
+    "teacher_sha256": "67ee8e9b0d0169733242c40646e0d2e5637845a25775762002ffc4e6396f9590",
+    "replay_manifest_sha256": "5f4659f1d5f7d79c14e63afdf22628d6ba82049be534fa0b8b33b7bf75e4d619",
+    "replay_teacher_precision": "float32 weights, float32 state (compress_quant fork path, state_bits 0)"
+   },
+   "state_carry": {
+    "precision": "deploy",
+    "carry": true,
+    "lanes": "strided",
+    "mode": "strided lanes (v2): update u holds window u of every lane; lane starts from zero"
+   },
+   "deleted_cards": "neighbour",
+   "started_utc": "2026-12-02T02:32:53.774840+00:00",
+   "training_seconds": 2612.3
+  },
+  "ex03-g1-lr0.0003-lam0.001": {
+   "arm": "G1",
+   "peak_lr": 0.0003,
+   "lam": 0.001,
+   "git_commit": "97529801fb2f237b3609e77f2ad9e06f3b23bd43",
+   "git_dirty": false,
+   "source_tree_sha256": "da11e0d444b4b3a91ee8b4c082cccba53cdaa4408cc56c539fa902ab05b5eac1",
+   "implementation_sha256": "dbcbb07886efa2616f00a164357279373eb69c831b10442c8629a6ee7be32baf",
+   "start_master_sha256": "b54bad7c75dc544baffbd7c8f9e43431964d0ed5f9d95c0132f51eef6b0bd55e",
+   "release_master_sha256_recorded": "b4fe1175d25a7e6abff70e87ac0af1f4d76db9622d54f7cb53196fbf35117eb6",
+   "initial_parameter_sha256": "e0ca82a64299862e008b11fc50c06257859f8cf012aae53dfd2991a7a8d7bab8",
+   "trained_parameter_sha256": "cc1aafbb6c8900b53674196639d7ae794249737d337cad66e55c2d7a5a6f9f7f",
+   "final_master_sha256": "9d10e1099eaa48af3afcef3453f0801e5ddbda098c398cc25fa0d07250b30759",
+   "status": "complete",
+   "updates": 2570,
+   "review_presentations": 67310673,
+   "training_dropout": "enabled",
+   "master_dtype": "float32",
+   "child_dtype": "bfloat16",
+   "lr_schedule": {
+    "peak": 0.0003,
+    "warmup_updates": 64,
+    "decay_start": 0.0,
+    "decay_end": 1.0,
+    "shape": "one_minus_sin",
+    "final": 0.0,
+    "total_reviews": 67310673
+   },
+   "distillation": {
+    "alpha": 0.9,
+    "decay_alpha": 0.5,
+    "kd_source": "replay",
+    "teacher_sha256": "67ee8e9b0d0169733242c40646e0d2e5637845a25775762002ffc4e6396f9590",
+    "replay_manifest_sha256": "5f4659f1d5f7d79c14e63afdf22628d6ba82049be534fa0b8b33b7bf75e4d619",
+    "replay_teacher_precision": "float32 weights, float32 state (compress_quant fork path, state_bits 0)"
+   },
+   "state_carry": {
+    "precision": "deploy",
+    "carry": true,
+    "lanes": "strided",
+    "mode": "strided lanes (v2): update u holds window u of every lane; lane starts from zero"
+   },
+   "deleted_cards": "neighbour",
+   "started_utc": "2026-12-02T02:32:53.765423+00:00",
+   "training_seconds": 2621.5
+  },
+  "ex03-g1-lr0.003-lam0": {
+   "arm": "G1",
+   "peak_lr": 0.003,
+   "lam": 0.0,
+   "git_commit": "52609629a0c3bdb5d4f4e18f52e1861d2f6f9a24",
+   "git_dirty": false,
+   "source_tree_sha256": "3fed9f58c26cbf5e28da018e4caf1602eb1052eeec34d1229265119214846cac",
+   "implementation_sha256": "dbcbb07886efa2616f00a164357279373eb69c831b10442c8629a6ee7be32baf",
+   "start_master_sha256": "b54bad7c75dc544baffbd7c8f9e43431964d0ed5f9d95c0132f51eef6b0bd55e",
+   "release_master_sha256_recorded": "b4fe1175d25a7e6abff70e87ac0af1f4d76db9622d54f7cb53196fbf35117eb6",
+   "initial_parameter_sha256": "e0ca82a64299862e008b11fc50c06257859f8cf012aae53dfd2991a7a8d7bab8",
+   "trained_parameter_sha256": "50ead08ae539e70fd8012e021890280581dea83aac1659dbef28bc1250bf40b7",
+   "final_master_sha256": "e99a7426a948137e417bd7964e49268fccfadc8381450d1b6e830b752d0599e7",
+   "status": "complete",
+   "updates": 2570,
+   "review_presentations": 67310673,
+   "training_dropout": "enabled",
+   "master_dtype": "float32",
+   "child_dtype": "bfloat16",
+   "lr_schedule": {
+    "peak": 0.003,
+    "warmup_updates": 64,
+    "decay_start": 0.0,
+    "decay_end": 1.0,
+    "shape": "one_minus_sin",
+    "final": 0.0,
+    "total_reviews": 67310673
+   },
+   "distillation": {
+    "alpha": 0.9,
+    "decay_alpha": 0.5,
+    "kd_source": "replay",
+    "teacher_sha256": "67ee8e9b0d0169733242c40646e0d2e5637845a25775762002ffc4e6396f9590",
+    "replay_manifest_sha256": "5f4659f1d5f7d79c14e63afdf22628d6ba82049be534fa0b8b33b7bf75e4d619",
+    "replay_teacher_precision": "float32 weights, float32 state (compress_quant fork path, state_bits 0)"
+   },
+   "state_carry": {
+    "precision": "deploy",
+    "carry": true,
+    "lanes": "strided",
+    "mode": "strided lanes (v2): update u holds window u of every lane; lane starts from zero"
+   },
+   "deleted_cards": "neighbour",
+   "started_utc": "2026-12-02T03:16:40.588835+00:00",
+   "training_seconds": 2598.7
+  },
+  "ex03-g1-lr0.003-lam0.001": {
+   "arm": "G1",
+   "peak_lr": 0.003,
+   "lam": 0.001,
+   "git_commit": "52609629a0c3bdb5d4f4e18f52e1861d2f6f9a24",
+   "git_dirty": false,
+   "source_tree_sha256": "3fed9f58c26cbf5e28da018e4caf1602eb1052eeec34d1229265119214846cac",
+   "implementation_sha256": "dbcbb07886efa2616f00a164357279373eb69c831b10442c8629a6ee7be32baf",
+   "start_master_sha256": "b54bad7c75dc544baffbd7c8f9e43431964d0ed5f9d95c0132f51eef6b0bd55e",
+   "release_master_sha256_recorded": "b4fe1175d25a7e6abff70e87ac0af1f4d76db9622d54f7cb53196fbf35117eb6",
+   "initial_parameter_sha256": "e0ca82a64299862e008b11fc50c06257859f8cf012aae53dfd2991a7a8d7bab8",
+   "trained_parameter_sha256": "5d9a776e6d49ba4964a602c902ae798c86d57641136190eff399982f30f30286",
+   "final_master_sha256": "e69ec9cc7d5d5e0bcb33f018572d5c7f455d167398279dfb9d4a68965d968e01",
+   "status": "complete",
+   "updates": 2570,
+   "review_presentations": 67310673,
+   "training_dropout": "enabled",
+   "master_dtype": "float32",
+   "child_dtype": "bfloat16",
+   "lr_schedule": {
+    "peak": 0.003,
+    "warmup_updates": 64,
+    "decay_start": 0.0,
+    "decay_end": 1.0,
+    "shape": "one_minus_sin",
+    "final": 0.0,
+    "total_reviews": 67310673
+   },
+   "distillation": {
+    "alpha": 0.9,
+    "decay_alpha": 0.5,
+    "kd_source": "replay",
+    "teacher_sha256": "67ee8e9b0d0169733242c40646e0d2e5637845a25775762002ffc4e6396f9590",
+    "replay_manifest_sha256": "5f4659f1d5f7d79c14e63afdf22628d6ba82049be534fa0b8b33b7bf75e4d619",
+    "replay_teacher_precision": "float32 weights, float32 state (compress_quant fork path, state_bits 0)"
+   },
+   "state_carry": {
+    "precision": "deploy",
+    "carry": true,
+    "lanes": "strided",
+    "mode": "strided lanes (v2): update u holds window u of every lane; lane starts from zero"
+   },
+   "deleted_cards": "neighbour",
+   "started_utc": "2026-12-02T03:16:49.056895+00:00",
+   "training_seconds": 2607.9
+  },
+  "ex03-g2-lr0.0003-lam0": {
+   "arm": "G2",
+   "peak_lr": 0.0003,
+   "lam": 0.0,
+   "git_commit": "52609629a0c3bdb5d4f4e18f52e1861d2f6f9a24",
+   "git_dirty": false,
+   "source_tree_sha256": "3fed9f58c26cbf5e28da018e4caf1602eb1052eeec34d1229265119214846cac",
+   "implementation_sha256": "dbcbb07886efa2616f00a164357279373eb69c831b10442c8629a6ee7be32baf",
+   "start_master_sha256": "b58816e9a5f6782fece54ce7ffc050c84080713bc2465434b92bce4710cb9388",
+   "release_master_sha256_recorded": "b4fe1175d25a7e6abff70e87ac0af1f4d76db9622d54f7cb53196fbf35117eb6",
+   "initial_parameter_sha256": "c87a63aefaa5c2297bdb78869e73a7523fd966d0c661cec6f630b9bceab5cd37",
+   "trained_parameter_sha256": "4b7db8542082f3fee6e2b606cbcb3117db1d9a50e11e035b881f9e358a171cc4",
+   "final_master_sha256": "b3f9daea7c9a6bec58830bdd1a45fe4b5eac30960cda6ee4e14a40f58f5430a1",
+   "status": "complete",
+   "updates": 2570,
+   "review_presentations": 67310673,
+   "training_dropout": "enabled",
+   "master_dtype": "float32",
+   "child_dtype": "bfloat16",
+   "lr_schedule": {
+    "peak": 0.0003,
+    "warmup_updates": 64,
+    "decay_start": 0.0,
+    "decay_end": 1.0,
+    "shape": "one_minus_sin",
+    "final": 0.0,
+    "total_reviews": 67310673
+   },
+   "distillation": {
+    "alpha": 0.9,
+    "decay_alpha": 0.5,
+    "kd_source": "replay",
+    "teacher_sha256": "67ee8e9b0d0169733242c40646e0d2e5637845a25775762002ffc4e6396f9590",
+    "replay_manifest_sha256": "5f4659f1d5f7d79c14e63afdf22628d6ba82049be534fa0b8b33b7bf75e4d619",
+    "replay_teacher_precision": "float32 weights, float32 state (compress_quant fork path, state_bits 0)"
+   },
+   "state_carry": {
+    "precision": "deploy",
+    "carry": true,
+    "lanes": "strided",
+    "mode": "strided lanes (v2): update u holds window u of every lane; lane starts from zero"
+   },
+   "deleted_cards": "neighbour",
+   "started_utc": "2026-12-02T04:00:22.930556+00:00",
+   "training_seconds": 2611.0
+  },
+  "ex03-g2-lr0.0003-lam0.001": {
+   "arm": "G2",
+   "peak_lr": 0.0003,
+   "lam": 0.001,
+   "git_commit": "52609629a0c3bdb5d4f4e18f52e1861d2f6f9a24",
+   "git_dirty": false,
+   "source_tree_sha256": "3fed9f58c26cbf5e28da018e4caf1602eb1052eeec34d1229265119214846cac",
+   "implementation_sha256": "dbcbb07886efa2616f00a164357279373eb69c831b10442c8629a6ee7be32baf",
+   "start_master_sha256": "b58816e9a5f6782fece54ce7ffc050c84080713bc2465434b92bce4710cb9388",
+   "release_master_sha256_recorded": "b4fe1175d25a7e6abff70e87ac0af1f4d76db9622d54f7cb53196fbf35117eb6",
+   "initial_parameter_sha256": "c87a63aefaa5c2297bdb78869e73a7523fd966d0c661cec6f630b9bceab5cd37",
+   "trained_parameter_sha256": "7aa7f0d67797ec40dead64496f7efa3dbd3a6e0bd4e8406916f0c369b08e9e73",
+   "final_master_sha256": "fcfaca3cc00c5925449106a105b31ae6a264153ca0bdee1116d8cce5c9fc6b10",
+   "status": "complete",
+   "updates": 2570,
+   "review_presentations": 67310673,
+   "training_dropout": "enabled",
+   "master_dtype": "float32",
+   "child_dtype": "bfloat16",
+   "lr_schedule": {
+    "peak": 0.0003,
+    "warmup_updates": 64,
+    "decay_start": 0.0,
+    "decay_end": 1.0,
+    "shape": "one_minus_sin",
+    "final": 0.0,
+    "total_reviews": 67310673
+   },
+   "distillation": {
+    "alpha": 0.9,
+    "decay_alpha": 0.5,
+    "kd_source": "replay",
+    "teacher_sha256": "67ee8e9b0d0169733242c40646e0d2e5637845a25775762002ffc4e6396f9590",
+    "replay_manifest_sha256": "5f4659f1d5f7d79c14e63afdf22628d6ba82049be534fa0b8b33b7bf75e4d619",
+    "replay_teacher_precision": "float32 weights, float32 state (compress_quant fork path, state_bits 0)"
+   },
+   "state_carry": {
+    "precision": "deploy",
+    "carry": true,
+    "lanes": "strided",
+    "mode": "strided lanes (v2): update u holds window u of every lane; lane starts from zero"
+   },
+   "deleted_cards": "neighbour",
+   "started_utc": "2026-12-02T04:00:40.490993+00:00",
+   "training_seconds": 2620.3
+  },
+  "ex03-g2-lr0.003-lam0": {
+   "arm": "G2",
+   "peak_lr": 0.003,
+   "lam": 0.0,
+   "git_commit": "52609629a0c3bdb5d4f4e18f52e1861d2f6f9a24",
+   "git_dirty": false,
+   "source_tree_sha256": "3fed9f58c26cbf5e28da018e4caf1602eb1052eeec34d1229265119214846cac",
+   "implementation_sha256": "dbcbb07886efa2616f00a164357279373eb69c831b10442c8629a6ee7be32baf",
+   "start_master_sha256": "b58816e9a5f6782fece54ce7ffc050c84080713bc2465434b92bce4710cb9388",
+   "release_master_sha256_recorded": "b4fe1175d25a7e6abff70e87ac0af1f4d76db9622d54f7cb53196fbf35117eb6",
+   "initial_parameter_sha256": "c87a63aefaa5c2297bdb78869e73a7523fd966d0c661cec6f630b9bceab5cd37",
+   "trained_parameter_sha256": "b814dc87f3f5c9acbe9da8ee939f2328e9195d38181d6276964c1686d5521f10",
+   "final_master_sha256": "0de6f8d0f5f6eed9f551caeab4d1ec844b15ab76da6a5b1468293671e1f7e0ec",
+   "status": "complete",
+   "updates": 2570,
+   "review_presentations": 67310673,
+   "training_dropout": "enabled",
+   "master_dtype": "float32",
+   "child_dtype": "bfloat16",
+   "lr_schedule": {
+    "peak": 0.003,
+    "warmup_updates": 64,
+    "decay_start": 0.0,
+    "decay_end": 1.0,
+    "shape": "one_minus_sin",
+    "final": 0.0,
+    "total_reviews": 67310673
+   },
+   "distillation": {
+    "alpha": 0.9,
+    "decay_alpha": 0.5,
+    "kd_source": "replay",
+    "teacher_sha256": "67ee8e9b0d0169733242c40646e0d2e5637845a25775762002ffc4e6396f9590",
+    "replay_manifest_sha256": "5f4659f1d5f7d79c14e63afdf22628d6ba82049be534fa0b8b33b7bf75e4d619",
+    "replay_teacher_precision": "float32 weights, float32 state (compress_quant fork path, state_bits 0)"
+   },
+   "state_carry": {
+    "precision": "deploy",
+    "carry": true,
+    "lanes": "strided",
+    "mode": "strided lanes (v2): update u holds window u of every lane; lane starts from zero"
+   },
+   "deleted_cards": "neighbour",
+   "started_utc": "2026-12-02T04:44:13.562560+00:00",
+   "training_seconds": 2607.9
+  },
+  "ex03-g2-lr0.003-lam0.001": {
+   "arm": "G2",
+   "peak_lr": 0.003,
+   "lam": 0.001,
+   "git_commit": "52609629a0c3bdb5d4f4e18f52e1861d2f6f9a24",
+   "git_dirty": false,
+   "source_tree_sha256": "3fed9f58c26cbf5e28da018e4caf1602eb1052eeec34d1229265119214846cac",
+   "implementation_sha256": "dbcbb07886efa2616f00a164357279373eb69c831b10442c8629a6ee7be32baf",
+   "start_master_sha256": "b58816e9a5f6782fece54ce7ffc050c84080713bc2465434b92bce4710cb9388",
+   "release_master_sha256_recorded": "b4fe1175d25a7e6abff70e87ac0af1f4d76db9622d54f7cb53196fbf35117eb6",
+   "initial_parameter_sha256": "c87a63aefaa5c2297bdb78869e73a7523fd966d0c661cec6f630b9bceab5cd37",
+   "trained_parameter_sha256": "97dca37c0417eb28b8532a2c5d7c58b2b3018abfc070428c1d08117aa6f964f1",
+   "final_master_sha256": "8a0f308a49329d989b3cd2b7df8ab9e36097f1c1f658378bd372e935615cb003",
+   "status": "complete",
+   "updates": 2570,
+   "review_presentations": 67310673,
+   "training_dropout": "enabled",
+   "master_dtype": "float32",
+   "child_dtype": "bfloat16",
+   "lr_schedule": {
+    "peak": 0.003,
+    "warmup_updates": 64,
+    "decay_start": 0.0,
+    "decay_end": 1.0,
+    "shape": "one_minus_sin",
+    "final": 0.0,
+    "total_reviews": 67310673
+   },
+   "distillation": {
+    "alpha": 0.9,
+    "decay_alpha": 0.5,
+    "kd_source": "replay",
+    "teacher_sha256": "67ee8e9b0d0169733242c40646e0d2e5637845a25775762002ffc4e6396f9590",
+    "replay_manifest_sha256": "5f4659f1d5f7d79c14e63afdf22628d6ba82049be534fa0b8b33b7bf75e4d619",
+    "replay_teacher_precision": "float32 weights, float32 state (compress_quant fork path, state_bits 0)"
+   },
+   "state_carry": {
+    "precision": "deploy",
+    "carry": true,
+    "lanes": "strided",
+    "mode": "strided lanes (v2): update u holds window u of every lane; lane starts from zero"
+   },
+   "deleted_cards": "neighbour",
+   "started_utc": "2026-12-02T04:44:42.704210+00:00",
+   "training_seconds": 2619.8
+  }
+ }
+}

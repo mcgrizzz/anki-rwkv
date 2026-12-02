@@ -1,0 +1,28 @@
+{
+ "rule": "every field except checkpoint, model_seconds, parameters, prepare_seconds, provenance_commit, provenance_dirty, scorer, weight_bytes equal to the stock scorer's row (exact JSON equality)",
+ "files_mtime_utc": {
+  "stock": "2026-12-02T02:30:33.627099",
+  "off": "2026-12-02T02:30:43.020432",
+  "G1": "2026-12-02T02:30:52.193765",
+  "G2": "2026-12-02T02:31:01.217099"
+ },
+ "off": {
+  "users": 8,
+  "same_users": true,
+  "differing_fields": [],
+  "pass": true
+ },
+ "G1": {
+  "users": 8,
+  "same_users": true,
+  "differing_fields": [],
+  "pass": true
+ },
+ "G2": {
+  "users": 8,
+  "same_users": true,
+  "differing_fields": [],
+  "pass": true
+ },
+ "ALL PASS": true
+}

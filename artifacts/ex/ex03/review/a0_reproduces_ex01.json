@@ -1,0 +1,19 @@
+{
+ "screen_A0_users": 723,
+ "ex01_users": 723,
+ "common_users": 723,
+ "users_with_any_difference": 0,
+ "differing_fields": [],
+ "metadata_ignored": [
+  "checkpoint",
+  "dump",
+  "model_seconds",
+  "parameters",
+  "prepare_seconds",
+  "provenance_commit",
+  "provenance_dirty",
+  "scorer",
+  "weight_bytes"
+ ],
+ "pass": true
+}

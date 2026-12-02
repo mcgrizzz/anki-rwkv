@@ -1,0 +1,19 @@
+{
+ "decay": "artifacts/small-model/ex03-g2-lr0.003-lam0",
+ "replay": "/mnt/bulk/ML/anki-rwkv-work/cache/kd-replay/sm91s2-big-showtime-ex03-944-neighbour-e2s",
+ "span": 32768,
+ "users": 944,
+ "reviews_in_train_ranges": 67310673,
+ "labelled_reviews": 58721188,
+ "trims_recorded": [],
+ "trims_applied_now": [
+  {
+   "user_id": 5599,
+   "from": 32782,
+   "to": 32768,
+   "dropped_reviews": 14
+  }
+ ],
+ "failures": [],
+ "ok": true
+}

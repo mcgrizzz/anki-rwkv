@@ -1,0 +1,138 @@
+{
+ "training": {
+  "ex03-g1-lr0.0003-lam0": {
+   "training_seconds": 2612.3,
+   "reviews_per_second": 25766.9,
+   "peak_allocated_mib": 5488.5
+  },
+  "ex03-g1-lr0.0003-lam0.001": {
+   "training_seconds": 2621.5,
+   "reviews_per_second": 25676.6,
+   "peak_allocated_mib": 5488.5
+  },
+  "ex03-g1-lr0.003-lam0": {
+   "training_seconds": 2598.7,
+   "reviews_per_second": 25902.1,
+   "peak_allocated_mib": 5488.5
+  },
+  "ex03-g1-lr0.003-lam0.001": {
+   "training_seconds": 2607.9,
+   "reviews_per_second": 25810.2,
+   "peak_allocated_mib": 5488.5
+  },
+  "ex03-g2-lr0.0003-lam0": {
+   "training_seconds": 2611.0,
+   "reviews_per_second": 25779.5,
+   "peak_allocated_mib": 5784.5
+  },
+  "ex03-g2-lr0.0003-lam0.001": {
+   "training_seconds": 2620.3,
+   "reviews_per_second": 25688.6,
+   "peak_allocated_mib": 5784.5
+  },
+  "ex03-g2-lr0.003-lam0": {
+   "training_seconds": 2607.9,
+   "reviews_per_second": 25810.1,
+   "peak_allocated_mib": 5784.5
+  },
+  "ex03-g2-lr0.003-lam0.001": {
+   "training_seconds": 2619.8,
+   "reviews_per_second": 25693.4,
+   "peak_allocated_mib": 5784.5
+  },
+  "total_gpu_hours": 5.81
+ },
+ "scoring": {
+  "validation/A0": {
+   "users": 100,
+   "model_seconds": 68.2,
+   "prepare_seconds": 161.4,
+   "parameters": 331511,
+   "weight_bytes": 410459
+  },
+  "validation/ex03-g1-lr0.0003-lam0.001": {
+   "users": 100,
+   "model_seconds": 64.7,
+   "prepare_seconds": 163.5,
+   "parameters": 331516,
+   "weight_bytes": 410479
+  },
+  "validation/ex03-g1-lr0.0003-lam0": {
+   "users": 100,
+   "model_seconds": 74.9,
+   "prepare_seconds": 163.1,
+   "parameters": 331516,
+   "weight_bytes": 410479
+  },
+  "validation/ex03-g1-lr0.003-lam0.001": {
+   "users": 100,
+   "model_seconds": 64.7,
+   "prepare_seconds": 164.2,
+   "parameters": 331516,
+   "weight_bytes": 410479
+  },
+  "validation/ex03-g1-lr0.003-lam0": {
+   "users": 100,
+   "model_seconds": 64.5,
+   "prepare_seconds": 164.2,
+   "parameters": 331516,
+   "weight_bytes": 410479
+  },
+  "validation/ex03-g2-lr0.0003-lam0.001": {
+   "users": 100,
+   "model_seconds": 64.4,
+   "prepare_seconds": 164.4,
+   "parameters": 331836,
+   "weight_bytes": 411759
+  },
+  "validation/ex03-g2-lr0.0003-lam0": {
+   "users": 100,
+   "model_seconds": 64.6,
+   "prepare_seconds": 165.7,
+   "parameters": 331836,
+   "weight_bytes": 411759
+  },
+  "validation/ex03-g2-lr0.003-lam0.001": {
+   "users": 100,
+   "model_seconds": 64.3,
+   "prepare_seconds": 162.2,
+   "parameters": 331836,
+   "weight_bytes": 411759
+  },
+  "validation/ex03-g2-lr0.003-lam0": {
+   "users": 100,
+   "model_seconds": 64.5,
+   "prepare_seconds": 166.7,
+   "parameters": 331836,
+   "weight_bytes": 411759
+  },
+  "screen/A0": {
+   "users": 723,
+   "model_seconds": 388.8,
+   "prepare_seconds": 1029.3,
+   "parameters": 331511,
+   "weight_bytes": 410459
+  },
+  "screen/G1": {
+   "users": 723,
+   "model_seconds": 404.8,
+   "prepare_seconds": 1032.4,
+   "parameters": 331516,
+   "weight_bytes": 410479
+  },
+  "screen/G2": {
+   "users": 723,
+   "model_seconds": 407.3,
+   "prepare_seconds": 1011.7,
+   "parameters": 331836,
+   "weight_bytes": 411759
+  }
+ },
+ "sizes": {
+  "gate_parameters_G1": 5,
+  "gate_bytes_float32_G1": 20,
+  "gate_parameters_G2": 325,
+  "gate_bytes_float32_G2": 1300,
+  "added_state_bytes": 0
+ }
+}

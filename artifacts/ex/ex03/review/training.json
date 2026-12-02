@@ -1,0 +1,421 @@
+{
+ "note": "loss = the trainer's logged per-update mean training loss (0.5 curve + 1.0 instant soft-target CE + 0.5 raw curve + small regularisers, KD-mixed targets, plus the EX03 L2 term when lam > 0), on dropout-active forward passes; gradient_norm = total norm of the trainable (gate) master gradients before clipping at 0.5",
+ "runs": {
+  "ex03-g1-lr0.0003-lam0": {
+   "updates": 2570,
+   "peak_lr_logged": 0.00028816580298906056,
+   "final_lr_logged": 2.2558415135875974e-12,
+   "loss_mean_by_tenth": [
+    0.823207,
+    0.827452,
+    0.859779,
+    0.563445,
+    0.857963,
+    0.830187,
+    0.794987,
+    0.851989,
+    0.798627,
+    0.805675
+   ],
+   "gradient_norm_median_by_tenth": [
+    0.002408,
+    0.002413,
+    0.002592,
+    0.001719,
+    0.002614,
+    0.002934,
+    0.002683,
+    0.002627,
+    0.002529,
+    0.002913
+   ],
+   "gradient_norm_quantiles_0_50_90_99_100": [
+    2.6e-05,
+    0.002549,
+    0.006053,
+    0.018338,
+    0.116154
+   ],
+   "updates_clipped_norm_gt_0.5": 0,
+   "nonfinite_loss": 0,
+   "first_update_loss": 0.8623296618461609
+  },
+  "ex03-g1-lr0.0003-lam0.001": {
+   "updates": 2570,
+   "peak_lr_logged": 0.00028816580298906056,
+   "final_lr_logged": 2.2558415135875974e-12,
+   "loss_mean_by_tenth": [
+    0.823206,
+    0.827456,
+    0.859779,
+    0.563446,
+    0.857966,
+    0.830189,
+    0.794984,
+    0.85199,
+    0.798627,
+    0.805676
+   ],
+   "gradient_norm_median_by_tenth": [
+    0.00242,
+    0.002408,
+    0.002602,
+    0.001716,
+    0.002625,
+    0.002954,
+    0.002674,
+    0.002641,
+    0.002528,
+    0.002941
+   ],
+   "gradient_norm_quantiles_0_50_90_99_100": [
+    2.9e-05,
+    0.00255,
+    0.006042,
+    0.018336,
+    0.116391
+   ],
+   "updates_clipped_norm_gt_0.5": 0,
+   "nonfinite_loss": 0,
+   "first_update_loss": 0.8623296618461609
+  },
+  "ex03-g1-lr0.003-lam0": {
+   "updates": 2570,
+   "peak_lr_logged": 0.0028816580298906057,
+   "final_lr_logged": 2.2558415135875977e-11,
+   "loss_mean_by_tenth": [
+    0.82321,
+    0.827461,
+    0.859787,
+    0.563445,
+    0.857975,
+    0.830185,
+    0.795,
+    0.851981,
+    0.79863,
+    0.805676
+   ],
+   "gradient_norm_median_by_tenth": [
+    0.002443,
+    0.002388,
+    0.002705,
+    0.001767,
+    0.0027,
+    0.003016,
+    0.002702,
+    0.002672,
+    0.002453,
+    0.002841
+   ],
+   "gradient_norm_quantiles_0_50_90_99_100": [
+    2.6e-05,
+    0.002592,
+    0.006122,
+    0.018347,
+    0.117975
+   ],
+   "updates_clipped_norm_gt_0.5": 0,
+   "nonfinite_loss": 0,
+   "first_update_loss": 0.8623296618461609
+  },
+  "ex03-g1-lr0.003-lam0.001": {
+   "updates": 2570,
+   "peak_lr_logged": 0.0028816580298906057,
+   "final_lr_logged": 2.2558415135875977e-11,
+   "loss_mean_by_tenth": [
+    0.82321,
+    0.827463,
+    0.859787,
+    0.563447,
+    0.857977,
+    0.83019,
+    0.794998,
+    0.851982,
+    0.79863,
+    0.805678
+   ],
+   "gradient_norm_median_by_tenth": [
+    0.002445,
+    0.002397,
+    0.002691,
+    0.001772,
+    0.002701,
+    0.003019,
+    0.002665,
+    0.002674,
+    0.002451,
+    0.002826
+   ],
+   "gradient_norm_quantiles_0_50_90_99_100": [
+    4.7e-05,
+    0.002603,
+    0.006139,
+    0.018191,
+    0.11797
+   ],
+   "updates_clipped_norm_gt_0.5": 0,
+   "nonfinite_loss": 0,
+   "first_update_loss": 0.8623296618461609
+  },
+  "ex03-g2-lr0.0003-lam0": {
+   "updates": 2570,
+   "peak_lr_logged": 0.00028816580298906056,
+   "final_lr_logged": 2.2558415135875974e-12,
+   "loss_mean_by_tenth": [
+    0.823775,
+    0.827873,
+    0.860132,
+    0.563672,
+    0.85824,
+    0.830301,
+    0.795104,
+    0.852017,
+    0.798669,
+    0.805763
+   ],
+   "gradient_norm_median_by_tenth": [
+    0.416827,
+    0.370205,
+    0.392249,
+    0.270056,
+    0.390864,
+    0.391004,
+    0.359177,
+    0.331572,
+    0.336517,
+    0.361164
+   ],
+   "gradient_norm_quantiles_0_50_90_99_100": [
+    0.003561,
+    0.367453,
+    0.791435,
+    1.990357,
+    10.751039
+   ],
+   "updates_clipped_norm_gt_0.5": 783,
+   "nonfinite_loss": 0,
+   "first_update_loss": 0.8623296618461609
+  },
+  "ex03-g2-lr0.0003-lam0.001": {
+   "updates": 2570,
+   "peak_lr_logged": 0.00028816580298906056,
+   "final_lr_logged": 2.2558415135875974e-12,
+   "loss_mean_by_tenth": [
+    0.823774,
+    0.827873,
+    0.860134,
+    0.563671,
+    0.858243,
+    0.830303,
+    0.795105,
+    0.852019,
+    0.798672,
+    0.805764
+   ],
+   "gradient_norm_median_by_tenth": [
+    0.416988,
+    0.371642,
+    0.3903,
+    0.272732,
+    0.392177,
+    0.393189,
+    0.360706,
+    0.334532,
+    0.335,
+    0.36106
+   ],
+   "gradient_norm_quantiles_0_50_90_99_100": [
+    0.003543,
+    0.368909,
+    0.793377,
+    1.976278,
+    10.740289
+   ],
+   "updates_clipped_norm_gt_0.5": 780,
+   "nonfinite_loss": 0,
+   "first_update_loss": 0.8623296618461609
+  },
+  "ex03-g2-lr0.003-lam0": {
+   "updates": 2570,
+   "peak_lr_logged": 0.0028816580298906057,
+   "final_lr_logged": 2.2558415135875977e-11,
+   "loss_mean_by_tenth": [
+    0.83083,
+    0.833466,
+    0.865395,
+    0.565977,
+    0.861739,
+    0.832158,
+    0.796483,
+    0.852426,
+    0.798864,
+    0.805836
+   ],
+   "gradient_norm_median_by_tenth": [
+    0.776059,
+    0.787291,
+    0.775839,
+    0.457727,
+    0.663511,
+    0.571994,
+    0.501308,
+    0.399418,
+    0.335129,
+    0.367978
+   ],
+   "gradient_norm_quantiles_0_50_90_99_100": [
+    0.002549,
+    0.541201,
+    1.404907,
+    3.912072,
+    17.683475
+   ],
+   "updates_clipped_norm_gt_0.5": 1373,
+   "nonfinite_loss": 0,
+   "first_update_loss": 0.8623296618461609
+  },
+  "ex03-g2-lr0.003-lam0.001": {
+   "updates": 2570,
+   "peak_lr_logged": 0.0028816580298906057,
+   "final_lr_logged": 2.2558415135875977e-11,
+   "loss_mean_by_tenth": [
+    0.830609,
+    0.833279,
+    0.865993,
+    0.565962,
+    0.861603,
+    0.832139,
+    0.796476,
+    0.852423,
+    0.798868,
+    0.805837
+   ],
+   "gradient_norm_median_by_tenth": [
+    0.846479,
+    0.743641,
+    0.795531,
+    0.477427,
+    0.65484,
+    0.572533,
+    0.506071,
+    0.399428,
+    0.338247,
+    0.369426
+   ],
+   "gradient_norm_quantiles_0_50_90_99_100": [
+    0.00243,
+    0.538292,
+    1.396735,
+    3.908905,
+    33.893646
+   ],
+   "updates_clipped_norm_gt_0.5": 1398,
+   "nonfinite_loss": 0,
+   "first_update_loss": 0.8623296618461609
+  }
+ },
+ "paired_within_arm": {
+  "ex03-g1-lr0.0003-lam0 minus ex03-g1-lr0.0003-lam0.001": {
+   "same_batches_and_seeds": true,
+   "first_update_difference": 0.0,
+   "mean_difference_by_tenth": [
+    4e-07,
+    -3.1e-06,
+    -4e-07,
+    -6e-07,
+    -3e-06,
+    -1.8e-06,
+    3.1e-06,
+    -8e-07,
+    -2e-07,
+    -9e-07
+   ],
+   "mean_difference_all": -7e-07
+  },
+  "ex03-g1-lr0.003-lam0 minus ex03-g1-lr0.0003-lam0.001": {
+   "same_batches_and_seeds": true,
+   "first_update_difference": 0.0,
+   "mean_difference_by_tenth": [
+    3.8e-06,
+    5.5e-06,
+    7.9e-06,
+    -8e-07,
+    9.5e-06,
+    -3.6e-06,
+    1.6e-05,
+    -9.5e-06,
+    2.8e-06,
+    0.0
+   ],
+   "mean_difference_all": 3.1e-06
+  },
+  "ex03-g1-lr0.003-lam0.001 minus ex03-g1-lr0.0003-lam0.001": {
+   "same_batches_and_seeds": true,
+   "first_update_difference": 0.0,
+   "mean_difference_by_tenth": [
+    3.4e-06,
+    7.2e-06,
+    7.5e-06,
+    7e-07,
+    1.1e-05,
+    1.3e-06,
+    1.4e-05,
+    -7.7e-06,
+    3.1e-06,
+    1.7e-06
+   ],
+   "mean_difference_all": 4.2e-06
+  },
+  "ex03-g2-lr0.0003-lam0 minus ex03-g2-lr0.0003-lam0.001": {
+   "same_batches_and_seeds": true,
+   "first_update_difference": 0.0,
+   "mean_difference_by_tenth": [
+    1e-06,
+    -2e-07,
+    -1.2e-06,
+    3e-07,
+    -2.8e-06,
+    -2.2e-06,
+    -9e-07,
+    -1.6e-06,
+    -3e-06,
+    -7e-07
+   ],
+   "mean_difference_all": -1.1e-06
+  },
+  "ex03-g2-lr0.003-lam0 minus ex03-g2-lr0.0003-lam0.001": {
+   "same_batches_and_seeds": true,
+   "first_update_difference": 0.0,
+   "mean_difference_by_tenth": [
+    0.0070568,
+    0.0055927,
+    0.0052615,
+    0.0023057,
+    0.0034958,
+    0.0018551,
+    0.0013788,
+    0.0004067,
+    0.000192,
+    7.19e-05
+   ],
+   "mean_difference_all": 0.0027617
+  },
+  "ex03-g2-lr0.003-lam0.001 minus ex03-g2-lr0.0003-lam0.001": {
+   "same_batches_and_seeds": true,
+   "first_update_difference": 0.0,
+   "mean_difference_by_tenth": [
+    0.0068352,
+    0.0054061,
+    0.0058594,
+    0.0022903,
+    0.0033602,
+    0.001836,
+    0.0013719,
+    0.0004041,
+    0.0001961,
+    7.29e-05
+   ],
+   "mean_difference_all": 0.0027632
+  }
+ }
+}

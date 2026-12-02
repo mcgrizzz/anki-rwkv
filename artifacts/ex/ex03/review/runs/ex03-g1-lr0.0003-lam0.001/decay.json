@@ -1,0 +1,83 @@
+{
+ "created_utc": "2026-12-02T02:09:08Z",
+ "model": "expertium",
+ "track": "E89-F65e-F77a",
+ "options": {
+  "prefetch_users": true,
+  "preparation_workers": 5,
+  "gpu_packed_features": true,
+  "packed_ipc": true,
+  "async_transfer": true,
+  "batched_id_encodings": true,
+  "grouped_sync": true,
+  "main_threads": 1,
+  "bulk_transfer": true,
+  "parallel_evaluation": true,
+  "exact_shift": true,
+  "batch_chunks": 1,
+  "gpu_memory_fraction": 0.8,
+  "fast_samples": true,
+  "prestart_pool": true,
+  "deferred_reads": true,
+  "shared_shift_orders": true,
+  "stream_launches": true,
+  "sync_free_loss": true,
+  "columnar_samples": true,
+  "skip_uninitialized_fill": true,
+  "host_placement": "physical",
+  "process_qos": true,
+  "deferred_read_depth": 2,
+  "bookkeeping_stride": 8,
+  "lean_step_reset": true,
+  "wddm_flush": true,
+  "architecture": "w64",
+  "distillation": {
+   "teacher": "/mnt/bulk/ML/anki-rwkv-work/weights/rwkv-family-2026-11-28/rwkv-big-two-head/rwkv-big-two-head/master.pth",
+   "alpha": 0.9,
+   "decay_alpha": 0.5,
+   "kd_source": "replay",
+   "replay": "/mnt/bulk/ML/anki-rwkv-work/cache/kd-replay/sm91s2-big-showtime-ex03-944-neighbour-e2s"
+  },
+  "chunk_reviews": 32768,
+  "state_carry": {
+   "lanes": "strided"
+  },
+  "training_seed": 2025,
+  "optimizer": "expertium-iter53",
+  "show_time_intervals": true
+ },
+ "training_users": 944,
+ "training_reviews": 67310687,
+ "training_reviews_after_trims": 67310673,
+ "lr": "0 -> 0.0003 over 64 updates, then one_minus_sin to 0 over the users' reviews",
+ "source": "release rwkv-small-two-head (SM118) manifest.json options; start = release master.pth + zero gates",
+ "start_master_sha256": "b54bad7c75dc544baffbd7c8f9e43431964d0ed5f9d95c0132f51eef6b0bd55e",
+ "release_master_sha256": "b4fe1175d25a7e6abff70e87ac0af1f4d76db9622d54f7cb53196fbf35117eb6",
+ "ex03": {
+  "arm": "G1",
+  "gates": [
+   "ex03_gate_c"
+  ],
+  "peak_lr": 0.0003,
+  "lam": 0.001,
+  "optimizer": {
+   "kind": "AdamW",
+   "weight_decay": 0.0,
+   "parameters": "gates only (backbone frozen)"
+  },
+  "l2": "lam * sum(gate^2) / 2 added to every update's mean loss",
+  "users": 944,
+  "user_order": "random.Random(171).shuffle of the 8k split's sorted training users",
+  "teacher_replay": "/mnt/bulk/ML/anki-rwkv-work/cache/kd-replay/sm91s2-big-showtime-ex03-944-neighbour-e2s",
+  "lr": "0 -> 0.0003 over 64 updates, then one_minus_sin to 0 over the users' reviews",
+  "options_note": "options = the release manifest's recorded options; its optimizer entry 'muon-iter53' (the report's name) is the trainer option 'expertium-iter53' (SM118 extra-options.json); EX03 replaces the optimizer (ex03_run.py)"
+ },
+ "trimmed_unlabelled_tails": [
+  {
+   "user_id": 5599,
+   "from": 32782,
+   "to": 32768,
+   "dropped_reviews": 14
+  }
+ ]
+}
