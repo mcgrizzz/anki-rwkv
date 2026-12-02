@@ -73,3 +73,23 @@ Approved by the fork owner. The interventions, metrics, user set, GPU-per-user a
   - E: through the real scorer (`scripts/small_model_heldout.py`, `w8+s8`, show-time inputs, int8 state path on CUDA) on 4 pilot users per GPU, unlimited K (`EX02_RESET=<stream>:10^9` for each of the five streams) gives rows identical to the unmodified scorer (the EX01 scorer tree without the EX02 hooks), every field except timing and provenance; the EX02 tree with no EX02 variable set gives identical rows too;
   - F: a bypass smoke through the real scorer (each single-stream bypass runs, scores every user, and changes the rows).
   Fixture success alone is not taken as scorer parity.
+
+## Amendment A2 (2026-12-01, after the stage 1 report, before any stage 2 replay): position since reset, and wording
+
+Asked for by the fork owner after stage 1. Stage 2's replays, users, GPUs and every stage 1 rule are unchanged.
+
+- **Why.** Stage 1's reset-each penalties were large: card +149%, note +66%, user +14% on the curve head. A reset can hurt in two ways:
+  - boundary disruption: a fresh, zero state is out of distribution for the layers that read it;
+  - sustained history loss: the stream lacks the information its history would carry.
+
+  Under reset-each, both happen at every answer, so stage 1 cannot separate them. The reset-period curve can, if its effects are reported by **position since the last reset**: positions right after a boundary carry both costs, later positions in a long piece mostly the remaining history loss.
+- **Position.** Defined for reset stream s and period K, per benchmark review. The rank r of an answered event is its index among the answered events of its stream-s entity (the card for the card stream, the user for the user stream, ...).
+  - The instant head's query at review i reads a state built from p = r_i mod K earlier answers of its piece.
+  - The curve prediction scored at review i was made at the card's previous answer j, after p = (r_j mod K) + 1 answers of j's piece, j included.
+  - Ranks come from an opt-in side output of the scorer's grouping (`EX02_RANK_DIR`, scorer-ex02 `881ac35c`). It writes `review_th` and the rank of each answered event, and changes nothing else.
+- **Report.** For each reset stream and K ∈ {1, 4, 16, 64, 256}, Δ% vs C0 per head with the paired user bootstrap, by position bin: 0, 1, 2-3, 4-7, 8-15, 16-63, 64-255 (the bins up to K − 1; the curve head's positions run 1..K). Stage 1's K = 1 replays are the reference (instant position 0, curve position 1).
+- **Check before reading.** Ranks are written only as a side output: a K = 1 reset replay on the 4 check users of each GPU, with `EX02_RANK_DIR` set, must give rows identical (check E rule) to the same replay without it.
+- **Wording kept throughout the report.**
+  - Every quantity is a dependency of the release model under an intervention, not intrinsic stream importance.
+  - A large reset penalty shows that the model depends on that stream's state being in distribution. It does not show that the stream carries that much useful information.
+  - Bypass and Shapley values carry the stage 1 interpretation: attribution under bypass, not evidence that a retrained model could drop a stream.
