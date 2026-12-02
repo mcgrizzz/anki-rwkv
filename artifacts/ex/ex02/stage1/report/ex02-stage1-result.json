@@ -1,0 +1,1906 @@
+{
+ "users": 200,
+ "benchmark_reviews": 8436090,
+ "replays": {
+  "bypass-card_id": {
+   "curve": {
+    "logloss_c0": 0.314334,
+    "logloss": 0.338495,
+    "delta_pct": [
+     7.6865,
+     6.3496,
+     9.4534
+    ],
+    "user_avg_delta_pct": [
+     6.385,
+     5.7774,
+     7.0414
+    ],
+    "users_improved_share": 0.045,
+    "within_user_auc_delta": [
+     -0.029811,
+     -0.032478,
+     -0.027094
+    ],
+    "slices": {
+     "light users": {
+      "users": 67,
+      "delta_pct": [
+       6.7396,
+       5.1071,
+       8.4035
+      ]
+     },
+     "mid users": {
+      "users": 66,
+      "delta_pct": [
+       5.7954,
+       5.2166,
+       6.3831
+      ]
+     },
+     "heavy users": {
+      "users": 67,
+      "delta_pct": [
+       8.1828,
+       6.548,
+       10.4545
+      ]
+     },
+     "answer 1-3": {
+      "reviews": 2141813,
+      "delta_pct": [
+       5.9846,
+       4.9558,
+       7.2233
+      ]
+     },
+     "answer 4-16": {
+      "reviews": 4875064,
+      "delta_pct": [
+       7.4536,
+       6.2074,
+       9.0093
+      ]
+     },
+     "answer 17-128": {
+      "reviews": 1419213,
+      "delta_pct": [
+       10.1136,
+       7.5581,
+       13.2768
+      ]
+     },
+     "cards with 128+ answers": {
+      "reviews": 51804,
+      "delta_pct": [
+       18.4537,
+       11.2632,
+       30.3916
+      ]
+     },
+     "same-day re-reviews": {
+      "reviews": 2515604,
+      "delta_pct": [
+       6.8309,
+       5.6735,
+       7.9546
+      ]
+     },
+     "after a lapse": {
+      "reviews": 1586143,
+      "delta_pct": [
+       5.561,
+       4.779,
+       6.4078
+      ]
+     }
+    }
+   },
+   "instant": {
+    "logloss_c0": 0.290246,
+    "logloss": 0.308413,
+    "delta_pct": [
+     6.259,
+     5.4499,
+     7.0603
+    ],
+    "user_avg_delta_pct": [
+     5.955,
+     5.4724,
+     6.439
+    ],
+    "users_improved_share": 0.0,
+    "within_user_auc_delta": [
+     -0.025295,
+     -0.028078,
+     -0.022756
+    ],
+    "slices": {
+     "light users": {
+      "users": 67,
+      "delta_pct": [
+       7.1459,
+       5.8602,
+       8.5479
+      ]
+     },
+     "mid users": {
+      "users": 66,
+      "delta_pct": [
+       5.211,
+       4.7079,
+       5.7449
+      ]
+     },
+     "heavy users": {
+      "users": 67,
+      "delta_pct": [
+       6.4361,
+       5.455,
+       7.4199
+      ]
+     },
+     "answer 1-3": {
+      "reviews": 2141813,
+      "delta_pct": [
+       7.0278,
+       5.8508,
+       8.1812
+      ]
+     },
+     "answer 4-16": {
+      "reviews": 4875064,
+      "delta_pct": [
+       6.1825,
+       5.4205,
+       6.9466
+      ]
+     },
+     "answer 17-128": {
+      "reviews": 1419213,
+      "delta_pct": [
+       5.684,
+       4.577,
+       6.9217
+      ]
+     },
+     "cards with 128+ answers": {
+      "reviews": 51804,
+      "delta_pct": [
+       4.4637,
+       2.7399,
+       7.1024
+      ]
+     },
+     "same-day re-reviews": {
+      "reviews": 2515604,
+      "delta_pct": [
+       6.2535,
+       5.225,
+       7.1982
+      ]
+     },
+     "after a lapse": {
+      "reviews": 1586143,
+      "delta_pct": [
+       5.262,
+       4.6793,
+       5.9369
+      ]
+     }
+    }
+   }
+  },
+  "bypass-deck_id": {
+   "curve": {
+    "logloss_c0": 0.314334,
+    "logloss": 0.318273,
+    "delta_pct": [
+     1.2529,
+     0.8992,
+     1.5604
+    ],
+    "user_avg_delta_pct": [
+     1.4682,
+     1.2583,
+     1.6997
+    ],
+    "users_improved_share": 0.045,
+    "within_user_auc_delta": [
+     -0.008127,
+     -0.009497,
+     -0.006904
+    ],
+    "slices": {
+     "light users": {
+      "users": 67,
+      "delta_pct": [
+       1.6303,
+       1.3208,
+       2.0283
+      ]
+     },
+     "mid users": {
+      "users": 66,
+      "delta_pct": [
+       1.3273,
+       1.0845,
+       1.5703
+      ]
+     },
+     "heavy users": {
+      "users": 67,
+      "delta_pct": [
+       1.2099,
+       0.7559,
+       1.6431
+      ]
+     },
+     "answer 1-3": {
+      "reviews": 2141813,
+      "delta_pct": [
+       1.4483,
+       0.5197,
+       2.083
+      ]
+     },
+     "answer 4-16": {
+      "reviews": 4875064,
+      "delta_pct": [
+       1.2533,
+       0.9754,
+       1.5387
+      ]
+     },
+     "answer 17-128": {
+      "reviews": 1419213,
+      "delta_pct": [
+       1.0478,
+       0.7654,
+       1.4477
+      ]
+     },
+     "cards with 128+ answers": {
+      "reviews": 51804,
+      "delta_pct": [
+       0.5812,
+       0.0675,
+       1.0795
+      ]
+     },
+     "same-day re-reviews": {
+      "reviews": 2515604,
+      "delta_pct": [
+       1.7778,
+       1.5106,
+       2.1147
+      ]
+     },
+     "after a lapse": {
+      "reviews": 1586143,
+      "delta_pct": [
+       1.4846,
+       1.2749,
+       1.7294
+      ]
+     }
+    }
+   },
+   "instant": {
+    "logloss_c0": 0.290246,
+    "logloss": 0.293475,
+    "delta_pct": [
+     1.1123,
+     0.9873,
+     1.2466
+    ],
+    "user_avg_delta_pct": [
+     1.1291,
+     1.0407,
+     1.2228
+    ],
+    "users_improved_share": 0.01,
+    "within_user_auc_delta": [
+     -0.004507,
+     -0.00497,
+     -0.004078
+    ],
+    "slices": {
+     "light users": {
+      "users": 67,
+      "delta_pct": [
+       1.1028,
+       0.9379,
+       1.2929
+      ]
+     },
+     "mid users": {
+      "users": 66,
+      "delta_pct": [
+       1.1627,
+       1.0026,
+       1.3373
+      ]
+     },
+     "heavy users": {
+      "users": 67,
+      "delta_pct": [
+       1.1015,
+       0.9425,
+       1.2875
+      ]
+     },
+     "answer 1-3": {
+      "reviews": 2141813,
+      "delta_pct": [
+       1.2567,
+       1.1179,
+       1.4219
+      ]
+     },
+     "answer 4-16": {
+      "reviews": 4875064,
+      "delta_pct": [
+       1.1735,
+       1.0344,
+       1.3217
+      ]
+     },
+     "answer 17-128": {
+      "reviews": 1419213,
+      "delta_pct": [
+       0.8001,
+       0.622,
+       1.0166
+      ]
+     },
+     "cards with 128+ answers": {
+      "reviews": 51804,
+      "delta_pct": [
+       0.3299,
+       -0.2223,
+       0.6911
+      ]
+     },
+     "same-day re-reviews": {
+      "reviews": 2515604,
+      "delta_pct": [
+       0.9623,
+       0.8529,
+       1.089
+      ]
+     },
+     "after a lapse": {
+      "reviews": 1586143,
+      "delta_pct": [
+       0.9359,
+       0.8147,
+       1.0721
+      ]
+     }
+    }
+   }
+  },
+  "bypass-note_id": {
+   "curve": {
+    "logloss_c0": 0.314334,
+    "logloss": 0.315172,
+    "delta_pct": [
+     0.2665,
+     -0.0001,
+     0.4377
+    ],
+    "user_avg_delta_pct": [
+     0.3526,
+     0.2596,
+     0.4471
+    ],
+    "users_improved_share": 0.165,
+    "within_user_auc_delta": [
+     -0.002129,
+     -0.002624,
+     -0.001664
+    ],
+    "slices": {
+     "light users": {
+      "users": 67,
+      "delta_pct": [
+       0.3483,
+       0.1676,
+       0.5554
+      ]
+     },
+     "mid users": {
+      "users": 66,
+      "delta_pct": [
+       0.4418,
+       0.284,
+       0.6145
+      ]
+     },
+     "heavy users": {
+      "users": 67,
+      "delta_pct": [
+       0.2209,
+       -0.1106,
+       0.4334
+      ]
+     },
+     "answer 1-3": {
+      "reviews": 2141813,
+      "delta_pct": [
+       0.175,
+       -0.4737,
+       0.5699
+      ]
+     },
+     "answer 4-16": {
+      "reviews": 4875064,
+      "delta_pct": [
+       0.2872,
+       0.0833,
+       0.4427
+      ]
+     },
+     "answer 17-128": {
+      "reviews": 1419213,
+      "delta_pct": [
+       0.3043,
+       0.2387,
+       0.3654
+      ]
+     },
+     "cards with 128+ answers": {
+      "reviews": 51804,
+      "delta_pct": [
+       0.6835,
+       0.4178,
+       1.1155
+      ]
+     },
+     "same-day re-reviews": {
+      "reviews": 2515604,
+      "delta_pct": [
+       0.3225,
+       0.269,
+       0.3788
+      ]
+     },
+     "after a lapse": {
+      "reviews": 1586143,
+      "delta_pct": [
+       0.31,
+       0.2567,
+       0.3663
+      ]
+     }
+    }
+   },
+   "instant": {
+    "logloss_c0": 0.290246,
+    "logloss": 0.29208,
+    "delta_pct": [
+     0.6319,
+     0.5305,
+     0.758
+    ],
+    "user_avg_delta_pct": [
+     0.6718,
+     0.5329,
+     0.8328
+    ],
+    "users_improved_share": 0.08,
+    "within_user_auc_delta": [
+     -0.002983,
+     -0.00368,
+     -0.002371
+    ],
+    "slices": {
+     "light users": {
+      "users": 67,
+      "delta_pct": [
+       0.6053,
+       0.3212,
+       1.0349
+      ]
+     },
+     "mid users": {
+      "users": 66,
+      "delta_pct": [
+       0.8159,
+       0.5482,
+       1.1275
+      ]
+     },
+     "heavy users": {
+      "users": 67,
+      "delta_pct": [
+       0.5921,
+       0.4844,
+       0.7277
+      ]
+     },
+     "answer 1-3": {
+      "reviews": 2141813,
+      "delta_pct": [
+       0.8164,
+       0.641,
+       1.0476
+      ]
+     },
+     "answer 4-16": {
+      "reviews": 4875064,
+      "delta_pct": [
+       0.6433,
+       0.5284,
+       0.7883
+      ]
+     },
+     "answer 17-128": {
+      "reviews": 1419213,
+      "delta_pct": [
+       0.4136,
+       0.3443,
+       0.493
+      ]
+     },
+     "cards with 128+ answers": {
+      "reviews": 51804,
+      "delta_pct": [
+       0.7403,
+       0.5297,
+       1.1436
+      ]
+     },
+     "same-day re-reviews": {
+      "reviews": 2515604,
+      "delta_pct": [
+       0.4037,
+       0.3517,
+       0.4663
+      ]
+     },
+     "after a lapse": {
+      "reviews": 1586143,
+      "delta_pct": [
+       0.4101,
+       0.3601,
+       0.4653
+      ]
+     }
+    }
+   }
+  },
+  "bypass-preset_id": {
+   "curve": {
+    "logloss_c0": 0.314334,
+    "logloss": 0.319616,
+    "delta_pct": [
+     1.6802,
+     1.2781,
+     2.1642
+    ],
+    "user_avg_delta_pct": [
+     1.5172,
+     1.2731,
+     1.7713
+    ],
+    "users_improved_share": 0.105,
+    "within_user_auc_delta": [
+     -0.005346,
+     -0.006621,
+     -0.004098
+    ],
+    "slices": {
+     "light users": {
+      "users": 67,
+      "delta_pct": [
+       1.5879,
+       1.1656,
+       2.0135
+      ]
+     },
+     "mid users": {
+      "users": 66,
+      "delta_pct": [
+       1.2261,
+       0.85,
+       1.63
+      ]
+     },
+     "heavy users": {
+      "users": 67,
+      "delta_pct": [
+       1.79,
+       1.2717,
+       2.4009
+      ]
+     },
+     "answer 1-3": {
+      "reviews": 2141813,
+      "delta_pct": [
+       2.4744,
+       1.8098,
+       3.236
+      ]
+     },
+     "answer 4-16": {
+      "reviews": 4875064,
+      "delta_pct": [
+       1.5562,
+       1.1288,
+       2.1162
+      ]
+     },
+     "answer 17-128": {
+      "reviews": 1419213,
+      "delta_pct": [
+       1.1955,
+       0.7272,
+       1.9814
+      ]
+     },
+     "cards with 128+ answers": {
+      "reviews": 51804,
+      "delta_pct": [
+       1.8139,
+       1.1208,
+       3.0667
+      ]
+     },
+     "same-day re-reviews": {
+      "reviews": 2515604,
+      "delta_pct": [
+       1.7212,
+       1.242,
+       2.3067
+      ]
+     },
+     "after a lapse": {
+      "reviews": 1586143,
+      "delta_pct": [
+       0.9874,
+       0.7899,
+       1.2151
+      ]
+     }
+    }
+   },
+   "instant": {
+    "logloss_c0": 0.290246,
+    "logloss": 0.292659,
+    "delta_pct": [
+     0.8313,
+     0.6853,
+     0.9993
+    ],
+    "user_avg_delta_pct": [
+     0.7798,
+     0.7046,
+     0.8639
+    ],
+    "users_improved_share": 0.06,
+    "within_user_auc_delta": [
+     -0.002564,
+     -0.002913,
+     -0.002263
+    ],
+    "slices": {
+     "light users": {
+      "users": 67,
+      "delta_pct": [
+       0.7777,
+       0.6445,
+       0.9193
+      ]
+     },
+     "mid users": {
+      "users": 66,
+      "delta_pct": [
+       0.7094,
+       0.5923,
+       0.8529
+      ]
+     },
+     "heavy users": {
+      "users": 67,
+      "delta_pct": [
+       0.8625,
+       0.6787,
+       1.0873
+      ]
+     },
+     "answer 1-3": {
+      "reviews": 2141813,
+      "delta_pct": [
+       0.8568,
+       0.7252,
+       1.0016
+      ]
+     },
+     "answer 4-16": {
+      "reviews": 4875064,
+      "delta_pct": [
+       0.8124,
+       0.6486,
+       1.0241
+      ]
+     },
+     "answer 17-128": {
+      "reviews": 1419213,
+      "delta_pct": [
+       0.8567,
+       0.6465,
+       1.1255
+      ]
+     },
+     "cards with 128+ answers": {
+      "reviews": 51804,
+      "delta_pct": [
+       1.2503,
+       0.9878,
+       1.7542
+      ]
+     },
+     "same-day re-reviews": {
+      "reviews": 2515604,
+      "delta_pct": [
+       0.9571,
+       0.8106,
+       1.1192
+      ]
+     },
+     "after a lapse": {
+      "reviews": 1586143,
+      "delta_pct": [
+       0.8822,
+       0.7351,
+       1.0503
+      ]
+     }
+    }
+   }
+  },
+  "bypass-user_id": {
+   "curve": {
+    "logloss_c0": 0.314334,
+    "logloss": 0.316647,
+    "delta_pct": [
+     0.7359,
+     0.5985,
+     0.9093
+    ],
+    "user_avg_delta_pct": [
+     0.7427,
+     0.5968,
+     0.8943
+    ],
+    "users_improved_share": 0.11,
+    "within_user_auc_delta": [
+     -0.003323,
+     -0.004082,
+     -0.002565
+    ],
+    "slices": {
+     "light users": {
+      "users": 67,
+      "delta_pct": [
+       0.7371,
+       0.5199,
+       0.9956
+      ]
+     },
+     "mid users": {
+      "users": 66,
+      "delta_pct": [
+       0.814,
+       0.5618,
+       1.1278
+      ]
+     },
+     "heavy users": {
+      "users": 67,
+      "delta_pct": [
+       0.718,
+       0.5507,
+       0.9327
+      ]
+     },
+     "answer 1-3": {
+      "reviews": 2141813,
+      "delta_pct": [
+       0.7122,
+       0.5614,
+       0.9049
+      ]
+     },
+     "answer 4-16": {
+      "reviews": 4875064,
+      "delta_pct": [
+       0.6869,
+       0.5544,
+       0.8413
+      ]
+     },
+     "answer 17-128": {
+      "reviews": 1419213,
+      "delta_pct": [
+       0.897,
+       0.5763,
+       1.4025
+      ]
+     },
+     "cards with 128+ answers": {
+      "reviews": 51804,
+      "delta_pct": [
+       0.6556,
+       0.128,
+       0.9627
+      ]
+     },
+     "same-day re-reviews": {
+      "reviews": 2515604,
+      "delta_pct": [
+       1.0924,
+       0.8898,
+       1.366
+      ]
+     },
+     "after a lapse": {
+      "reviews": 1586143,
+      "delta_pct": [
+       1.2389,
+       0.9865,
+       1.5426
+      ]
+     }
+    }
+   },
+   "instant": {
+    "logloss_c0": 0.290246,
+    "logloss": 0.294526,
+    "delta_pct": [
+     1.4744,
+     1.1355,
+     1.8929
+    ],
+    "user_avg_delta_pct": [
+     1.4867,
+     1.2717,
+     1.731
+    ],
+    "users_improved_share": 0.025,
+    "within_user_auc_delta": [
+     -0.004638,
+     -0.005319,
+     -0.003953
+    ],
+    "slices": {
+     "light users": {
+      "users": 67,
+      "delta_pct": [
+       1.4429,
+       1.1338,
+       1.8572
+      ]
+     },
+     "mid users": {
+      "users": 66,
+      "delta_pct": [
+       1.4163,
+       0.9975,
+       1.9682
+      ]
+     },
+     "heavy users": {
+      "users": 67,
+      "delta_pct": [
+       1.4896,
+       1.0549,
+       2.0511
+      ]
+     },
+     "answer 1-3": {
+      "reviews": 2141813,
+      "delta_pct": [
+       1.1483,
+       0.9533,
+       1.3972
+      ]
+     },
+     "answer 4-16": {
+      "reviews": 4875064,
+      "delta_pct": [
+       1.4518,
+       1.1472,
+       1.7975
+      ]
+     },
+     "answer 17-128": {
+      "reviews": 1419213,
+      "delta_pct": [
+       1.8669,
+       1.0895,
+       2.869
+      ]
+     },
+     "cards with 128+ answers": {
+      "reviews": 51804,
+      "delta_pct": [
+       0.1639,
+       -0.4567,
+       1.3772
+      ]
+     },
+     "same-day re-reviews": {
+      "reviews": 2515604,
+      "delta_pct": [
+       1.3222,
+       1.0733,
+       1.6273
+      ]
+     },
+     "after a lapse": {
+      "reviews": 1586143,
+      "delta_pct": [
+       1.2303,
+       0.9645,
+       1.5587
+      ]
+     }
+    }
+   }
+  },
+  "reset1-card_id": {
+   "curve": {
+    "logloss_c0": 0.314334,
+    "logloss": 0.784218,
+    "delta_pct": [
+     149.4853,
+     136.073,
+     164.8542
+    ],
+    "user_avg_delta_pct": [
+     124.7172,
+     117.5398,
+     132.1136
+    ],
+    "users_improved_share": 0.0,
+    "within_user_auc_delta": [
+     -0.122146,
+     -0.13188,
+     -0.113096
+    ],
+    "slices": {
+     "light users": {
+      "users": 67,
+      "delta_pct": [
+       106.1665,
+       92.5874,
+       118.5857
+      ]
+     },
+     "mid users": {
+      "users": 66,
+      "delta_pct": [
+       131.0689,
+       122.6262,
+       139.7756
+      ]
+     },
+     "heavy users": {
+      "users": 67,
+      "delta_pct": [
+       156.681,
+       140.1716,
+       176.7987
+      ]
+     },
+     "answer 1-3": {
+      "reviews": 2141813,
+      "delta_pct": [
+       86.4617,
+       79.6437,
+       93.7813
+      ]
+     },
+     "answer 4-16": {
+      "reviews": 4875064,
+      "delta_pct": [
+       152.994,
+       140.363,
+       165.958
+      ]
+     },
+     "answer 17-128": {
+      "reviews": 1419213,
+      "delta_pct": [
+       205.5845,
+       183.0917,
+       231.1955
+      ]
+     },
+     "cards with 128+ answers": {
+      "reviews": 51804,
+      "delta_pct": [
+       231.5637,
+       205.4509,
+       267.7801
+      ]
+     },
+     "same-day re-reviews": {
+      "reviews": 2515604,
+      "delta_pct": [
+       232.623,
+       207.8253,
+       262.7164
+      ]
+     },
+     "after a lapse": {
+      "reviews": 1586143,
+      "delta_pct": [
+       258.6418,
+       234.1247,
+       289.8268
+      ]
+     }
+    }
+   },
+   "instant": {
+    "logloss_c0": 0.290246,
+    "logloss": 0.592523,
+    "delta_pct": [
+     104.1449,
+     94.2108,
+     114.8226
+    ],
+    "user_avg_delta_pct": [
+     91.5991,
+     85.4171,
+     98.1671
+    ],
+    "users_improved_share": 0.0,
+    "within_user_auc_delta": [
+     -0.186229,
+     -0.19829,
+     -0.17496
+    ],
+    "slices": {
+     "light users": {
+      "users": 67,
+      "delta_pct": [
+       73.2377,
+       65.4334,
+       81.5
+      ]
+     },
+     "mid users": {
+      "users": 66,
+      "delta_pct": [
+       97.5321,
+       85.8148,
+       110.8507
+      ]
+     },
+     "heavy users": {
+      "users": 67,
+      "delta_pct": [
+       107.7244,
+       95.8607,
+       121.3642
+      ]
+     },
+     "answer 1-3": {
+      "reviews": 2141813,
+      "delta_pct": [
+       64.1922,
+       57.1754,
+       72.2549
+      ]
+     },
+     "answer 4-16": {
+      "reviews": 4875064,
+      "delta_pct": [
+       106.9022,
+       97.5591,
+       116.9414
+      ]
+     },
+     "answer 17-128": {
+      "reviews": 1419213,
+      "delta_pct": [
+       137.3239,
+       121.8844,
+       152.7634
+      ]
+     },
+     "cards with 128+ answers": {
+      "reviews": 51804,
+      "delta_pct": [
+       116.1704,
+       88.5994,
+       135.8611
+      ]
+     },
+     "same-day re-reviews": {
+      "reviews": 2515604,
+      "delta_pct": [
+       83.0676,
+       73.4057,
+       94.3674
+      ]
+     },
+     "after a lapse": {
+      "reviews": 1586143,
+      "delta_pct": [
+       84.2651,
+       74.6276,
+       95.9198
+      ]
+     }
+    }
+   }
+  },
+  "reset1-deck_id": {
+   "curve": {
+    "logloss_c0": 0.314334,
+    "logloss": 0.330327,
+    "delta_pct": [
+     5.0879,
+     4.5062,
+     5.6334
+    ],
+    "user_avg_delta_pct": [
+     3.8188,
+     3.4618,
+     4.2024
+    ],
+    "users_improved_share": 0.075,
+    "within_user_auc_delta": [
+     -0.016603,
+     -0.018358,
+     -0.014851
+    ],
+    "slices": {
+     "light users": {
+      "users": 67,
+      "delta_pct": [
+       3.0058,
+       2.199,
+       3.7797
+      ]
+     },
+     "mid users": {
+      "users": 66,
+      "delta_pct": [
+       3.7929,
+       3.3781,
+       4.1957
+      ]
+     },
+     "heavy users": {
+      "users": 67,
+      "delta_pct": [
+       5.5271,
+       4.7871,
+       6.2563
+      ]
+     },
+     "answer 1-3": {
+      "reviews": 2141813,
+      "delta_pct": [
+       3.944,
+       3.3781,
+       4.5614
+      ]
+     },
+     "answer 4-16": {
+      "reviews": 4875064,
+      "delta_pct": [
+       5.0087,
+       4.4146,
+       5.5787
+      ]
+     },
+     "answer 17-128": {
+      "reviews": 1419213,
+      "delta_pct": [
+       6.5037,
+       5.4336,
+       7.449
+      ]
+     },
+     "cards with 128+ answers": {
+      "reviews": 51804,
+      "delta_pct": [
+       7.9695,
+       5.794,
+       11.7776
+      ]
+     },
+     "same-day re-reviews": {
+      "reviews": 2515604,
+      "delta_pct": [
+       4.093,
+       3.409,
+       4.9616
+      ]
+     },
+     "after a lapse": {
+      "reviews": 1586143,
+      "delta_pct": [
+       4.0015,
+       3.4177,
+       4.7569
+      ]
+     }
+    }
+   },
+   "instant": {
+    "logloss_c0": 0.290246,
+    "logloss": 0.329539,
+    "delta_pct": [
+     13.5376,
+     11.663,
+     15.2092
+    ],
+    "user_avg_delta_pct": [
+     9.359,
+     8.6527,
+     10.1731
+    ],
+    "users_improved_share": 0.005,
+    "within_user_auc_delta": [
+     -0.024638,
+     -0.027343,
+     -0.022193
+    ],
+    "slices": {
+     "light users": {
+      "users": 67,
+      "delta_pct": [
+       6.5955,
+       5.648,
+       7.4892
+      ]
+     },
+     "mid users": {
+      "users": 66,
+      "delta_pct": [
+       9.1696,
+       8.3005,
+       10.1157
+      ]
+     },
+     "heavy users": {
+      "users": 67,
+      "delta_pct": [
+       14.9931,
+       12.6738,
+       16.9597
+      ]
+     },
+     "answer 1-3": {
+      "reviews": 2141813,
+      "delta_pct": [
+       13.5028,
+       11.635,
+       15.5304
+      ]
+     },
+     "answer 4-16": {
+      "reviews": 4875064,
+      "delta_pct": [
+       13.2319,
+       11.2694,
+       15.0886
+      ]
+     },
+     "answer 17-128": {
+      "reviews": 1419213,
+      "delta_pct": [
+       14.3982,
+       11.8275,
+       16.5942
+      ]
+     },
+     "cards with 128+ answers": {
+      "reviews": 51804,
+      "delta_pct": [
+       14.9236,
+       12.601,
+       18.9762
+      ]
+     },
+     "same-day re-reviews": {
+      "reviews": 2515604,
+      "delta_pct": [
+       12.5044,
+       11.0536,
+       14.0813
+      ]
+     },
+     "after a lapse": {
+      "reviews": 1586143,
+      "delta_pct": [
+       12.5179,
+       11.0439,
+       13.98
+      ]
+     }
+    }
+   }
+  },
+  "reset1-note_id": {
+   "curve": {
+    "logloss_c0": 0.314334,
+    "logloss": 0.521132,
+    "delta_pct": [
+     65.7892,
+     52.5423,
+     80.324
+    ],
+    "user_avg_delta_pct": [
+     46.1842,
+     41.1147,
+     51.7282
+    ],
+    "users_improved_share": 0.075,
+    "within_user_auc_delta": [
+     -0.070456,
+     -0.078458,
+     -0.062986
+    ],
+    "slices": {
+     "light users": {
+      "users": 67,
+      "delta_pct": [
+       32.8844,
+       24.1386,
+       41.9098
+      ]
+     },
+     "mid users": {
+      "users": 66,
+      "delta_pct": [
+       49.1274,
+       42.0626,
+       56.3593
+      ]
+     },
+     "heavy users": {
+      "users": 67,
+      "delta_pct": [
+       71.8638,
+       55.5929,
+       89.7853
+      ]
+     },
+     "answer 1-3": {
+      "reviews": 2141813,
+      "delta_pct": [
+       32.994,
+       27.7824,
+       38.6694
+      ]
+     },
+     "answer 4-16": {
+      "reviews": 4875064,
+      "delta_pct": [
+       65.5284,
+       53.7559,
+       77.766
+      ]
+     },
+     "answer 17-128": {
+      "reviews": 1419213,
+      "delta_pct": [
+       100.7905,
+       77.7397,
+       126.4012
+      ]
+     },
+     "cards with 128+ answers": {
+      "reviews": 51804,
+      "delta_pct": [
+       123.7336,
+       101.5899,
+       150.8393
+      ]
+     },
+     "same-day re-reviews": {
+      "reviews": 2515604,
+      "delta_pct": [
+       20.7887,
+       17.4302,
+       24.1191
+      ]
+     },
+     "after a lapse": {
+      "reviews": 1586143,
+      "delta_pct": [
+       19.0848,
+       15.9113,
+       22.4451
+      ]
+     }
+    }
+   },
+   "instant": {
+    "logloss_c0": 0.290246,
+    "logloss": 0.594604,
+    "delta_pct": [
+     104.8616,
+     97.375,
+     112.0035
+    ],
+    "user_avg_delta_pct": [
+     83.2985,
+     77.9538,
+     88.5988
+    ],
+    "users_improved_share": 0.01,
+    "within_user_auc_delta": [
+     -0.078466,
+     -0.085025,
+     -0.072165
+    ],
+    "slices": {
+     "light users": {
+      "users": 67,
+      "delta_pct": [
+       62.9264,
+       52.4226,
+       72.155
+      ]
+     },
+     "mid users": {
+      "users": 66,
+      "delta_pct": [
+       94.7188,
+       86.216,
+       103.2701
+      ]
+     },
+     "heavy users": {
+      "users": 67,
+      "delta_pct": [
+       109.9828,
+       100.629,
+       118.7795
+      ]
+     },
+     "answer 1-3": {
+      "reviews": 2141813,
+      "delta_pct": [
+       73.6578,
+       60.3176,
+       88.5432
+      ]
+     },
+     "answer 4-16": {
+      "reviews": 4875064,
+      "delta_pct": [
+       116.2679,
+       108.1405,
+       124.6037
+      ]
+     },
+     "answer 17-128": {
+      "reviews": 1419213,
+      "delta_pct": [
+       105.8002,
+       98.2775,
+       112.5106
+      ]
+     },
+     "cards with 128+ answers": {
+      "reviews": 51804,
+      "delta_pct": [
+       141.7415,
+       120.2468,
+       166.9273
+      ]
+     },
+     "same-day re-reviews": {
+      "reviews": 2515604,
+      "delta_pct": [
+       45.609,
+       38.8156,
+       53.107
+      ]
+     },
+     "after a lapse": {
+      "reviews": 1586143,
+      "delta_pct": [
+       43.7853,
+       33.0663,
+       56.0148
+      ]
+     }
+    }
+   }
+  },
+  "reset1-preset_id": {
+   "curve": {
+    "logloss_c0": 0.314334,
+    "logloss": 0.335394,
+    "delta_pct": [
+     6.6998,
+     5.6536,
+     8.0749
+    ],
+    "user_avg_delta_pct": [
+     6.0545,
+     5.4781,
+     6.6362
+    ],
+    "users_improved_share": 0.05,
+    "within_user_auc_delta": [
+     -0.024654,
+     -0.027492,
+     -0.022019
+    ],
+    "slices": {
+     "light users": {
+      "users": 67,
+      "delta_pct": [
+       5.3636,
+       4.2162,
+       6.4358
+      ]
+     },
+     "mid users": {
+      "users": 66,
+      "delta_pct": [
+       6.1619,
+       5.2262,
+       7.0487
+      ]
+     },
+     "heavy users": {
+      "users": 67,
+      "delta_pct": [
+       6.9149,
+       5.5207,
+       8.6865
+      ]
+     },
+     "answer 1-3": {
+      "reviews": 2141813,
+      "delta_pct": [
+       6.6873,
+       5.5308,
+       7.9481
+      ]
+     },
+     "answer 4-16": {
+      "reviews": 4875064,
+      "delta_pct": [
+       6.559,
+       5.1856,
+       8.4631
+      ]
+     },
+     "answer 17-128": {
+      "reviews": 1419213,
+      "delta_pct": [
+       7.1047,
+       6.062,
+       8.2602
+      ]
+     },
+     "cards with 128+ answers": {
+      "reviews": 51804,
+      "delta_pct": [
+       11.322,
+       9.9562,
+       13.0068
+      ]
+     },
+     "same-day re-reviews": {
+      "reviews": 2515604,
+      "delta_pct": [
+       5.3135,
+       4.6243,
+       6.1541
+      ]
+     },
+     "after a lapse": {
+      "reviews": 1586143,
+      "delta_pct": [
+       4.522,
+       3.9035,
+       5.3153
+      ]
+     }
+    }
+   },
+   "instant": {
+    "logloss_c0": 0.290246,
+    "logloss": 0.304188,
+    "delta_pct": [
+     4.8033,
+     4.1356,
+     5.6224
+    ],
+    "user_avg_delta_pct": [
+     4.9255,
+     4.4696,
+     5.4431
+    ],
+    "users_improved_share": 0.0,
+    "within_user_auc_delta": [
+     -0.01208,
+     -0.01328,
+     -0.011006
+    ],
+    "slices": {
+     "light users": {
+      "users": 67,
+      "delta_pct": [
+       5.0848,
+       4.159,
+       6.0753
+      ]
+     },
+     "mid users": {
+      "users": 66,
+      "delta_pct": [
+       4.6537,
+       3.751,
+       5.7097
+      ]
+     },
+     "heavy users": {
+      "users": 67,
+      "delta_pct": [
+       4.8181,
+       3.9742,
+       5.9264
+      ]
+     },
+     "answer 1-3": {
+      "reviews": 2141813,
+      "delta_pct": [
+       4.5578,
+       3.8991,
+       5.4037
+      ]
+     },
+     "answer 4-16": {
+      "reviews": 4875064,
+      "delta_pct": [
+       4.6825,
+       3.9754,
+       5.6405
+      ]
+     },
+     "answer 17-128": {
+      "reviews": 1419213,
+      "delta_pct": [
+       5.3791,
+       4.3837,
+       6.6028
+      ]
+     },
+     "cards with 128+ answers": {
+      "reviews": 51804,
+      "delta_pct": [
+       7.3366,
+       5.9723,
+       9.5075
+      ]
+     },
+     "same-day re-reviews": {
+      "reviews": 2515604,
+      "delta_pct": [
+       4.8777,
+       4.15,
+       5.7427
+      ]
+     },
+     "after a lapse": {
+      "reviews": 1586143,
+      "delta_pct": [
+       5.3724,
+       4.569,
+       6.2891
+      ]
+     }
+    }
+   }
+  },
+  "reset1-user_id": {
+   "curve": {
+    "logloss_c0": 0.314334,
+    "logloss": 0.356985,
+    "delta_pct": [
+     13.5687,
+     12.1112,
+     15.2773
+    ],
+    "user_avg_delta_pct": [
+     12.7348,
+     11.8414,
+     13.6472
+    ],
+    "users_improved_share": 0.01,
+    "within_user_auc_delta": [
+     -0.046205,
+     -0.049954,
+     -0.042899
+    ],
+    "slices": {
+     "light users": {
+      "users": 67,
+      "delta_pct": [
+       11.713,
+       9.918,
+       13.5717
+      ]
+     },
+     "mid users": {
+      "users": 66,
+      "delta_pct": [
+       13.0823,
+       11.8579,
+       14.3415
+      ]
+     },
+     "heavy users": {
+      "users": 67,
+      "delta_pct": [
+       13.8081,
+       11.897,
+       16.0796
+      ]
+     },
+     "answer 1-3": {
+      "reviews": 2141813,
+      "delta_pct": [
+       9.6341,
+       8.0551,
+       11.5104
+      ]
+     },
+     "answer 4-16": {
+      "reviews": 4875064,
+      "delta_pct": [
+       14.0626,
+       12.8497,
+       15.3867
+      ]
+     },
+     "answer 17-128": {
+      "reviews": 1419213,
+      "delta_pct": [
+       16.3061,
+       12.5098,
+       20.3558
+      ]
+     },
+     "cards with 128+ answers": {
+      "reviews": 51804,
+      "delta_pct": [
+       16.1591,
+       9.8299,
+       26.4517
+      ]
+     },
+     "same-day re-reviews": {
+      "reviews": 2515604,
+      "delta_pct": [
+       11.2239,
+       10.41,
+       12.1391
+      ]
+     },
+     "after a lapse": {
+      "reviews": 1586143,
+      "delta_pct": [
+       10.3814,
+       9.765,
+       11.1625
+      ]
+     }
+    }
+   },
+   "instant": {
+    "logloss_c0": 0.290246,
+    "logloss": 0.357707,
+    "delta_pct": [
+     23.2423,
+     20.9241,
+     25.8432
+    ],
+    "user_avg_delta_pct": [
+     20.8824,
+     19.6804,
+     22.1277
+    ],
+    "users_improved_share": 0.0,
+    "within_user_auc_delta": [
+     -0.08425,
+     -0.090158,
+     -0.07862
+    ],
+    "slices": {
+     "light users": {
+      "users": 67,
+      "delta_pct": [
+       18.135,
+       15.793,
+       20.7022
+      ]
+     },
+     "mid users": {
+      "users": 66,
+      "delta_pct": [
+       21.2128,
+       19.0853,
+       23.5315
+      ]
+     },
+     "heavy users": {
+      "users": 67,
+      "delta_pct": [
+       24.0455,
+       21.0306,
+       27.125
+      ]
+     },
+     "answer 1-3": {
+      "reviews": 2141813,
+      "delta_pct": [
+       21.4044,
+       18.3095,
+       25.1458
+      ]
+     },
+     "answer 4-16": {
+      "reviews": 4875064,
+      "delta_pct": [
+       23.0943,
+       20.6633,
+       25.7108
+      ]
+     },
+     "answer 17-128": {
+      "reviews": 1419213,
+      "delta_pct": [
+       25.5106,
+       22.2909,
+       28.605
+      ]
+     },
+     "cards with 128+ answers": {
+      "reviews": 51804,
+      "delta_pct": [
+       21.9133,
+       18.4535,
+       24.7242
+      ]
+     },
+     "same-day re-reviews": {
+      "reviews": 2515604,
+      "delta_pct": [
+       19.0,
+       17.1583,
+       21.3112
+      ]
+     },
+     "after a lapse": {
+      "reviews": 1586143,
+      "delta_pct": [
+       19.4533,
+       15.759,
+       24.129
+      ]
+     }
+    }
+   }
+  }
+ }
+}
