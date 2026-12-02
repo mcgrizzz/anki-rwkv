@@ -23,7 +23,7 @@ Status: **client implemented as an experimental, off-by-default module of the fo
   - With the user's consent the log is attached to campaign uploads as a package member, scoped to the exported cards.
 - **Composes with scheduling customization (§2b).**
   - The draw runs last, on the final interval and target after add-ons (Dynamic Desired Retention search, field and grade rules, interval bounds) and native Dynamic DR.
-  - It respects interval and target bounds, and it skips Instant cards whose target a provider rule owns. No add-on is imported or required.
+  - It respects interval and target bounds. For Instant cards whose target a provider rule owns, it transforms the rule's current target through a second generic extension point (`rwkv_review_will_use_target_retentions`) until the card's next answer. No add-on is imported or required, and core Anki names neither research nor any add-on.
 
 ## 2. Extension points (upstream main `7ae6c3d6` and the fork)
 
@@ -32,6 +32,7 @@ Status: **client implemented as an experimental, off-by-default module of the fo
 | after candidate selection, before presentation | none: the v3 queue is built and popped in Rust; `card_will_show` / `reviewer_did_show_question` only observe the card | same, plus Instant's candidate refresh (Rust) | E1 needs a core hook here. Answering a card that is not at the top of the queue fails ("not at top of queue"), so insertion also needs a non-queue answer path |
 | after state calculation, before commit | `reviewer_will_answer_card(ease)` runs *before* `build_answer`. An add-on can rewrite `reviewer._v3.states.<grade>` (private attribute); rslib validates only `current_state`, never `new_state` | same; `set_answer_rwkv_metadata` runs after `build_answer` | E2 without a core change (fallback). E2T needs the fork's `CardAnswer.desired_retention_override(_is_final)` |
 | new generic hook | — | `reviewer_will_commit_answer(answer, reviewer, card)`, added here: 18 lines in `genhooks_gui.py`, 1 line in `reviewer.py` | E2 and E2T without private attributes |
+| new generic filter (fork only) | — | `rwkv_review_will_use_target_retentions(target_retentions)` and `rwkv_scheduler.target_retentions_did_change(mw)`, added here: 18 lines in `genhooks_gui.py`, 49 in `rwkv_scheduler.py` | E2T for cards whose Instant target a provider rule owns (§2b) |
 | custom scheduling (JS `customData`) | runs before the buttons are drawn, so a treatment would show on the labels | same | rejected (preview blinding) |
 | post-answer | `reviewer_did_answer_card` | same | confirm the record with the new revlog id |
 
@@ -113,12 +114,27 @@ So the baseline is always the final effective interval and target, and research 
 - **Target bounds** for E2T: [0.5, 0.99] intersected with the preset's native Dynamic DR range when it is on. The range shrinks symmetrically in time units so the saved target stays inside; with too little room the answer is not randomized.
 - Logged in `payload` (`min_ivl`, `max_ivl_rule`, `target_bounds`) for both arms.
 
-**The conflict, and what is built.**
-- For Instant, the fork resolves each candidate card's target through the provider *before* the card's own target (`_resolve_dynamic_desired_retentions_for_inputs`). A card matched by a Dynamic DR search or field rule therefore ignores a per-card target, so E2T has no effect on it.
-- RR01 asks the provider, before the draw, whether a rule owns the card's target, and skips those cards for both arms (skip rate independent of arm).
-- Cards with only grade rules are randomized: a grade rule acts at answer time and is the baseline. Instant later reads the card's own target, because no base rule matches.
-- If a rule added later takes over an open assignment, the observation records `obs_flags & 1` and the converter flags it as overridden.
-- **Least invasive way to cover rule-matched cards (not built):** an optional generic filter hook in the fork's Instant resolution, `rwkv_instant_will_use_desired_retention(card_id, target)`, through which a research module could keep an open assignment's target. It is fork-only, about 10 lines, no add-on name. Recommended only if the pilot shows a large share of Instant answers skipped as provider-owned; the skip count is visible as opportunities missing from the log, and can be added as a counter.
+**The conflict, and the extension point that resolves it.**
+- **The conflict.** For Instant, the fork resolves each candidate card's target through the provider *before* the card's own target (`_resolve_dynamic_desired_retentions_for_inputs`). A card matched by a Dynamic DR search or field rule therefore ignores a per-card target, so a saved randomized target has no effect on it. Skipping those cards (the previous build) would exclude every rule-matched card, which can be most of a deck for Dynamic DR users.
+- **The extension point.** `gui_hooks.rwkv_review_will_use_target_retentions(target_retentions: dict[int, float]) -> dict[int, float]`.
+  - It is called in the one function every RWKV scoring path uses to resolve targets (`_dynamic_desired_retention_targets_for_current_retentions`), *after* normal resolution: the card's own or preset target, then the provider.
+  - A filter sees the final target per card and returns any it changes temporarily: for scoring only, nothing saved on the card.
+  - With no filter registered, the function takes exactly its previous path (`_provider_target_retentions`, the former body, unchanged).
+  - Invalid values, unknown cards and a failing filter are ignored. A failing filter falls back to the provider's targets; Anki's generated hooks also remove a filter that raises.
+  - `rwkv_scheduler.target_retentions_did_change(mw)` invalidates cached inputs and scores without the full reset Dynamic DR's own `dynamic_desired_retention_did_change` does.
+  - The hook names neither research nor Dynamic DR, and `rslib` is unchanged.
+- **How RR01 uses it.** For an Instant card whose target a provider rule owns:
+  - The baseline is the rule's target, `effective_desired_retention_info(current_desired_retention=None)`, and the draw is the usual one (the same for both arms).
+  - A treated draw saves the answer unchanged. Until the card's next answer, the filter replaces whatever target is resolved for the card with `round_target(threshold(target, m), u_round)`, inside the assignment's bounds.
+  - It follows rule edits: a changed rule gives a new target, which is transformed with the same m, the "temporary transformation after normal retention resolution".
+  - The filter is registered only while such an assignment is open and runs last. It uses only an in-memory table under a lock, because scoring may run on a background thread.
+  - At the observation the client logs the transformed target last used on this device as `obs_target`, with `obs_flags & 8`.
+  - A Card Info row ("Research target retention: 86% until the next review") shows it, because Card Info's own target field shows the card's saved target.
+  - Leaving or releasing closes the assignment, which removes the transformation immediately.
+- **Scope of the transformation.** The filter acts where Dynamic DR's rules act: RWKV review scoring and ordering in Python. Rust paths that read the card's saved target (counts, `is:due`-style searches) see the untransformed target, exactly as they see the untransformed rule target today. Like Dynamic DR, research changes when Instant presents the card, not the counts.
+- **Without the extension point** (an older fork build): rule-owned Instant cards are skipped before the draw, as before.
+- **Cards with only grade rules** use the saved-target path: a grade rule acts at answer time and is the baseline. Instant later reads the card's own target, because no base rule matches.
+- **A rule added later** takes over an open saved-target assignment. The observation records `obs_flags & 1`, and the converter flags it as overridden. Transformation assignments are not affected by later rule changes, since they transform whatever the rule gives.
 
 **Persistence (Instant).** A randomized target ends at the card's next answer on any device, and nothing else persists. Every core answer path saves the normally resolved target: the fork (`apply_normal_study_state`) and upstream, including mobile (`card.desired_retention = deck/preset target`). The target can end earlier:
 - a memory-state recompute (optimizing or changing a preset: `memory_state.rs:489`);
@@ -143,7 +159,9 @@ All of these are logged rather than prevented. At the observation the client rec
 - a final override plus a customized interval used as the baseline;
 - the next answer ends the override and records the observation;
 - release under changed rules leaves changed targets alone;
-- the filter is re-registered last.
+- the answer filter is re-registered last;
+- provider-owned Instant cards are randomized through the target filter, in both arms. Nothing is saved on the card; the transformation follows a rule edit, ends at the next answer, and is logged with the target last used. Release removes it, and the filter is registered only while needed and last;
+- the core filter itself (`qt/tests/test_rwkv_target_retention_filter.py`, needs Qt): with no filter the result is identical; an identity filter changes nothing; the filter sees provider-resolved targets and runs after the provider; invalid values are ignored; a failing filter falls back; it works without a provider; invalidation does not reset.
 
 ## 4. RWKV-Instant: three approaches
 
@@ -165,7 +183,8 @@ Anki saves a card's own target to two decimals, so R′ is rounded stochasticall
 - With the reference decay first set to FSRS-6's default 0.1542:
   - steeper curves stretched the range, up to ×2.57 at R0 = 0.8, d = 0.1, m = 2;
   - so E2T could exceed the approved ×2 / +180-day cap.
-- **The reference is now d = 0.1, the steepest FSRS-6 decay.** On every curve with d ≥ 0.1, m_eff stays within [1/m, m]: checked on a grid over R0 ∈ [0.6, 0.98] and d ∈ [0.1, 0.8], and by a regression test. Flatter curves see a compressed range:
+- **The reference is now d = 0.1, the steepest FSRS-6 decay.** On every power curve with d ≥ 0.1, m_eff stays within [1/m, m]: checked on a grid over R0 ∈ [0.6, 0.98] and d ∈ [0.1, 0.8], and by a regression test. Flatter curves see a compressed range (accepted: the Instant range is narrower than E2's).
+- **What this bound covers.** It bounds the *curve-derived* time to reach the randomized target on a power forgetting curve. It is **not** a bound on when Instant actually presents the card. RWKV's predicted retrievability is not a power curve, and presentation also depends on Instant's daily minimum, limits, ordering and when the user studies. An actual E2T observation can therefore fall outside [base/2, 2·base], and outside the +180-day cap applied to the companion interval. Actual presentation times are measured, not assumed (§6).
 
 | R0 | d = 0.1 | d = 0.1542 | d = 0.25 | d = 0.5 | d = 0.8 |
 |---|---|---|---|---|---|
@@ -178,7 +197,13 @@ Anki saves a card's own target to two decimals, so R′ is rounded stochasticall
 - **Instant's own behaviour moves the realized time further:**
   - RWKV's curves are not power curves;
   - the daily minimum, limits and ordering delay or advance presentation.
-- So the pilot measures the realized distribution instead of assuming it (§6): log(elapsed / base_ivl) by arm and by shadow m, its slope on ln m (expected 0.5–1.0), and its spread. Dose–response and IV analyses for Instant use the realized log elapsed, never m.
+- So the pilot measures the realized distribution instead of assuming it (§6), separately from E2:
+  - log(elapsed / base_ivl) by arm and by shadow m;
+  - its slope on ln m (0.5–1.0 expected on power curves);
+  - its spread;
+  - the share of treated observations beyond 2·base_ivl or base_ivl + 180 days, compared with controls.
+
+  Dose–response and IV analyses for Instant use the realized log elapsed, never m. For transformation assignments the realized target is `obs_target`.
 
 **Recommendation.** Keep (c) for Instant. (b) is scientifically the best, but it is the only option that needs scattered core changes (queue, answer path, counts). Revisit it only if E2T's dilution (§7) turns out large.
 
@@ -214,6 +239,15 @@ The log is per device and never synced. Every case below was checked against the
 | an older and a newer snapshot disagree on a window | windows merge by (start, policy, version); a closed copy wins | *tested* (fixture donor D) |
 | paused device answers a card with an open assignment | closed locally with the observed target (the commit hook still records the observation; nothing new is randomized) | *tested* |
 
+| a full sync replaces the collection and drops this device's registry key | republished after every sync, at profile open and after each answer while taking part. The key is written at enrollment, before any randomized answer, so a revlog row from a randomized answer never reaches another device ahead of its window | the windows are present whenever the rows are |
+
+**Incomplete metadata fails safe.** A review is confirmed ordinary only if every listed device whose window contains it reports coverage of its study day. Anything incomplete makes rows unknown, never ordinary (converter, checked by the fixture):
+- unreadable, empty or non-list windows: the device counts as enrolled at all times;
+- a window with unreadable bounds: open-ended;
+- a device known only from its records or its coverage, without windows: enrolled at all times;
+- no device listed at all: nothing is confirmed;
+- the same window in several snapshots: merged by (start, policy, version), and a closed copy wins in either order. Windows from different files and devices are unioned.
+
 **Coverage.** A study day counts as covered when this device answered any card while taking part, or opened the profile while taking part. Previously only opportunities counted, which marked days unknown more often than needed.
 
 ## 6. Pilot analysis plan
@@ -222,7 +256,9 @@ The log is per device and never synced. Every case below was checked against the
 - Target: 100 users for 12 weeks. This is a precision target, not a release gate.
 - The policy stays E2 v1 / E2T v1 ([0.5, 2]) until the expansion criteria below are met. Expansion is a reviewed code change; nothing widens on elapsed time.
 
-**Strata.** Interval exploration (E2: FSRS, RWKV-Curve) and Instant (E2T) are analysed and decided **separately**: same estimands, separate looks, separate thresholds. The realized timing of E2T differs from E2 (§4). Instant users are expected to be a minority. Until the Instant stratum has ≥ 50 users with an observed lengthened assignment, it is monitored for harm only, with no expansion.
+**Strata.** Interval exploration (E2: FSRS, RWKV-Curve) and Instant (E2T) are analysed and decided **separately**: same estimands, separate looks, separate thresholds. The realized timing of E2T differs from E2 (§4), and the curve-derived bound does not bound Instant's presentation times. Instant users are expected to be a minority. Until the Instant stratum has ≥ 50 users with an observed lengthened assignment, it is monitored for harm only, with no expansion.
+- The Instant stratum also reports realized timing as its own safety quantity: the share of treated observations later than 2·base_ivl or base_ivl + 180 days, against controls. An excess is reviewed before any Instant expansion.
+- Provider-owned (transformation) and saved-target assignments are reported separately as a sensitivity analysis.
 
 **Estimands.** Per opportunity, intention-to-treat by arm.
 - **Lapse at observation:** an Again at the card's next answer.
@@ -283,12 +319,13 @@ The log is per device and never synced. Every case below was checked against the
 1. The upper confidence bound of R_long (spending-adjusted) is ≤ **5 pp**. That is 2× the predicted +2.6 pp, and about the predicted R_long of v2 itself.
 2. The upper bound of R_all is ≤ **1 pp**.
 3. The dose–response check: the excess lapse at the top of the v1 range (shadow m ∈ (1.5, 2]) has an upper bound ≤ **4 pp**.
-4. **Projected v2 risk.**
+4. **Projected v2 risk** (a model-based projection, reported separately from the observed v1 risk in items 1–3).
    - Fit the v1 dose–response of excess lapse on ln m over the lengthened half. Use a log-linear model, plus a quadratic term as a sensitivity check.
    - Project R_long of v2: m log-uniform on (1, 4] for base ≤ 90 days, (1, 2] above, weighted by v1's base distribution.
-   - The projection's upper bound (cluster bootstrap) must be ≤ **8 pp**. This is a proposal to pre-register: 1.4× the model-predicted +5.6 pp.
-   - **This is the binding criterion.** Under linearity in ln m the v2 lengthened half has twice v1's mean dose. If the true v1 R_long is the predicted +2.6 pp, the projected upper bound is about 10.2 pp at the planned precision (SE 1.27 pp). Reaching 8 pp needs SE ≈ 0.66 pp: about 3.7× the information, or ~3,700 observed lengthened assignments.
-   - So at 100 users × 12 weeks, expansion is expected only if the observed v1 risk is well below prediction. Otherwise the pilot continues on v1, or the threshold is revisited before the first look.
+   - The projection's upper bound (cluster bootstrap, including the model uncertainty of extrapolating beyond m = 2) must be ≤ **8 pp**: 1.4× the model-predicted +5.6 pp. **This limit is retained as set.** It is not relaxed to make expansion reachable with the planned sample.
+   - **It is the binding criterion.** Under linearity in ln m the v2 lengthened half has twice v1's mean dose. If the true v1 R_long is the predicted +2.6 pp, the projected upper bound is about 10.2 pp at the planned precision (SE 1.27 pp). Reaching 8 pp needs SE ≈ 0.66 pp: about 3.7× the information, or ~3,700 observed lengthened assignments per stratum.
+   - **Consequence.** The planned 100 users × 12 weeks is a first look, not a decision point for expansion. Unless the observed v1 risk is well below prediction, the study continues on v1 and collects more data: more participants or a longer period, never a higher rate than consented. Expansion is considered only once the criterion is met.
+   - The information-based look schedule extends to the larger target. Additional looks need recomputed spending boundaries, pre-registered before the first look.
 5. Workload and opt-out thresholds (below) are met.
 
 After expansion, v2 is monitored by the same rules, with a **stop-for-harm** rule: if the lower bound of R_long at any look exceeds 5 pp at nominal 95%, revert to v1. The same rule applies to v1 during the pilot, with v1 reverted to off.
@@ -300,7 +337,12 @@ After expansion, v2 is monitored by the same rules, with a **stop-for-harm** rul
   - At the default 2% the prediction is about one extra forgotten card per ~850 study days for a median user.
 - **Opt-out.** The monthly leave rate among enrolled users must have an upper bound ≤ **5%**. Above that, the consent text, rate default and cost explanation are reviewed before recruiting more.
 
-These numbers are proposals derived from the model predictions above. They should be pre-registered, or changed, before the first look.
+**Projected versus observed risk.** Every report states the two separately.
+- *Observed* risk is the randomized estimate for the policy that actually ran (v1), with its confidence bounds.
+- *Projected* risk is a model-based extrapolation to a policy that has not run (v2). It is labelled as such, carries its model uncertainty, and is never presented as an observed outcome.
+- The forgetting estimates shown to users (the dialog's "one extra forgotten card every 800–1,000 study days") are simulation-derived and are described to users that way.
+
+These numbers are proposals derived from the model predictions above. They should be pre-registered before the first look; the safety limits may be tightened then, not relaxed to fit the sample.
 
 ## 7. Known limitations and deviations from `e2-implementation.md`
 
@@ -313,7 +355,8 @@ These numbers are proposals derived from the model predictions above. They shoul
 | salt in synced collection config | a random salt per device, in the device's store, exported with its rows | the store is per device and never synced. Each answer happens on one device, and its record is keyed by that device |
 | records confirmed in the answer transaction | written as *unconfirmed* before the commit, confirmed by `reviewer_did_answer_card` | a crash between the two leaves an unconfirmed record. The converter joins it to the answer (same card, next answer after `prev_rid`, within 120 s, interval as the arm implies) or drops it and marks the row unknown |
 | E1 queue insertion available | not built | needs a core next-card hook and a non-queue answer path (§2) |
-| E2T reference decay 0.1542 | 0.1 (steepest FSRS-6 decay) | keeps the realized timing inside the approved range on every FSRS-6-shaped curve (§4) |
+| E2T reference decay 0.1542 | 0.1 (steepest FSRS-6 decay) | keeps the curve-derived timing inside the approved range on every FSRS-6-shaped curve (§4). Actual Instant presentation times are not bounded by this and are measured |
+| no Instant-specific core change | one generic filter on RWKV target resolution | needed so rule-matched Dynamic DR cards can take part; unchanged behaviour without a filter |
 | salt and log fully per device | log per device; enrollment windows also in the synced config (`rr01Device.<id>`) | without it, a donation from a device without the log would present randomized reviews as ordinary |
 
 - **E2T dilution.** Several things end an E2T assignment before its observation:
@@ -322,16 +365,16 @@ These numbers are proposals derived from the model predictions above. They shoul
   - a review on mobile or on another device without Instant.
 
   These are now measured, not silent: `obs_target` and flags 8 and 64. ITT counts them, so the effect is diluted.
-- **Dynamic DR rule-matched cards on Instant are not randomized** (§2b). A generic fork hook would cover them, if the pilot shows it matters.
+- **Dynamic DR rule-matched cards on Instant** are randomized through the target filter (§2b), which needs the fork's new extension point. Counts and searches computed in Rust do not see the transformed target, as they do not see Dynamic DR's rule targets.
 - **Mobile-only study days inside an enrollment window are unknown.** The data are conservative, not wrong.
 - **Undo and re-display.** Records are keyed by (card, previous answer, mechanism), so an undone or re-displayed answer reuses its record (tested). Leaving and rejoining opens a new enrollment window.
-- **Untested in a GUI session.** The two tests that need the Qt runtime were skipped on the GPU server: it has no `libfontconfig`/X libraries. Unpacking them into a user directory was blocked by the session's permission policy twice, and was not worked around. The dialog has not been opened in a real Anki window: the Windows steps are in the PR notes.
+- **Untested in a GUI session.** The tests that need the Qt runtime were skipped on the GPU server: the two in `test_research.py`, and `test_rwkv_target_retention_filter.py`. The server has no `libfontconfig`/X libraries, and unpacking them into a user directory was blocked by the session's permission policy. The dialog has not been opened in a real Anki window; desktop verification on Windows is pending.
 
 ## 8. Porting to FSRS Helper
 
 FSRS Helper `31cd5ca4` (release 26.11.30) ships the campaign donation as a port of the fork's: a `campaign/` package, export to a fresh collection, a colpkg uploaded through the broker. Supporting RR01 there would take:
 
-1. **Copy `policy.py`, `store.py` and `adapters.py` unchanged.** Hook the fallback (`reviewer_will_answer_card` + `reviewer._v3.states`, Anki ≥ 23.10), or the new hook where Anki has it. E2 only: E2T needs the fork's override field. The provider lookup is by module name, so Dynamic DR's interval bounds are respected there too. The registry and reconcile code use only `col.get_config`/`set_config` and the revlog.
+1. **Copy `policy.py`, `store.py` and `adapters.py` unchanged.** Hook the fallback (`reviewer_will_answer_card` + `reviewer._v3.states`, Anki ≥ 23.10), or the new hook where Anki has it. E2 only: E2T needs the fork's override field, and the target filter is fork-only. The provider lookup is by module name, so Dynamic DR's interval bounds are respected there too. The registry and reconcile code use only `col.get_config`/`set_config` and the revlog.
 2. **Attach the log in `_CampaignCopy`/export.** Append the `rr01-research.sqlite` member after the colpkg is written. The converter already reads it; donor C of the fixture uses this exact format.
 3. **Keep its own reschedulers off open assignments.** `disperse_siblings_when_review` (opt-in) and auto-reschedule-after-sync both rewrite intervals without a revlog row, so they should skip cards with an open treated assignment (`store.open_treated_cards()`).
 4. **Use its own strings and consent version.** Add a research consent flag to its upload headers.
@@ -341,7 +384,7 @@ FSRS Helper `31cd5ca4` (release 26.11.30) ships the campaign donation as a port 
 | Check | Result |
 |---|---|
 | `rslib/`, `pylib/`, `proto/` vs base `2203e04bc` | `git diff --stat` empty: the backend, models and scheduling are byte-identical |
-| `qt/tests/test_research.py` (pylib collections, real `answer_card`) | 31 passed, 2 skipped (need Qt: the reviewer hook call order and the donation-dialog export) |
+| `qt/tests/test_research.py` (pylib collections, real `answer_card`) | 35 passed, 3 skipped with `test_rwkv_target_retention_filter.py` (the skips need Qt: the reviewer hook call order, the donation-dialog export, and the core target-filter tests) |
 | — not enrolled | no store file created, answers identical to an unpatched answer of an identical card; a provider is not consulted |
 | — treated interval | revlog `ivl` = card `ivl` = Card Info interval = assigned; due date matches; memory state equal to an ordinary answer's |
 | — control | ordinary interval; compact row with `max_ivl` and `base_target` |
@@ -353,11 +396,12 @@ FSRS Helper `31cd5ca4` (release 26.11.30) ships the campaign donation as a port 
 | — other device | reconcile closes from the synced revlog (flag 4), confirms or retracts unconfirmed records, closes deleted cards |
 | — leaving | targets return to the current rules' value; targets changed since are kept; due dates kept; deleting releases first; windows stay in the registry |
 | — export | with consent: log plus other devices' windows. Without: windows only. No enrolled device: no member. Package still imports |
-| — filter order | re-registered last on profile open |
+| — filter order | answer filter re-registered last on profile open; target filter registered only while a transformation is open, and last |
+| — provider-owned Instant cards | transformed through the target filter in both arms (control logged, treated transformed); follows rule edits; nothing saved on the card; ends at the next answer; released on leaving |
 | — fallback hook (no `reviewer_will_commit_answer`) | applied through `_v3.states`, same result |
 | policy: client vs reference | E2 answer vectors unchanged byte for byte; E2T vectors (24 cases, bounds, interval floors) identical; realized timing bound test |
 | ruff, mypy (module, `reviewer.py`, `donation_sharing.py`) | clean, apart from 4 pre-existing `emptycards` errors in generated hooks |
-| converter fixture vs `HEAD` and vs `23d62644` | 32/32 pass each. Default outputs byte-identical (sha256); donor D: registry-only device unknown, window merge, E2T flags 8/64, follow-up 1/2/0/−1 |
+| converter fixture vs `HEAD` and vs `23d62644` | 48/48 pass each. Default outputs byte-identical (sha256). Donor D: registry-only device unknown, window merge, E2T flags 8/64, transformation observations, follow-up 1/2/0/−1. Metadata checks: unreadable or empty windows, a device known only from records or coverage, an uncovered day, no listed device, and merges in either order all yield unknown, never confirmed ordinary |
 | storage | §5 (the per-record columns added since are a few bytes for controls) |
 
 Reproduce:

@@ -244,7 +244,9 @@ CARDS_D = {401: [(0, 3, 0, 1, -600), (2, 3, 1, 4, 1), (6, 3, 1, 10, 4), (30, 3, 
            403: [(0, 3, 0, 1, -600), (3, 3, 1, 5, 1), (8, 3, 1, 9, 5), (35, 3, 1, 20, 9)],
            404: [(0, 3, 0, 1, -600), (2, 3, 1, 5, 1), (6, 3, 1, 8, 5)],
            405: [(0, 3, 0, 1, -600), (3, 3, 1, 20, 1), (30, 3, 1, 20, 20)],
-           406: [(0, 3, 0, 1, -600), (2, 3, 1, 10, 1), (14, 3, 1, 12, 10), (26, 3, 1, 20, 12)]}
+           406: [(0, 3, 0, 1, -600), (2, 3, 1, 10, 1), (14, 3, 1, 12, 10), (26, 3, 1, 20, 12)],
+           407: [(0, 3, 0, 1, -600), (3, 3, 1, 5, 1), (8, 3, 1, 9, 5), (30, 3, 1, 20, 9)],
+           408: [(0, 3, 0, 1, -600), (3, 3, 1, 5, 1), (8, 3, 1, 9, 5), (31, 3, 1, 20, 9)]}
 SALT_D = "d00dd00dd00dd00dd00dd00dd00dd00d"
 # (seq, mech, arm, cid, day, base, assigned ivl, end_reason, base/assigned target, obs_target, obs_flags)
 SCEN_D = [
@@ -253,6 +255,8 @@ SCEN_D = [
     (3, 3, 1, 403, 8, 9, None, 1, (0.9, 0.85), None, 4),     # observed on another device: flag 64; late (2)
     (4, 2, 1, 404, 6, 5, 8, 0, None, None, None),            # never observed, horizon passed: missing (0)
     (5, 2, 0, 405, 30, 20, 20, 0, None, None, None),         # control, horizon beyond the data: censored (-1)
+    (6, 3, 1, 407, 8, 9, None, 1, (0.9, 0.85), 0.83, 8),     # rule target transformed; rule changed since: no flag
+    (7, 3, 1, 408, 8, 9, None, 1, (0.9, 0.85), None, 8),     # transformation never used on this device: flag 8
 ]
 CLIENT_SCHEMA = """
     create table rr01_meta (key text primary key, value text);
@@ -306,7 +310,7 @@ def member_d(snapshot):
                              pol.draw(SALT_D, c, pr, "round") if treated else None, p, 2.0 if treated else None,
                              1.0 if treated else None, base, assigned if (mech == 2 and treated) else None,
                              assigned if treated else None, 36500, 3, 3 if mech == 3 else 1, None, None, rid(d, c), 1,
-                             end, obs_rid, 0, 200, json.dumps({"base_source": "core"}) if mech == 3 else None,
+                             end, obs_rid, 0, 200, (json.dumps({"base_source": "provider", "apply": "filter"}) if obs_f == 8 else json.dumps({"base_source": "core"})) if mech == 3 else None,
                              base_t, assigned_t if treated else None, assigned_t, obs_t, obs_f))
         con.commit()
         con.close()
@@ -320,7 +324,9 @@ def expected_rows_d():
                 (403, 8): (1, 2, 0), (403, 35): (2, 3, 64),
                 (404, 6): (1, 2, 0),
                 (405, 30): (1, 4, 0),
-                (406, 14): (0, 0, 0)})   # inside devM's window: devM has no log, so unknown
+                (406, 14): (0, 0, 0),    # inside devM's window: devM has no log, so unknown
+                (407, 8): (1, 2, 0), (407, 30): (2, 3, 0),
+                (408, 8): (1, 2, 0), (408, 31): (2, 3, 8)})
     return exp
 
 
@@ -333,6 +339,59 @@ def expected_rows_c():
                 (302, 17): (1, 5, 0),   # its observation
                 (303, 8): (0, 0, 0)})   # dropped unconfirmed record: unknown
     return exp
+
+
+def check_metadata(check, rs):
+    import numpy as np
+
+    days = [10, 20, 30, 40]
+    rids = np.array([rid(d, 500) for d in days], np.int64)
+    n = len(rids)
+    arrays = (rids, np.full(n, 500), np.full(n, 10), np.full(n, 10), np.ones(n, np.int64), rids)
+
+    def status(devices, coverage=None, assignments=()):
+        research = {"meta": {}, "devices": devices, "salts": {}, "assignments": list(assignments),
+                    "coverage": set(coverage if coverage is not None else
+                                    {("A", day_ms(d)) for d in range(0, 50)}),
+                    "manual": np.zeros((0, 2), np.int64)}
+        _, rr, _, _ = rs.build_sidecars(*arrays, research, ROLL_MS // 1000)
+        return rr["rr_status"].tolist()
+
+    win = lambda a, b=None, p="E2": {"from_ms": day_ms(a), "to_ms": day_ms(b) if b else None, "policy": p,  # noqa
+                                     "version": 1}
+    check("metadata: one enrolled, covered device -> confirmed ordinary", status({"A": [win(0)]}) == [1, 1, 1, 1])
+    check("metadata: registry-only device makes its window unknown",
+          status({"A": [win(0)], "B": [win(15, 35)]}) == [1, 0, 0, 1])
+    check("metadata: a day the device did not cover is unknown",
+          status({"A": [win(0)]}, {("A", day_ms(d)) for d in range(0, 50) if d != 30}) == [1, 1, 0, 1])
+    for bad in ("not json", "{}", "[]", "[1, 2]", None):
+        check(f"metadata: unreadable windows {bad!r} -> all unknown",
+              status({"A": [win(0)], "B": rs.parse_windows(bad)}) == [0, 0, 0, 0])
+    check("metadata: window with bad bounds fails open-ended, not closed",
+          rs.parse_windows(json.dumps([{"from_ms": "x", "to_ms": "y"}]))[0] | {} == {"from_ms": 0, "to_ms": None})
+    rec = {"device": "C", "seq": 1, "mech": 2, "arm": 0, "cid": 999, "prev_rid": 0, "rid": 0, "status": 0,
+           "updated_ms": 1, "u_select": None, "p_select": None, "outcome": 1, "end_reason": 0}
+    rec = dict.fromkeys(rs.ASSIGN_COLS) | rec
+    check("metadata: device known only from its records -> all unknown",
+          status({"A": [win(0)]}, assignments=[rec]) == [0, 0, 0, 0])
+    check("metadata: device known only from its coverage -> all unknown",
+          status({"A": [win(0)]}, {("A", day_ms(d)) for d in range(50)} | {("D", day_ms(5))}) == [0, 0, 0, 0])
+    check("metadata: no enrolled device listed -> nothing confirmed ordinary", status({}) == [0, 0, 0, 0])
+
+    def part(devices):
+        return {"meta": {}, "devices": devices, "salts": {}, "coverage": [], "assignments": [],
+                "manual": np.zeros((0, 2), np.int64)}
+    open_b, closed_b = {"B": [win(15)]}, {"B": [win(15, 25)]}
+    for order in ((open_b, closed_b), (closed_b, open_b)):
+        m = rs.merge_research([part(o) for o in order])
+        check("metadata: merge keeps the closed copy of a window (either order)",
+              m["devices"]["B"] == [win(15, 25)], str(m["devices"]))
+    m = rs.merge_research([part({"B": [win(15, 25)]}), part({"B": [win(15, 25), win(33)]}), part({"A": [win(0)]})])
+    check("metadata: merge unions windows and devices across files",
+          m["devices"] == {"B": [win(15, 25), win(33)], "A": [win(0)]})
+    m["coverage"] = {("A", day_ms(d)) for d in range(50)}
+    check("metadata: merged registry -> windows of B unknown, rest confirmed",
+          status(m["devices"]) == [1, 0, 1, 0])
 
 
 def research_a(snapshot, salt):
@@ -523,7 +582,7 @@ def main():
             check(f"user {user}: registry-only device unknown, merged windows, E2T observation flags "
                   f"({len(exp)} rows)", not bad, str(bad)[:600])
             m = {k: int(v) for k, v in u.to_dict().items() if k.startswith("rr_")}
-            want_acc = dict(rr_assignments=5, rr_treated=4, rr_controls=1, rr_threshold=3, rr_target_overrides=1,
+            want_acc = dict(rr_assignments=7, rr_treated=6, rr_controls=1, rr_threshold=5, rr_target_overrides=2,
                             rr_target_unknown=1, rr_missing_outcomes=1, rr_censored=1, rr_u_mismatch=0,
                             rr_arm_mismatch=0)
             check(f"user {user}: E2T observation and follow-up accounting",
@@ -532,7 +591,8 @@ def main():
             A = rs.read_sidecar(out, user, "research_assignments").set_index(["device", "seq"])
             fu = {int(k[1]): (int(A.loc[k, "horizon_days"]), int(A.loc[k, "follow_up"])) for k in A.index}
             check(f"user {user}: assignment-time follow-up horizon (both arms) and status",
-                  fu == {1: (27, 1), 2: (25, 1), 3: (25, 2), 4: (17, 0), 5: (50, -1)}, str(fu))
+                  fu == {1: (27, 1), 2: (25, 1), 3: (25, 2), 4: (17, 0), 5: (50, -1), 6: (25, 1), 7: (25, 1)},
+                  str(fu))
             d2, d5 = A.loc[("devD", 2)], A.loc[("devD", 5)]
             check(f"user {user}: observation target and control baseline kept",
                   float(d2.obs_target) == 0.9 and int(d2.override) == 1 and int(d5.max_ivl) == 36500
@@ -541,6 +601,9 @@ def main():
             check(f"user {user}: no research metadata -> all rows unknown (0), never confirmed ordinary",
                   (rr["rr_status"] == 0).all() and (rr["rr_role"] == 0).all()
                   and len(rs.read_sidecar(out, user, "research_assignments")) == 0)
+
+    # 2b. enrollment metadata: merging, and incomplete metadata never yields "confirmed ordinary" in a window
+    check_metadata(check, rs)
 
     # 3. training features unchanged
     sys.path.insert(0, str(REPO))

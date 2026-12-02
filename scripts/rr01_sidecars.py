@@ -20,7 +20,9 @@ research/user_id=N/data.parquet   one row per revlogs row
                 detected (mech 2: lastIvl of the observation differs from the assigned interval: FSRS or RWKV
                 reschedule, Set Due Date, a sync conflict that dropped the assignment; mech 3: the target in force at
                 the observation was not the assigned one: memory-state recompute, reschedule, a provider rule such as
-                Dynamic Desired Retention owning the card's target), bit 4 the client recorded an interruption
+                Dynamic Desired Retention owning the card's target; for an assignment applied as a transformation of
+                a rule's target (client obs_flags 8), only when the transformation was never used, since following a
+                rule change is intended: obs_target is then the realized target), bit 4 the client recorded an interruption
                 (end_reason 2-5, or 6 on a target assignment), bit 5 observation answered in a filtered deck,
                 bit 6 (mech 3) target in force unknown: observed on another device or a client without research
                 support (those do not show cards by target retention, so the timing is the base schedule's),
@@ -99,6 +101,9 @@ DAY_MS = 86_400_000
 # client obs_flags (closure): the target in force was owned by a provider rule; the deck's scheduler changed;
 # closed from the synced revlog (observed on another device or a client without research support)
 OBS_PROVIDER_TARGET, OBS_SCHEDULER_CHANGED, OBS_RECONCILED = 1, 2, 4
+# the assignment was applied by transforming the target RWKV-Instant resolved (a provider rule owned it): obs_target
+# is the transformed target last used on the device, and may differ from assigned_target when the rule changed
+OBS_FILTER = 8
 HORIZON_GRACE_MIN_DAYS, HORIZON_GRACE_FRACTION = 7, 0.25
 
 
@@ -116,10 +121,7 @@ def extract_research(path):
         out["meta"] = {k: v for k, v in cur.execute("select key, value from rr01_meta")}
     if _table_exists(cur, "rr01_devices"):
         for dev, windows in cur.execute("select device, windows from rr01_devices"):
-            try:
-                out["devices"][dev] = json.loads(windows or "[]")
-            except ValueError:
-                out["devices"][dev] = []
+            out["devices"][dev] = parse_windows(windows)
     if _table_exists(cur, "rr01_devices") and "salt" in {r[1] for r in cur.execute("pragma table_info(rr01_devices)")}:
         out["salts"] = {dev: s for dev, s in cur.execute("select device, salt from rr01_devices") if s}
     if _table_exists(cur, "rr01_coverage"):
@@ -165,6 +167,40 @@ def merge_research(parts):
     man = np.unique(np.concatenate(manual), axis=0) if manual else np.zeros((0, 2), np.int64)
     return {"meta": meta, "devices": devices, "salts": salts, "coverage": coverage,
             "assignments": sorted(rec.values(), key=lambda s: (str(s["device"]), int(s["seq"]))), "manual": man}
+
+
+ALWAYS = {"from_ms": 0, "to_ms": None, "policy": None, "version": None, "unknown": True}
+
+
+def parse_windows(text):
+    """Enrollment windows of one device. Anything unreadable fails safe: the device counts as enrolled at all
+    times (ALWAYS), so its rows can never be confirmed ordinary."""
+    try:
+        wins = json.loads(text or "[]")
+    except (TypeError, ValueError):
+        return [dict(ALWAYS)]
+    if not isinstance(wins, list) or not wins:
+        return [dict(ALWAYS)]
+    out = []
+    for w in wins:
+        if not isinstance(w, dict):
+            return [dict(ALWAYS)]
+        lo, hi = w.get("from_ms"), w.get("to_ms")
+        w = dict(w)
+        w["from_ms"] = int(lo) if isinstance(lo, (int, float)) and not isinstance(lo, bool) else 0
+        w["to_ms"] = int(hi) if isinstance(hi, (int, float)) and not isinstance(hi, bool) else None
+        out.append(w)
+    return out
+
+
+def _enrollment(research):
+    """Windows per device, plus fail-safe windows for devices known only from their records or coverage: a
+    device with a log was enrolled, so missing windows mean unknown, never ordinary."""
+    devices = {dev: (wins or [dict(ALWAYS)]) for dev, wins in research["devices"].items()}
+    seen = {s["device"] for s in research["assignments"]} | {d for d, _ in research["coverage"]}
+    for dev in seen:
+        devices.setdefault(dev, [dict(ALWAYS)])
+    return devices
 
 
 def _window_key(w):
@@ -314,6 +350,11 @@ def build_sidecars(rid, cid, ivl, last_ivl, rtype, review_time, research, nda_s)
                         if obs & OBS_RECONCILED:
                             f |= 64
                             stats["target_unknown"] += 1
+                        elif obs & OBS_FILTER:
+                            if a.get("obs_target") is None:  # never scored with the transformation
+                                f |= 8
+                                a["override"] = 1
+                                stats["target_overrides"] += 1
                         elif (obs & OBS_PROVIDER_TARGET or a.get("obs_target") is None
                               or a.get("assigned_target") is None
                               or abs(float(a["obs_target"]) - float(a["assigned_target"])) > 5e-4):
@@ -334,11 +375,12 @@ def build_sidecars(rid, cid, ivl, last_ivl, rtype, review_time, research, nda_s)
     status[(role == 1) | (role == 3)] = 2
     rest = status == 0
     rest[retracted_rows] = False
-    if research["devices"]:
+    enrollment = _enrollment(research)
+    if enrollment:
         days_ms = _day_start_ms(review_time.astype(np.int64), nda_s)
         cov = research["coverage"]
         ok = np.ones(n, bool)
-        for dev, wins in research["devices"].items():
+        for dev, wins in enrollment.items():
             enrolled = np.zeros(n, bool)
             for w in wins:
                 lo = int(w.get("from_ms", 0) or 0)
