@@ -1,0 +1,63 @@
+# Recurring infrastructure requirements (from EX01-EX04), for an eventual general training / queueing system
+
+This is a record, not a plan of work: framework development stays out of the experiments' critical path. Each item names the workaround the experiments used.
+
+## Scheduling and execution
+
+1. **Dependency DAG with integrity gates.**
+   - Need: steps (export → verify → proofs → training lanes → report → selection → screen → conditional confirmation) run in order, and stop dependent steps on a failed check.
+   - Workaround: bash pipelines with `until` loops on marker files (`.gpu0-free`, `.gatedump-applied`) and `grep` on summary JSON.
+2. **GPU policy as configuration.**
+   - Need: allowed devices (0, 1), excluded devices (2: llama-swap; 3: owner), and "do not take over a busy GPU".
+   - Workaround: `env.sh` `gpu_free` plus `r01_queue.py` claims per GPU.
+3. **No nested tickets.**
+   - Need: a job holding a GPU claim must be able to run sub-steps without registering new tickets.
+   - What happened: EX03 ticket 000087's trainer smoke failed inside an outer ticket and was re-run separately.
+4. **Accounting.**
+   - Need: GPU-hours per experiment and per step.
+   - Workaround: reconstructed from `artifacts/coordination/queue/history.jsonl`. It should be a first-class report.
+5. **Resumable runs.**
+   - Need: resume from snapshots, already present in `expertium_decay.py`.
+   - Workaround: the scratch resume copies used for reproducibility tests (EX03 §7.3) had to be assembled by hand, by rewriting `protocol.json` / `latest.json`. A "replay from snapshot N into a scratch folder" command is needed.
+
+## Provenance and code state
+
+6. **Run-tree immutability during runs.**
+   - What happened: a scorer-only commit landed while EX03 round 1 trained. `implementation_sha256` showed the training code was unchanged.
+   - Need: lock the run tree, or record per-run diffs automatically.
+7. **Opt-in flags proliferate as environment variables.**
+   - Examples: `EX03_GATES`, `EX03_GATE_DUMP`, `EX04_LOSS`, `EX02_RESET`, `EX02_RANK_DIR`, `EX01_DUMP_CURVE`, `HELDOUT_USERS_FILE_ONLY`, `RWKV_HOST_TUNING`, …
+   - Need: a typed experiment configuration, recorded in every result file, with "all unset = release" checked once per tree.
+8. **Trainer extension points.**
+   - Currently handled by in-process monkeypatching of `CatchUp.optimizer` / `CatchUp.loss`. That includes a re-entrancy depth guard, because `CatchUp.loss` re-enters under the state-carry context.
+   - Need first-class hooks for: a custom loss, a parameter subset or freezing, an eval-mode (dropout-off) forward, extra regularisers, and per-update side logs.
+9. **Identity-proof harness as a library.**
+   - Every EX needed the same pattern: flag off = stock (training path bitwise; scorer rows), zero-init = release, gradients non-zero per layer step.
+   - Workaround: rebuilt per experiment (`ex03_updates.py` → `ex04_updates.py`).
+
+## State, inputs and evaluation
+
+10. **Carried-state contexts as explicit objects.**
+    - `StateCarry.attach` resets only on a user change. Re-running a window, or switching mode, silently reuses state. This caused the withdrawn EX03 diagnostic (v1) and two probe errors.
+    - Need: an API that creates independent contexts and asserts once-per-window chronological advance.
+11. **Random id/day code draws differ between training and scoring.**
+    - Per-window seeds with `batched_id_encodings` in training; `2025 + user` in the scorer.
+    - Need: a recorded draw policy, plus a way to score under alternative draws (`--seed-offset` exists in the scorer only).
+12. **Cohort registry.**
+    - Need: which user sets exist, which experiments examined them (screen, selection, confirmation, release decisions), and enforcement of sealed sets (the 500 final-test users).
+    - Workaround: written into each design by hand.
+13. **Label DBs for arbitrary user lists.**
+    - Need: scoring users outside the scorer pools.
+    - Workaround: a separate validation label DB plus `HELDOUT_USERS_FILE_ONLY`.
+14. **Per-review side outputs.**
+    - Needed for: curve inputs (EX01), ranks (EX02), gate values (EX03), predictions.
+    - Each was an ad-hoc dump. Need: a common per-review output schema keyed by `review_th`, with a guarantee (tested) that side outputs never change predictions (EX03 check 2 had to prove it after the fact).
+15. **Teacher-target caches.**
+    - Need: export and verify KD replay caches for arbitrary user sets and precisions, with provenance (teacher hash, residual-inclusive definition).
+    - Workaround: done manually in EX03 A2/A3.
+
+## Artifacts
+
+16. **Artifacts are git-ignored.**
+    - Every commit needs `git add -f`; one EX02 commit silently failed without it.
+    - Need: an artifact store, or an explicit allow-list, that separates committed small results from server-only arrays and checkpoints.
