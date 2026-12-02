@@ -5,6 +5,12 @@ Descriptive measurement; there is no adoption go rule. Every number here measure
 - A large reset penalty shows that the model needs that stream's state to be in distribution. It does not show that the stream carries that much useful information.
 - Bypass and Shapley values are attributions under the bypass intervention. They do not show that a retrained model could drop a stream.
 
+**Revision (2026-12-02, after independent review; wording only, no intervention or replay changed).** Two interpretations are corrected:
+- late-position reset penalties are observed conditional effects, not upper bounds on the value of older history;
+- q = 0 reviews measure spillover, not a clean "other streams only" pathway.
+
+A fact on how few benchmark reviews follow a card or note reset at large K is added. All measured values are unchanged.
+
 ## Provenance
 
 | item | value |
@@ -129,9 +135,9 @@ Bins are 0, 1, 2-3, 4-7, 8-15, 16-63 and 64-255. The curve's p = 256 at K = 256 
 The registered form averages over every review in a bin. It mixes two kinds of review:
 
 - reviews whose entity has already been reset at least once, so they follow a real cut (piece q ≥ 1);
-- reviews still in the entity's first piece (q = 0). These read the same stream-s state as C0, so they change only through other streams' layer steps.
+- reviews still in the entity's first piece (q = 0). The entity itself has not been reset. That does **not** mean its state equals C0's: Small's streams are interleaved by layer, so other entities' resets change the canonical representation x that this entity's later layer steps read. They can also change the state those layer steps store. q = 0 reviews therefore measure **spillover**: effects that reach a review although its own entity was not cut, partly through other streams and partly through this stream's own altered inputs and stored state. The split is not a clean separation into independent pathways.
 
-The q split is a **supplementary, post-hoc** breakdown; it was not in A2. It isolates the reviews that actually follow a reset. Both forms are given below. Review counts per bin, the registered tables for both heads and every CI are in `ex02-stage2-tables.md`.
+The q split is a **supplementary, post-hoc** breakdown; it was not in A2. It selects the reviews that actually follow a reset of their own entity (it does not isolate the reset from spillover). Both forms are given below. Review counts per bin, the registered tables for both heads and every CI are in `ex02-stage2-tables.md`.
 
 ### 3a. After a reset (q ≥ 1): Δ% vs C0 by position
 
@@ -170,7 +176,7 @@ Instant head:
 
 For deck, preset and user, almost every review follows a reset (the entity is the deck, the preset or the user), so the registered and the q ≥ 1 forms nearly coincide.
 
-### 3b. Reviews before their entity's first reset (q = 0): effects through other streams
+### 3b. Reviews before their entity's first reset (q = 0): spillover
 
 | stream, K | curve: reviews, Δ% | instant: reviews, Δ% |
 |---|---|---|
@@ -181,7 +187,11 @@ For deck, preset and user, almost every review follows a reset (the entity is th
 | note, 4 | 2,459,129, +0.26 [+0.18, +0.34] | 1,857,875, +0.46 [+0.39, +0.53] |
 | card or note, K ≥ 64 | | ≤ +0.01 |
 
-The K = 1 curve q = 0 reviews are second answers. Their prediction was made at the card's first answer, which reads exactly C0's card state. So their +76% (card) and +18% (note) come only from the other streams, which read the canonical x after every other card's (or note's) reset.
+The K = 1 curve q = 0 reviews are second answers. Their prediction was made at the card's first answer, before that card has had any reset. They still worsen by +76% (card) and +18% (note). This is **spillover** from every *other* card's (or note's) reset. It reaches the review through the interleaved layer steps:
+- the deck, note, preset and user streams read the canonical x after those resets and carry the change in their own states;
+- the reviewed card's own later layer steps read that altered x.
+
+Even this card's stored state need not equal C0's. The data do not apportion the spillover among these routes, and they do not show the routes are independent.
 
 ### Measured facts (position)
 
@@ -193,15 +203,29 @@ The K = 1 curve q = 0 reviews are second answers. Their prediction was made at t
    - The penalty decays slowly and is still clearly above 0 at 64-255 answers into a piece.
    - At 64-255 the curve penalties are preset +2.0%, user +0.60% and deck +0.40%, and the instant penalties are +0.92%, +0.75% and +0.40%.
 3. **User stream, instant head.** The penalty is not largest right after the reset. It peaks at positions 2-7: K = 4 gives +16.2% at p = 0, +25.9% at p = 1 and +33.5% at p = 2-3, and K = 16 peaks at 4-7 (+16.4%). For K ≥ 16 it then decays.
-4. **Spillover.** Stage 1's reset-each (K = 1) penalties for card and note include a large indirect part carried by the other streams. The indirect part is negligible from K = 16 on.
+4. **Spillover.** Stage 1's reset-each (K = 1) penalties for card and note include a large part (+76% and +18% on the curve head) that reaches reviews whose own entity was not reset. It arrives through the interleaved representation: other streams' states, and the entity's own inputs and stored state. It is not a separable "other streams only" pathway. On q = 0 reviews it is ≤ +0.07% from K = 16 on.
+5. **Few benchmark reviews follow a card or note reset at large K.** The share of benchmark reviews that follow at least one reset of their own entity (q ≥ 1) is:
+
+   | Stream | K = 16 | K = 64 | K = 256 |
+   |---|---|---|---|
+   | card (curve) | 15.5% | 1.3% | 0% |
+   | note (curve) | 39.0% | 20.4% | 10.2% |
+   | deck, preset, user | 85-100% | 85-100% | 85-100% |
+
+   The benchmark stops at a card's 128th answer, so card resets at K = 256 never precede a benchmark review. The card 16-63 position bins hold only 46,501 (K = 16) and 57,236 (K = 64) reviews, 0.55-0.68% of the benchmark. Small **aggregate** card and note penalties at large K therefore mostly reflect how few reviews follow a reset, not a small per-review effect after one.
 
 ### What position since reset can and cannot separate
 
-A2 reads the late-position penalty as the sustained cost and the early-position excess as the boundary cost. These data add two qualifications.
+A2 proposed reading the late-position penalty as the sustained cost and the early-position excess as the boundary cost. These data add qualifications.
 
-- **The early excess has two possible sources.** In a piece, a state at position p holds the p most recent answers of its entity. So a penalty that decays with p fits boundary disruption (a fresh state that is out of distribution for the layers reading it). It equally fits loss of recent information that the refilling state recovers. Position alone does not separate the two. What it does give, per stream, is **an upper bound on the sustained cost of losing history beyond the most recent p answers**:
-  - for the card stream, about +0.4-0.5% (curve) and +0.5% (instant) beyond the most recent 16-63 answers;
-  - for preset, user and deck, at least the 64-255 values above. Those streams have not converged even then.
+- **The early excess has two possible sources.** In a piece, a state at position p holds the p most recent answers of its entity. So a penalty that decays with p fits boundary disruption (a fresh state that is out of distribution for the layers reading it). It equally fits loss of recent information that the refilling state recovers. Position alone does not separate the two.
+- **Late-position penalties are observed conditional effects, not bounds.** For example, the card stream shows about +0.4-0.5% (curve) and +0.5% (instant) at positions 16-63; preset, user and deck show the 64-255 values above. Each is the measured change for the reviews in that bin, given this intervention. It is **not** a formal upper (or lower) bound on the value of older history. It combines:
+  - the missing history;
+  - the changed state distribution, since a state rebuilt from p answers differs from a full-history state in more than its information;
+  - interactions with the other streams (spillover, above);
+  - the population of reviews that reach that position. High positions exist only for long entities, so bins differ in which cards, notes or users they contain.
+
+  It also says nothing about reviews that never follow a reset. For card and note at large K that is most of the benchmark (fact 5).
 - **Persistence also has two possible readings.** A penalty that persists at 64-255 (preset, user, deck) fits the stream's state carrying information accumulated over hundreds of answers. It equally fits a state whose statistics take hundreds of answers to return to the regime the model saw in training. The second reading is also a dependency on being in distribution, not information content. The design's deferred mean-state and donor-state controls are the intended way to separate these; they have not been run.
 - **The user instant peak at p = 2-7 is a measured fact without an established cause.** One untested hypothesis: a zero user state is in distribution (every sample starts from a zero state), while a state built from a few events, next to explicit features that describe a long history, is not. Testing it would need the training sample construction (whether training samples start mid-history from a fresh state) and a state-substitution control. Neither was examined here.
 - **The bins mix review populations.** High positions exist only for long entities. At q ≥ 1 for the card stream at K = 64, they are cards with 64+ answers. Comparisons across bins or across K are therefore not like-for-like.
