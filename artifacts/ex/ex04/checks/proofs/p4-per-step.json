@@ -1,0 +1,313 @@
+{
+ "tree": "/mnt/bulk/ML/anki-rwkv-work/wt/ex04-run",
+ "gates": "G1",
+ "ex04_loss": "binary_instant",
+ "runner_hooks": 0.0,
+ "seed_offset": 0,
+ "force_eval": false,
+ "jit": false,
+ "master": "/mnt/bulk/ML/anki-rwkv-work/wt/ex04-run/artifacts/small-model/ex04-start/G1/master.pth",
+ "users": [
+  8632,
+  6115
+ ],
+ "chunk": 256,
+ "optimizer": "gates",
+ "device": "cuda",
+ "steps": [
+  {
+   "user": 8632,
+   "offset": 0,
+   "reviews": 256,
+   "loss": 0.014359734021127224,
+   "loss_hex": "0x1.d68a2e0000000p-7",
+   "start_sha256": "73d3b53dc6f6c0b8",
+   "grad_sha256": "71c770099951b952",
+   "params_with_grad": 1,
+   "recomputed_binary_ll": 0.014359734392546708,
+   "training_flag_after_loss": false,
+   "seed_offset": 0,
+   "gate_grads": {
+    "ex03_gate_c": [
+     -0.000874497345648706,
+     0.0034452059771865606,
+     -0.00146215979475528,
+     0.0038223005831241608,
+     0.002387553919106722
+    ]
+   },
+   "gate_grads_finite": true,
+   "per_layer_step_abs_grad": [
+    {
+     "stream": 0,
+     "layer": 0,
+     "abs_grad_a": 0.0024241084465757012
+    },
+    {
+     "stream": 1,
+     "layer": 0,
+     "abs_grad_a": 0.0005804555694339797
+    },
+    {
+     "stream": 2,
+     "layer": 0,
+     "abs_grad_a": 0.00146215979475528
+    },
+    {
+     "stream": 3,
+     "layer": 0,
+     "abs_grad_a": 0.002586777089163661
+    },
+    {
+     "stream": 4,
+     "layer": 0,
+     "abs_grad_a": 0.00029777188319712877
+    },
+    {
+     "stream": 0,
+     "layer": 1,
+     "abs_grad_a": 0.0003866083861794323
+    },
+    {
+     "stream": 1,
+     "layer": 1,
+     "abs_grad_a": 0.00043073064807686023
+    },
+    {
+     "stream": 3,
+     "layer": 1,
+     "abs_grad_a": 0.0028849730733782053
+    },
+    {
+     "stream": 4,
+     "layer": 1,
+     "abs_grad_a": 0.0003682688111439347
+    },
+    {
+     "stream": 1,
+     "layer": 2,
+     "abs_grad_a": 0.001106949282984715
+    },
+    {
+     "stream": 3,
+     "layer": 2,
+     "abs_grad_a": 0.0016494496958330274
+    },
+    {
+     "stream": 4,
+     "layer": 2,
+     "abs_grad_a": 0.002317056991159916
+    },
+    {
+     "stream": 1,
+     "layer": 3,
+     "abs_grad_a": 0.0021550229284912348
+    }
+   ],
+   "layer_steps": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "grad_norm": 0.005923047661781311,
+   "seconds": 4.02,
+   "weights_finite": true
+  },
+  {
+   "user": 6115,
+   "offset": 0,
+   "reviews": 256,
+   "loss": 0.6381243467330933,
+   "loss_hex": "0x1.46b83c0000000p-1",
+   "start_sha256": "898cf5837243bc5c",
+   "grad_sha256": "7046786431ca8bd1",
+   "params_with_grad": 1,
+   "recomputed_binary_ll": 0.6381243126041125,
+   "training_flag_after_loss": false,
+   "seed_offset": 0,
+   "gate_grads": {
+    "ex03_gate_c": [
+     -0.016076862812042236,
+     0.00915136095136404,
+     0.004806128330528736,
+     -0.00198455061763525,
+     -0.005972859915345907
+    ]
+   },
+   "gate_grads_finite": true,
+   "per_layer_step_abs_grad": [
+    {
+     "stream": 0,
+     "layer": 0,
+     "abs_grad_a": 0.030874041374772787
+    },
+    {
+     "stream": 1,
+     "layer": 0,
+     "abs_grad_a": 0.008425876323599368
+    },
+    {
+     "stream": 2,
+     "layer": 0,
+     "abs_grad_a": 0.005427127878647298
+    },
+    {
+     "stream": 3,
+     "layer": 0,
+     "abs_grad_a": 0.001150775235146284
+    },
+    {
+     "stream": 4,
+     "layer": 0,
+     "abs_grad_a": 0.005671962164342403
+    },
+    {
+     "stream": 0,
+     "layer": 1,
+     "abs_grad_a": 0.017692254157736897
+    },
+    {
+     "stream": 1,
+     "layer": 1,
+     "abs_grad_a": 0.0033261821372434497
+    },
+    {
+     "stream": 3,
+     "layer": 1,
+     "abs_grad_a": 0.0037911334075033665
+    },
+    {
+     "stream": 4,
+     "layer": 1,
+     "abs_grad_a": 0.005514783784747124
+    },
+    {
+     "stream": 1,
+     "layer": 2,
+     "abs_grad_a": 0.005466209244332276
+    },
+    {
+     "stream": 3,
+     "layer": 2,
+     "abs_grad_a": 0.0046249087899923325
+    },
+    {
+     "stream": 4,
+     "layer": 2,
+     "abs_grad_a": 0.0058156815357506275
+    },
+    {
+     "stream": 1,
+     "layer": 3,
+     "abs_grad_a": 0.0012072568060830235
+    }
+   ],
+   "layer_steps": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "grad_norm": 0.02012275531888008,
+   "seconds": 0.17,
+   "weights_finite": true
+  }
+ ]
+}

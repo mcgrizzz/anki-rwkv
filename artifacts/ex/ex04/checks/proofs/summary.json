@@ -1,0 +1,111 @@
+{
+ "P1 training path: flag off = stock (loss, input, every gradient bitwise)": {
+  "updates": 6,
+  "pass": true
+ },
+ "P1 scoring path: EX04 tree, variables unset = stock scorer rows (8 check users)": {
+  "users": 8,
+  "differing_fields": [],
+  "pass": true
+ },
+ "P2 objective: loss = recomputed hard-label binary instant LogLoss (rel <= 1e-6), every update": {
+  "updates": 6,
+  "max_rel_difference": 8.686536856605568e-08,
+  "pass": true
+ },
+ "P3 dropout off: runner hook, seed offsets 0 vs 1 bitwise equal (loss, gate gradients), every update": {
+  "updates": 6,
+  "pass": true,
+  "training_flag_after_loss": [
+   false
+  ]
+ },
+ "P3 hooked forward = explicit eval-mode forward, bitwise": {
+  "pass": true
+ },
+ "P3 sensitivity: train mode (dropout on), seed offsets 0 vs 1 differ at the first update": {
+  "pass": true
+ },
+ "P4 gate gradients at step 0 finite and non-zero for all 5 streams": {
+  "dL/dc_s": [
+   -0.000874497345648706,
+   0.0034452059771865606,
+   -0.00146215979475528,
+   0.0038223005831241608,
+   0.002387553919106722
+  ],
+  "pass": true
+ },
+ "P4 every (stream, layer) step's gate value gets a non-zero gradient (eager)": {
+  "steps": 13,
+  "per_step": [
+   [
+    0,
+    0,
+    0.0024241084465757012
+   ],
+   [
+    1,
+    0,
+    0.0005804555694339797
+   ],
+   [
+    2,
+    0,
+    0.00146215979475528
+   ],
+   [
+    3,
+    0,
+    0.002586777089163661
+   ],
+   [
+    4,
+    0,
+    0.00029777188319712877
+   ],
+   [
+    0,
+    1,
+    0.0003866083861794323
+   ],
+   [
+    1,
+    1,
+    0.00043073064807686023
+   ],
+   [
+    3,
+    1,
+    0.0028849730733782053
+   ],
+   [
+    4,
+    1,
+    0.0003682688111439347
+   ],
+   [
+    1,
+    2,
+    0.001106949282984715
+   ],
+   [
+    3,
+    2,
+    0.0016494496958330274
+   ],
+   [
+    4,
+    2,
+    0.002317056991159916
+   ],
+   [
+    1,
+    3,
+    0.0021550229284912348
+   ]
+  ],
+  "pass": true
+ },
+ "ALL PASS": true
+}

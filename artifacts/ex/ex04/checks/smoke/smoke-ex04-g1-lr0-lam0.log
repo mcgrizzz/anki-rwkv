@@ -1,0 +1,8 @@
+[queue] 000223-ex04 registered for gpu: EX04 runner smoke ex04-g1-lr0-lam0 (GPU0)
+[queue] 000223-ex04 started after 0:00:00; holds gpu
+[ex04] G1: AdamW over ['ex03_gate_c'] (5 values), betas (0.9, 0.999), eps 1e-18, weight_decay 0, lam 0, peak lr 0; dropout off (eval-mode forward); loss EX04_LOSS=binary_instant; no distillation
+expertium/E89-F65e-F77a: 2 users, 1,024 reviews
+Monitoring GPU power; leaving the 250 W cap unchanged
+[####################] 100.0%   1/2 users  0.00M |     901 rev/s avg     901 now |     1s ETA    0s [####################] 100.0%   1/2 users  0.00M |     901 rev/s avg       0 now |     1s ETA    0s [####################] 100.0%   2/2 users  0.00M |     692 rev/s avg       0 now |     1s ETA    0s 
+{"smoke": "ex04-g1-lr0-lam0", "exit": 0, "status": "complete", "updates": 2, "reviews": 1024, "error": null, "seconds": 17.0}
+[queue] 000223-ex04 finished with exit code 0 after 0:00:19; released gpu

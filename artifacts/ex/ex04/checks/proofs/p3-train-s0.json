@@ -1,0 +1,175 @@
+{
+ "tree": "/mnt/bulk/ML/anki-rwkv-work/wt/ex04-run",
+ "gates": "G1",
+ "ex04_loss": "binary_instant",
+ "runner_hooks": null,
+ "seed_offset": 0,
+ "force_eval": false,
+ "jit": true,
+ "master": "/mnt/bulk/ML/anki-rwkv-work/wt/ex04-run/artifacts/small-model/ex04-start/G1/master.pth",
+ "users": [
+  8632,
+  6115
+ ],
+ "chunk": 256,
+ "optimizer": "gates",
+ "device": "cuda",
+ "steps": [
+  {
+   "user": 8632,
+   "offset": 0,
+   "reviews": 256,
+   "loss": 0.014731808565557003,
+   "loss_hex": "0x1.e2bb5e0000000p-7",
+   "start_sha256": "73d3b53dc6f6c0b8",
+   "grad_sha256": "bf454f4cf5721145",
+   "params_with_grad": 1,
+   "recomputed_binary_ll": 0.014731809643481445,
+   "training_flag_after_loss": true,
+   "seed_offset": 0,
+   "gate_grads": {
+    "ex03_gate_c": [
+     -0.0012881793081760406,
+     0.0030084906611591578,
+     -0.0005202526808716357,
+     0.0049631125293672085,
+     0.002132517984136939
+    ]
+   },
+   "gate_grads_finite": true,
+   "grad_norm": 0.006337286438792944,
+   "seconds": 13.28,
+   "weights_finite": true
+  },
+  {
+   "user": 8632,
+   "offset": 256,
+   "reviews": 256,
+   "loss": 0.12124182283878326,
+   "loss_hex": "0x1.f09b440000000p-4",
+   "start_sha256": "9e4580d84def59e2",
+   "grad_sha256": "dbf95cfa5c928b30",
+   "params_with_grad": 1,
+   "recomputed_binary_ll": 0.12124182332220512,
+   "training_flag_after_loss": true,
+   "seed_offset": 0,
+   "gate_grads": {
+    "ex03_gate_c": [
+     -0.002833473728969693,
+     -0.0006336950464174151,
+     -0.0009795946534723043,
+     0.003057332243770361,
+     0.002067169174551964
+    ]
+   },
+   "gate_grads_finite": true,
+   "grad_norm": 0.00479689659550786,
+   "seconds": 0.49,
+   "weights_finite": true
+  },
+  {
+   "user": 8632,
+   "offset": 512,
+   "reviews": 256,
+   "loss": 0.007445567287504673,
+   "loss_hex": "0x1.e7f3e40000000p-8",
+   "start_sha256": "22da98f4a81f00b7",
+   "grad_sha256": "7d8b37fa83b6cc16",
+   "params_with_grad": 1,
+   "recomputed_binary_ll": 0.0074455669709664885,
+   "training_flag_after_loss": true,
+   "seed_offset": 0,
+   "gate_grads": {
+    "ex03_gate_c": [
+     -0.0003300942189525813,
+     5.537565448321402e-05,
+     0.00012583260831888765,
+     -0.0008119717240333557,
+     -0.0009510270319879055
+    ]
+   },
+   "gate_grads_finite": true,
+   "grad_norm": 0.0013006202643737197,
+   "seconds": 0.71,
+   "weights_finite": true
+  },
+  {
+   "user": 6115,
+   "offset": 0,
+   "reviews": 256,
+   "loss": 0.642053484916687,
+   "loss_hex": "0x1.48bb3c0000000p-1",
+   "start_sha256": "898cf5837243bc5c",
+   "grad_sha256": "953ee1fefc7f7c6e",
+   "params_with_grad": 1,
+   "recomputed_binary_ll": 0.6420534831739234,
+   "training_flag_after_loss": true,
+   "seed_offset": 0,
+   "gate_grads": {
+    "ex03_gate_c": [
+     -0.02203862927854061,
+     0.022345423698425293,
+     0.007349401246756315,
+     0.0006570746190845966,
+     -0.0038448830600827932
+    ]
+   },
+   "gate_grads_finite": true,
+   "grad_norm": 0.03246917948126793,
+   "seconds": 0.63,
+   "weights_finite": true
+  },
+  {
+   "user": 6115,
+   "offset": 256,
+   "reviews": 256,
+   "loss": 0.28781452775001526,
+   "loss_hex": "0x1.26b8da0000000p-2",
+   "start_sha256": "c490a01755173cab",
+   "grad_sha256": "3bfc0387f551897d",
+   "params_with_grad": 1,
+   "recomputed_binary_ll": 0.2878144962531075,
+   "training_flag_after_loss": true,
+   "seed_offset": 0,
+   "gate_grads": {
+    "ex03_gate_c": [
+     -0.011775574646890163,
+     0.0009426653850823641,
+     -0.01280877273529768,
+     -0.014236753806471825,
+     4.407670348882675e-05
+    ]
+   },
+   "gate_grads_finite": true,
+   "grad_norm": 0.022501211613416672,
+   "seconds": 0.76,
+   "weights_finite": true
+  },
+  {
+   "user": 6115,
+   "offset": 512,
+   "reviews": 256,
+   "loss": 0.2806900143623352,
+   "loss_hex": "0x1.1f6d340000000p-2",
+   "start_sha256": "f476154228b84499",
+   "grad_sha256": "c5b605133a5014b9",
+   "params_with_grad": 1,
+   "recomputed_binary_ll": 0.2806900028627254,
+   "training_flag_after_loss": true,
+   "seed_offset": 0,
+   "gate_grads": {
+    "ex03_gate_c": [
+     -0.002835816703736782,
+     -0.009739450179040432,
+     -0.0003844700986519456,
+     0.0015655944589525461,
+     0.003340106923133135
+    ]
+   },
+   "gate_grads_finite": true,
+   "grad_norm": 0.010800646618008614,
+   "seconds": 0.18,
+   "weights_finite": true
+  }
+ ]
+}
