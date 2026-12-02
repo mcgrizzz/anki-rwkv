@@ -246,9 +246,16 @@ CARDS_D = {401: [(0, 3, 0, 1, -600), (2, 3, 1, 4, 1), (6, 3, 1, 10, 4), (30, 3, 
            405: [(0, 3, 0, 1, -600), (3, 3, 1, 20, 1), (30, 3, 1, 20, 20)],
            406: [(0, 3, 0, 1, -600), (2, 3, 1, 10, 1), (14, 3, 1, 12, 10), (26, 3, 1, 20, 12)],
            407: [(0, 3, 0, 1, -600), (3, 3, 1, 5, 1), (8, 3, 1, 9, 5), (30, 3, 1, 20, 9)],
-           408: [(0, 3, 0, 1, -600), (3, 3, 1, 5, 1), (8, 3, 1, 9, 5), (31, 3, 1, 20, 9)]}
+           408: [(0, 3, 0, 1, -600), (3, 3, 1, 5, 1), (8, 3, 1, 9, 5), (31, 3, 1, 20, 9)],
+           # excluded opportunity at day 6; its next review is ordinary timing (class 5)
+           409: [(0, 3, 0, 1, -600), (2, 3, 1, 4, 1), (6, 3, 1, 10, 4), (30, 3, 1, 20, 10)],
+           # treated 5 -> 9 at day 6, cancelled and restored (card back to 5), reviewed at day 11
+           410: [(0, 3, 0, 1, -600), (2, 3, 1, 4, 1), (6, 3, 1, 9, 4), (11, 3, 1, 12, 5)],
+           # treated 5 -> 4 at day 26, observed on time at day 30, which is itself a control opportunity (base 6)
+           411: [(0, 3, 0, 1, -600), (2, 3, 1, 4, 1), (26, 3, 1, 4, 4), (30, 3, 1, 6, 4), (38, 3, 1, 15, 6)]}
 SALT_D = "d00dd00dd00dd00dd00dd00dd00dd00d"
-# (seq, mech, arm, cid, day, base, assigned ivl, end_reason, base/assigned target, obs_target, obs_flags)
+# (seq, mech, arm, cid, day, base, assigned ivl, end_reason, base/assigned target, obs_target, obs_flags[,
+#  (cancel_ms, cancel_reason)])
 SCEN_D = [
     (1, 3, 1, 401, 6, 10, None, 1, (0.9, 0.86), 0.86, 0),    # E2T honoured: no flag; follow-up 24 <= 27: 1
     (2, 3, 1, 402, 8, 9, None, 1, (0.9, 0.85), 0.9, 0),      # target reset before the observation: flag 8
@@ -257,6 +264,10 @@ SCEN_D = [
     (5, 2, 0, 405, 30, 20, 20, 0, None, None, None),         # control, horizon beyond the data: censored (-1)
     (6, 3, 1, 407, 8, 9, None, 1, (0.9, 0.85), 0.83, 8),     # rule target transformed; rule changed since: no flag
     (7, 3, 1, 408, 8, 9, None, 1, (0.9, 0.85), None, 8),     # transformation never used on this device: flag 8
+    (8, 2, -1, 409, 6, 10, None, 0, None, None, None),       # excluded: no draw, role 6, next review class 5
+    (9, 2, 1, 410, 6, 5, 9, 1, None, None, 0, (BASE + 7 * DAY, 1)),  # cancelled + restored: flags 2|8|16, class 4
+    (10, 2, 1, 411, 26, 5, 4, 1, None, None, 0),             # observed on time: status 2 although row 30 is role 4
+    (11, 2, 0, 411, 30, 6, 6, 1, None, None, None),          # control opportunity at the observation row
 ]
 CLIENT_SCHEMA = """
     create table rr01_meta (key text primary key, value text);
@@ -268,7 +279,7 @@ CLIENT_SCHEMA = """
       max_ivl integer, grade integer, scheduler integer, hold_until_ms integer, pool_size integer, rid integer,
       outcome integer, end_reason integer, observed_rid integer, status integer, updated_ms integer,
       payload text, base_target real, assigned_target real, saved_target real, obs_target real, obs_flags integer,
-      primary key (device, seq));"""
+      cancel_ms integer, cancel_reason integer, primary key (device, seq));"""
 
 
 def windows_d(closed):
@@ -296,22 +307,26 @@ def member_d(snapshot):
         else:
             con.execute("insert into rr01_devices values ('devD', ?, ?, 1)", (json.dumps(own), SALT_D))
             con.executemany("insert into rr01_coverage values ('devD', ?)", [(day_ms(d),) for d in range(5, 41)])
-            for seq, mech, arm, c, d, base, assigned, end, targets, obs_t, obs_f in SCEN_D:
+            for seq, mech, arm, c, d, base, assigned, end, targets, obs_t, obs_f, *cancel in SCEN_D:
+                cancel_ms, cancel_reason = cancel[0] if cancel else (None, None)
                 pr = prev_rid(c, d, CARDS_D)
                 u = pol.draw(SALT_D, c, pr, "select")
                 p = max(0.0, u - 1e-9) if arm == 0 else min(1.0, u + 0.01)
+                if arm == -1:
+                    u, p = -1.0, 0.0  # excluded: no draw
                 base_t, assigned_t = targets or (None, None)
                 nxt = [dd for dd, e, *_ in CARDS_D[c] if e and dd > d]
                 obs_rid = rid(nxt[0], c) if end == 1 else None
                 treated = arm == 1
-                con.execute(f"insert into rr01_assignments values ({', '.join('?' * 35)})",
+                con.execute(f"insert into rr01_assignments values ({', '.join('?' * 37)})",
                             ("devD", seq, mech, "E2T" if mech == 3 else "E2", 1, arm, c, pr, rid(d, c) - 3000, u,
                              pol.draw(SALT_D, c, pr, "m") if treated else None,
                              pol.draw(SALT_D, c, pr, "round") if treated else None, p, 2.0 if treated else None,
                              1.0 if treated else None, base, assigned if (mech == 2 and treated) else None,
                              assigned if treated else None, 36500, 3, 3 if mech == 3 else 1, None, None, rid(d, c), 1,
                              end, obs_rid, 0, 200, (json.dumps({"base_source": "provider", "apply": "filter"}) if obs_f == 8 else json.dumps({"base_source": "core"})) if mech == 3 else None,
-                             base_t, assigned_t if treated else None, assigned_t, obs_t, obs_f))
+                             base_t, assigned_t if treated else None, assigned_t, obs_t, obs_f, cancel_ms,
+                             cancel_reason))
         con.commit()
         con.close()
     return build
@@ -326,7 +341,10 @@ def expected_rows_d():
                 (405, 30): (1, 4, 0),
                 (406, 14): (0, 0, 0),    # inside devM's window: devM has no log, so unknown
                 (407, 8): (1, 2, 0), (407, 30): (2, 3, 0),
-                (408, 8): (1, 2, 0), (408, 31): (2, 3, 8)})
+                (408, 8): (1, 2, 0), (408, 31): (2, 3, 8),
+                (409, 6): (1, 6, 0),
+                (410, 6): (1, 2, 0), (410, 11): (2, 3, 2 | 8 | 16),
+                (411, 26): (1, 2, 0), (411, 30): (2, 4, 0), (411, 38): (1, 5, 0)})
     return exp
 
 
@@ -582,17 +600,31 @@ def main():
             check(f"user {user}: registry-only device unknown, merged windows, E2T observation flags "
                   f"({len(exp)} rows)", not bad, str(bad)[:600])
             m = {k: int(v) for k, v in u.to_dict().items() if k.startswith("rr_")}
-            want_acc = dict(rr_assignments=7, rr_treated=6, rr_controls=1, rr_threshold=5, rr_target_overrides=2,
-                            rr_target_unknown=1, rr_missing_outcomes=1, rr_censored=1, rr_u_mismatch=0,
-                            rr_arm_mismatch=0)
+            want_acc = dict(rr_assignments=11, rr_treated=8, rr_controls=2, rr_excluded=1, rr_cancelled=1,
+                            rr_threshold=5, rr_target_overrides=2, rr_target_unknown=1, rr_missing_outcomes=1,
+                            rr_censored=1, rr_u_mismatch=0, rr_arm_mismatch=0)
             check(f"user {user}: E2T observation and follow-up accounting",
                   all(m.get(k) == v for k, v in want_acc.items()),
                   json.dumps({k: (m.get(k), v) for k, v in want_acc.items() if m.get(k) != v}))
             A = rs.read_sidecar(out, user, "research_assignments").set_index(["device", "seq"])
-            fu = {int(k[1]): (int(A.loc[k, "horizon_days"]), int(A.loc[k, "follow_up"])) for k in A.index}
-            check(f"user {user}: assignment-time follow-up horizon (both arms) and status",
-                  fu == {1: (27, 1), 2: (25, 1), 3: (25, 2), 4: (17, 0), 5: (50, -1), 6: (25, 1), 7: (25, 1)},
+            fu = {int(k[1]): (int(A.loc[k, "horizon_days"]), int(A.loc[k, "follow_up"])) for k in A.index
+                  if not pd.isna(A.loc[k, "horizon_days"])}
+            check(f"user {user}: assignment-time follow-up horizon (both arms) and status; none for exclusions",
+                  fu == {1: (27, 1), 2: (25, 1), 3: (25, 2), 4: (17, 0), 5: (50, -1), 6: (25, 1), 7: (25, 1),
+                         9: (17, 1), 10: (17, 1), 11: (19, 1)} and pd.isna(A.loc[("devD", 8), "follow_up"]),
                   str(fu))
+            cls = {(int(c), int(d)): int(k) for c, d, k in zip(rv["card_id"], day_of, rr["rr_class"])}
+            want_cls = {(401, 2): 1, (401, 30): 3, (402, 33): 3, (405, 30): 1, (406, 14): 0, (409, 6): 1,
+                        (409, 30): 5, (410, 11): 4, (411, 30): 3, (411, 38): 2}
+            check(f"user {user}: rr_class: ordinary, randomized, interrupted (cancelled), comparison, excluded, "
+                  "unknown; a randomized observation that is also an opportunity stays randomized",
+                  all(cls.get(k) == v for k, v in want_cls.items()),
+                  str({k: (cls.get(k), v) for k, v in want_cls.items() if cls.get(k) != v}))
+            d9, d8 = A.loc[("devD", 9)], A.loc[("devD", 8)]
+            check(f"user {user}: cancellation and exclusion kept with their draw (arm, m, p_select)",
+                  int(d9.arm) == 1 and int(d9.cancel_reason) == 1 and int(d9.cancel_ms) == BASE + 7 * DAY
+                  and float(d9.m) == 1.0 and int(d8.arm) == -1 and float(d8.p_select) == 0.0
+                  and pd.isna(d8.cancel_ms))
             d2, d5 = A.loc[("devD", 2)], A.loc[("devD", 5)]
             check(f"user {user}: observation target and control baseline kept",
                   float(d2.obs_target) == 0.9 and int(d2.override) == 1 and int(d5.max_ivl) == 36500

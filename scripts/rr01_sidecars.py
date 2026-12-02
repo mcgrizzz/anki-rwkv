@@ -13,7 +13,16 @@ research/user_id=N/data.parquet   one row per revlogs row
     rr_status   0 unknown, 1 confirmed not randomized, 2 timing randomized (E1 answer, or E2/E2T observation after an
                 applied treated assignment). Missing metadata is never read as 1.
     rr_role     0 none, 1 E1 inserted answer, 2 E2/E2T treated opportunity answered, 3 E2/E2T observation of an
-                applied treated assignment, 4 E2/E2T control opportunity answered, 5 E2/E2T observation of a control
+                applied treated assignment, 4 E2/E2T control opportunity answered, 5 E2/E2T observation of a control,
+                6 excluded opportunity answered (eligible, matched the user's exclusions; no draw). A row that is both
+                an observation and the next opportunity carries the opportunity's role; rr_class keeps the former
+    rr_class    the condition this row's timing came from (the previous answer's opportunity), for analyses that
+                need one label per review: 0 unknown (rr_status 0), 1 ordinary (no eligible opportunity before it),
+                2 comparison (observation of a control), 3 randomized (observation of a treated assignment),
+                4 interrupted (observation of a treated assignment the client recorded as interrupted: rr_flags
+                bit 4, including a manual cancellation), 5 excluded (the previous answer was eligible but matched the
+                user's exclusions, so it was never drawn). Unlike rr_role, it is not overwritten when the same row is
+                also the next opportunity. Training data is unchanged: every row is an ordinary review.
     rr_assign   row index into research_assignments (-1 none); for roles 3/5 the assignment observed
     rr_flags    on roles 3/5: bit 0 manual row (reschedule/forget) in between, bit 1 observed earlier than assigned,
                 bit 2 later than assigned (study days; bits 1-2 only for interval assignments, mech 2), bit 3 override
@@ -23,7 +32,7 @@ research/user_id=N/data.parquet   one row per revlogs row
                 Dynamic Desired Retention owning the card's target; for an assignment applied as a transformation of
                 a rule's target (client obs_flags 8), only when the transformation was never used, since following a
                 rule change is intended: obs_target is then the realized target), bit 4 the client recorded an interruption
-                (end_reason 2-5, or 6 on a target assignment), bit 5 observation answered in a filtered deck,
+                (end_reason 2-5, 6 on a target assignment, or a manual cancellation: cancel_ms), bit 5 observation answered in a filtered deck,
                 bit 6 (mech 3) target in force unknown: observed on another device or a client without research
                 support (those do not show cards by target retention, so the timing is the base schedule's),
                 bit 7 the deck's scheduler changed between assignment and observation.
@@ -41,6 +50,12 @@ research_assignments/user_id=N/data.parquet   one row per logged assignment or o
     6 the user left the study: a randomized due date stays, a randomized target is reset),
     status (0 active, 1 retracted; the client's 2 unconfirmed never reaches the sidecar: see below), updated_ms,
     payload, base_target (the target the scheduler resolved for the chosen grade: E2T, both arms),
+    cancel_ms / cancel_reason (the user cancelled the active assignment at cancel_ms: 1 the card was returned to its
+    usual schedule or target, 2 it had changed since and was left as it was; the arm, draw and p_select are kept and
+    the next review is still the outcome: intention-to-treat keeps these, per-protocol analyses treat them as
+    noncompliance, and cancellation may be informative, so it is reported by arm and modelled, never dropped),
+    arm -1: excluded opportunity (eligible by card state, grade and base interval; matched the exclusions before any
+    draw, identically for both arms; u_select -1, p_select 0; payload {"excluded": "tag"|"search"|"invalid"}),
     assigned_target (E2T treated: the randomized target), saved_target (the target the core saved with the answer),
     obs_target / obs_flags (E2T: the card's target when the observation was answered, and client flags, above),
     derived by the converter: confirm (1 confirmed by the client, 2 joined here), assign_th, observe_th (0 if not observed yet), elapsed_days (study days between the
@@ -92,10 +107,12 @@ ASSIGN_COLS = ["device", "seq", "mech", "policy", "version", "arm", "cid", "prev
                "u_round", "p_select", "a_eff", "m", "base_ivl", "assigned_ivl", "counterfactual_ivl", "max_ivl",
                "grade", "scheduler", "hold_until_ms", "pool_size", "rid", "outcome", "end_reason", "observed_rid",
                "status", "updated_ms", "payload", "base_target", "assigned_target", "saved_target", "obs_target",
-               "obs_flags"]
+               "obs_flags", "cancel_ms", "cancel_reason"]
 OUTCOME_APPLIED = 1
 STATUS_RETRACTED, STATUS_UNCONFIRMED = 1, 2
 MECH_E1, MECH_INTERVAL, MECH_THRESHOLD = 1, 2, 3
+ARM_EXCLUDED = -1
+CLASS_UNKNOWN, CLASS_ORDINARY, CLASS_COMPARISON, CLASS_RANDOMIZED, CLASS_INTERRUPTED, CLASS_EXCLUDED = range(6)
 CONFIRM_WINDOW_MS = 120_000
 DAY_MS = 86_400_000
 # client obs_flags (closure): the target in force was owned by a provider rule; the deck's scheduler changed;
@@ -238,7 +255,10 @@ def build_sidecars(rid, cid, ivl, last_ivl, rtype, review_time, research, nda_s)
     role = np.zeros(n, np.int64)
     assign = np.full(n, -1, np.int64)
     flags = np.zeros(n, np.int64)
-    stats = {k: 0 for k in ("assignments", "treated", "controls", "retracted", "no_rid", "not_in_rows",
+    klass = np.zeros(n, np.int64)
+    randomized_timing = np.zeros(n, bool)
+    stats = {k: 0 for k in ("assignments", "treated", "controls", "excluded", "cancelled", "retracted", "no_rid",
+                            "not_in_rows",
                             "cid_mismatch", "applied", "observed", "pending", "overrides", "manual_between",
                             "u_mismatch", "arm_mismatch", "e1", "threshold", "unconfirmed_joined",
                             "unconfirmed_dropped", "target_overrides", "target_unknown", "missing_outcomes",
@@ -246,7 +266,7 @@ def build_sidecars(rid, cid, ivl, last_ivl, rtype, review_time, research, nda_s)
 
     def research_frame():
         return pd.DataFrame({"review_th": th, "rr_status": status, "rr_role": role, "rr_assign": assign,
-                             "rr_flags": flags})
+                             "rr_flags": flags, "rr_class": klass})
 
     if research is None or not has_research(research):
         stats["status_counts"] = {"0": int(n)}
@@ -271,7 +291,8 @@ def build_sidecars(rid, cid, ivl, last_ivl, rtype, review_time, research, nda_s)
                  last_ivl_at_obs=np.nan, override=0, manual_between=0, u_check=-1, join=0, horizon_days=np.nan,
                  follow_up=np.nan)
         arm, mech = int(a["arm"] or 0), int(a["mech"] or 0)
-        stats["treated" if arm == 1 else "controls"] += 1
+        stats["treated" if arm == 1 else "excluded" if arm == ARM_EXCLUDED else "controls"] += 1
+        stats["cancelled"] += a.get("cancel_ms") is not None
         stats["e1"] += mech == MECH_E1
         stats["threshold"] += mech == MECH_THRESHOLD
         if int(a["status"] or 0) == STATUS_UNCONFIRMED:
@@ -287,11 +308,13 @@ def build_sidecars(rid, cid, ivl, last_ivl, rtype, review_time, research, nda_s)
                 stats["unconfirmed_dropped"] += 1
                 continue
         dev_salt = research.get("salts", {}).get(a["device"], salt)  # per-device salt (client store), else meta
-        if dev_salt and policy is not None and a["prev_rid"] is not None and a["u_select"] is not None:
+        if (dev_salt and policy is not None and a["prev_rid"] is not None and a["u_select"] is not None
+                and arm != ARM_EXCLUDED):
             u = policy.draw(dev_salt, a["card_id"], a["prev_rid"], "select")
             a["u_check"] = int(abs(u - float(a["u_select"])) < 1e-12)
             stats["u_mismatch"] += a["u_check"] == 0
-        if a["u_select"] is not None and a["p_select"] is not None and mech in (MECH_INTERVAL, MECH_THRESHOLD):
+        if (a["u_select"] is not None and a["p_select"] is not None and mech in (MECH_INTERVAL, MECH_THRESHOLD)
+                and arm != ARM_EXCLUDED):
             stats["arm_mismatch"] += int(arm != int(float(a["u_select"]) < float(a["p_select"])))
         r = int(a["rid"] or 0)
         i = pos.get(r) if r else None
@@ -315,6 +338,10 @@ def build_sidecars(rid, cid, ivl, last_ivl, rtype, review_time, research, nda_s)
             a["assign_th"] = int(th[i])
             if mech == 1:
                 role[i], assign[i] = (1, k) if arm == 1 else (role[i], assign[i])
+            elif arm == ARM_EXCLUDED:
+                role[i], assign[i] = 6, k
+                if nxt[i] >= 0:
+                    klass[nxt[i]] = CLASS_EXCLUDED
             else:
                 role[i], assign[i] = (2 if arm == 1 else 4), k
                 applied = int(a["outcome"] or 0) == OUTCOME_APPLIED
@@ -364,15 +391,23 @@ def build_sidecars(rid, cid, ivl, last_ivl, rtype, review_time, research, nda_s)
                     if obs & OBS_SCHEDULER_CHANGED:
                         f |= 128
                     end = int(a["end_reason"] or 0)
-                    if end in (2, 3, 4, 5) or (end == 6 and mech == MECH_THRESHOLD):
+                    if (end in (2, 3, 4, 5) or (end == 6 and mech == MECH_THRESHOLD)
+                            or a.get("cancel_ms") is not None):
                         f |= 16  # leaving keeps a randomized due date (6 is no interruption for mech 2)
                     if int(rtype[j]) == 3:
                         f |= 32  # observation answered in a filtered deck (review ahead / custom study)
                     flags[j] = f
-        if mech in (MECH_INTERVAL, MECH_THRESHOLD) and a["join"] == 1:
+                    if arm == 1:
+                        randomized_timing[j] = True
+                        klass[j] = CLASS_INTERRUPTED if f & 16 else CLASS_RANDOMIZED
+                    else:
+                        klass[j] = CLASS_COMPARISON
+        if mech in (MECH_INTERVAL, MECH_THRESHOLD) and a["join"] == 1 and arm != ARM_EXCLUDED:
             _follow_up(a, i, day, data_end_day, stats)
         rows.append(a)
-    status[(role == 1) | (role == 3)] = 2
+    # timing randomized: E1 answers and observations of treated assignments, also when the observation row is
+    # itself the next opportunity (its rr_role is then the opportunity's)
+    status[(role == 1) | (role == 3) | randomized_timing] = 2
     rest = status == 0
     rest[retracted_rows] = False
     enrollment = _enrollment(research)
@@ -391,10 +426,14 @@ def build_sidecars(rid, cid, ivl, last_ivl, rtype, review_time, research, nda_s)
                 dev_days = np.array(sorted(d for v, d in cov if v == dev), dtype=np.int64)
                 ok[np.flatnonzero(enrolled)[~np.isin(days_ms[enrolled], dev_days)]] = False
         status[rest & ok] = 1
+    klass[(status == 2) & (klass == CLASS_UNKNOWN)] = CLASS_RANDOMIZED  # E1 answers
+    klass[(status == 1) & (klass == CLASS_UNKNOWN)] = CLASS_ORDINARY
+    klass[status == 0] = CLASS_UNKNOWN
     assignments = pd.DataFrame(rows) if rows else _empty_assignments()
     if rows:
         assignments = assignments[_empty_assignments().columns]
     stats["status_counts"] = {str(k): int(v) for k, v in zip(*np.unique(status, return_counts=True))}
+    stats["class_counts"] = {str(k): int(v) for k, v in zip(*np.unique(klass, return_counts=True))}
     return schedule, research_frame(), assignments, stats
 
 
@@ -517,7 +556,7 @@ def write_user_sidecars(root, user, cid, ids, sched, research, nda_s):
     return stats
 
 
-STAT_KEYS = ("assignments", "treated", "controls", "retracted", "no_rid", "not_in_rows", "cid_mismatch", "applied",
+STAT_KEYS = ("assignments", "treated", "controls", "excluded", "cancelled", "retracted", "no_rid", "not_in_rows", "cid_mismatch", "applied",
              "observed", "pending", "overrides", "manual_between", "u_mismatch", "arm_mismatch", "e1", "threshold",
              "unconfirmed_joined", "unconfirmed_dropped", "target_overrides", "target_unknown", "missing_outcomes",
              "censored")
@@ -529,4 +568,6 @@ def meta_columns(stats):
     cols = {f"rr_{k}": int(stats.get(k, 0)) for k in STAT_KEYS}
     sc = stats.get("status_counts", {})
     cols.update({f"rr_status_{s}": int(sc.get(str(s), 0)) for s in (0, 1, 2)})
+    cc = stats.get("class_counts", {})
+    cols.update({f"rr_class_{c}": int(cc.get(str(c), 0)) for c in range(6)})
     return cols

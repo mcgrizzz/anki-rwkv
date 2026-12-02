@@ -79,6 +79,24 @@ The Rust variant's additional power was its exploration hold: Instant would bloc
   - A target assignment only acts while the deck uses Instant. Under another scheduler it is inert. ITT still counts it, which dilutes the effect; the record keeps the scheduler it was assigned under.
   - New assignments always use the mechanism of the deck's current scheduler.
 
+## 3b. Card-level inspection and control (local)
+
+Everything here uses existing extension points: the Card Info rows hook, the Browser's menus and `cid:` searches, an ordinary tag, and the device's research store. No collection fields, no backend changes.
+
+- **Card Info.** For a card with research records: a summary (eligible answers, changed, unchanged, excluded), then up to five entries, newest first. Each shows the date, the usual and assigned interval or target, the multiplier, the status (active, waiting, cancelled, ended) and the next review's grade and delay.
+  - While the reviewer shows that card's question, Card Info shows one neutral row instead ("Shown after you answer"), so an assignment is never identified before grading.
+- **Exclusions.** The tag `research::exclude` (synced with the note), plus an optional search set in *About this research…* (per device, validated on save: any Anki search over decks, note types, fields, tags and properties).
+  - Checked only for answers that are already eligible (card state, grade, base interval), **before any draw**, and identically whatever the arm would have been.
+  - An excluded answer is logged as `arm = -1`: `u_select = -1`, `p_select = 0`, no multiplier draw, and `payload {"excluded": "tag"|"search"|"invalid"}`. An unparseable search excludes everything until it is fixed (fail closed).
+  - Exclusions affect future eligibility only. The review itself is ordinary: same interval, revlog row, memory state, donation and training data. Earlier assignments of the card are kept and run their course.
+- **Browser.** *Cards → Randomized review research*: find cards with active changes or with any change (an ordinary `cid:` search), exclude or re-allow the selected notes (adds or removes the tag), and cancel active changes on the selected cards. Shown only on a device with a research record.
+- **Cancellation.** For each selected card with an active treated assignment:
+  - interval: restored to the usual interval (and due date shifted by the difference) **only** if the card still has exactly the assigned interval and due date, is in the review queue, has no later review and is not in a filtered deck. Otherwise it is left as it is (`cancel_reason = 2`);
+  - Instant target: restored to the card's previous own target only if the card still holds the assigned target; a transformation of a rule-owned target simply ends;
+  - the record keeps its arm, draws, `p_select` and assigned values, gains `cancel_ms` and `cancel_reason` (1 restored, 2 left), and **stays open**: the next review is still recorded as its outcome;
+  - no undo entry is created for the restoration. Re-answering the opportunity (undo, then answer) clears the cancellation with the rest of the record.
+- **Statistics.** *About this research… → Statistics…*: per mechanism, changed, active, completed, cancelled, ended early, unchanged and excluded counts, the completion rate, and the observed delay relative to the usual interval (median, 10th and 90th percentiles, share of Again) for lengthened, shortened and comparison answers.
+
 ## 2b. Composition with scheduling customization (Dynamic Desired Retention audit)
 
 Audited against Dynamic Desired Retention (`JSchoreels/anki-addon-dynamic-desired-retention`) and the fork's own provider support (`aqt/rwkv_scheduler.py`). The research code names no add-on: it reads the provider interface the fork's RWKV-Instant already consults.
@@ -270,6 +288,11 @@ The log is per device and never synced. Every case below was checked against the
   - R_long ≈ +2.6 pp, R_short ≈ −2.1 pp, R_all ≈ +0.2 pp;
   - under the [0.25, 4] expansion, R_long ≈ +5.6 pp.
 
+**Cancellations and exclusions.**
+- A manual cancellation is noncompliance, not attrition. ITT keeps the cancelled assignment in its arm with its outcome (the next review is still observed). Per-protocol and compliance analyses treat it as interrupted (`rr_flags` bit 4, `rr_class` 4).
+- Cancellation can only happen to treated assignments, and it may be informative (a user cancels changes that look wrong). The cancellation rate is reported by mechanism and by lengthened versus shortened shadow multiplier, and the risk estimates are reported with and without the cancelled observations (sensitivity). They are never dropped silently or relabelled as controls.
+- Excluded opportunities (`arm = -1`) were removed before randomization, identically for both arms, so they do not bias the comparison. They are counted (eligibility drift over time is reported), and their next reviews are ordinary timing (`rr_class` 5).
+
 **Censoring: follow-up defined at assignment.**
 - The converter derives, for every opportunity, a horizon fixed at assignment and identical for both arms: `horizon_days = ceil(a_eff × base_ivl) + max(7, 25%)`.
   - a_eff is the longest the arm could assign; it is recomputed from the policy and logged context for controls.
@@ -366,6 +389,8 @@ These numbers are proposals derived from the model predictions above. They shoul
 
   These are now measured, not silent: `obs_target` and flags 8 and 64. ITT counts them, so the effect is diluted.
 - **Dynamic DR rule-matched cards on Instant** are randomized through the target filter (§2b), which needs the fork's new extension point. Counts and searches computed in Rust do not see the transformed target, as they do not see Dynamic DR's rule targets.
+- **Exclusion searches are per device and not exported.** Only their effect is: excluded opportunities are logged with the reason. The tag syncs with the note.
+- **Card Info and the Browser menu are fork-only** (the Card Info rows hook). The store, exclusions and cancellation are plain Python over public collection APIs and port to an add-on; an add-on would show the history in its own dialog.
 - **Mobile-only study days inside an enrollment window are unknown.** The data are conservative, not wrong.
 - **Undo and re-display.** Records are keyed by (card, previous answer, mechanism), so an undone or re-displayed answer reuses its record (tested). Leaving and rejoining opens a new enrollment window.
 - **Untested in a GUI session.** The tests that need the Qt runtime were skipped on the GPU server: the two in `test_research.py`, and `test_rwkv_target_retention_filter.py`. The server has no `libfontconfig`/X libraries, and unpacking them into a user directory was blocked by the session's permission policy. The dialog has not been opened in a real Anki window; desktop verification on Windows is pending.
@@ -398,10 +423,13 @@ FSRS Helper `31cd5ca4` (release 26.11.30) ships the campaign donation as a port 
 | — export | with consent: log plus other devices' windows. Without: windows only. No enrolled device: no member. Package still imports |
 | — filter order | answer filter re-registered last on profile open; target filter registered only while a transformation is open, and last |
 | — provider-owned Instant cards | transformed through the target filter in both arms (control logged, treated transformed); follows rule edits; nothing saved on the card; ends at the next answer; released on leaving |
+| — exclusions (§3b) | tag, search and unparseable search log `arm -1` with no draw, identically at q = 1 and q = 1e-12; answer unchanged; an earlier active assignment of a later-excluded card runs its course |
+| — cancellation (§3b) | unchanged interval restored (ivl and due); after Set Due Date left as is (reason 2); Instant target restored; transformation ended; record keeps arm/m/p_select and stays open, the next review is its outcome; nothing left to cancel twice |
+| — Card Info / Browser / statistics | history rows with usual → assigned values; one neutral row while the question is shown; Browser finds active and all changed cards; exclusion search validated before saving; statistics dialog renders. 111 tests in the four research/sharing/donation files; 3803 passed, 6 skipped in the fork's RWKV, Dynamic DR, research, Card Info, Browser and donation subset (Windows) |
 | — fallback hook (no `reviewer_will_commit_answer`) | applied through `_v3.states`, same result |
 | policy: client vs reference | E2 answer vectors unchanged byte for byte; E2T vectors (24 cases, bounds, interval floors) identical; realized timing bound test |
 | ruff, mypy (module, `reviewer.py`, `donation_sharing.py`) | clean, apart from 4 pre-existing `emptycards` errors in generated hooks |
-| converter fixture vs `HEAD` and vs `23d62644` | 48/48 pass each. Default outputs byte-identical (sha256). Donor D: registry-only device unknown, window merge, E2T flags 8/64, transformation observations, follow-up 1/2/0/−1. Metadata checks: unreadable or empty windows, a device known only from records or coverage, an uncovered day, no listed device, and merges in either order all yield unknown, never confirmed ordinary |
+| converter fixture vs `HEAD` and vs `23d62644` | 50/50 pass each. Donor D also covers an excluded opportunity (role 6, no draw, no follow-up, next review class 5), a cancelled and restored assignment (flag 16, class 4, arm/m/p_select kept), and an observation that is also the next control opportunity (status 2, class 3). Default outputs byte-identical (sha256). Donor D: registry-only device unknown, window merge, E2T flags 8/64, transformation observations, follow-up 1/2/0/−1. Metadata checks: unreadable or empty windows, a device known only from records or coverage, an uncovered day, no listed device, and merges in either order all yield unknown, never confirmed ordinary |
 | storage | §5 (the per-record columns added since are a few bytes for controls) |
 
 Reproduce:
