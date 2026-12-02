@@ -102,8 +102,17 @@ def sha256_file(path):
     return h.hexdigest()
 
 
-def extract_collection(zf, scratch, tag):
+RESEARCH_MEMBER = "rr01-research.sqlite"  # RR01 research log the client adds to a campaign package
+
+
+def extract_collection(zf, scratch, tag, research=False):
+    """Collection of a package as scratch/<tag>.sqlite. With research=True, also the RR01 research member (if any)
+    as scratch/<tag>.rr01.sqlite (scripts/rr01_sidecars.py reads and deletes it)."""
     names = {i.filename: i for i in zf.infolist()}
+    if research and RESEARCH_MEMBER in names:
+        with zf.open(names[RESEARCH_MEMBER]) as src, open(scratch / f"{tag}.rr01.sqlite", "wb") as dst:
+            while block := src.read(1 << 20):
+                dst.write(block)
     for name in COLLECTION_NAMES:
         info = names.get(name)
         if info is None:
@@ -162,7 +171,7 @@ def research_export_next_day_at(cur):
     return int(row[0] or 0) if row else 0
 
 
-def iter_sources(folder, scratch, prefix=""):
+def iter_sources(folder, scratch, prefix="", research=False):
     """Yield (label, path_of_sqlite, container_kind, file_sha256)."""
     n = 0
     for entry in sorted(Path(folder).iterdir()):
@@ -178,7 +187,7 @@ def iter_sources(folder, scratch, prefix=""):
         elif low.endswith((".apkg", ".colpkg")):
             n += 1
             with zipfile.ZipFile(entry) as zf:
-                path, inner = extract_collection(zf, scratch, f"{prefix}c{n:04d}")
+                path, inner = extract_collection(zf, scratch, f"{prefix}c{n:04d}", research)
             if path:
                 yield entry.name, path, inner, sha
         elif low.endswith(".zip"):
@@ -192,7 +201,7 @@ def iter_sources(folder, scratch, prefix=""):
                                 dst.write(block)
                         nested_sha = sha256_file(nested)
                         with zipfile.ZipFile(nested) as zf:
-                            path, inner = extract_collection(zf, scratch, f"{prefix}c{n:04d}")
+                            path, inner = extract_collection(zf, scratch, f"{prefix}c{n:04d}", research)
                         nested.unlink()
                         if path:
                             yield f"{entry.name}::{info.filename}", path, inner, nested_sha

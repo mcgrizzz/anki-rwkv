@@ -379,7 +379,8 @@ def main():
     try:
         # pass 1 ---------------------------------------------------------------------------------------------
         rows, idsets, catsets, days, answered = [], [], [], [], []
-        sources = ((si, x) for si, f in enumerate(folders) for x in inv.iter_sources(f, extract_dir, prefix=f"s{si}"))
+        sources = ((si, x) for si, f in enumerate(folders) for x in inv.iter_sources(f, extract_dir, prefix=f"s{si}",
+                                                                              research=args.sidecars))
         for si, (label, path, kind, sha) in sources:
             i = len(rows)
             try:

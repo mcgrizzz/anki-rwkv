@@ -13,7 +13,10 @@ observed late after a manual reschedule; an E2 lengthened assignment whose inter
 observation (lastIvl differs) and observed early; an E2 Again answer (not applied); an applied control observed on
 time; a displayed-not-answered assignment; an undone answer; a retraction that the stale snapshot still holds
 active; a card mismatch; a control with a corrupted draw; an E2 assignment still pending on the second device; a
-study day without coverage. Donor B: no research tables.
+study day without coverage. Donor B: no research tables. Donor C: the client's package format (research log as the
+package member rr01-research.sqlite, per-device salt): an E2T target-retention assignment (RWKV-Instant) observed;
+an unconfirmed control the converter joins to its answer; an unconfirmed treated record whose answer has the
+unrandomized interval (dropped, row unknown); an unconfirmed record with no answer (dropped).
 usage: python scripts/rr01_fixture.py --work /tmp/rr01-fixture [--base-rev HEAD]
 """
 import argparse
@@ -37,6 +40,7 @@ BASE = 1_788_264_000_000  # 2026-09-01 12:00 UTC
 ROLL_MS = 4 * 3_600_000    # rollover 4, UTC
 UUID_A = "11111111-2222-4333-8444-555555555555"
 UUID_B = "66666666-7777-4888-9999-aaaaaaaaaaaa"
+UUID_C = "bbbbbbbb-cccc-4ddd-8eee-ffffffffffff"
 Q_TEST = 0.5               # test policy: arms are matched to the scenario by searching the salt
 
 
@@ -62,6 +66,12 @@ CARDS_B = {201: [(0, 3, 0, 1, -600), (2, 3, 1, 4, 1), (6, 3, 1, 9, 4), (15, 1, 1
            202: [(1, 3, 0, 1, -600), (2, 3, 1, 3, 1), (5, 4, 1, 10, 3)]}
 
 
+CARDS_C = {301: [(0, 3, 0, 1, -600), (2, 3, 1, 4, 1), (10, 3, 1, 10, 4), (20, 3, 1, 20, 10)],
+           302: [(0, 3, 0, 1, -600), (3, 3, 1, 5, 1), (8, 3, 1, 9, 5), (17, 3, 1, 20, 9)],
+           303: [(0, 3, 0, 1, -600), (3, 3, 1, 5, 1), (8, 3, 1, 9, 5), (18, 3, 1, 20, 9)]}
+SALT_C = "c0ffee00c0ffee00c0ffee00c0ffee00"
+
+
 def card_rows(cards, upto=None):
     rows = []
     for cid, revs in cards.items():
@@ -71,9 +81,9 @@ def card_rows(cards, upto=None):
     return rows
 
 
-def prev_rid(cid, day):
+def prev_rid(cid, day, cards=None):
     """Card's most recent answered row (ease 1..4) strictly before `day`."""
-    prev = [rid(d, cid) for d, e, *_ in CARDS_A[cid] if e and d < day]
+    prev = [rid(d, cid) for d, e, *_ in (cards or CARDS_A)[cid] if e and d < day]
     return max(prev) if prev else 0
 
 
@@ -161,17 +171,79 @@ def write_collection(path, cards, rows, research=None):
         c.executemany("insert into rr01_devices values (?, ?)",
                       [(d, json.dumps(w)) for d, w in research["devices"].items()])
         c.executemany("insert into rr01_coverage values (?, ?)", research["coverage"])
-        c.executemany(f"insert into rr01_assignments values ({', '.join('?' * 30)})", research["assignments"])
+        names = ", ".join(__import__("rr01_sidecars").ASSIGN_COLS[:30])  # schema 2 as first written (no targets)
+        c.executemany(f"insert into rr01_assignments ({names}) values ({', '.join('?' * 30)})",
+                      research["assignments"])
     con.commit()
     con.close()
 
 
-def package(folder, name, builder):
+def package(folder, name, builder, member=None):
     tmp = folder / (name + ".anki21")
     builder(tmp)
     with zipfile.ZipFile(folder / name, "w") as zf:
         zf.write(tmp, "collection.anki21")
+        if member is not None:
+            extra = folder / (name + ".rr01")
+            member(extra)
+            zf.write(extra, "rr01-research.sqlite")
+            extra.unlink()
     tmp.unlink()
+
+
+# donor C (device, seq, mech, arm, cid, day, base, assigned ivl, status, rid day | None, base/assigned target)
+SCEN_C = [
+    ("devC", 1, 3, 1, 301, 10, 10, None, 0, 10, (0.9, 0.86)),   # E2T treated, observed d20
+    ("devC", 2, 2, 0, 302, 8, 9, 9, 2, None, None),             # unconfirmed control: joined (ivl 9 == base)
+    ("devC", 3, 2, 1, 303, 8, 9, 12, 2, None, None),            # unconfirmed treated, answer has ivl 9: dropped
+    ("devC", 4, 2, 1, 301, 30, 20, 25, 2, None, None),          # unconfirmed, never answered: dropped
+]
+
+
+def client_member(path):
+    """The research member as the client's ResearchStore.export_package_tables writes it."""
+    con = sqlite3.connect(path)
+    con.executescript("""
+        create table rr01_meta (key text primary key, value text);
+        create table rr01_devices (device text primary key, windows text, salt text);
+        create table rr01_coverage (device text, day_ms integer, primary key (device, day_ms));
+        create table rr01_assignments (device text, seq integer, mech integer, policy text, version integer,
+          arm integer, cid integer, prev_rid integer, opp_ms integer, u_select real, u_m real, u_round real,
+          p_select real, a_eff real, m real, base_ivl integer, assigned_ivl integer, counterfactual_ivl integer,
+          max_ivl integer, grade integer, scheduler integer, hold_until_ms integer, pool_size integer, rid integer,
+          outcome integer, end_reason integer, observed_rid integer, status integer, updated_ms integer,
+          payload text, base_target real, assigned_target real, primary key (device, seq));""")
+    for k, v in (("schema_version", "2"), ("consent_text", "rr-consent-v1"), ("client", "fixture-client"),
+                 ("salt", SALT_C), ("store_schema", "1")):
+        con.execute("insert into rr01_meta values (?, ?)", (k, v))
+    params = {"q": 0.02, "bands": [[None, 2.0]], "extension_cap_days": 180, "min_base_days": 4}
+    wins = [{"from_ms": day_ms(5), "to_ms": None, "policy": p, "version": 1, "params": params} for p in ("E2", "E2T")]
+    con.execute("insert into rr01_devices values ('devC', ?, ?)", (json.dumps(wins), SALT_C))
+    con.executemany("insert into rr01_coverage values ('devC', ?)", [(day_ms(d),) for d in range(5, 41)])
+    for dev, seq, mech, arm, c, d, base, assigned, status, rday, targets in SCEN_C:
+        pr = prev_rid(c, d, CARDS_C)
+        u = pol.draw(SALT_C, c, pr, "select")
+        p = max(0.0, u - 1e-9) if arm == 0 else min(1.0, u + 0.01)  # p_select consistent with arm = u < p
+        r = rid(rday, c) if rday is not None else None
+        base_t, assigned_t = targets or (None, None)
+        con.execute(f"insert into rr01_assignments values ({', '.join('?' * 32)})",
+                    (dev, seq, mech, "E2T" if mech == 3 else "E2", 1, arm, c, pr, rid(d, c) - 3000, u,
+                     pol.draw(SALT_C, c, pr, "m"), pol.draw(SALT_C, c, pr, "round"), p, 2.0, 1.0, base,
+                     assigned if mech == 2 else None, assigned, 36500, 3, 3 if mech == 3 else 1, None, None, r, 1,
+                     0, None, status, 100, None, base_t, assigned_t))
+    con.commit()
+    con.close()
+
+
+def expected_rows_c():
+    # Outside every enrollment window (days < 5) and on covered days: confirmed not randomized (as donor A).
+    exp = {(c, d): (1, 0, 0) for c, revs in CARDS_C.items() for d, e, *_ in revs if e}
+    exp.update({(301, 10): (1, 2, 0),   # E2T treated answer
+                (301, 20): (2, 3, 0),   # its observation: timing randomized (no interval flags for targets)
+                (302, 8): (1, 4, 0),    # joined unconfirmed control
+                (302, 17): (1, 5, 0),   # its observation
+                (303, 8): (0, 0, 0)})   # dropped unconfirmed record: unknown
+    return exp
 
 
 def research_a(snapshot, salt):
@@ -244,6 +316,8 @@ def main():
     package(fa, f"anki-{UUID_A}-20261031T120000Z.colpkg",
             lambda p: write_collection(p, CARDS_A, rows_a, research_a(2, salt)))
     package(fb, f"anki-{UUID_B}-20261031T120000Z.colpkg", lambda p: write_collection(p, CARDS_B, card_rows(CARDS_B)))
+    package(fb, f"anki-{UUID_C}-20261031T120000Z.colpkg", lambda p: write_collection(p, CARDS_C, card_rows(CARDS_C)),
+            client_member)
 
     base_script = REPO / "scripts" / f"_rr01_base_{args.base_rev.replace('/', '_')}_donations_to_dataset.py"
     blob = subprocess.run(["git", "show", f"{args.base_rev}:scripts/donations_to_dataset.py"], capture_output=True,
@@ -290,7 +364,7 @@ def main():
         rv = pd.read_parquet(out / "revlogs" / f"user_id={user}")
         sc = rs.read_sidecar(out, user, "schedule")
         rr = rs.read_sidecar(out, user, "research")
-        allcards = CARDS_A if set(rv["card_id"]) <= set(CARDS_A) else CARDS_B
+        allcards = next(c for c in (CARDS_A, CARDS_B, CARDS_C) if set(rv["card_id"]) <= set(c))
         start = rid(0, 100) - ((rid(0, 100) - ROLL_MS) % DAY)
         day_of = ((rv["review_time"].to_numpy() + 5000 - start) // DAY).astype(int)
         want = {(c, d): (ivl, last) for c, revs in allcards.items() for d, e, _, ivl, last in revs if e}
@@ -327,6 +401,27 @@ def main():
             check(f"user {user}: assignment rows point at the right review_th",
                   all(int(rr.loc[int(A.loc[k, "assign_th"]) - 1, "rr_assign"]) >= 0
                       for k in A.index if int(A.loc[k, "assign_th"]) > 0))
+        elif allcards is CARDS_C:
+            exp = expected_rows_c()
+            gotr = {(int(c), int(d)): (int(s), int(r), int(f)) for c, d, s, r, f in
+                    zip(rv["card_id"], day_of, rr["rr_status"], rr["rr_role"], rr["rr_flags"])}
+            bad = {k: (gotr.get(k), v) for k, v in exp.items() if gotr.get(k) != v}
+            check(f"user {user}: client package member: per-row status/role/flags ({len(exp)} rows)", not bad,
+                  str(bad)[:600])
+            m = {k: int(v) for k, v in u.to_dict().items() if k.startswith("rr_")}
+            want_acc = dict(rr_assignments=4, rr_treated=3, rr_controls=1, rr_threshold=1, rr_unconfirmed_joined=1,
+                            rr_unconfirmed_dropped=2, rr_applied=1, rr_observed=2, rr_u_mismatch=0,
+                            rr_arm_mismatch=0, rr_retracted=0)
+            check(f"user {user}: client package member: record accounting",
+                  all(m[k] == v for k, v in want_acc.items()),
+                  json.dumps({k: (m[k], v) for k, v in want_acc.items() if m[k] != v}))
+            A = rs.read_sidecar(out, user, "research_assignments").set_index(["device", "seq"])
+            c1, c2 = A.loc[("devC", 1)], A.loc[("devC", 2)]
+            check(f"user {user}: E2T targets kept, unconfirmed control joined (confirm 2), dropped records absent",
+                  len(A) == 2 and int(c1.mech) == 3 and (float(c1.base_target), float(c1.assigned_target))
+                  == (0.9, 0.86) and int(c1.elapsed_days) == 10 and int(c1.confirm) == 1
+                  and int(c2.confirm) == 2 and int(c2.join) == 1 and int(c2.observe_th) > 0
+                  and all(int(A.loc[k, "u_check"]) == 1 for k in A.index))
         else:
             check(f"user {user}: no research metadata -> all rows unknown (0), never confirmed ordinary",
                   (rr["rr_status"] == 0).all() and (rr["rr_role"] == 0).all()

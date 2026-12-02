@@ -11,7 +11,8 @@ Definitions
   Every opportunity is logged (arm 1 treated, arm 0 control) when its card is answered or abandoned.
 - Draws: u_k = SHA-256("rr01|<salt>|<card id>|<prev_rid>|<k>") read as a big-endian 64-bit integer / 2^64, for
   k in {"select", "m", "round"}. prev_rid = id of the card's most recent revlog row with ease 1..4 (0 if none).
-  The salt is a per-collection random 32-hex-digit string (synced config, exported in rr01_meta).
+  The salt is a random 32-hex-digit string per research device (client store, not synced; exported in rr01_meta
+  and rr01_devices).
 - Selection: arm = 1 if u_select < q.
 - Range: a_eff = min(a(base), 1 + E / base, max_ivl / base), where a(base) is the band's half-width factor, E the
   absolute extension cap (days) and max_ivl the preset's maximum interval. The range shrinks symmetrically, so the
@@ -21,9 +22,12 @@ Definitions
   floor x) decided by u_round (log-stochastic rounding: E[ln t] = ln x, so E[ln(t / base)] = E[ln m] = 0). Requires
   base >= a_eff so that floor(x) >= 1. Integer intervals cannot make P(t) = P(base^2 / t) exact; the realized
   distribution of t given base is known exactly (`interval_distribution`), so propensities stay exact.
-- Grades: the same m and u_round apply to Hard, Good and Easy (labels show the assigned intervals); strict order
-  Hard < Good < Easy is restored by +1 day where rounding collides, as the client does for its own intervals.
-  Again is never modified.
+- Answer time (client implementation, `assign_answer`): the draw is applied after the user grades, to the interval
+  the scheduler produced for the chosen passing grade. Answer buttons always show the scheduler's own intervals, so
+  the preview never depends on the arm and the grade is a pre-treatment variable. Again is never modified.
+  t = min(log_round(m * base, u_round), max_ivl); there is no cross-grade ordering step.
+- `assign` (all grades, labels showing assigned intervals) is the earlier display-time variant, kept for the
+  analyses that used it. It is not what the client implements.
 """
 import hashlib
 import json
@@ -104,6 +108,75 @@ def assign(salt, cid, prev_rid, bases, params, max_ivl=36500, chosen=3):
     return rec
 
 
+def draw_bits(salt, cid, prev_rid, stream):
+    h = hashlib.sha256(f"rr01|{salt}|{int(cid)}|{int(prev_rid)}|{stream}".encode()).digest()
+    return int.from_bytes(h[:8], "big")
+
+
+def assign_answer(salt, cid, prev_rid, base, params, q=None, max_ivl=36500):
+    """Answer-time assignment for the chosen grade's base interval (what the client implements)."""
+    q = params["q"] if q is None else q
+    base = int(base)
+    u_sel, u_m, u_r = (draw(salt, cid, prev_rid, k) for k in ("select", "m", "round"))
+    rec = {"u_select": u_sel, "u_m": u_m, "u_round": u_r, "p_select": q, "base_ivl": base,
+           "bits": {k: str(draw_bits(salt, cid, prev_rid, k)) for k in ("select", "m", "round")},
+           "opportunity": is_opportunity(params, base, max_ivl)}
+    if not rec["opportunity"]:
+        return rec
+    a = a_effective(params, base, max_ivl)
+    m = math.exp((2 * u_m - 1) * math.log(a))
+    t = max(1, min(log_round(m * base, u_r), max_ivl))
+    rec.update(arm=int(u_sel < q), a_eff=a, m=m, counterfactual_ivl=t)
+    rec["assigned_ivl"] = t if rec["arm"] == 1 else base
+    return rec
+
+
+REFERENCE_DECAY = 0.1542  # FSRS-6 default decay: fixed, so the threshold mapping is model-independent
+TARGET_BOUNDS = (0.5, 0.99)
+
+
+def threshold(r0, m, decay=REFERENCE_DECAY):
+    """E2T (RWKV-Instant): target retention reached at m times the time to reach r0 on the reference power curve
+    R(t) = (1 + f t / S) ** -decay. Independent of S, so of the card's memory state."""
+    r0 = min(max(r0, 0.01), 0.999)
+    x = r0 ** (-1.0 / decay) - 1.0
+    return min(max((1.0 + m * x) ** (-decay), TARGET_BOUNDS[0]), TARGET_BOUNDS[1])
+
+
+def round_target(r, u):
+    """Stochastic rounding to the 0.01 grid Anki saves a card's own target on (E[result] = r), with u = u_round."""
+    cents = r * 100.0
+    lo = math.floor(cents + 1e-9)
+    out = (lo + (1 if u < cents - lo - 1e-12 else 0)) / 100.0
+    return min(max(out, TARGET_BOUNDS[0]), TARGET_BOUNDS[1])
+
+
+def answer_vectors():
+    """Test vectors for `assign_answer` (client: qt/aqt/research/e2-policy-vectors.json)."""
+    salt = "0123456789abcdef0123456789abcdef"
+    cases = []
+    grid = [(1700000000001, 1712000000000, 5, 36500), (1700000000002, 1712000000123, 31, 36500),
+            (1700000000003, 0, 400, 36500), (1700000000004, 1712000009999, 3, 36500),
+            (1700000000005, 1712000005555, 200, 365), (1700000000006, 1712000000777, 365, 365),
+            (1700000000007, 1712000004444, 4, 36500), (1700000000008, 1712000008888, 90, 36500),
+            (1700000000010, 1712000001234, 91, 36500), (1700000000011, 1712000002345, 1200, 36500)]
+    for cid, prev, base, maxivl in grid:
+        for pol, params in POLICIES.items():
+            for q in (params["q"], 0.5):
+                cases.append({"policy": pol[0], "version": pol[1], "q": q, "salt": salt, "cid": cid,
+                              "prev_rid": prev, "base": base, "max_ivl": maxivl,
+                              "expected": assign_answer(salt, cid, prev, base, params, q, maxivl)})
+    for pol, params in POLICIES.items():  # forced treated draws at the default rate
+        p = 1712000000000
+        while draw(salt, 1700000000009, p, "select") >= params["q"]:
+            p += 1
+        for base in (15, 150):
+            cases.append({"policy": pol[0], "version": pol[1], "q": params["q"], "salt": salt,
+                          "cid": 1700000000009, "prev_rid": p, "base": base, "max_ivl": 36500,
+                          "expected": assign_answer(salt, 1700000000009, p, base, params, None, 36500)})
+    return cases
+
+
 def interval_distribution(params, base, max_ivl=36500):
     """Exact P(t | base) under the policy (treated arm), for propensities and symmetry checks."""
     a = a_effective(params, base, max_ivl)
@@ -151,7 +224,10 @@ def vectors():
 
 
 if __name__ == "__main__":
-    if "--vectors" in sys.argv:
+    if "--answer-vectors" in sys.argv:
+        with open(sys.argv[sys.argv.index("--answer-vectors") + 1], "w") as f:
+            json.dump(answer_vectors(), f, indent=1)
+    elif "--vectors" in sys.argv:
         json.dump(vectors(), open(sys.argv[sys.argv.index("--vectors") + 1], "w"), indent=1)
     elif "--check" in sys.argv:
         for pol, params in POLICIES.items():

@@ -10,39 +10,47 @@ schedule/user_id=N/data.parquet   one row per revlogs row, joined on review_th (
 
 research/user_id=N/data.parquet   one row per revlogs row
     review_th
-    rr_status   0 unknown, 1 confirmed not randomized, 2 timing randomized (E1 answer, or E2 observation after an
+    rr_status   0 unknown, 1 confirmed not randomized, 2 timing randomized (E1 answer, or E2/E2T observation after an
                 applied treated assignment). Missing metadata is never read as 1.
-    rr_role     0 none, 1 E1 inserted answer, 2 E2 treated opportunity answered, 3 E2 observation of an applied
-                treated assignment, 4 E2 control opportunity answered, 5 E2 observation of a control
+    rr_role     0 none, 1 E1 inserted answer, 2 E2/E2T treated opportunity answered, 3 E2/E2T observation of an
+                applied treated assignment, 4 E2/E2T control opportunity answered, 5 E2/E2T observation of a control
     rr_assign   row index into research_assignments (-1 none); for roles 3/5 the assignment observed
     rr_flags    on roles 3/5: bit 0 manual row (reschedule/forget) in between, bit 1 observed earlier than assigned,
-                bit 2 later than assigned (study days), bit 3 override detected (lastIvl of the observation differs
+                bit 2 later than assigned (study days; bits 1-3 only for interval assignments, mech 2), bit 3 override
+                detected (lastIvl of the observation differs
                 from the assigned interval: FSRS or RWKV reschedule, Set Due Date, a sync conflict that dropped the
-                assignment), bit 4 the client recorded an interruption, bit 5 observation answered in a filtered deck.
+                assignment), bit 4 the client recorded an interruption (end_reason 2-5, or 6 on a target assignment), bit 5 observation answered in a filtered deck.
                 (Grade Now answers are visible as duration 0 in revlogs.) Manual rows = every ease-0 revlog row:
                 Manual (type 4: Set Due Date, Forget) and Rescheduled (type 5: FSRS reschedule on change).
 
 research_assignments/user_id=N/data.parquet   one row per logged assignment or opportunity (treated AND control,
                 completed or not), so analyses can be intention-to-treat
-    device, seq, mech (1 E1, 2 E2), policy, version, arm (1 treated, 0 control), card_id, prev_rid, opp_ms,
+    device, seq, mech (1 E1, 2 E2 interval, 3 E2T target retention: RWKV-Instant), policy, version, arm (1 treated, 0 control), card_id, prev_rid, opp_ms,
     u_select, u_m, u_round, p_select, a_eff, m, base_ivl, assigned_ivl (treated: applied interval; control: base),
     counterfactual_ivl (interval a treated draw gives), max_ivl, grade, scheduler (1 FSRS, 2 RWKV-Curve, 3 Instant),
     hold_until_ms, pool_size (E1), outcome (1 applied, 2 Again chosen, 4 displayed not answered, 5 answered on a
     path that bypassed the hook, 6 not eligible at answer), end_reason (0 open, 1 observed, 2 manual action,
-    3 automatic reschedule detected by the client, 4 Instant R-floor escape, 5 card left the enrolled scope),
-    status (0 active, 1 retracted), updated_ms, payload,
-    derived by the converter: assign_th, observe_th (0 if not observed yet), elapsed_days (study days between the
+    3 automatic reschedule detected by the client, 4 Instant R-floor escape, 5 card left the enrolled scope,
+    6 the user left the study: a randomized due date stays, a randomized target is reset),
+    status (0 active, 1 retracted; the client's 2 unconfirmed never reaches the sidecar: see below), updated_ms,
+    payload, base_target / assigned_target (E2T: the target the scheduler would use / the one saved on the card),
+    derived by the converter: confirm (1 confirmed by the client, 2 joined here), assign_th, observe_th (0 if not observed yet), elapsed_days (study days between the
     two answers), elapsed_secs, last_ivl_at_obs, override (assigned interval != lastIvl at the observation),
     manual_between, u_check (1 if u_select recomputed from the exported salt matches, 0 mismatch, -1 no salt),
     join (1 rid joined to a kept row of the same card, 0 no rid, -1 rid not in rows, -2 card mismatch)
 
-Package tables read from each donated collection (all optional; written by the campaign export, scoped to the
-exported cards: assignments whose rid or, without rid, whose card is exported):
+Package tables read from each donated collection, or from the package member rr01-research.sqlite that the client
+adds to a campaign package (all optional; scoped to the exported cards):
     rr01_meta(key TEXT PRIMARY KEY, value TEXT)           schema_version (2), consent_text, client, salt
-    rr01_devices(device TEXT PRIMARY KEY, windows TEXT)   JSON list of {"from_ms","to_ms"|null,"policy","version",
-                                                          "params"} enrollment windows of this device
+    rr01_devices(device TEXT PRIMARY KEY, windows TEXT[, salt TEXT])   JSON list of {"from_ms","to_ms"|null,"policy",
+                                                          "version","params"} enrollment windows of this device; the
+                                                          device's own salt (else rr01_meta's)
     rr01_coverage(device TEXT, day_ms INTEGER, PRIMARY KEY(device, day_ms))
     rr01_assignments(device TEXT, seq INTEGER, <columns listed in ASSIGN_COLS>, PRIMARY KEY(device, seq))
+Unconfirmed records (client status 2: written before the answer was saved, never confirmed, e.g. a crash) are joined
+here: the card's next answered row after prev_rid, answered within CONFIRM_WINDOW_MS of opp_ms, whose interval is the
+one the arm gives (mech 2: assigned_ivl for treated, base_ivl for controls; mech 3: base_ivl). A match is kept with
+confirm = 2; otherwise the record is dropped and a row it may describe becomes unknown (rr_status 0).
 A device writes only its own rows (single writer). The natural key (device, mech, card, prev_rid) makes a redisplay
 after undo reuse the same record. Records are merged across a donor's files by (device, seq), highest updated_ms
 wins (a later retraction or closure wins over a stale snapshot).
@@ -66,8 +74,11 @@ SCHEMA_VERSION = 2
 ASSIGN_COLS = ["device", "seq", "mech", "policy", "version", "arm", "cid", "prev_rid", "opp_ms", "u_select", "u_m",
                "u_round", "p_select", "a_eff", "m", "base_ivl", "assigned_ivl", "counterfactual_ivl", "max_ivl",
                "grade", "scheduler", "hold_until_ms", "pool_size", "rid", "outcome", "end_reason", "observed_rid",
-               "status", "updated_ms", "payload"]
+               "status", "updated_ms", "payload", "base_target", "assigned_target"]
 OUTCOME_APPLIED = 1
+STATUS_RETRACTED, STATUS_UNCONFIRMED = 1, 2
+MECH_E1, MECH_INTERVAL, MECH_THRESHOLD = 1, 2, 3
+CONFIRM_WINDOW_MS = 120_000
 DAY_MS = 86_400_000
 
 
@@ -79,7 +90,8 @@ def extract_research(path):
     """Research tables and manual (ease 0) rows of one collection file. Empty structures when absent."""
     con = sqlite3.connect(f"file:{Path(path).as_posix()}?mode=ro&immutable=1", uri=True)
     cur = con.cursor()
-    out = {"meta": {}, "devices": {}, "coverage": [], "assignments": [], "manual": np.zeros((0, 2), np.int64)}
+    out = {"meta": {}, "devices": {}, "salts": {}, "coverage": [], "assignments": [],
+           "manual": np.zeros((0, 2), np.int64)}
     if _table_exists(cur, "rr01_meta"):
         out["meta"] = {k: v for k, v in cur.execute("select key, value from rr01_meta")}
     if _table_exists(cur, "rr01_devices"):
@@ -88,6 +100,8 @@ def extract_research(path):
                 out["devices"][dev] = json.loads(windows or "[]")
             except ValueError:
                 out["devices"][dev] = []
+    if _table_exists(cur, "rr01_devices") and "salt" in {r[1] for r in cur.execute("pragma table_info(rr01_devices)")}:
+        out["salts"] = {dev: s for dev, s in cur.execute("select device, salt from rr01_devices") if s}
     if _table_exists(cur, "rr01_coverage"):
         out["coverage"] = [(d, int(ms)) for d, ms in cur.execute("select device, day_ms from rr01_coverage")]
     if _table_exists(cur, "rr01_assignments"):
@@ -97,7 +111,7 @@ def extract_research(path):
             rec = dict.fromkeys(ASSIGN_COLS)
             rec.update(zip(cols, r))
             out["assignments"].append(rec)
-    man = cur.execute("select id, cid from revlog where ease = 0").fetchall()
+    man = cur.execute("select id, cid from revlog where ease = 0").fetchall() if _table_exists(cur, "revlog") else []
     if man:
         out["manual"] = np.array(man, dtype=np.int64)
     con.close()
@@ -107,8 +121,10 @@ def extract_research(path):
 def merge_research(parts):
     """Union of one donor's files: assignments by (device, seq) with the highest updated_ms; windows, coverage and
     manual rows unioned; meta from the first file that has each key."""
-    rec, devices, coverage, meta, manual = {}, {}, set(), {}, []
+    rec, devices, coverage, meta, manual, salts = {}, {}, set(), {}, [], {}
     for p in parts:
+        for dev, s in p.get("salts", {}).items():
+            salts.setdefault(dev, s)
         for k, v in p["meta"].items():
             meta.setdefault(k, v)
         for dev, wins in p["devices"].items():
@@ -124,7 +140,7 @@ def merge_research(parts):
         if len(p["manual"]):
             manual.append(np.asarray(p["manual"]).reshape(-1, 2))
     man = np.unique(np.concatenate(manual), axis=0) if manual else np.zeros((0, 2), np.int64)
-    return {"meta": meta, "devices": devices, "coverage": coverage,
+    return {"meta": meta, "devices": devices, "salts": salts, "coverage": coverage,
             "assignments": sorted(rec.values(), key=lambda s: (str(s["device"]), int(s["seq"]))), "manual": man}
 
 
@@ -139,7 +155,7 @@ def _day_start_ms(t_ms, nda_s):
 
 
 def _empty_assignments():
-    cols = ASSIGN_COLS[:6] + ["card_id"] + ASSIGN_COLS[7:] + ["assign_th", "observe_th", "elapsed_days",
+    cols = ASSIGN_COLS[:6] + ["card_id"] + ASSIGN_COLS[7:] + ["confirm", "assign_th", "observe_th", "elapsed_days",
                                                               "elapsed_secs", "last_ivl_at_obs", "override",
                                                               "manual_between", "u_check", "join"]
     return pd.DataFrame({c: pd.Series(dtype="object" if c in ("device", "policy", "payload") else "float64")
@@ -160,7 +176,8 @@ def build_sidecars(rid, cid, ivl, last_ivl, rtype, review_time, research, nda_s)
     flags = np.zeros(n, np.int64)
     stats = {k: 0 for k in ("assignments", "treated", "controls", "retracted", "no_rid", "not_in_rows",
                             "cid_mismatch", "applied", "observed", "pending", "overrides", "manual_between",
-                            "u_mismatch", "arm_mismatch", "e1")}
+                            "u_mismatch", "arm_mismatch", "e1", "threshold", "unconfirmed_joined",
+                            "unconfirmed_dropped")}
 
     def research_frame():
         return pd.DataFrame({"review_th": th, "rr_status": status, "rr_role": role, "rr_assign": assign,
@@ -171,6 +188,9 @@ def build_sidecars(rid, cid, ivl, last_ivl, rtype, review_time, research, nda_s)
         return schedule, research_frame(), _empty_assignments(), stats
     pos = {int(r): i for i, r in enumerate(rid)}
     nxt = pd.Series(np.arange(n)).groupby(cid).shift(-1).fillna(-1).to_numpy().astype(np.int64)
+    first = {}
+    for i in range(n):
+        first.setdefault(int(cid[i]), i)
     man_by_card = {}
     for mid, mcid in research["manual"]:
         man_by_card.setdefault(int(mcid), []).append(int(mid))
@@ -181,20 +201,34 @@ def build_sidecars(rid, cid, ivl, last_ivl, rtype, review_time, research, nda_s)
         stats["assignments"] += 1
         a = dict(s)
         a["card_id"] = a.pop("cid")
-        a.update(assign_th=0, observe_th=0, elapsed_days=np.nan, elapsed_secs=np.nan, last_ivl_at_obs=np.nan,
-                 override=0, manual_between=0, u_check=-1, join=0)
+        a.update(confirm=1, assign_th=0, observe_th=0, elapsed_days=np.nan, elapsed_secs=np.nan,
+                 last_ivl_at_obs=np.nan, override=0, manual_between=0, u_check=-1, join=0)
         arm, mech = int(a["arm"] or 0), int(a["mech"] or 0)
         stats["treated" if arm == 1 else "controls"] += 1
-        stats["e1"] += mech == 1
-        if salt and policy is not None and a["prev_rid"] is not None and a["u_select"] is not None:
-            u = policy.draw(salt, a["card_id"], a["prev_rid"], "select")
+        stats["e1"] += mech == MECH_E1
+        stats["threshold"] += mech == MECH_THRESHOLD
+        if int(a["status"] or 0) == STATUS_UNCONFIRMED:
+            j = _answer_after(a, pos, nxt, first, cid)
+            want = (int(a["assigned_ivl"] or 0) if arm == 1 and mech == MECH_INTERVAL else int(a["base_ivl"] or 0))
+            near = j is not None and abs(int(rid[j]) - int(a["opp_ms"] or 0)) <= CONFIRM_WINDOW_MS
+            if near and int(ivl[j]) == want:
+                a.update(rid=int(rid[j]), status=0, confirm=2)
+                stats["unconfirmed_joined"] += 1
+            else:
+                if near:
+                    retracted_rows.append(j)  # an answer from that state whose arm cannot be told: unknown
+                stats["unconfirmed_dropped"] += 1
+                continue
+        dev_salt = research.get("salts", {}).get(a["device"], salt)  # per-device salt (client store), else meta
+        if dev_salt and policy is not None and a["prev_rid"] is not None and a["u_select"] is not None:
+            u = policy.draw(dev_salt, a["card_id"], a["prev_rid"], "select")
             a["u_check"] = int(abs(u - float(a["u_select"])) < 1e-12)
             stats["u_mismatch"] += a["u_check"] == 0
-        if a["u_select"] is not None and a["p_select"] is not None and mech == 2:
+        if a["u_select"] is not None and a["p_select"] is not None and mech in (MECH_INTERVAL, MECH_THRESHOLD):
             stats["arm_mismatch"] += int(arm != int(float(a["u_select"]) < float(a["p_select"])))
         r = int(a["rid"] or 0)
         i = pos.get(r) if r else None
-        if int(a["status"] or 0) == 1:
+        if int(a["status"] or 0) == STATUS_RETRACTED:
             stats["retracted"] += 1
             if i is not None and int(cid[i]) == int(a["card_id"]):
                 retracted_rows.append(i)  # the review happened but its label was withdrawn: unknown, never 1
@@ -243,8 +277,9 @@ def build_sidecars(rid, cid, ivl, last_ivl, rtype, review_time, research, nda_s)
                             f |= 8
                             a["override"] = 1
                             stats["overrides"] += 1
-                    if int(a["end_reason"] or 0) in (2, 3, 4, 5):
-                        f |= 16
+                    end = int(a["end_reason"] or 0)
+                    if end in (2, 3, 4, 5) or (end == 6 and mech == MECH_THRESHOLD):
+                        f |= 16  # leaving keeps a randomized due date (6 is no interruption for mech 2)
                     if int(rtype[j]) == 3:
                         f |= 32  # observation answered in a filtered deck (review ahead / custom study)
                     flags[j] = f
@@ -272,6 +307,17 @@ def build_sidecars(rid, cid, ivl, last_ivl, rtype, review_time, research, nda_s)
         assignments = assignments[_empty_assignments().columns]
     stats["status_counts"] = {str(k): int(v) for k, v in zip(*np.unique(status, return_counts=True))}
     return schedule, research_frame(), assignments, stats
+
+
+def _answer_after(a, pos, nxt, first, cid):
+    """Row of the card's next answer after prev_rid (its first kept row when prev_rid is 0), or None."""
+    card, prev = int(a["cid"] if "cid" in a else a["card_id"]), int(a["prev_rid"] or 0)
+    if prev == 0:
+        return first.get(card)
+    i = pos.get(prev)
+    if i is None or int(cid[i]) != card or nxt[i] < 0:
+        return None
+    return int(nxt[i])
 
 
 def write_sidecars(root, user, schedule, research_df, assignments):
@@ -314,10 +360,15 @@ def save_source(arrays_dir, i, path):
     if path is None:
         sched, research = np.zeros(0, SCHED_DT), None
     else:
+        member = Path(path).with_name(Path(path).stem + ".rr01.sqlite")
         try:
             sched, research = extract_schedule(path), extract_research(path)
+            if member.exists():
+                research = merge_research([research, extract_research(member)])
         except sqlite3.Error:
             sched, research = np.zeros(0, SCHED_DT), None
+        finally:
+            member.unlink(missing_ok=True)
     np.save(Path(arrays_dir) / f"{i}-sched.npy", sched)
     if research is not None:
         research = dict(research, coverage=sorted(research["coverage"]), manual=research["manual"].tolist())
@@ -357,7 +408,8 @@ def write_user_sidecars(root, user, cid, ids, sched, research, nda_s):
 
 
 STAT_KEYS = ("assignments", "treated", "controls", "retracted", "no_rid", "not_in_rows", "cid_mismatch", "applied",
-             "observed", "pending", "overrides", "manual_between", "u_mismatch", "arm_mismatch", "e1")
+             "observed", "pending", "overrides", "manual_between", "u_mismatch", "arm_mismatch", "e1", "threshold",
+             "unconfirmed_joined", "unconfirmed_dropped")
 
 
 def meta_columns(stats):
