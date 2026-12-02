@@ -61,3 +61,19 @@ This is a record, not a plan of work: framework development stays out of the exp
 16. **Artifacts are git-ignored.**
     - Every commit needs `git add -f`; one EX02 commit silently failed without it.
     - Need: an artifact store, or an explicit allow-list, that separates committed small results from server-only arrays and checkpoints.
+
+## Training-data preparation (lesson from EX04 restart 1)
+
+17. **Training-data preparation must be independent of teacher-target generation.**
+    - In EX03 the unlabelled-tail trim happened only as a side effect of the teacher-replay label check.
+    - EX04 has no teacher, so its first attempt reached an empty-supervision window (user 5599, update 1814) after 31 minutes on two GPUs.
+18. **Audit every optimizer window before GPU launch, using the active objective's exact supervision mask.**
+    - The mask must be the active objective's own: for example, labelled query rows for a binary instant loss, or labelled curve rows for a curve loss.
+    - Run the audit over the same window/lane layout the trainer will use.
+19. **Detect empty-supervision windows and record deterministic trims before training.**
+    - The trim (user, from, to, dropped reviews, rule used) goes into the run's protocol and decay record.
+    - It must never be discovered late in a run.
+20. **Recipe-specific label rules stay explicit.**
+    - A generic trimming tool must not silently substitute another recipe's rule.
+    - `scripts/sm72_label_windows.py` applies SM72's leak-free rule. Under EX04's show-time recipe it would have trimmed 5 further users whose tails carry labels.
+    - Each trim tool should take the rule as an explicit, recorded parameter and refuse a recipe it was not written for.
