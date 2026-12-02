@@ -1,0 +1,124 @@
+{
+ "split": "/mnt/bulk/ML/anki-rwkv-work/anki-rwkv/artifacts/full-run/run-8k-20261013/run.json",
+ "train": 8000,
+ "validation": 1500,
+ "final_test_sealed": 500,
+ "val_final_overlap": 0,
+ "lists_missing": [],
+ "lists": {
+  "ex01_screen_732": {
+   "users": 723,
+   "in_train": 0,
+   "in_val": 723,
+   "in_final": 0,
+   "id_lt_5000": 723
+  },
+  "ex01_heldout_small_tiny_765": {
+   "users": 765,
+   "in_train": 0,
+   "in_val": 765,
+   "in_final": 0,
+   "id_lt_5000": 0
+  },
+  "ex01_heldout_big_765": {
+   "users": 765,
+   "in_train": 765,
+   "in_val": 0,
+   "in_final": 0,
+   "id_lt_5000": 765
+  },
+  "ex01_check_small": {
+   "users": 8,
+   "in_train": 0,
+   "in_val": 8,
+   "in_final": 0,
+   "id_lt_5000": 8
+  },
+  "ex01_check_tiny": {
+   "users": 8,
+   "in_train": 0,
+   "in_val": 8,
+   "in_final": 0,
+   "id_lt_5000": 8
+  },
+  "ex01_check_big": {
+   "users": 8,
+   "in_train": 0,
+   "in_val": 8,
+   "in_final": 0,
+   "id_lt_5000": 8
+  },
+  "ex01_gpuval_long_small": {
+   "users": 1,
+   "in_train": 0,
+   "in_val": 1,
+   "in_final": 0,
+   "id_lt_5000": 1
+  },
+  "ex01_gpuval_long_big": {
+   "users": 1,
+   "in_train": 0,
+   "in_val": 1,
+   "in_final": 0,
+   "id_lt_5000": 1
+  },
+  "ex02_pilot_200": {
+   "users": 200,
+   "in_train": 0,
+   "in_val": 200,
+   "in_final": 0,
+   "id_lt_5000": 200
+  },
+  "ex03_val_100": {
+   "users": 100,
+   "in_train": 100,
+   "in_val": 0,
+   "in_final": 0,
+   "id_lt_5000": 53
+  }
+ },
+ "small_tiny": {
+  "assumed_training_users": "split train_users (8,000; final tier). To verify per release model before use.",
+  "validation_not_sealed": 1500,
+  "validation_unexamined_by_any_EX_list": 12,
+  "validation_unexamined_users": [
+   70,
+   650,
+   1479,
+   1534,
+   1601,
+   4379,
+   4501,
+   4625,
+   4922,
+   6329,
+   8060,
+   9875
+  ],
+  "their_reviews": {
+   "70": 720110,
+   "650": 568206,
+   "1479": 860510,
+   "1534": 668023,
+   "1601": 607427,
+   "4379": 739704,
+   "4501": 599569,
+   "4625": 919958,
+   "4922": 733759,
+   "6329": 693783,
+   "8060": 754676,
+   "9875": 1152089
+  }
+ },
+ "big": {
+  "assumed_training_users": "dataset ids 5000-9999 (EX01 design, D-SM187). To verify against Big's training run before use.",
+  "id_lt_5000_not_sealed": 4701,
+  "of_which_validation": 732,
+  "of_which_train_gate_tier": 2476,
+  "of_which_train_rest": 1493,
+  "unexamined_by_any_EX_list": 3160,
+  "unexamined_gate_tier": 2434,
+  "unexamined_rest": 717,
+  "unexamined_reviews_total": 244784080
+ }
+}
