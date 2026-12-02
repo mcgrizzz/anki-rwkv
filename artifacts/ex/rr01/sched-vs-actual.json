@@ -1,0 +1,143 @@
+{
+ "users": 723,
+ "delta": [
+  {
+   "bin": "early 8d+",
+   "reviews": 81625,
+   "share_review_weighted": 0.0037,
+   "share_user_mean": "0.006 [0.005, 0.006]",
+   "users_with_>=50": 235,
+   "recall": "0.933 [0.920, 0.947]"
+  },
+  {
+   "bin": "early 2-7d",
+   "reviews": 51189,
+   "share_review_weighted": 0.0023,
+   "share_user_mean": "0.004 [0.003, 0.004]",
+   "users_with_>=50": 193,
+   "recall": "0.904 [0.872, 0.929]"
+  },
+  {
+   "bin": "early 1d",
+   "reviews": 153245,
+   "share_review_weighted": 0.0069,
+   "share_user_mean": "0.007 [0.006, 0.008]",
+   "users_with_>=50": 224,
+   "recall": "0.907 [0.888, 0.926]"
+  },
+  {
+   "bin": "on time",
+   "reviews": 13653558,
+   "share_review_weighted": 0.616,
+   "share_user_mean": "0.478 [0.460, 0.497]",
+   "users_with_>=50": 710,
+   "recall": "0.900 [0.891, 0.910]"
+  },
+  {
+   "bin": "late 1d",
+   "reviews": 2381295,
+   "share_review_weighted": 0.1074,
+   "share_user_mean": "0.118 [0.114, 0.122]",
+   "users_with_>=50": 697,
+   "recall": "0.887 [0.877, 0.899]"
+  },
+  {
+   "bin": "late 2-6d",
+   "reviews": 2825699,
+   "share_review_weighted": 0.1275,
+   "share_user_mean": "0.170 [0.162, 0.178]",
+   "users_with_>=50": 700,
+   "recall": "0.865 [0.851, 0.878]"
+  },
+  {
+   "bin": "late 7-29d",
+   "reviews": 1760429,
+   "share_review_weighted": 0.0794,
+   "share_user_mean": "0.119 [0.111, 0.128]",
+   "users_with_>=50": 655,
+   "recall": "0.816 [0.797, 0.836]"
+  },
+  {
+   "bin": "late 30d+",
+   "reviews": 1256828,
+   "share_review_weighted": 0.0567,
+   "share_user_mean": "0.098 [0.088, 0.109]",
+   "users_with_>=50": 581,
+   "recall": "0.724 [0.702, 0.751]"
+  }
+ ],
+ "ratio": [
+  {
+   "bin": "<0.25",
+   "reviews": 62310,
+   "share_review_weighted": 0.0028,
+   "share_user_mean": "0.005 [0.004, 0.006]",
+   "users_with_>=50": 230,
+   "recall": "0.954 [0.945, 0.963]"
+  },
+  {
+   "bin": "0.25-0.5",
+   "reviews": 30635,
+   "share_review_weighted": 0.0014,
+   "share_user_mean": "0.002 [0.002, 0.003]",
+   "users_with_>=50": 150,
+   "recall": "0.912 [0.884, 0.933]"
+  },
+  {
+   "bin": "0.5-0.8",
+   "reviews": 77119,
+   "share_review_weighted": 0.0035,
+   "share_user_mean": "0.004 [0.004, 0.005]",
+   "users_with_>=50": 226,
+   "recall": "0.890 [0.865, 0.911]"
+  },
+  {
+   "bin": "0.8-0.95",
+   "reviews": 63319,
+   "share_review_weighted": 0.0029,
+   "share_user_mean": "0.003 [0.002, 0.003]",
+   "users_with_>=50": 144,
+   "recall": "0.903 [0.878, 0.924]"
+  },
+  {
+   "bin": "0.95-1.05",
+   "reviews": 14460180,
+   "share_review_weighted": 0.6524,
+   "share_user_mean": "0.502 [0.484, 0.520]",
+   "users_with_>=50": 711,
+   "recall": "0.901 [0.893, 0.911]"
+  },
+  {
+   "bin": "1.05-1.25",
+   "reviews": 1608477,
+   "share_review_weighted": 0.0726,
+   "share_user_mean": "0.071 [0.067, 0.075]",
+   "users_with_>=50": 627,
+   "recall": "0.920 [0.912, 0.928]"
+  },
+  {
+   "bin": "1.25-2",
+   "reviews": 2112234,
+   "share_review_weighted": 0.0953,
+   "share_user_mean": "0.119 [0.113, 0.124]",
+   "users_with_>=50": 684,
+   "recall": "0.888 [0.879, 0.897]"
+  },
+  {
+   "bin": "2-4",
+   "reviews": 1915957,
+   "share_review_weighted": 0.0864,
+   "share_user_mean": "0.131 [0.125, 0.136]",
+   "users_with_>=50": 706,
+   "recall": "0.821 [0.806, 0.836]"
+  },
+  {
+   "bin": ">4",
+   "reviews": 1833637,
+   "share_review_weighted": 0.0827,
+   "share_user_mean": "0.164 [0.152, 0.177]",
+   "users_with_>=50": 670,
+   "recall": "0.698 [0.677, 0.720]"
+  }
+ ]
+}

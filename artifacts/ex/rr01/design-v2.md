@@ -17,10 +17,10 @@ Source code:
 
 ## 0. Summary
 
-1. **Implement randomized next-interval assignment (E2) first, with a symmetric log-uniform multiplier m ∈ [0.5, 2].** Apply it to FSRS and RWKV-Curve presets on desktop. Then add it to RWKV-Instant through an exploration due date (Phase 1b). Add early insertion (E1) second, at a lower rate. §2 has the reasons and the numbers. In short, compared per observation with E1 (723 users, past-only eligibility, user-clustered 95% CIs):
-   - **Coverage:** 1.4× E1's share of observations in the thinnest cells of the existing data (4.3% [3.7, 5.0] vs 3.1% [2.5, 3.7]). Also 1.4× E1's share in the late-mature cells where RWKV over-predicts (2.9% [2.3, 3.6] vs 2.1% [1.7, 2.7]).
-   - **Information:** about the same Fisher information about FSRS log-stability as an ordinary review (0.046), where E1 gives 0.033. This is a proxy measure, not RWKV training value.
-   - **Cost:** essentially no extra workload or forgetting over a year. Per assignment: +0.015 reviews, +0.001 lapses, −0.001 mean retrievability, simulated with FSRS-6. An E1 insertion costs +0.50 reviews.
+1. **Implement randomized next-interval assignment (E2) first, with a symmetric log-uniform multiplier m ∈ [0.5, 2].** Apply it to FSRS and RWKV-Curve presets on desktop. Then add it to RWKV-Instant through an exploration due date (Phase 1b). Add early insertion (E1) second, at a lower rate. §2 has the reasons and the numbers. In short, compared per observation with E1 (723 users, **real scheduled intervals** from `anki-revlogs-10k-raw`, user-clustered 95% CIs, §1.5):
+   - **Coverage:** 1.4× E1's share of observations in the thinnest cells of the existing data (3.7% [3.0, 4.4] vs 2.6% [2.2, 3.0]). In the late-mature cells where RWKV over-predicts, the gain is smaller and the CIs overlap (2.25% [1.9, 2.7] vs 1.9% [1.6, 2.3]). The wider [0.25, 4] variant is what reaches them: 3.6% [3.1, 4.2].
+   - **Information:** 1.3× E1's Fisher information about FSRS log-stability (0.044 vs 0.033; ordinary 0.046). This is a proxy measure, not RWKV training value.
+   - **Cost:** essentially no extra workload over a year: +0.015 reviews per assignment against +0.46 for an E1 insertion (FSRS-6 simulation). Both mechanisms add about 0.01 lapses per observation over the year, within about 2 Monte Carlo standard errors of each other.
    - **Simplicity:** the simplest client change for FSRS and Curve. It is one display-time edit of the answer states the client already computes. Button labels stay truthful, the queue is untouched, and the existing scheduler resumes control after the observation.
 2. **E1 is still useful, for different reasons.**
    - Its observation is immediate.
@@ -37,7 +37,10 @@ Source code:
    - `scripts/donations_to_dataset.py --sidecars` writes `schedule/` (revlog `ivl`, `lastIvl`, `type`) and `research/` sidecars keyed by `review_th`.
    - Without the flag, every output file is byte-identical to the base converter (sha256, fixture check §8).
    - Training features are identical with and without sidecars.
-5. **The past-only due proxy used in the simulation is validated on one real collection.** It finds the right E1 pool: precision 0.93, recall 0.95 against the real `ivl`. Its interval *lengths* are noisier: median 1.5× the real `ivl`, Spearman 0.90. So the E2 retrievability levels below are approximate; the ordering between policies is not affected. Rerunning with real `ivl` needs the raw dataset (access request pending, §13).
+5. **Real scheduled intervals replaced the proxy** (§1.5). `anki-revlogs-10k-raw` was obtained, and all 723 users align row for row with the 10k dataset.
+   - The ranking of policies is unchanged. E2's late-mature advantage over E1 shrinks; its information and workload advantages remain.
+   - The proxy's E1 pool was right (precision 0.93, recall 0.95 on one collection), but its interval lengths were noisy: proxy/real E2 base q10/50/90 = 0.38 / 1.25 / 4.56.
+6. **Against the real schedule, the existing data has almost no early observations** (§1.6). Only 1.3% of 22.2M graduated reviews happen before their due date (user mean 1.7%), while 33% are at least a day late and 17% are at 2× the scheduled interval or later. Natural lateness is plentiful but not random (breaks, backlogs); natural earliness is nearly absent. Half of E2's draws (m < 1) and every E1 insertion add exactly the missing pre-due side.
 
 ---
 
@@ -64,7 +67,7 @@ Source code:
   - Each policy is run against the same card without the perturbation.
 - **Uncertainty:** user-clustered bootstrap, 400 resamples of users.
 
-### 1.2 Results (per observation, policy-weighted; 95% CI from resampling users)
+### 1.2 Results with the due proxy (per observation, policy-weighted; 95% CI from resampling users; absolute numbers superseded by §1.5)
 
 | policy | FSRS R at obs | thin cells | late-mature | Fisher ln S | Fisher decay | Δlapse vs scheduled |
 |---|---|---|---|---|---|---|
@@ -115,7 +118,52 @@ Other measurements:
 - **Consequence for E2:** the absolute R values for E2 are approximate. The *differences between multiplier variants* rest on the same baseline and are robust to it.
 - **What fixes it:**
   - With `--sidecars`, donated collections already carry the real `ivl`/`lastIvl` (§8).
-  - `anki-revlogs-10k-raw` carries them for the 10k users. It needs approval on Hugging Face (requested access was denied pending approval; §13).
+  - `anki-revlogs-10k-raw` carries them for the 10k users. Access was granted, and the analysis was rerun with them (§1.5).
+
+### 1.5 Rerun with real scheduled intervals (`sim-real-report.md`, `sim-real-summary.json`)
+
+- **Alignment:** `scripts/rr01_raw_schedule.py` rebuilds each user's `.revlog` export with the converter's own `build_revlogs` (answer-time layout). It accepts the user only if all six dataset columns and the card grouping match the 10k parquet exactly. **723 / 723 users align.** It then writes `ivl`, `last_ivl`, type and rid per `review_th`; this is the `schedule/` sidecar, for the 10k users.
+- **Simulation:** `rr01_sim.py --schedule`:
+  - E1 eligibility is now the real due date, last answer day + `ivl` > d (the card's last answer must have assigned a day interval).
+  - The E2 base interval is the real `ivl` of the answer.
+  - Everything else is unchanged.
+
+| policy | FSRS R at obs | thin cells | late-mature | Fisher ln S | Fisher decay | Δlapse at obs | 365-day Δreviews | Δlapses | Δmean R |
+|---|---|---|---|---|---|---|---|---|---|
+| ordinary | 0.877 [0.866, 0.887] | 1.8% [1.5, 2.2] | 1.5% [1.3, 1.9] | 0.046 | 0.65 | – | – | – | – |
+| **E1** | 0.934 [0.929, 0.938] | 2.6% [2.2, 3.0] | 1.9% [1.6, 2.3] | 0.033 [0.031, 0.035] | 0.28 [0.23, 0.33] | – | +0.46 | +0.009 | +0.003 |
+| **E2 [0.5, 2]** | 0.910 [0.902, 0.917] | 3.7% [3.0, 4.4] | 2.25% [1.9, 2.7] | 0.044 [0.041, 0.046] | 0.28 [0.23, 0.35] | +0.20 pp | +0.015 | +0.008 | −0.001 |
+| E2 [0.25, 4] | 0.904 [0.896, 0.911] | 5.1% [4.3, 5.9] | 3.6% [3.1, 4.2] | 0.043 [0.041, 0.046] | 0.34 [0.29, 0.42] | +0.79 pp | −0.024 | +0.012 | −0.004 |
+| E2 late [1, 3] | 0.877 [0.867, 0.885] | 7.4% [6.2, 8.7] | 5.2% [4.4, 6.0] | 0.052 | 0.44 | +3.5 pp | −0.28 | +0.009 | −0.007 |
+| E2 early [1/3, 1] | 0.937 [0.931, 0.943] | 1.4% [1.1, 1.8] | 0.8% [0.6, 1.0] | 0.035 | 0.18 | −2.6 pp | +0.26 | +0.001 | +0.002 |
+
+What changed relative to the proxy run (§1.2):
+- **E1 coverage** is a little lower: thin cells 2.6% vs 3.1%, late-mature 1.9% vs 2.1%.
+- **Symmetric E2** loses more of its late-mature share: 2.25% vs 2.9%. The proxy overstated many base intervals (median 1.25×) and so overstated how late a ×2 draw lands.
+- **Unchanged:** the ordering, E2's information advantage (1.3× E1) and its workload advantage. The R floor of 0.6 binds on 1.8% of [0.25, 4] draws.
+- **Monte Carlo noise:** the 365-day Δlapses use independent random streams for the baseline and perturbed paths, so their standard error is about 0.0015–0.003 per observation. Treat lapse differences below about 0.005 as noise.
+- **E1 volume:** pool per user-day q10/50/90 = 24 / 474 / 3,082 cards; inserts per user-day are as in §1.2.
+
+### 1.6 Scheduled vs actual intervals across 723 users (`sched-vs-actual.md`, `sched-vs-actual.json`; v1 §1.6b at scale)
+
+The sample is graduated interday reviews whose previous answer assigned a day interval: 22.2M reviews. Recall CIs come from a user bootstrap.
+
+| elapsed − scheduled | share (reviews) | share (user mean) | users with ≥ 50 | recall |
+|---|---|---|---|---|
+| early 8 d+ | 0.37% | 0.6% | 235 | 0.933 [0.920, 0.947] |
+| early 2–7 d | 0.23% | 0.4% | 193 | 0.904 [0.872, 0.929] |
+| early 1 d | 0.69% | 0.7% | 224 | 0.907 [0.888, 0.926] |
+| on time | 61.6% | 47.8% | 710 | 0.900 [0.891, 0.910] |
+| late 1 d | 10.7% | 11.8% | 697 | 0.887 [0.877, 0.899] |
+| late 2–6 d | 12.8% | 17.0% | 700 | 0.865 [0.851, 0.878] |
+| late 7–29 d | 7.9% | 11.9% | 655 | 0.816 [0.797, 0.836] |
+| late 30 d+ | 5.7% | 9.8% | 581 | 0.724 [0.702, 0.751] |
+
+By ratio, elapsed/scheduled < 0.95 is only 1.1% of reviews, while ≥ 2 is 16.9% and ≥ 4 is 8.3%.
+
+- **The early side is almost unobserved relative to the schedule.** It is common relative to FSRS stability (v1: t/S < 0.25 holds 25% of reviews) because these users' schedulers assigned intervals shorter than FSRS-6 stability. A model therefore sees short elapsed times often, but almost never "reviewed before the scheduler asked". If a user stream learns the scheduler's habits, it has seen almost no counterexamples. Both E1 and the m < 1 half of E2 supply them.
+- **The late side is common but confounded.** Late reviews come after breaks and backlogs, which also change the user's state. Their recall cannot be read as the effect of a longer interval. E2's m > 1 half supplies late observations whose timing is random.
+- **Limitation:** the research export keeps manual rows only when they are resets (ease 0, factor 0). "Set due date" reschedules are invisible here, so a small part of "early" or "late" may be a rescheduled card that was on time.
 
 ---
 
@@ -123,12 +171,12 @@ Other measurements:
 
 | criterion | E1 early insertion | E2 symmetric [0.5, 2] |
 |---|---|---|
-| Expected coverage of thin / late-mature cells | 1.7× / 1.4× ordinary | **2.3× / 1.9× ordinary** |
-| Information about ln S (proxy) | 0.7× ordinary | **1.0× ordinary** |
-| Reaches mature cards reviewed late | no | **yes** |
-| Observations of early review (t/S < 1) | **yes, immediate** | half of draws, after the shortened interval |
-| Workload (365 d) | +0.50 reviews per observation | **+0.015 per assignment** |
-| Forgetting risk at observation | lower than ordinary | +0.25 pp |
+| Expected coverage of thin / late-mature cells (real intervals) | 1.4× / 1.3× ordinary | **2.0× / 1.5× ordinary** ([0.25, 4]: 2.8× / 2.4×) |
+| Information about ln S (proxy) | 0.7× ordinary | **0.95× ordinary** |
+| Reaches mature cards reviewed late, at random times | no | **yes** |
+| Pre-due observations (1.3% of existing data) | **all, immediate** | half of draws (m < 1), after the shortened interval |
+| Workload (365 d) | +0.46 reviews per observation | **+0.015 per assignment** |
+| Forgetting risk at observation | lower than ordinary | +0.20 pp |
 | Latency to label | **0 d** | median 18 d |
 | FSRS / RWKV-Curve | queue pin plus pool logging | **one display-time state edit** |
 | RWKV-Instant | pool = cards blocked by score; pin precedent exists | exploration due plus a Rust eligibility override |
@@ -143,7 +191,7 @@ Other measurements:
    - The existing scheduler resumes control after the observation, as the brief requires.
 2. **Phase 1b: E2 under RWKV-Instant** (§3.4). It needs one Rust change to candidate eligibility plus an R-floor escape. It ships when that change has its own tests.
 3. **Phase 2: E1 at p = 1%, cap 5 per day,** on FSRS, Curve and Instant. Use it for the early-review question and for the Instant-blocked region. It also produces immediate labels for the randomized evaluation cohort.
-4. **Later, after the pilot's safety review: E2 [0.25, 4]** (Δlapse +0.9 pp, still workload-neutral). That needs a policy version bump and a new cohort.
+4. **Early, after the pilot's first safety review (about 4 weeks): E2 [0.25, 4]** (Δlapse +0.8 pp at the observation, still workload-neutral). With real intervals, it is the variant that materially reaches the late-mature cells (2.4× ordinary against 1.5× for [0.5, 2]). The width is a policy parameter, so this is a policy version bump and a new sub-cohort, not new code.
 
 ---
 
@@ -391,7 +439,7 @@ How the rules apply:
 | Server: accept and log `rr-consent-v1`; replace-per-(collection, device) policy; withdrawal handling | donation worker / D1 / Dropbox owner | server policy, consent records |
 | Public dataset: allowlist for sidecars, dataset version bump, consent coverage | dataset maintainers (`dx_export`) | publication |
 | `RR-EVAL` holdout list format and permanence | repo maintainers | affects every future training run |
-| `anki-revlogs-10k-raw` access (for real-`ivl` reanalysis) | open-spaced-repetition (Hugging Face approval) | gated dataset |
+| `anki-revlogs-10k-raw` redistribution of derived `schedule/` sidecars, if ever published | open-spaced-repetition (dataset licence/terms) | gated dataset; access was granted for this analysis only |
 
 **Reversible, done or doable without gates:** the converter sidecars (opt-in flag, byte-identical default), the fixtures, every analysis script, the proxy check, the simulation and this document. AnkiWeb, AnkiDroid and AnkiMobile need no change: they preserve unknown data and do not randomize.
 
@@ -399,7 +447,7 @@ How the rules apply:
 
 ## 13. Remaining work
 
-1. When access to `anki-revlogs-10k-raw` is approved: rerun the E2 analysis with the real `ivl` as the base interval (`--sidecars` on donations gives the same for donated users), and repeat the v1 coverage analysis with real scheduled intervals.
+1. Done: real-interval rerun (§1.5) and scheduled-vs-actual analysis across 723 users (§1.6). Optional: build `schedule/` sidecars for all 10k users from the raw export (one minute for 723 users) for use outside RR01.
 2. Client prototype behind a build flag: the E2 hook for FSRS and Curve, with deterministic-draw tests and an E2E test that the revlog `ivl` equals the applied interval. Then the Instant eligibility override, with the queue, minimum, count and search tests listed in §3.4.
 3. Pilot as in v1 §9, with E2 as the Phase 1 policy. Latency means about 75% of assignments are observed within 8–12 weeks.
 
@@ -414,8 +462,11 @@ How the rules apply:
   - `scripts/rr01_sim.py`: pass 1, per-user E1 and E2 observation sets, past-only
   - `scripts/rr01_sim_report.py`: comparison, Monte Carlo cost, bootstrap CIs
   - `scripts/rr01_proxy_check.py`: proxy vs real `ivl`, on a local collection copy
+  - `scripts/rr01_raw_schedule.py`: `schedule/` sidecars for 10k users from `anki-revlogs-10k-raw`, with a row-alignment check
+  - `scripts/rr01_sched_vs_actual.py`: scheduled vs actual intervals across users
+  - real-interval results: `sim-real-report.md`, `sim-real-summary.json`, `sched-vs-actual.md`, `sched-vs-actual.json`
 - **Dataset plumbing:**
   - `scripts/rr01_sidecars.py`: package format, merge, status rules, sidecar writer and reader
   - `scripts/donations_to_dataset.py`: `--sidecars`
   - `scripts/rr01_fixture.py`: E2E fixture and bit-identity proof
-- **Not committed:** per-review simulation outputs, under `/mnt/bulk/ML/anki-rwkv-work/scratch/rr01/{sim,full}`.
+- **Not committed:** per-review simulation outputs, the raw export and the derived per-user sidecars, under `/mnt/bulk/ML/anki-rwkv-work/scratch/rr01/{sim,sim-real,full,raw}`.

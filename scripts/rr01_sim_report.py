@@ -320,6 +320,12 @@ print(f"\nE1 pool per user-day (past-only proxy) q10/50/90: {e1_day['pool'].quan
 print(f"E2: proxy interval / actual next interval (where the card was reviewed again), median "
       f"{np.median((E2['actual']/E2['ihat'])[E2['actual']>0]):.2f}, q10/q90 "
       f"{np.quantile((E2['actual']/E2['ihat'])[E2['actual']>0], [.1,.9]).round(2).tolist()}")
+_px = [np.load(f) for f in glob.glob(str(SIM / "*.npz"))]
+if "e2_ihat_proxy" in _px[0].files:
+    r2 = np.concatenate([z["e2_ihat_proxy"] / z["e2_ihat"] for z in _px])
+    r1 = np.concatenate([z["e1_ihat_proxy"] / z["e1_ihat"] for z in _px])
+    print(f"real scheduled interval mode. proxy / real interval, E2 opportunities q10/50/90: "
+          f"{np.quantile(r2, [.1, .5, .9]).round(2).tolist()}; E1 candidates: {np.quantile(r1, [.1, .5, .9]).round(2).tolist()}")
 print("\nordinary cell density (%), maturity x t/S:")
 print(pd.DataFrame((100 * dens).reshape(len(S_LAB), len(X_LAB)), index=S_LAB, columns=X_LAB).round(2).to_string())
 print("\nuser-clustered bootstrap (400 resamples of users), point [95% CI], policy-weighted per observation:")

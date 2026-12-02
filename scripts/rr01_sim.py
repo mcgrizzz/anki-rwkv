@@ -16,6 +16,10 @@ Past-only eligibility (fixes v1, which defined the pool from each card's *next* 
   (a later benchmark review must exist), so RWKV metrics are reported on that subset, next to the FSRS metrics of
   the same subset.
 
+With --schedule DIR (rr01_raw_schedule.py sidecars from anki-revlogs-10k-raw), the real scheduled interval replaces
+the proxy: revlog.ivl of the card's last answer (days, > 0) defines E1 eligibility (last_day + ivl > d) and the
+E2 base interval; the proxy is still stored (e1_ihat_proxy, e2_ihat_proxy) for comparison.
+
 Writes OUT/<user>.npz. usage: nice -n 19 python -I rr01_sim.py --users U.json --out DIR --workers 8
 """
 import argparse
@@ -97,6 +101,9 @@ def fsrs6_replay(df, w):
     return S_b[inv], D_b[inv], R[inv], S_a[inv], D_a[inv]
 
 
+SCHED = None
+
+
 def one_user(args):
     user, w, out = args
     try:
@@ -120,6 +127,12 @@ def one_user(args):
         # curve after row i = dump row of the card's next review (if a benchmark row)
         curve_row = np.where(nxt >= 0, row_of_th[np.where(nxt >= 0, th[np.maximum(nxt, 0)], n + 1)], -1)
 
+        ivl_real = None
+        if SCHED is not None:
+            sc = pd.read_parquet(Path(SCHED) / f"user_id={user}.parquet")
+            assert len(sc) == n and (sc["review_th"].to_numpy() == th).all()
+            iv = sc["ivl"].to_numpy().astype(np.float64)
+            ivl_real = np.where(iv > 0, iv, np.nan)
         grad_iday = (state == 2) & (ed >= 1) & ~np.isnan(S_b)
         ratio = np.where(grad_iday, ed / np.where(np.isnan(S_b), 1, S_b), np.nan)
         # causal c_u(d): median ratio of graduated reviews before day d (prefix medians at sampled days)
@@ -137,6 +150,8 @@ def one_user(args):
         cidx = np.cumsum(np.r_[True, c_sorted[1:] != c_sorted[:-1]]) - 1
         key = cidx.astype(np.int64) * (1 << 32) + d_sorted
         passed = (rating > 1) & np.isin(state, [2, 3, 4]) & ~np.isnan(S_a)
+        if ivl_real is not None:
+            passed &= ~np.isnan(ivl_real)
         # causal c_u on a grid of days: median ratio of the user's graduated interday reviews strictly before
         gi = np.flatnonzero(grad_iday)
         gdays, gratio = day[gi], ratio[gi]
@@ -158,7 +173,8 @@ def one_user(args):
             i = order[pos[has]]
             ok = passed[i]
             i = i[ok]
-            ihat = np.maximum(1, np.round(c_u * S_a[i]))
+            ihat_proxy = np.maximum(1, np.round(c_u * S_a[i]))
+            ihat = ihat_proxy if ivl_real is None else ivl_real[i]
             due = day[i] + ihat
             elig = due > d
             t = (d - day[i]).astype(np.float64)
@@ -170,7 +186,8 @@ def one_user(args):
             j = i[elig]
             take = j if len(j) <= PER_DAY_E1 else rng.choice(j, size=PER_DAY_E1, replace=False)
             sel = np.isin(i, take) & elig
-            e1.append(dict(d=np.full(sel.sum(), d), i=i[sel], t=t[sel], ihat=ihat[sel], c_u=np.full(sel.sum(), c_u),
+            e1.append(dict(d=np.full(sel.sum(), d), i=i[sel], t=t[sel], ihat=ihat[sel], ihat_proxy=ihat_proxy[sel],
+                           c_u=np.full(sel.sum(), c_u),
                            pool=np.full(sel.sum(), pool), n_due=np.full(sel.sum(), n_due),
                            n_today=np.full(sel.sum(), n_rev_today)))
         if not e1:
@@ -178,14 +195,16 @@ def one_user(args):
         E1 = {k: np.concatenate([x[k] for x in e1]) for k in e1[0]}
 
         # E2 opportunities: passed graduated reviews with a c_u estimate at their day
-        opp = np.flatnonzero(grad_iday & (rating > 1) & ~np.isnan(S_a))
+        opp = np.flatnonzero(grad_iday & (rating > 1) & ~np.isnan(S_a)
+                             & (True if ivl_real is None else ~np.isnan(ivl_real)))
         opp = opp[day[opp] > udays[0] + 30]
         if len(opp) > MAX_E2:
             opp = np.sort(rng.choice(opp, size=MAX_E2, replace=False))
         cu_opp = c_u_at(day[opp])
         ok = ~np.isnan(cu_opp)
         opp, cu_opp = opp[ok], cu_opp[ok]
-        ihat_opp = np.maximum(1, np.round(cu_opp * S_a[opp]))
+        ihat_opp_proxy = np.maximum(1, np.round(cu_opp * S_a[opp]))
+        ihat_opp = ihat_opp_proxy if ivl_real is None else ivl_real[opp]
 
         # ordinary reference sample: graduated interday reviews as observed
         ordi = np.flatnonzero(grad_iday & (day > udays[0] + 30))
@@ -202,10 +221,11 @@ def one_user(args):
         np.savez_compressed(
             Path(out) / f"{user}.npz", w=w,
             e1_t=E1["t"].astype(np.float32), e1_S=S_a[E1["i"]].astype(np.float32), e1_D=D_a[E1["i"]].astype(np.float32),
-            e1_ihat=E1["ihat"].astype(np.float32), e1_d=E1["d"].astype(np.int32), e1_pool=E1["pool"].astype(np.int32),
+            e1_ihat=E1["ihat"].astype(np.float32), e1_ihat_proxy=E1["ihat_proxy"].astype(np.float32), e1_d=E1["d"].astype(np.int32), e1_pool=E1["pool"].astype(np.int32),
             e1_ndue=E1["n_due"].astype(np.int32), e1_ntoday=E1["n_today"].astype(np.int32),
             e1_curve=curve(E1["i"]),
             e2_S=S_a[opp].astype(np.float32), e2_D=D_a[opp].astype(np.float32), e2_ihat=ihat_opp.astype(np.float32),
+            e2_ihat_proxy=ihat_opp_proxy.astype(np.float32),
             e2_actual=np.where(nxt[opp] >= 0, day[np.maximum(nxt[opp], 0)] - day[opp], -1).astype(np.int32),
             e2_curve=curve(opp),
             o_t=ed[ordi].astype(np.float32), o_S=S_b[ordi].astype(np.float32), o_D=D_b[ordi].astype(np.float32),
@@ -223,11 +243,14 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--schedule", default="", help="rr01_raw_schedule.py sidecar dir: use the real scheduled interval")
     a = ap.parse_args()
     users = json.load(open(a.users))
     users = [int(u) for u in (users.get("users", users) if isinstance(users, dict) else users)]
     if a.limit:
         users = users[: a.limit]
+    global SCHED
+    SCHED = a.schedule or None
     params = load_params()
     Path(a.out).mkdir(parents=True, exist_ok=True)
     jobs = [(u, params[u], a.out) for u in users if u in params and (DUMP / f"{u}_{LABEL}_curve.npz").exists()]
