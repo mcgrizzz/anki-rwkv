@@ -1,0 +1,171 @@
+{
+ "arm": "G1",
+ "stage": "screen",
+ "users": 723,
+ "benchmark_reviews": 30479310,
+ "bootstrap": {
+  "resamples": 2000,
+  "seed": 0,
+  "interval": "95% percentile, paired over users"
+ },
+ "heads": {
+  "curve": {
+   "logloss_A0": 0.30198,
+   "logloss": 0.301984,
+   "delta_pct": [
+    0.0013,
+    -0.0028,
+    0.0049
+   ],
+   "user_avg_delta_pct": [
+    0.0017,
+    -0.0014,
+    0.0049
+   ],
+   "users_improved_share": 0.4357,
+   "within_user_auc_delta": [
+    -2.8e-05,
+    -4.6e-05,
+    -1e-05
+   ],
+   "slices": {
+    "same-day re-reviews": {
+     "reviews": 8669870,
+     "delta_pct": [
+      0.0041,
+      -0.0001,
+      0.0095
+     ]
+    },
+    "review right after a lapse": {
+     "reviews": 5457845,
+     "delta_pct": [
+      0.0021,
+      -0.0001,
+      0.0046
+     ]
+    },
+    "a card's first 3 reviews": {
+     "reviews": 7946630,
+     "delta_pct": [
+      0.0014,
+      -0.0085,
+      0.0112
+     ]
+    },
+    "cards that eventually accumulate 128+ answers": {
+     "reviews": 237843,
+     "delta_pct": [
+      0.0077,
+      0.0003,
+      0.0227
+     ]
+    },
+    "light users": {
+     "users": 241,
+     "delta_pct": [
+      -0.0027,
+      -0.0078,
+      0.002
+     ]
+    },
+    "mid users": {
+     "users": 241,
+     "delta_pct": [
+      0.0038,
+      -0.0005,
+      0.0087
+     ]
+    },
+    "heavy users": {
+     "users": 241,
+     "delta_pct": [
+      0.001,
+      -0.0039,
+      0.0056
+     ]
+    }
+   }
+  },
+  "instant": {
+   "logloss_A0": 0.278623,
+   "logloss": 0.278628,
+   "delta_pct": [
+    0.0017,
+    0.0008,
+    0.0026
+   ],
+   "user_avg_delta_pct": [
+    0.0012,
+    0.0003,
+    0.002
+   ],
+   "users_improved_share": 0.4398,
+   "within_user_auc_delta": [
+    -1e-05,
+    -1.9e-05,
+    -2e-06
+   ],
+   "slices": {
+    "same-day re-reviews": {
+     "reviews": 8669870,
+     "delta_pct": [
+      0.0007,
+      -0.0009,
+      0.0023
+     ]
+    },
+    "review right after a lapse": {
+     "reviews": 5457845,
+     "delta_pct": [
+      0.0017,
+      0.0001,
+      0.0033
+     ]
+    },
+    "a card's first 3 reviews": {
+     "reviews": 7946630,
+     "delta_pct": [
+      0.0014,
+      0.0001,
+      0.0027
+     ]
+    },
+    "cards that eventually accumulate 128+ answers": {
+     "reviews": 237843,
+     "delta_pct": [
+      -0.0094,
+      -0.0143,
+      -0.0014
+     ]
+    },
+    "light users": {
+     "users": 241,
+     "delta_pct": [
+      0.0005,
+      -0.0014,
+      0.0025
+     ]
+    },
+    "mid users": {
+     "users": 241,
+     "delta_pct": [
+      0.0008,
+      -0.0007,
+      0.0023
+     ]
+    },
+    "heavy users": {
+     "users": 241,
+     "delta_pct": [
+      0.002,
+      0.001,
+      0.0032
+     ]
+    }
+   }
+  }
+ },
+ "go": false,
+ "go_rule": "screen: instant CI upper < 0 and delta <= -0.05%, curve delta point <= +0.05%"
+}
