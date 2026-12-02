@@ -1,0 +1,2 @@
+[19:47:53] start: scorer 3164a84056ad44f61c015b73ab81eb41771680cf, ex01 a69818a6944650bd046b89b82242ac8824564f1b, expertium:w64-c1-d2p1u1:/mnt/bulk/ML/anki-rwkv-work/weights/rwkv-family-2026-11-28/rwkv-tiny-two-head/rwkv-tiny-two-head/master.pth, users /mnt/bulk/ML/anki-rwkv-work/wt/ex01/artifacts/ex/ex01/users-heldout-small-tiny.json, pool 1500, free 11005986865152 B
+[20:09:02] exit 0; rows 765 users scored, 0 errors; dump 4.1G

@@ -14,9 +14,12 @@ Curves: "scorer" = EX01's curve (Big: basis mixture + interpolated residual, C0 
 Rows use ex01_fit.py's row format (head "curve"), so ex01_report.py and ex01_paired.py read them.
 
 usage: ex01_integration.py replay --dump-all D --dump-bench B --label L --users F --data DATA --curve scorer|fork --out rows.jsonl
+                                  --model M --set S
                                   [--device cpu|cuda] [--workers N]
        ex01_integration.py check-t --rows rows.jsonl --ex01-rows ex01-rows-<model>-heldout.jsonl
        ex01_integration.py selftest --dump-all D --label L --data DATA --user U [--curve scorer|fork]
+       ex01_integration.py parity-export --dump D --label L --users-file F [--set-users S --largest 3] --out-dir O
+       ex01_integration.py parity-compare --dump D --label L --rust-dir O --curve scorer|fork [--ex01-rows R] [--out J]
 """
 import argparse
 import json
@@ -96,7 +99,7 @@ def prev_answer_th(data, user, th):
 
 
 def replay_user(args):
-    dump_all, dump_bench, label, user, data, curve, device = args
+    dump_all, dump_bench, label, user, data, curve, device, model, dset = args
     name = f"{user}_{label.replace('/', '_')}"
     a = np.load(Path(dump_all) / f"{name}_curve_all.npz")
     b = np.load(Path(dump_bench) / f"{name}_curve.npz")
@@ -132,7 +135,7 @@ def replay_user(args):
         k = ks[var]
         ell = L[rows_, k]
         u = U[rows_, k]
-        out.append({"user_id": int(user), "head": "curve", "variant": var, "curve": curve, "n": int(len(y)), "n_first": n_first,
+        out.append({"user_id": int(user), "model": model, "set": dset, "head": "curve", "variant": var, "curve": curve, "n": int(len(y)), "n_first": n_first,
                     "n_fit_all": int(len(th_all)), "loss": float(ell.sum()), "loss_c0": float(base.sum()),
                     "loss_first": float(base[:n_first].sum()), "auc": auc(y, u), "auc_c0": auc(y, U[:, K1]),
                     "slices": {s: [int(mk.sum()), float(base[mk].sum()), float(ell[mk].sum())] for s, mk in masks.items()},
@@ -147,7 +150,7 @@ def cmd_replay(a):
     name = lambda u: Path(a.dump_all) / f"{u}_{a.label.replace('/', '_')}_curve_all.npz"
     present = sorted([u for u in users if name(u).exists()], key=lambda u: -name(u).stat().st_size)
     t0 = time.time()
-    jobs = [(a.dump_all, a.dump_bench, a.label, u, a.data, a.curve, a.device) for u in present]
+    jobs = [(a.dump_all, a.dump_bench, a.label, u, a.data, a.curve, a.device, a.model, a.set) for u in present]
     if a.device != "cpu":   # one GPU process; the slices' parquet reads are the only other cost
         import builtins
         it = builtins.map(replay_user, jobs)
@@ -213,6 +216,72 @@ def cmd_selftest(a):
     sys.exit(0 if ok else 1)
 
 
+def cmd_parity_export(a):
+    """R2: EX01's own benchmark inputs for the fork's Rust accumulator (EX01TSP1: u32 n, u32 ncols, n*ncols f32 cols, n f32 y),
+    for the users of --users-file plus the --largest users of --set-users. Local only (review-level data)."""
+    import struct
+    users = list(json.loads(Path(a.users_file).read_text())["users"])
+    name = lambda u: Path(a.dump) / f"{u}_{a.label.replace('/', '_')}_curve.npz"
+    if a.set_users:
+        pool = [u for u in json.loads(Path(a.set_users).read_text())["users"] if name(u).exists()]
+        users += [u for u in sorted(pool, key=lambda u: -name(u).stat().st_size)[:a.largest] if u not in users]
+    out = Path(a.out_dir); out.mkdir(parents=True, exist_ok=True)
+    done = []
+    for u in users:
+        if not name(u).exists():
+            continue
+        z = np.load(name(u))
+        cols = np.ascontiguousarray(z["cols"], dtype="<f4"); y = np.ascontiguousarray(z["y"], dtype="<f4")
+        with open(out / f"{u}.bin", "wb") as fh:
+            fh.write(b"EX01TSP1" + struct.pack("<II", *cols.shape)); fh.write(cols.tobytes()); fh.write(y.tobytes())
+        done.append(int(u))
+    (out / "users.json").write_text(json.dumps({"users": done}))
+    print(json.dumps({"exported": len(done), "users": done}))
+
+
+def cmd_parity_compare(a):
+    """R2: the Rust accumulator's per-user curve LogLoss (EX01 protocol on the benchmark reviews) against the Python
+    reference on the same inputs (and, for the 3-term models, the recorded EX01 T rows). Tolerance: 1e-5 per user."""
+    users = json.loads((Path(a.rust_dir) / "users.json").read_text())["users"]
+    rec = {}
+    if a.ex01_rows:
+        rec = {r["user_id"]: r for r in map(json.loads, open(a.ex01_rows)) if r["head"] == "curve" and r["variant"] == "T"}
+    pen = pen_t(LAM_T)
+    out, worst, worst_rec, disagree = [], 0.0, 0.0, 0
+    for u in users:
+        rust = json.loads((Path(a.rust_dir) / f"{u}.json").read_text())
+        z = np.load(Path(a.dump) / f"{u}_{a.label.replace('/', '_')}_curve.npz")
+        y = z["y"].astype(np.float64)
+        U, _ = grid_logits(z["cols"], z["p_ahead"], a.curve)
+        L = losses(U, y[:, None]); C = np.cumsum(L, axis=0)
+        kb = block_choices(L, pen)
+        k = kb[np.arange(len(y)) // BLOCK]
+        py_loss = float(L[np.arange(len(y)), k].sum())
+        d = abs(rust["loss"] - py_loss) / len(y)
+        worst = max(worst, d)
+        diffs = []
+        for b, (kr, kp) in enumerate(zip(rust["k_blocks"], kb.tolist())):
+            if kr != kp:
+                v = C[b * BLOCK - 1] + pen
+                diffs.append({"block": b, "rust": kr, "python": kp, "rel_margin": float((v[kr] - v[kp]) / abs(v[kp]))})
+        disagree += len(diffs)
+        row = {"user_id": u, "n": int(len(y)), "rust_mean_loss": rust["loss"] / len(y), "python_mean_loss": py_loss / len(y),
+               "abs_diff_mean_loss": d, "theta_disagreements": diffs}
+        if u in rec:
+            row["recorded_ex01_T_mean_loss"] = rec[u]["loss"] / rec[u]["n"]
+            row["abs_diff_vs_recorded"] = abs(rust["loss"] - rec[u]["loss"]) / rec[u]["n"]
+            worst_rec = max(worst_rec, row["abs_diff_vs_recorded"])
+        out.append(row)
+    ok = worst <= 1e-5 and worst_rec <= 1e-5
+    res = {"check": "EX01 A5 R2: fork Rust accumulator vs EX01 T on EX01's inputs", "curve": a.curve, "users": len(out),
+           "max_abs_diff_mean_loss_vs_python": worst, "max_abs_diff_mean_loss_vs_recorded_ex01": worst_rec if rec else None,
+           "theta_block_disagreements": disagree, "tolerance": 1e-5, "pass": ok, "per_user": out}
+    if a.out:
+        Path(a.out).write_text(json.dumps(res, indent=1) + "\n")
+    print(json.dumps({k: v for k, v in res.items() if k != "per_user"}))
+    sys.exit(0 if ok else 1)
+
+
 def cmd_check_t(a):
     """In scorer mode, the recomputed EX01 T and C0 rows must equal the recorded EX01 rows (same inputs, same code)."""
     mine = {(r["user_id"], r["variant"]): r for r in map(json.loads, open(a.rows)) if r["head"] == "curve"}
@@ -236,7 +305,7 @@ def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("replay")
-    for k in ("dump-all", "dump-bench", "label", "users", "data", "out"):
+    for k in ("dump-all", "dump-bench", "label", "users", "data", "out", "model", "set"):
         p.add_argument(f"--{k}", required=True)
     p.add_argument("--curve", choices=("scorer", "fork"), required=True)
     p.add_argument("--workers", type=int, default=24)
@@ -246,8 +315,17 @@ def main():
     for k in ("dump-all", "label", "data"):
         p.add_argument(f"--{k}", required=True)
     p.add_argument("--user", type=int, required=True); p.add_argument("--curve", choices=("scorer", "fork"), default="scorer")
+    p = sub.add_parser("parity-export")
+    for k in ("dump", "label", "users-file", "out-dir"):
+        p.add_argument(f"--{k}", required=True)
+    p.add_argument("--set-users"); p.add_argument("--largest", type=int, default=3)
+    p = sub.add_parser("parity-compare")
+    for k in ("dump", "label", "rust-dir"):
+        p.add_argument(f"--{k}", required=True)
+    p.add_argument("--curve", choices=("scorer", "fork"), required=True); p.add_argument("--ex01-rows"); p.add_argument("--out")
     a = ap.parse_args()
-    {"replay": cmd_replay, "check-t": cmd_check_t, "selftest": cmd_selftest}[a.cmd](a)
+    {"replay": cmd_replay, "check-t": cmd_check_t, "selftest": cmd_selftest, "parity-export": cmd_parity_export,
+     "parity-compare": cmd_parity_compare}[a.cmd](a)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,1 @@
+{"check": "R3 internal: recomputed EX01 C0/T vs recorded rows", "rows": 1530, "missing": 0, "max_rel_diff": 2.983830721096892e-15, "pass": true}

@@ -1,0 +1,73 @@
+From 965ed2e7a1ef98a0d5fe8832020f08e54bae4c94 Mon Sep 17 00:00:00 2001
+From: mcgrizzz <mcgrizzz@users.noreply.github.com>
+Date: Tue, 1 Dec 2026 20:19:30 -0500
+Subject: [PATCH 3/3] RWKV: ignored parity test of the time-scale accumulator
+ on EX01 inputs (A5 R2)
+
+---
+ rslib/src/rwkv/curve_time_scale.rs | 51 ++++++++++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+
+diff --git a/rslib/src/rwkv/curve_time_scale.rs b/rslib/src/rwkv/curve_time_scale.rs
+index 037459acc..5c8eced41 100644
+--- a/rslib/src/rwkv/curve_time_scale.rs
++++ b/rslib/src/rwkv/curve_time_scale.rs
+@@ -278,4 +278,55 @@ mod tests {
+             assert!((a - b).abs() < 1e-6, "{a} {b}");
+         }
+     }
++
++    /// EX01 A5 R2: EX01's own benchmark inputs (training repository
++    /// `scripts/ex01_integration.py parity-export`), one user per file, run
++    /// through this accumulator with EX01's protocol (θ in force from the
++    /// reviews before each 500-review block). Writes the user's summed curve
++    /// log loss and the θ index of every block for `parity-compare`.
++    #[test]
++    #[ignore]
++    fn rwkv_time_scale_parity_on_ex01_inputs() {
++        let dir = std::path::PathBuf::from(std::env::var("ANKI_RWKV_TS_PARITY_DIR").unwrap());
++        let users: serde_json::Value =
++            serde_json::from_slice(&std::fs::read(dir.join("users.json")).unwrap()).unwrap();
++        for user in users["users"].as_array().unwrap() {
++            let user = user.as_i64().unwrap();
++            let bytes = std::fs::read(dir.join(format!("{user}.bin"))).unwrap();
++            assert_eq!(&bytes[..8], b"EX01TSP1");
++            let word = |at: usize| u32::from_le_bytes(bytes[at..at + 4].try_into().unwrap());
++            let (rows, columns) = (word(8) as usize, word(12) as usize);
++            let value = |i: usize| f32::from_le_bytes(bytes[16 + 4 * i..20 + 4 * i].try_into().unwrap());
++            let cols: Vec<f32> = (0..rows * columns).map(value).collect();
++            let recalled: Vec<bool> = (0..rows).map(|i| value(rows * columns + i) > 0.5).collect();
++            let mut scale = CurveTimeScale::default();
++            let mut loss = 0.0;
++            let mut blocks = Vec::new();
++            for i in 0..rows {
++                if i as u64 % TIME_SCALE_BLOCK == 0 {
++                    blocks.push(scale.theta_index());
++                }
++                let row = &cols[i * columns..(i + 1) * columns];
++                let curve = if columns == 10 {
++                    CurveRef {
++                        weights: &row[1..4],
++                        power: Some((&row[4..7], &row[7..10])),
++                    }
++                } else {
++                    CurveRef {
++                        weights: &row[1..1 + (columns - 1) / 2],
++                        power: None,
++                    }
++                };
++                let t = row[0] as f64;
++                loss += log_loss(curve_logit(curve, t, grid_theta(scale.theta_index())), recalled[i]);
++                scale.add(&loss_row(curve, t, recalled[i]));
++            }
++            std::fs::write(
++                dir.join(format!("{user}.json")),
++                serde_json::to_vec(&serde_json::json!({"n": rows, "loss": loss, "k_blocks": blocks})).unwrap(),
++            )
++            .unwrap();
++        }
++    }
+ }
+-- 
+2.56.0
+

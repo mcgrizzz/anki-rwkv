@@ -1,0 +1,1134 @@
+From 0c05ff908abe99a10d490d84013aa0a427866d86 Mon Sep 17 00:00:00 2001
+From: mcgrizzz <mcgrizzz@users.noreply.github.com>
+Date: Tue, 1 Dec 2026 19:42:35 -0500
+Subject: [PATCH 2/3] RWKV: opt-in per-user curve time scale (EX01 T, rule
+ I-T), off by default
+
+One scalar per collection multiplies every time constant of the curve head
+(the curve evaluated at t/theta). theta is refitted every 500 fit reviews
+from a 97-value grid by cumulative log loss of the stored curves plus a
+fixed prior (EX01, training repository artifacts/ex/ex01/design.md A5).
+Off (the default): no accumulator, no extra work, release outputs and
+cache bytes. On: the accumulator lives in FeatureState (cache trailer,
+checkpoints, stash, undo snapshot, workers); bulk warm-up builds per-row
+curves and adds loss rows in row order (bulk = sequential).
+---
+ rslib/src/rwkv/bulk.rs              |  64 ++++++-
+ rslib/src/rwkv/curve_time_scale.rs  | 281 ++++++++++++++++++++++++++++
+ rslib/src/rwkv/engine.rs            | 216 ++++++++++++++++++---
+ rslib/src/rwkv/mod.rs               |   1 +
+ rslib/src/rwkv/time_scale_tests.rs  | 187 ++++++++++++++++++
+ rslib/src/rwkv/workload_forecast.rs |   9 +-
+ 6 files changed, 726 insertions(+), 32 deletions(-)
+ create mode 100644 rslib/src/rwkv/curve_time_scale.rs
+ create mode 100644 rslib/src/rwkv/time_scale_tests.rs
+
+diff --git a/rslib/src/rwkv/bulk.rs b/rslib/src/rwkv/bulk.rs
+index e8a58fab8..0108e9bf1 100644
+--- a/rslib/src/rwkv/bulk.rs
++++ b/rslib/src/rwkv/bulk.rs
+@@ -341,15 +341,61 @@ fn warm_up_reviews_bulk_impl(
+             })
+             .collect();
+     }
+-    let curves: Vec<(i64, ReviewCurve)> = last_row_by_card
+-        .into_par_iter()
+-        .map(|(card_id, row_index)| {
+-            let prehead = model.prehead_norm.apply(row(&x, row_index));
+-            (card_id, model.curve_head(&prehead))
+-        })
+-        .collect();
+-    for (card_id, curve) in curves {
+-        inference.curves.insert(card_id, curve);
++    if inference.features.time_scale.is_some() {
++        // EX01 I-T: each fit review is scored with its card's previous curve
++        // (an earlier row of this call, else the resident curve). Loss rows
++        // are computed in parallel and added in row order, so the result
++        // does not depend on threads or chunking.
++        let row_curves: Vec<ReviewCurve> = (0..rows)
++            .into_par_iter()
++            .map(|index| {
++                let prehead = model.prehead_norm.apply(row(&x, index));
++                model.curve_head(&prehead)
++            })
++            .collect();
++        let mut previous_row = HashMap::new();
++        let mut previous: Vec<Option<usize>> = Vec::with_capacity(rows);
++        for (index, input) in inputs.iter().enumerate() {
++            previous.push(previous_row.insert(input.card_id, index));
++        }
++        let loss_rows: Vec<Option<[f64; crate::rwkv::curve_time_scale::TIME_SCALE_GRID]>> = (0..rows)
++            .into_par_iter()
++            .map(|index| {
++                let input = &inputs[index];
++                let (elapsed, recalled) = time_scale_label(input)?;
++                let curve = match previous[index] {
++                    Some(earlier) => &row_curves[earlier],
++                    None => inference.curves.get(&input.card_id)?,
++                };
++                Some(crate::rwkv::curve_time_scale::loss_row(
++                    curve.time_scale_ref(),
++                    elapsed,
++                    recalled,
++                ))
++            })
++            .collect();
++        let time_scale = inference
++            .features
++            .time_scale
++            .as_mut()
++            .expect("checked above");
++        for loss_row in loss_rows.iter().flatten() {
++            time_scale.add(loss_row);
++        }
++        for (card_id, row_index) in last_row_by_card {
++            inference.curves.insert(card_id, row_curves[row_index].clone());
++        }
++    } else {
++        let curves: Vec<(i64, ReviewCurve)> = last_row_by_card
++            .into_par_iter()
++            .map(|(card_id, row_index)| {
++                let prehead = model.prehead_norm.apply(row(&x, row_index));
++                (card_id, model.curve_head(&prehead))
++            })
++            .collect();
++        for (card_id, curve) in curves {
++            inference.curves.insert(card_id, curve);
++        }
+     }
+     for input in &inputs {
+         inference.warm_up_states.mark_dirty(input);
+diff --git a/rslib/src/rwkv/curve_time_scale.rs b/rslib/src/rwkv/curve_time_scale.rs
+new file mode 100644
+index 000000000..037459acc
+--- /dev/null
++++ b/rslib/src/rwkv/curve_time_scale.rs
+@@ -0,0 +1,281 @@
++// Copyright: Anki Software, LLC and contributors
++// License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
++
++//! Opt-in per-user time scale of the recall curve (EX01 "T", integration rule
++//! I-T of the training repository's `artifacts/ex/ex01/design.md`, amendment
++//! A5). Off by default; while off nothing here runs and no state exists.
++//!
++//! One scalar θ per collection multiplies every time constant of the curve
++//! head, which is the model's own curve evaluated at t/θ (the `t >= 1` clamp
++//! stays on the real elapsed time): θ > 1 means this user forgets more slowly
++//! than the model predicts. θ comes from a fixed grid of 97 values
++//! (log2 θ = -4 ..= 4 in steps of 1/12). Every fit review (an answer of a card
++//! that already has a curve from an earlier answer, outside learning starts)
++//! adds, for every grid value, the log loss of "not Again" under the card's
++//! stored curve at the review's elapsed seconds. After every 500th fit review
++//! θ becomes the grid value minimising that cumulative loss plus the frozen
++//! prior 30 (ln θ)^2 / 2 (first minimum). Accumulation is in f64 and in
++//! canonical review order, so θ is a function of the history alone.
++//!
++//! Timing: an interval is set when its card is shown, before the answer, with
++//! the θ in force then; the answer's contribution and any refit it completes
++//! apply from the next curve evaluation. A new θ never moves existing due
++//! dates; it reaches a card at its next answer (and every current
++//! retrievability from then on).
++//!
++//! The arithmetic follows the reference (`Accumulator`, `curve_logit`,
++//! `fork_basis_logit` of the training repository's
++//! `scripts/ex01_integration.py` / `scripts/ex01_curve.py`).
++
++use std::io;
++
++/// Grid size; index 48 is θ = 1.
++pub const TIME_SCALE_GRID: usize = 97;
++const IDENTITY_INDEX: usize = 48;
++/// Fit reviews between refits (EX01's block).
++pub const TIME_SCALE_BLOCK: u64 = 500;
++/// Frozen prior strength (EX01 screen, every fold of every model).
++const PRIOR: f64 = 30.0;
++/// Cache trailer tag and version.
++const CACHE_MAGIC: &[u8; 12] = b"ARWKVTSCALE1";
++pub const TIME_SCALE_CACHE_LEN: usize = 12 + 8 * TIME_SCALE_GRID + 8 + 8;
++
++/// log2 θ_k = (k - 48) / 12.
++pub fn grid_theta(index: usize) -> f64 {
++    ((index as f64 - IDENTITY_INDEX as f64) / 12.0).exp2()
++}
++
++fn penalty(index: usize) -> f64 {
++    let log_theta = (index as f64 - IDENTITY_INDEX as f64) / 12.0 * std::f64::consts::LN_2;
++    PRIOR * log_theta * log_theta / 2.0
++}
++
++/// A stored curve in the engine's own form: mixture weights, and for the
++/// 3-term power head the raw scales and decays (`None` = 128-basis head).
++#[derive(Clone, Copy)]
++pub struct CurveRef<'a> {
++    pub weights: &'a [f32],
++    pub power: Option<(&'a [f32], &'a [f32])>,
++}
++
++/// The release fork's basis time constants (`predict_curve`), in f32 as the
++/// engine computes them.
++fn basis_scale(index: usize, count: usize) -> f32 {
++    let value = if count <= 1 {
++        0.0
++    } else {
++        18.5 * index as f32 / (count - 1) as f32
++    };
++    0.1 + (value.exp() - 1.0) * (22.0_f32 - 18.5).exp()
++}
++
++/// The curve's logit at `elapsed_seconds` with time scale `theta`, in f64:
++/// power head `logit(raw) + 1e-5` (as `predict_curve`), basis head
++/// `logit(raw)` (the fork's residual-free curve).
++pub fn curve_logit(curve: CurveRef<'_>, elapsed_seconds: f64, theta: f64) -> f64 {
++    let t = elapsed_seconds.max(1.0);
++    let r: f64 = match curve.power {
++        Some((scales, decays)) => curve
++            .weights
++            .iter()
++            .zip(scales)
++            .zip(decays)
++            .map(|((&w, &s), &d)| {
++                let s = (s.clamp(-25.0, 25.0) as f64).exp() * theta;
++                let d = (d.clamp(-25.0, 25.0) as f64).exp();
++                w as f64 * (-d * (t / (1e-7 + s)).ln_1p()).exp()
++            })
++            .sum(),
++        None => {
++            let count = curve.weights.len();
++            curve
++                .weights
++                .iter()
++                .enumerate()
++                .map(|(index, &w)| {
++                    let s = basis_scale(index, count) as f64 * theta;
++                    w as f64 * 0.9_f64.powf(t / s)
++                })
++                .sum()
++        }
++    };
++    let raw = 1e-5 + (1.0 - 2e-5) * r;
++    let logit = (raw / (1.0 - raw)).ln();
++    if curve.power.is_some() {
++        logit + 1e-5
++    } else {
++        logit
++    }
++}
++
++/// Log loss of "not Again" (`recalled`) for logit `u` (the reference's
++/// `losses`: softplus(u) - y u, computed stably).
++fn log_loss(u: f64, recalled: bool) -> f64 {
++    let y = if recalled { 1.0 } else { 0.0 };
++    (-u.abs()).exp().ln_1p() + u.max(0.0) - y * u
++}
++
++/// One fit review's loss for every grid value.
++pub fn loss_row(curve: CurveRef<'_>, elapsed_seconds: f64, recalled: bool) -> [f64; TIME_SCALE_GRID] {
++    std::array::from_fn(|index| log_loss(curve_logit(curve, elapsed_seconds, grid_theta(index)), recalled))
++}
++
++/// The per-collection accumulator.
++#[derive(Clone, Debug, PartialEq)]
++pub struct CurveTimeScale {
++    losses: [f64; TIME_SCALE_GRID],
++    fit_reviews: u64,
++    index: usize,
++}
++
++impl Default for CurveTimeScale {
++    fn default() -> Self {
++        Self {
++            losses: [0.0; TIME_SCALE_GRID],
++            fit_reviews: 0,
++            index: IDENTITY_INDEX,
++        }
++    }
++}
++
++impl CurveTimeScale {
++    /// θ in force, as the f32 the curve is evaluated with.
++    pub fn theta(&self) -> f32 {
++        grid_theta(self.index) as f32
++    }
++
++    #[cfg_attr(not(test), allow(dead_code))]
++    pub fn theta_index(&self) -> usize {
++        self.index
++    }
++
++    pub fn fit_reviews(&self) -> u64 {
++        self.fit_reviews
++    }
++
++    /// Adds one fit review (its loss row) and refits after every 500th.
++    pub fn add(&mut self, row: &[f64; TIME_SCALE_GRID]) {
++        for (total, loss) in self.losses.iter_mut().zip(row) {
++            *total += loss;
++        }
++        self.fit_reviews += 1;
++        if self.fit_reviews % TIME_SCALE_BLOCK == 0 {
++            let mut best = 0;
++            let mut best_value = f64::INFINITY;
++            for index in 0..TIME_SCALE_GRID {
++                let value = self.losses[index] + penalty(index);
++                if value < best_value {
++                    best = index;
++                    best_value = value;
++                }
++            }
++            self.index = best;
++        }
++    }
++
++    pub fn write_cache_state_to(&self, out: &mut impl io::Write) -> io::Result<()> {
++        out.write_all(CACHE_MAGIC)?;
++        for loss in &self.losses {
++            out.write_all(&loss.to_le_bytes())?;
++        }
++        out.write_all(&self.fit_reviews.to_le_bytes())?;
++        out.write_all(&(self.index as u64).to_le_bytes())
++    }
++
++    /// Reads a trailer written by [`Self::write_cache_state_to`]; `None` when
++    /// `bytes` does not start with one.
++    pub fn read_cache_state(bytes: &[u8]) -> io::Result<Option<(Self, usize)>> {
++        if bytes.len() < CACHE_MAGIC.len() || &bytes[..CACHE_MAGIC.len()] != CACHE_MAGIC {
++            return Ok(None);
++        }
++        if bytes.len() < TIME_SCALE_CACHE_LEN {
++            return Err(io::Error::new(io::ErrorKind::InvalidData, "truncated RWKV time-scale state"));
++        }
++        let mut at = CACHE_MAGIC.len();
++        let mut next = || {
++            let value = u64::from_le_bytes(bytes[at..at + 8].try_into().expect("8 bytes"));
++            at += 8;
++            value
++        };
++        let mut losses = [0.0; TIME_SCALE_GRID];
++        for loss in &mut losses {
++            *loss = f64::from_bits(next());
++        }
++        let fit_reviews = next();
++        let index = next() as usize;
++        if index >= TIME_SCALE_GRID {
++            return Err(io::Error::new(io::ErrorKind::InvalidData, "bad RWKV time-scale index"));
++        }
++        Ok(Some((
++            Self {
++                losses,
++                fit_reviews,
++                index,
++            },
++            TIME_SCALE_CACHE_LEN,
++        )))
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn grid_matches_the_reference() {
++        assert_eq!(grid_theta(IDENTITY_INDEX), 1.0);
++        assert_eq!(grid_theta(0), 1.0 / 16.0);
++        assert_eq!(grid_theta(96), 16.0);
++        assert_eq!(penalty(IDENTITY_INDEX), 0.0);
++    }
++
++    #[test]
++    fn stays_at_identity_until_the_first_block() {
++        let mut scale = CurveTimeScale::default();
++        let mut row = [1.0; TIME_SCALE_GRID];
++        row[0] = 0.0;
++        for _ in 0..TIME_SCALE_BLOCK - 1 {
++            scale.add(&row);
++            assert_eq!(scale.theta(), 1.0);
++        }
++        scale.add(&row);
++        // 500 * 1.0 against penalty(0) = 30 * (4 ln 2)^2 / 2 ≈ 115: index 0 wins.
++        assert_eq!(scale.theta_index(), 0);
++    }
++
++    #[test]
++    fn cache_round_trips() {
++        let mut scale = CurveTimeScale::default();
++        let weights = [0.5_f32, 0.3, 0.2];
++        let (s, d) = ([1.0_f32, 5.0, 10.0], [-1.0_f32, 0.0, 0.5]);
++        let curve = CurveRef {
++            weights: &weights,
++            power: Some((&s, &d)),
++        };
++        for i in 0..1234 {
++            scale.add(&loss_row(curve, 3600.0 * (i % 40) as f64, i % 7 != 0));
++        }
++        let mut bytes = Vec::new();
++        scale.write_cache_state_to(&mut bytes).unwrap();
++        assert_eq!(bytes.len(), TIME_SCALE_CACHE_LEN);
++        let (back, used) = CurveTimeScale::read_cache_state(&bytes).unwrap().unwrap();
++        assert_eq!(used, bytes.len());
++        assert_eq!(back, scale);
++        assert!(CurveTimeScale::read_cache_state(b"ARWKVPROC").unwrap().is_none());
++    }
++
++    #[test]
++    fn scaling_time_constants_is_evaluating_at_t_over_theta() {
++        let weights = [0.6_f32, 0.3, 0.1];
++        let (s, d) = ([2.0_f32, 6.0, 11.0], [-0.5_f32, 0.2, 0.9]);
++        let curve = CurveRef {
++            weights: &weights,
++            power: Some((&s, &d)),
++        };
++        for t in [10.0, 86_400.0, 3.0e6] {
++            let a = curve_logit(curve, t, 2.0);
++            let b = curve_logit(curve, t / 2.0, 1.0);
++            assert!((a - b).abs() < 1e-6, "{a} {b}");
++        }
++    }
++}
+diff --git a/rslib/src/rwkv/engine.rs b/rslib/src/rwkv/engine.rs
+index f879bd65c..8fcca8770 100644
+--- a/rslib/src/rwkv/engine.rs
++++ b/rslib/src/rwkv/engine.rs
+@@ -93,6 +93,9 @@ mod state_scope_bench;
+ #[path = "time_scale_bench.rs"]
+ mod time_scale_bench;
+ #[cfg(test)]
++#[path = "time_scale_tests.rs"]
++mod time_scale_tests;
++#[cfg(test)]
+ #[path = "weight_precision_bench.rs"]
+ mod weight_precision_bench;
+ 
+@@ -444,6 +447,7 @@ const CUM_REVIEWS_TODAY_MEAN: f32 = 4.59;
+ const CUM_REVIEWS_TODAY_STD: f32 = 1.30;
+ 
+ pub use crate::rwkv::api::*;
++use crate::rwkv::curve_time_scale::CurveTimeScale;
+ 
+ pub struct RwkvInference {
+     #[cfg(test)]
+@@ -1011,6 +1015,43 @@ impl RwkvInference {
+         }
+     }
+ 
++    /// Turns the opt-in curve time scale (EX01 I-T) on or off. Turning it on
++    /// starts an empty accumulator (θ = 1); the caller replays the canonical
++    /// history to fill it. Off drops it: the release behaviour and cache bytes.
++    pub fn set_curve_time_scale(&mut self, enabled: bool) {
++        if enabled {
++            self.features.time_scale.get_or_insert_with(CurveTimeScale::default);
++        } else {
++            self.features.time_scale = None;
++        }
++    }
++
++    /// θ in force and the fit reviews counted so far; `None` while off.
++    pub fn curve_time_scale(&self) -> Option<(f32, u64)> {
++        self.features
++            .time_scale
++            .as_ref()
++            .map(|scale| (scale.theta(), scale.fit_reviews()))
++    }
++
++    fn curve_scale(&self) -> Option<f32> {
++        self.features.time_scale.as_ref().map(CurveTimeScale::theta)
++    }
++
++    /// Adds an answer to the time-scale accumulator when it is a fit review:
++    /// rating 1-4, not a learning start, a known elapsed time, and a curve
++    /// stored from the card's earlier answer.
++    fn add_time_scale_review(&mut self, input: &ReviewInput) {
++        let Some(time_scale) = self.features.time_scale.as_mut() else {
++            return;
++        };
++        if let Some((elapsed, recalled)) = time_scale_label(input) {
++            if let Some(curve) = self.curves.get(&input.card_id) {
++                time_scale.add(&crate::rwkv::curve_time_scale::loss_row(curve.time_scale_ref(), elapsed, recalled));
++            }
++        }
++    }
++
+     pub fn review(
+         &mut self,
+         input: ReviewInput,
+@@ -1019,6 +1060,7 @@ impl RwkvInference {
+         let heads = self.review_heads(&input, &state)?;
+ 
+         if !input.is_query {
++            self.add_time_scale_review(&input);
+             self.features.store_review(&input);
+             self.curves.insert(input.card_id, heads.curve.clone());
+         }
+@@ -1033,7 +1075,8 @@ impl RwkvInference {
+             .map(|heads| self.answer_intervals(&input, heads))
+             .unwrap_or(([None; 4], [None; 4]));
+         let (current_interval, current_s90) = self.current_intervals(&input, &heads);
+-        let curve_retrievability = current_curve_retrievability(&input, &heads.curve);
++        let curve_retrievability =
++            current_curve_retrievability_scaled(&input, &heads.curve, self.curve_scale());
+ 
+         let card_state = serialize_module_state(&heads.next_state.card);
+         let deck_state = serialize_module_state(&heads.next_state.deck);
+@@ -1096,9 +1139,10 @@ impl RwkvInference {
+                     self.current_intervals(&request.input, query_heads);
+                 ReviewPredictionOutput {
+                     retrievability: query_heads.retrievability,
+-                    curve_retrievability: current_curve_retrievability(
++                    curve_retrievability: current_curve_retrievability_scaled(
+                         &request.input,
+                         &query_heads.curve,
++                        self.curve_scale(),
+                     ),
+                     button_probabilities: query_heads.button_probabilities,
+                     current_interval,
+@@ -1455,6 +1499,7 @@ impl RwkvInference {
+                 predictions.push((index, retrievability));
+             }
+ 
++            self.add_time_scale_review(&input);
+             self.features.store_review(&input);
+             self.curves.insert(input.card_id, heads.curve.clone());
+             self.warm_up_states.store(&input, heads.next_state);
+@@ -2128,18 +2173,21 @@ insert into segments (
+             input.target_retentions[index].unwrap_or(self.target_retention)
+         });
+ 
++        let scale = self.curve_scale();
+         (
+-            unrounded_intervals_for_answer_curves(
++            unrounded_intervals_for_answer_curves_scaled(
+                 curves,
+                 target_retentions,
+                 self.max_interval_days,
+                 input.enforce_grade_order,
++                scale,
+             ),
+-            unrounded_intervals_for_answer_curves(
++            unrounded_intervals_for_answer_curves_scaled(
+                 curves,
+                 [S90_TARGET_RETENTION; 4],
+                 self.max_interval_days,
+                 input.enforce_grade_order,
++                scale,
+             ),
+         )
+     }
+@@ -2150,12 +2198,14 @@ insert into segments (
+         heads: &ReviewHeads,
+     ) -> (Option<u32>, Option<f32>) {
+         let target_retention = input.target_retentions[2].unwrap_or(self.target_retention);
++        let scale = self.curve_scale();
+         (
+-            interval_for_curve(&heads.curve, target_retention, self.max_interval_days),
+-            unrounded_interval_for_curve(
++            interval_for_curve_scaled(&heads.curve, target_retention, self.max_interval_days, scale),
++            unrounded_interval_for_curve_scaled(
+                 &heads.curve,
+                 S90_TARGET_RETENTION,
+                 self.max_interval_days,
++                scale,
+             ),
+         )
+     }
+@@ -2210,6 +2260,11 @@ insert into segments (
+                 .values()
+                 .map(|curve| 8 + curve.cache_state_len())
+                 .sum::<usize>()
++            + self
++                .features
++                .time_scale
++                .as_ref()
++                .map_or(0, |_| crate::rwkv::curve_time_scale::TIME_SCALE_CACHE_LEN)
+     }
+ 
+     fn write_runtime_cache_state(&self, out: &mut impl io::Write) -> io::Result<()> {
+@@ -2223,6 +2278,9 @@ insert into segments (
+             out.write_all(&card_id.to_le_bytes())?;
+             curve.write_cache_state_to(out)?;
+         }
++        if let Some(time_scale) = &self.features.time_scale {
++            time_scale.write_cache_state_to(out)?;
++        }
+         Ok(())
+     }
+ 
+@@ -2674,6 +2732,7 @@ insert into segments (
+             .collect::<Vec<_>>();
+         let (default_retention, max_interval_days) =
+             (self.target_retention, self.max_interval_days);
++        let scale = self.curve_scale();
+         let curves = self
+             .model
+             .review_many_borrowed(&work_items, |_, heads| heads.curve);
+@@ -2689,20 +2748,22 @@ insert into segments (
+                     let targets = input
+                         .target_retentions
+                         .map(|target| target.unwrap_or(default_retention));
+-                    unrounded_intervals_for_answer_curves(
++                    unrounded_intervals_for_answer_curves_scaled(
+                         answer_curves,
+                         targets,
+                         max_interval_days,
+                         true,
++                        scale,
+                     )[grade]
+                         .map(|days| clamped_interval_days(days, max_interval_days))
+                 } else {
+                     let curve = &curves[next];
+                     next += 1;
+-                    interval_for_curve(
++                    interval_for_curve_scaled(
+                         curve,
+                         input.target_retentions[grade].unwrap_or(default_retention),
+                         max_interval_days,
++                        scale,
+                     )
+                 }
+             })
+@@ -2819,7 +2880,7 @@ fn read_runtime_feature_state(bytes: &[u8]) -> io::Result<FeatureState> {
+             "RWKV cache belongs to a different model",
+         ));
+     }
+-    let features = FeatureState::read_cache_state(&mut cursor)?;
++    let mut features = FeatureState::read_cache_state(&mut cursor)?;
+     let curve_count = cursor.u32()? as usize;
+     for _ in 0..curve_count {
+         cursor.i64()?;
+@@ -2837,6 +2898,7 @@ fn read_runtime_feature_state(bytes: &[u8]) -> io::Result<FeatureState> {
+             cursor.skip_f32_vec()?;
+         }
+     }
++    features.time_scale = cursor.time_scale_trailer()?;
+     cursor.expect_end()?;
+     Ok(features)
+ }
+@@ -2850,7 +2912,7 @@ fn read_runtime_cache_state(bytes: &[u8]) -> io::Result<(FeatureState, HashMap<i
+             "RWKV cache belongs to a different model",
+         ));
+     }
+-    let features = FeatureState::read_cache_state(&mut cursor)?;
++    let mut features = FeatureState::read_cache_state(&mut cursor)?;
+     let curve_count = cursor.u32()? as usize;
+     let mut curves = HashMap::with_capacity(curve_count);
+     for _ in 0..curve_count {
+@@ -2858,10 +2920,31 @@ fn read_runtime_cache_state(bytes: &[u8]) -> io::Result<(FeatureState, HashMap<i
+         let curve = ReviewCurve::read_cache_state(&mut cursor)?;
+         curves.insert(card_id, curve);
+     }
++    features.time_scale = cursor.time_scale_trailer()?;
+     cursor.expect_end()?;
+     Ok((features, curves))
+ }
+ 
++/// A fit review's (elapsed seconds, recalled) for the curve time scale, or
++/// `None`: answers only (rating 1-4), not a learning start (card type 0),
++/// with a non-negative elapsed time (seconds, else whole days).
++fn time_scale_label(input: &ReviewInput) -> Option<(f64, bool)> {
++    if input.is_query || input.card_type == Some(0) {
++        return None;
++    }
++    let ease = input.ease.filter(|ease| (1..=4).contains(ease))?;
++    let elapsed = input
++        .current_elapsed_seconds
++        .filter(|seconds| *seconds >= 0)
++        .or_else(|| {
++            input
++                .current_elapsed_days
++                .filter(|days| *days >= 0)
++                .map(|days| days.saturating_mul(SECONDS_PER_DAY))
++        })?;
++    Some((elapsed as f64, ease > 1))
++}
++
+ fn simulated_answer_input(input: &ReviewInput, ease: u8) -> ReviewInput {
+     let mut input = input.clone();
+     input.is_query = false;
+@@ -3165,6 +3248,8 @@ struct FeatureState {
+     id_encodings: HashMap<(IdKind, i64), Vec<f32>>,
+     id_rng: TorchIdRng,
+     review_index: i64,
++    /// Opt-in curve time scale (EX01 I-T); `None` = off (the release).
++    time_scale: Option<CurveTimeScale>,
+ }
+ 
+ impl Default for FeatureState {
+@@ -3184,6 +3269,7 @@ impl Default for FeatureState {
+             id_encodings: HashMap::new(),
+             id_rng: TorchIdRng::default(),
+             review_index: 0,
++            time_scale: None,
+         }
+     }
+ }
+@@ -3204,6 +3290,7 @@ struct FeatureStateForCard {
+     card_elapsed_seconds_cumulative: Option<i64>,
+     review_index: i64,
+     id_encodings: Option<IdEncodingSnapshot>,
++    time_scale: Option<CurveTimeScale>,
+ }
+ 
+ #[derive(Clone)]
+@@ -3238,6 +3325,7 @@ impl FeatureState {
+                 .copied(),
+             review_index: self.review_index,
+             id_encodings: None,
++            time_scale: self.time_scale.clone(),
+         }
+     }
+ 
+@@ -3269,6 +3357,7 @@ impl FeatureState {
+         self.today_reviews = state.today_reviews;
+         self.today_new_cards = state.today_new_cards;
+         self.review_index = state.review_index;
++        self.time_scale = state.time_scale.clone();
+ 
+         if state.card_was_seen {
+             self.card_set.insert(state.card_id, ());
+@@ -3529,6 +3618,7 @@ impl FeatureState {
+             review_index: cursor.i64()?,
+             id_encodings: read_id_encodings(cursor)?,
+             id_rng: TorchIdRng::read_cache_state(cursor)?,
++            time_scale: None,
+         })
+     }
+ }
+@@ -4023,6 +4113,17 @@ impl<'a> Cursor<'a> {
+         Ok(())
+     }
+ 
++    /// The optional curve time-scale trailer (EX01 I-T) at the cursor.
++    fn time_scale_trailer(&mut self) -> io::Result<Option<CurveTimeScale>> {
++        match CurveTimeScale::read_cache_state(&self.data[self.offset..])? {
++            Some((time_scale, used)) => {
++                self.offset += used;
++                Ok(Some(time_scale))
++            }
++            None => Ok(None),
++        }
++    }
++
+     fn expect_end(&self) -> io::Result<()> {
+         if self.offset == self.data.len() {
+             Ok(())
+@@ -4886,6 +4987,16 @@ struct ReviewCurve {
+ }
+ 
+ impl ReviewCurve {
++    fn time_scale_ref(&self) -> crate::rwkv::curve_time_scale::CurveRef<'_> {
++        crate::rwkv::curve_time_scale::CurveRef {
++            weights: &self.weights,
++            power: self
++                .power
++                .as_ref()
++                .map(|(scales, decays)| (scales.as_slice(), decays.as_slice())),
++        }
++    }
++
+     #[cfg(test)]
+     fn write_cache_state(&self, out: &mut Vec<u8>) {
+         self.write_cache_state_to(out)
+@@ -6479,25 +6590,46 @@ fn write_state_cache_id_encodings(
+     Ok(())
+ }
+ 
++#[cfg_attr(not(test), allow(dead_code))]
+ fn interval_for_curve(
+     curve: &ReviewCurve,
+     target_retention: f32,
+     max_interval_days: u32,
+ ) -> Option<u32> {
+-    unrounded_interval_for_curve(curve, target_retention, max_interval_days)
++    interval_for_curve_scaled(curve, target_retention, max_interval_days, None)
++}
++
++fn interval_for_curve_scaled(
++    curve: &ReviewCurve,
++    target_retention: f32,
++    max_interval_days: u32,
++    scale: Option<f32>,
++) -> Option<u32> {
++    unrounded_interval_for_curve_scaled(curve, target_retention, max_interval_days, scale)
+         .map(|days| clamped_interval_days(days, max_interval_days))
+ }
+ 
++#[cfg_attr(not(test), allow(dead_code))]
+ fn unrounded_interval_for_curve(
+     curve: &ReviewCurve,
+     target_retention: f32,
+     max_interval_days: u32,
++) -> Option<f32> {
++    unrounded_interval_for_curve_scaled(curve, target_retention, max_interval_days, None)
++}
++
++fn unrounded_interval_for_curve_scaled(
++    curve: &ReviewCurve,
++    target_retention: f32,
++    max_interval_days: u32,
++    scale: Option<f32>,
+ ) -> Option<f32> {
+     if !(0.0..=1.0).contains(&target_retention) || max_interval_days < 1 {
+         return None;
+     }
+-    let margins_at =
+-        |days: f32| [predict_curve(curve, days * SECONDS_PER_DAY as f32) - target_retention];
++    let margins_at = |days: f32| {
++        [predict_curve_scaled(curve, days * SECONDS_PER_DAY as f32, scale) - target_retention]
++    };
+     let [crossing] = crossings_on_grid(max_interval_days, margins_at);
+     Some(crossing)
+ }
+@@ -6521,11 +6653,28 @@ const SUB_DAY_SEARCH_POINTS: [f32; 15] = [
+     20.0 / 24.0,
+ ];
+ 
++#[cfg_attr(not(test), allow(dead_code))]
+ fn unrounded_intervals_for_answer_curves(
+     curves: [&ReviewCurve; 4],
+     target_retentions: [f32; 4],
+     max_interval_days: u32,
+     enforce_grade_order: bool,
++) -> [Option<f32>; 4] {
++    unrounded_intervals_for_answer_curves_scaled(
++        curves,
++        target_retentions,
++        max_interval_days,
++        enforce_grade_order,
++        None,
++    )
++}
++
++fn unrounded_intervals_for_answer_curves_scaled(
++    curves: [&ReviewCurve; 4],
++    target_retentions: [f32; 4],
++    max_interval_days: u32,
++    enforce_grade_order: bool,
++    scale: Option<f32>,
+ ) -> [Option<f32>; 4] {
+     let valid = target_retentions.map(|target| (0.0..=1.0).contains(&target));
+     if max_interval_days < 1 || (enforce_grade_order && valid.iter().any(|valid| !valid)) {
+@@ -6533,7 +6682,8 @@ fn unrounded_intervals_for_answer_curves(
+     }
+     let margins_at = |days: f32| -> [f32; 4] {
+         let margins = std::array::from_fn(|index| {
+-            predict_curve(curves[index], days * SECONDS_PER_DAY as f32) - target_retentions[index]
++            predict_curve_scaled(curves[index], days * SECONDS_PER_DAY as f32, scale)
++                - target_retentions[index]
+         });
+         if enforce_grade_order {
+             pava_non_decreasing(margins)
+@@ -6706,7 +6856,16 @@ fn clamped_interval_days(elapsed_days: f32, max_interval_days: u32) -> u32 {
+     elapsed_days.ceil().clamp(1.0, max_interval_days as f32) as u32
+ }
+ 
++#[cfg_attr(not(test), allow(dead_code))]
+ fn current_curve_retrievability(input: &ReviewInput, curve: &ReviewCurve) -> Option<f32> {
++    current_curve_retrievability_scaled(input, curve, None)
++}
++
++fn current_curve_retrievability_scaled(
++    input: &ReviewInput,
++    curve: &ReviewCurve,
++    scale: Option<f32>,
++) -> Option<f32> {
+     let elapsed_seconds = input
+         .current_elapsed_seconds
+         .filter(|seconds| *seconds >= 0)
+@@ -6716,10 +6875,18 @@ fn current_curve_retrievability(input: &ReviewInput, curve: &ReviewCurve) -> Opt
+                 .filter(|days| *days >= 0)
+                 .map(|days| days.saturating_mul(SECONDS_PER_DAY))
+         })?;
+-    Some(predict_curve(curve, elapsed_seconds as f32))
++    Some(predict_curve_scaled(curve, elapsed_seconds as f32, scale))
+ }
+ 
++#[cfg_attr(not(test), allow(dead_code))]
+ fn predict_curve(curve: &ReviewCurve, elapsed_seconds: f32) -> f32 {
++    predict_curve_scaled(curve, elapsed_seconds, None)
++}
++
++/// `predict_curve` with every time constant multiplied by `scale` (EX01 I-T;
++/// the `t >= 1` clamp stays on the real time). `None` is the release
++/// arithmetic, operation for operation.
++fn predict_curve_scaled(curve: &ReviewCurve, elapsed_seconds: f32, scale: Option<f32>) -> f32 {
+     let elapsed_seconds = elapsed_seconds.max(1.0);
+     if let Some((scales, decays)) = &curve.power {
+         let raw: f32 = curve
+@@ -6728,9 +6895,12 @@ fn predict_curve(curve: &ReviewCurve, elapsed_seconds: f32) -> f32 {
+             .zip(scales)
+             .zip(decays)
+             .map(|((&w, &s), &d)| {
+-                w * (-d.clamp(-25.0, 25.0).exp()
+-                    * (elapsed_seconds / (1e-7 + s.clamp(-25.0, 25.0).exp())).ln_1p())
+-                .exp()
++                let s = s.clamp(-25.0, 25.0).exp();
++                let s = match scale {
++                    Some(theta) => s * theta,
++                    None => s,
++                };
++                w * (-d.clamp(-25.0, 25.0).exp() * (elapsed_seconds / (1e-7 + s)).ln_1p()).exp()
+             })
+             .sum();
+         let raw = 1e-5 + (1.0 - 2e-5) * raw;
+@@ -6740,6 +6910,10 @@ fn predict_curve(curve: &ReviewCurve, elapsed_seconds: f32) -> f32 {
+     for (index, weight) in curve.weights.iter().enumerate() {
+         let s_space_raw = linspace_exp(index, 128, 18.5);
+         let s_space = 0.1 + (s_space_raw - 1.0) * (22.0_f32 - 18.5).exp();
++        let s_space = match scale {
++            Some(theta) => s_space * theta,
++            None => s_space,
++        };
+         raw_probability += weight * 0.9_f32.powf(elapsed_seconds / s_space);
+     }
+     1e-5 + (1.0 - 2e-5) * raw_probability
+@@ -11233,12 +11407,12 @@ order by e.id, e.cid
+         assert_close(&reduced_state, &sequential_state, 1e-4);
+     }
+ 
+-    fn embedded_weights_path() -> Option<PathBuf> {
++    pub(super) fn embedded_weights_path() -> Option<PathBuf> {
+         let path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(MODEL_PATH);
+         path.exists().then_some(path)
+     }
+ 
+-    fn bulk_parity_reviews(count: usize) -> Vec<ReviewInput> {
++    pub(super) fn bulk_parity_reviews(count: usize) -> Vec<ReviewInput> {
+         let mut state = 0x9e3779b97f4a7c15_u64;
+         let mut next = move || {
+             state = state
+@@ -11400,7 +11574,7 @@ order by e.id, e.cid
+         serialized
+     }
+ 
+-    fn assert_warm_up_parity(sequential: &RwkvInference, bulk: &RwkvInference) {
++    pub(super) fn assert_warm_up_parity(sequential: &RwkvInference, bulk: &RwkvInference) {
+         let sequential_snapshot = sequential.warm_up_snapshot();
+         let bulk_snapshot = bulk.warm_up_snapshot();
+         assert_eq!(
+diff --git a/rslib/src/rwkv/mod.rs b/rslib/src/rwkv/mod.rs
+index 2720e2dd3..c4c111a71 100644
+--- a/rslib/src/rwkv/mod.rs
++++ b/rslib/src/rwkv/mod.rs
+@@ -17,6 +17,7 @@ const SMALL_MODEL: bool = cfg!(feature = "rwkv-sm40");
+ mod alternate;
+ mod answer_time;
+ mod answer_time_recal;
++mod curve_time_scale;
+ mod api;
+ pub mod paired;
+ mod runtime;
+diff --git a/rslib/src/rwkv/time_scale_tests.rs b/rslib/src/rwkv/time_scale_tests.rs
+new file mode 100644
+index 000000000..41fc4ab8d
+--- /dev/null
++++ b/rslib/src/rwkv/time_scale_tests.rs
+@@ -0,0 +1,187 @@
++// Copyright: Anki Software, LLC and contributors
++// License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
++
++//! Tests of the opt-in curve time scale (EX01 I-T): off is the release, on is
++//! one deterministic function of the review history.
++
++use super::tests::assert_warm_up_parity;
++use super::tests::bulk_parity_reviews;
++use super::tests::embedded_weights_path;
++use super::*;
++
++fn power_curve() -> ReviewCurve {
++    ReviewCurve {
++        ahead_logits: vec![],
++        weights: vec![0.55, 0.3, 0.15],
++        power: Some((vec![1.5, 6.0, 11.0], vec![-0.4, 0.1, 0.8])),
++    }
++}
++
++fn basis_curve_128() -> ReviewCurve {
++    let mut weights: Vec<f32> = (0..128).map(|i| ((i as f32) * 0.37).sin().abs() + 0.01).collect();
++    let total: f32 = weights.iter().sum();
++    weights.iter_mut().for_each(|w| *w /= total);
++    ReviewCurve {
++        ahead_logits: vec![0.0; 128],
++        weights,
++        power: None,
++    }
++}
++
++#[test]
++fn unit_scale_is_the_release_curve_bit_for_bit() {
++    for curve in [power_curve(), basis_curve_128()] {
++        for seconds in [0.0, 1.0, 37.0, 600.0, 86_400.0, 2.0e6, 3.0e8] {
++            let release = predict_curve(&curve, seconds);
++            assert_eq!(predict_curve_scaled(&curve, seconds, None).to_bits(), release.to_bits());
++            assert_eq!(predict_curve_scaled(&curve, seconds, Some(1.0)).to_bits(), release.to_bits());
++        }
++        for target in [0.7, 0.85, 0.9, 0.97] {
++            assert_eq!(
++                unrounded_interval_for_curve_scaled(&curve, target, 36_500, None),
++                unrounded_interval_for_curve(&curve, target, 36_500)
++            );
++        }
++    }
++}
++
++#[test]
++fn scale_stretches_the_curve_in_time() {
++    for curve in [power_curve(), basis_curve_128()] {
++        for seconds in [100.0_f32, 86_400.0, 4.0e6] {
++            let stretched = predict_curve_scaled(&curve, 2.0 * seconds, Some(2.0));
++            let release = predict_curve(&curve, seconds);
++            assert!((stretched - release).abs() < 2e-6, "{stretched} {release}");
++        }
++        let base = unrounded_interval_for_curve(&curve, 0.9, 36_500).unwrap();
++        let slower = unrounded_interval_for_curve_scaled(&curve, 0.9, 36_500, Some(2.0)).unwrap();
++        assert!(slower > base, "{slower} {base}");
++    }
++}
++
++#[test]
++fn time_scale_label_skips_learning_starts_and_queries() {
++    let mut input = bulk_parity_reviews(3)[1].clone();
++    input.current_elapsed_seconds = Some(7_200);
++    input.ease = Some(3);
++    input.card_type = Some(2);
++    assert_eq!(time_scale_label(&input), Some((7_200.0, true)));
++    input.ease = Some(1);
++    assert_eq!(time_scale_label(&input), Some((7_200.0, false)));
++    input.card_type = Some(0);
++    assert_eq!(time_scale_label(&input), None);
++    input.card_type = Some(2);
++    input.current_elapsed_seconds = Some(-1);
++    input.current_elapsed_days = Some(-1);
++    assert_eq!(time_scale_label(&input), None);
++    input.current_elapsed_seconds = None;
++    input.current_elapsed_days = Some(2);
++    assert_eq!(time_scale_label(&input), Some((2.0 * SECONDS_PER_DAY as f64, false)));
++    input.is_query = true;
++    assert_eq!(time_scale_label(&input), None);
++}
++
++#[test]
++fn time_scale_bulk_matches_sequential_and_off_leaves_no_trace() {
++    let Some(weights) = embedded_weights_path() else {
++        eprintln!("skipping: embedded RWKV weights not found");
++        return;
++    };
++    // More than one block of fit reviews, so θ is refitted along the way.
++    let reviews = bulk_parity_reviews(1_400);
++    let mut release = RwkvInference::load(weights.clone(), 0.9, 36_500).unwrap();
++    release.warm_up_reviews_sequential(reviews.clone(), false).unwrap();
++
++    let mut sequential = RwkvInference::load(weights.clone(), 0.9, 36_500).unwrap();
++    sequential.set_curve_time_scale(true);
++    sequential.warm_up_reviews_sequential(reviews.clone(), false).unwrap();
++    let mut bulk = RwkvInference::load(weights.clone(), 0.9, 36_500).unwrap();
++    bulk.set_curve_time_scale(true);
++    for chunk in reviews.chunks(97) {
++        bulk::warm_up_reviews_bulk(&mut bulk, chunk.to_vec(), false).unwrap();
++    }
++    assert_warm_up_parity(&sequential, &bulk);
++    assert_eq!(sequential.features.time_scale, bulk.features.time_scale);
++    let (_, counted) = sequential.curve_time_scale().unwrap();
++    assert!(counted >= crate::rwkv::curve_time_scale::TIME_SCALE_BLOCK, "{counted}");
++    // The model state is the release's; only the trailer is added.
++    assert_warm_up_parity(&release, &sequential);
++    let on = sequential.cache_state();
++    let off = release.cache_state();
++    assert_eq!(on.len(), off.len() + crate::rwkv::curve_time_scale::TIME_SCALE_CACHE_LEN);
++    assert_eq!(&on[..off.len()], &off[..]);
++    // The trailer round-trips; a release blob restores with the option off.
++    let mut restored = RwkvInference::load(weights.clone(), 0.9, 36_500).unwrap();
++    restored.restore_cache_state(&on).unwrap();
++    assert_eq!(restored.features.time_scale, sequential.features.time_scale);
++    assert_eq!(restored.cache_state(), on);
++    restored.restore_cache_state(&off).unwrap();
++    assert!(restored.features.time_scale.is_none());
++    assert_eq!(restored.cache_state(), off);
++    // Turning the option off drops every trace of it.
++    sequential.set_curve_time_scale(false);
++    assert_eq!(sequential.cache_state(), off);
++}
++
++#[test]
++fn undo_restores_the_time_scale() {
++    let Some(weights) = embedded_weights_path() else {
++        eprintln!("skipping: embedded RWKV weights not found");
++        return;
++    };
++    let reviews = bulk_parity_reviews(1_200);
++    let mut inference = RwkvInference::load(weights, 0.9, 36_500).unwrap();
++    inference.set_curve_time_scale(true);
++    let (head, tail) = reviews.split_at(1_100);
++    inference.warm_up_reviews_sequential(head.to_vec(), false).unwrap();
++    for input in tail {
++        let before = inference.features.time_scale.clone();
++        let snapshot = inference.state_for_card(input.card_id);
++        let owned = inference.warm_up_state(input);
++        let state = ReviewState {
++            card: owned.card.as_deref(),
++            deck: owned.deck.as_deref(),
++            note: owned.note.as_deref(),
++            preset: owned.preset.as_deref(),
++            global: owned.global.as_deref(),
++        };
++        inference.review(input.clone(), state).unwrap();
++        inference.restore_state(&snapshot);
++        assert_eq!(inference.features.time_scale, before);
++        // Redo the answer for the next step.
++        let owned = inference.warm_up_state(input);
++        let state = ReviewState {
++            card: owned.card.as_deref(),
++            deck: owned.deck.as_deref(),
++            note: owned.note.as_deref(),
++            preset: owned.preset.as_deref(),
++            global: owned.global.as_deref(),
++        };
++        inference.review(input.clone(), state).unwrap();
++    }
++}
++
++#[test]
++#[ignore]
++fn rwkv_time_scale_replay_on() {
++    super::time_scale_bench::ts_replay(|inference| inference.set_curve_time_scale(true));
++    // θ and the count at the end of each path's replay go to the timing file's folder.
++    let output = PathBuf::from(std::env::var("ANKI_RWKV_TS_OUTPUT").unwrap());
++    let mut summary = serde_json::Map::new();
++    for name in ["live-cache.bin", "bulk-cache.bin"] {
++        if let Ok(bytes) = fs::read(output.join(name)) {
++            if let Some(mut inference) = super::time_scale_bench::ts_load() {
++                inference.restore_cache_state(&bytes).unwrap();
++                summary.insert(
++                    name.into(),
++                    serde_json::json!(inference.curve_time_scale().map(|(theta, n)| (theta, n))),
++                );
++            }
++        }
++    }
++    fs::write(
++        output.join("time-scale.json"),
++        serde_json::to_vec_pretty(&serde_json::Value::Object(summary)).unwrap(),
++    )
++    .unwrap();
++}
+diff --git a/rslib/src/rwkv/workload_forecast.rs b/rslib/src/rwkv/workload_forecast.rs
+index fb76c3e7e..d7c6dd448 100644
+--- a/rslib/src/rwkv/workload_forecast.rs
++++ b/rslib/src/rwkv/workload_forecast.rs
+@@ -490,8 +490,13 @@ impl RwkvInference {
+                     let interval = match card.scheduler {
+                         RwkvForecastScheduler::Rwkv => match &answer_curve {
+                             Some(curve) => {
+-                                interval_for_curve(curve, card.retention, self.max_interval_days)
+-                                    .unwrap_or(1)
++                                interval_for_curve_scaled(
++                                    curve,
++                                    card.retention,
++                                    self.max_interval_days,
++                                    self.curve_scale(),
++                                )
++                                .unwrap_or(1)
+                             }
+                             None => rwkv_intervals[position].unwrap_or(1),
+                         },
+-- 
+2.56.0
+

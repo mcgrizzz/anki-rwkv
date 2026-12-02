@@ -1,0 +1,122 @@
+{
+ "check": "EX01 A5 R2: fork Rust accumulator vs EX01 T on EX01's inputs",
+ "curve": "scorer",
+ "users": 11,
+ "max_abs_diff_mean_loss_vs_python": 9.959838059742264e-09,
+ "max_abs_diff_mean_loss_vs_recorded_ex01": 9.959838059742264e-09,
+ "theta_block_disagreements": 0,
+ "tolerance": 1e-05,
+ "pass": true,
+ "per_user": [
+  {
+   "user_id": 1174,
+   "n": 3690,
+   "rust_mean_loss": 0.25067906514899363,
+   "python_mean_loss": 0.2506790751088317,
+   "abs_diff_mean_loss": 9.959838059742264e-09,
+   "theta_disagreements": [],
+   "recorded_ex01_T_mean_loss": 0.2506790751088317,
+   "abs_diff_vs_recorded": 9.959838059742264e-09
+  },
+  {
+   "user_id": 3926,
+   "n": 5400,
+   "rust_mean_loss": 0.12979445260263078,
+   "python_mean_loss": 0.12979445296700096,
+   "abs_diff_mean_loss": 3.6437016761839103e-10,
+   "theta_disagreements": [],
+   "recorded_ex01_T_mean_loss": 0.12979445296700096,
+   "abs_diff_vs_recorded": 3.6437016761839103e-10
+  },
+  {
+   "user_id": 3327,
+   "n": 6980,
+   "rust_mean_loss": 0.3133218618649599,
+   "python_mean_loss": 0.3133218620941117,
+   "abs_diff_mean_loss": 2.2915181576525847e-10,
+   "theta_disagreements": [],
+   "recorded_ex01_T_mean_loss": 0.3133218620941117,
+   "abs_diff_vs_recorded": 2.2915181576525847e-10
+  },
+  {
+   "user_id": 1872,
+   "n": 12305,
+   "rust_mean_loss": 0.25984911241977204,
+   "python_mean_loss": 0.2598491077417151,
+   "abs_diff_mean_loss": 4.678056954677443e-09,
+   "theta_disagreements": [],
+   "recorded_ex01_T_mean_loss": 0.2598491077417151,
+   "abs_diff_vs_recorded": 4.678056954677443e-09
+  },
+  {
+   "user_id": 4011,
+   "n": 13210,
+   "rust_mean_loss": 0.10643148982137333,
+   "python_mean_loss": 0.1064314901571784,
+   "abs_diff_mean_loss": 3.358050658468744e-10,
+   "theta_disagreements": [],
+   "recorded_ex01_T_mean_loss": 0.1064314901571784,
+   "abs_diff_vs_recorded": 3.358050658468744e-10
+  },
+  {
+   "user_id": 1895,
+   "n": 27335,
+   "rust_mean_loss": 0.5191498317359625,
+   "python_mean_loss": 0.5191498318041319,
+   "abs_diff_mean_loss": 6.816934789758354e-11,
+   "theta_disagreements": [],
+   "recorded_ex01_T_mean_loss": 0.5191498318041319,
+   "abs_diff_vs_recorded": 6.816934789758354e-11
+  },
+  {
+   "user_id": 3416,
+   "n": 35720,
+   "rust_mean_loss": 0.03651804982255349,
+   "python_mean_loss": 0.036518045697190187,
+   "abs_diff_mean_loss": 4.125363300239054e-09,
+   "theta_disagreements": [],
+   "recorded_ex01_T_mean_loss": 0.036518045697190187,
+   "abs_diff_vs_recorded": 4.125363300239054e-09
+  },
+  {
+   "user_id": 1505,
+   "n": 53860,
+   "rust_mean_loss": 0.3758658230861176,
+   "python_mean_loss": 0.3758658228662566,
+   "abs_diff_mean_loss": 2.1986103981679372e-10,
+   "theta_disagreements": [],
+   "recorded_ex01_T_mean_loss": 0.3758658228662566,
+   "abs_diff_vs_recorded": 2.1986103981679372e-10
+  },
+  {
+   "user_id": 3735,
+   "n": 415700,
+   "rust_mean_loss": 0.24003015012347764,
+   "python_mean_loss": 0.2400301501275356,
+   "abs_diff_mean_loss": 4.057943509989757e-12,
+   "theta_disagreements": [],
+   "recorded_ex01_T_mean_loss": 0.2400301501275356,
+   "abs_diff_vs_recorded": 4.057943509989757e-12
+  },
+  {
+   "user_id": 2267,
+   "n": 371030,
+   "rust_mean_loss": 0.3621856377298478,
+   "python_mean_loss": 0.3621856379290757,
+   "abs_diff_mean_loss": 1.9922792876187327e-10,
+   "theta_disagreements": [],
+   "recorded_ex01_T_mean_loss": 0.3621856379290757,
+   "abs_diff_vs_recorded": 1.9922792876187327e-10
+  },
+  {
+   "user_id": 4852,
+   "n": 353165,
+   "rust_mean_loss": 0.4695591931981334,
+   "python_mean_loss": 0.4695591935471528,
+   "abs_diff_mean_loss": 3.490194242609056e-10,
+   "theta_disagreements": [],
+   "recorded_ex01_T_mean_loss": 0.4695591935471528,
+   "abs_diff_vs_recorded": 3.490194242609056e-10
+  }
+ ]
+}

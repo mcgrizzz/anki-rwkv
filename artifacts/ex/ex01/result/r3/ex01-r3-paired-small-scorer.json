@@ -1,0 +1,150 @@
+{
+ "model": "small",
+ "set": "heldout-r3-scorer",
+ "users": 765,
+ "note": "supplementary, not an acceptance gate",
+ "pairs": {
+  "IT_assign vs T": {
+   "overall": [
+    0.2541,
+    0.2021,
+    0.3125
+   ],
+   "users_A_better": 0.2157,
+   "same-day re-reviews": [
+    -0.0087,
+    -0.0228,
+    0.0051
+   ],
+   "review right after a lapse": [
+    -0.0072,
+    -0.0177,
+    0.004
+   ]
+  },
+  "IT vs T": {
+   "overall": [
+    0.0356,
+    0.0184,
+    0.0559
+   ],
+   "users_A_better": 0.5542,
+   "same-day re-reviews": [
+    -0.0088,
+    -0.0228,
+    0.005
+   ],
+   "review right after a lapse": [
+    -0.0079,
+    -0.0185,
+    0.0032
+   ]
+  },
+  "T_assign vs T": {
+   "overall": [
+    0.298,
+    0.25,
+    0.3503
+   ],
+   "users_A_better": 0.1007,
+   "same-day re-reviews": [
+    0.0004,
+    -0.0002,
+    0.0011
+   ],
+   "review right after a lapse": [
+    0.0012,
+    0.0006,
+    0.002
+   ]
+  },
+  "IT_assign vs IT": {
+   "overall": [
+    0.2185,
+    0.1765,
+    0.2646
+   ],
+   "users_A_better": 0.1046,
+   "same-day re-reviews": [
+    0.0,
+    -0.0002,
+    0.0003
+   ],
+   "review right after a lapse": [
+    0.0008,
+    0.0003,
+    0.0013
+   ]
+  }
+ },
+ "vs_C0": {
+  "T": {
+   "overall": [
+    -0.1445,
+    -0.1857,
+    -0.1082
+   ],
+   "same-day re-reviews": [
+    0.0426,
+    0.0287,
+    0.0604
+   ],
+   "review right after a lapse": [
+    0.0404,
+    0.0296,
+    0.054
+   ]
+  },
+  "T_assign": {
+   "overall": [
+    0.1531,
+    0.1019,
+    0.2043
+   ],
+   "same-day re-reviews": [
+    0.0429,
+    0.029,
+    0.0608
+   ],
+   "review right after a lapse": [
+    0.0417,
+    0.031,
+    0.0551
+   ]
+  },
+  "IT": {
+   "overall": [
+    -0.109,
+    -0.1452,
+    -0.0758
+   ],
+   "same-day re-reviews": [
+    0.0338,
+    0.0213,
+    0.0495
+   ],
+   "review right after a lapse": [
+    0.0325,
+    0.0221,
+    0.0458
+   ]
+  },
+  "IT_assign": {
+   "overall": [
+    0.1092,
+    0.0604,
+    0.1595
+   ],
+   "same-day re-reviews": [
+    0.0338,
+    0.0215,
+    0.0495
+   ],
+   "review right after a lapse": [
+    0.0333,
+    0.0228,
+    0.0466
+   ]
+  }
+ }
+}

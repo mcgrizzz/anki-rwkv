@@ -1,0 +1,528 @@
+{
+ "check": "EX01 A5 R1 (option off = release) and R4 (costs), fork replays of dataset users",
+ "release": "595ad7fb6 + test-only harness 6bfe10ce2",
+ "branch": "0c05ff908",
+ "users": {
+  "big-1273": {
+   "rows": 4999,
+   "identical_off": {
+    "live.bin": true,
+    "live-cache.bin": true,
+    "bulk.bin": true,
+    "bulk-cache.bin": true
+   },
+   "files": {
+    "live.bin": {
+     "bytes": 2788582172,
+     "sha256_release": "60334f226153337669b56a3ce63184173b3f76a07e763e0efe48ad2164cb788f"
+    },
+    "live-cache.bin": {
+     "bytes": 1336605,
+     "sha256_release": "1518ff884bae023d93a1559c383238a2c2ddaff3b1b5075236c7c0cbc64590cf"
+    },
+    "bulk.bin": {
+     "bytes": 59988,
+     "sha256_release": "3a2ca5290c00eec91694c7a9d39cf96f148da028ea621abb8ab830e4d1ef38e9"
+    },
+    "bulk-cache.bin": {
+     "bytes": 1336605,
+     "sha256_release": "1518ff884bae023d93a1559c383238a2c2ddaff3b1b5075236c7c0cbc64590cf"
+    }
+   },
+   "seconds": {
+    "release": {
+     "live_seconds": 19.200103591,
+     "bulk_seconds": 0.548797988
+    },
+    "off": {
+     "live_seconds": 17.88856818,
+     "bulk_seconds": 0.580073721
+    },
+    "on": {
+     "live_seconds": 19.065968719,
+     "bulk_seconds": 0.672471807
+    }
+   },
+   "cache_bytes_added_on": 804,
+   "on_prefix_equals_off_blob": true,
+   "on_live_cache_equals_bulk_cache": true,
+   "on_theta": 0.8909,
+   "on_fit_reviews": 3937
+  },
+  "big-1603": {
+   "rows": 25105,
+   "identical_off": {
+    "live.bin": true,
+    "live-cache.bin": true,
+    "bulk.bin": true,
+    "bulk-cache.bin": true
+   },
+   "files": {
+    "live.bin": {
+     "bytes": 14004271940,
+     "sha256_release": "2742f3ab265a7d16335bc4e851ae20731e03dd930fc686dee14294ff3f48b825"
+    },
+    "live-cache.bin": {
+     "bytes": 21133770,
+     "sha256_release": "e679d533090130151abee4255df5b0bc21e3045b3d3415b6c45b9c78257b4806"
+    },
+    "bulk.bin": {
+     "bytes": 301260,
+     "sha256_release": "413d6f15852a797c1588d38f728050937e9893e656e7eefac6cd0b3e74078ed0"
+    },
+    "bulk-cache.bin": {
+     "bytes": 21133770,
+     "sha256_release": "e679d533090130151abee4255df5b0bc21e3045b3d3415b6c45b9c78257b4806"
+    }
+   },
+   "seconds": {
+    "release": {
+     "live_seconds": 92.823052496,
+     "bulk_seconds": 2.242553983
+    },
+    "off": {
+     "live_seconds": 90.833050824,
+     "bulk_seconds": 2.183067679
+    },
+    "on": {
+     "live_seconds": 91.836994583,
+     "bulk_seconds": 2.439632691
+    }
+   },
+   "cache_bytes_added_on": 804,
+   "on_prefix_equals_off_blob": true,
+   "on_live_cache_equals_bulk_cache": true,
+   "on_theta": 2.2449,
+   "on_fit_reviews": 8218
+  },
+  "big-4441": {
+   "rows": 263519,
+   "identical_off": {
+    "bulk.bin": true,
+    "bulk-cache.bin": true
+   },
+   "files": {
+    "bulk.bin": {
+     "bytes": 3162228,
+     "sha256_release": "200c0dcbbd12e8828e22092fd4f54dd4fbd356f6a91cc874a8e5005106e7ebb2"
+    },
+    "bulk-cache.bin": {
+     "bytes": 100502868,
+     "sha256_release": "61f190ff295125feeb3bfd53f646fbed8b8bcd1ecb8b2febc4c109ae636e3601"
+    }
+   },
+   "seconds": {
+    "release": {
+     "live_seconds": null,
+     "bulk_seconds": 22.902940966
+    },
+    "off": {
+     "live_seconds": null,
+     "bulk_seconds": 21.824256297
+    },
+    "on": {
+     "live_seconds": null,
+     "bulk_seconds": 26.905176909
+    }
+   },
+   "cache_bytes_added_on": 804,
+   "on_prefix_equals_off_blob": true,
+   "on_theta": 1.4983,
+   "on_fit_reviews": 182696
+  },
+  "big-912": {
+   "rows": 77358,
+   "identical_off": {
+    "live.bin": true,
+    "live-cache.bin": true,
+    "bulk.bin": true,
+    "bulk-cache.bin": true
+   },
+   "files": {
+    "live.bin": {
+     "bytes": 43152458424,
+     "sha256_release": "9aa30d778defa4a4fd42d4451dd91fbd5c856a9d8c7c6209960059b13fbf1208"
+    },
+    "live-cache.bin": {
+     "bytes": 12163796,
+     "sha256_release": "a9ec0fa8d51ec46f7575fc5b2f3f478926291b355a78f209e2d514b0714345c7"
+    },
+    "bulk.bin": {
+     "bytes": 928296,
+     "sha256_release": "796bedeaa991b327fd8683fa9f75530b5c7bf6e230d78fabd88ddbaaeace9c34"
+    },
+    "bulk-cache.bin": {
+     "bytes": 12163796,
+     "sha256_release": "a9ec0fa8d51ec46f7575fc5b2f3f478926291b355a78f209e2d514b0714345c7"
+    }
+   },
+   "seconds": {
+    "release": {
+     "live_seconds": 282.359803215,
+     "bulk_seconds": 6.397811287
+    },
+    "off": {
+     "live_seconds": 277.502797074,
+     "bulk_seconds": 6.621390765
+    },
+    "on": {
+     "live_seconds": 278.532515872,
+     "bulk_seconds": 7.906254307
+    }
+   },
+   "cache_bytes_added_on": 804,
+   "on_prefix_equals_off_blob": true,
+   "on_live_cache_equals_bulk_cache": true,
+   "on_theta": 1.2599,
+   "on_fit_reviews": 67662
+  },
+  "small-8820": {
+   "rows": 80516,
+   "identical_off": {
+    "live.bin": true,
+    "live-cache.bin": true,
+    "bulk.bin": true,
+    "bulk-cache.bin": true
+   },
+   "files": {
+    "live.bin": {
+     "bytes": 9331804400,
+     "sha256_release": "d521ea4ea9c39324bd47afb901e984acb2edb898fa4d628283cbfe9c33532f06"
+    },
+    "live-cache.bin": {
+     "bytes": 2860262,
+     "sha256_release": "092ca65c2745b6995017e1f1055806ababb1c9454246caf756c200b917994e6a"
+    },
+    "bulk.bin": {
+     "bytes": 966192,
+     "sha256_release": "1681ab037386e39da211cb3a3322a6716d032bdf0ae74010cc9d5e51371a0527"
+    },
+    "bulk-cache.bin": {
+     "bytes": 2860262,
+     "sha256_release": "092ca65c2745b6995017e1f1055806ababb1c9454246caf756c200b917994e6a"
+    }
+   },
+   "seconds": {
+    "release": {
+     "live_seconds": 64.155483996,
+     "bulk_seconds": 2.425001366
+    },
+    "off": {
+     "live_seconds": 62.812942251,
+     "bulk_seconds": 2.403013446
+    },
+    "on": {
+     "live_seconds": 63.441574421,
+     "bulk_seconds": 2.328574407
+    }
+   },
+   "cache_bytes_added_on": 804,
+   "on_prefix_equals_off_blob": true,
+   "on_live_cache_equals_bulk_cache": true,
+   "on_theta": 1.1225,
+   "on_fit_reviews": 69818
+  },
+  "small-9394": {
+   "rows": 25037,
+   "identical_off": {
+    "live.bin": true,
+    "live-cache.bin": true,
+    "bulk.bin": true,
+    "bulk-cache.bin": true
+   },
+   "files": {
+    "live.bin": {
+     "bytes": 2901788300,
+     "sha256_release": "dea21704fff310053a9715e589ff50af7185afdcd65eb649c71076ac0a00fb60"
+    },
+    "live-cache.bin": {
+     "bytes": 1059194,
+     "sha256_release": "64e76970ac4328d0881de08fa516c92993282f6c6d6b7117866924d4ed112db8"
+    },
+    "bulk.bin": {
+     "bytes": 300444,
+     "sha256_release": "1d46df97d89b3dc753f9839cedb1d13ba3b1e1286d20469681a4630ef9c574e9"
+    },
+    "bulk-cache.bin": {
+     "bytes": 1059194,
+     "sha256_release": "64e76970ac4328d0881de08fa516c92993282f6c6d6b7117866924d4ed112db8"
+    }
+   },
+   "seconds": {
+    "release": {
+     "live_seconds": 19.830255103,
+     "bulk_seconds": 0.850696059
+    },
+    "off": {
+     "live_seconds": 19.236690507,
+     "bulk_seconds": 1.100367347
+    },
+    "on": {
+     "live_seconds": 19.137954518,
+     "bulk_seconds": 1.07967475
+    }
+   },
+   "cache_bytes_added_on": 804,
+   "on_prefix_equals_off_blob": true,
+   "on_live_cache_equals_bulk_cache": true,
+   "on_theta": 0.5297,
+   "on_fit_reviews": 20900
+  },
+  "small-9526": {
+   "rows": 626415,
+   "identical_off": {
+    "bulk.bin": true,
+    "bulk-cache.bin": true
+   },
+   "files": {
+    "bulk.bin": {
+     "bytes": 7516980,
+     "sha256_release": "cc149983d9e05688fb28bd865823840d48912adcc00157804b198d36146c813b"
+    },
+    "bulk-cache.bin": {
+     "bytes": 4419788,
+     "sha256_release": "42a322e08b3f1e0ecbe57e34aac72b9eab429cadb32bd2d8218f5b7cdb1763ab"
+    }
+   },
+   "seconds": {
+    "release": {
+     "live_seconds": null,
+     "bulk_seconds": 19.717978818
+    },
+    "off": {
+     "live_seconds": null,
+     "bulk_seconds": 20.20002267
+    },
+    "on": {
+     "live_seconds": null,
+     "bulk_seconds": 22.542664443
+    }
+   },
+   "cache_bytes_added_on": 804,
+   "on_prefix_equals_off_blob": true,
+   "on_theta": 1.2599,
+   "on_fit_reviews": 608064
+  },
+  "small-9793": {
+   "rows": 5024,
+   "identical_off": {
+    "live.bin": true,
+    "live-cache.bin": true,
+    "bulk.bin": true,
+    "bulk-cache.bin": true
+   },
+   "files": {
+    "live.bin": {
+     "bytes": 582281600,
+     "sha256_release": "891ce934ce7f8406542b019629e26c9acd217c39ef37935038d8f9e98e0d91d0"
+    },
+    "live-cache.bin": {
+     "bytes": 466898,
+     "sha256_release": "16f9618b2889e58e28586f974cfc301e348bc4c3d1e7d5e0c908f1a726480fd7"
+    },
+    "bulk.bin": {
+     "bytes": 60288,
+     "sha256_release": "0fa774ac60fdc5f9cf5566bb4863bce8973f00ab3e41e3f437564d7d727b5980"
+    },
+    "bulk-cache.bin": {
+     "bytes": 466898,
+     "sha256_release": "16f9618b2889e58e28586f974cfc301e348bc4c3d1e7d5e0c908f1a726480fd7"
+    }
+   },
+   "seconds": {
+    "release": {
+     "live_seconds": 4.134684096,
+     "bulk_seconds": 0.190324956
+    },
+    "off": {
+     "live_seconds": 4.07053862,
+     "bulk_seconds": 0.182441173
+    },
+    "on": {
+     "live_seconds": 4.078483153,
+     "bulk_seconds": 0.179613792
+    }
+   },
+   "cache_bytes_added_on": 804,
+   "on_prefix_equals_off_blob": true,
+   "on_live_cache_equals_bulk_cache": true,
+   "on_theta": 1.0,
+   "on_fit_reviews": 3318
+  },
+  "tiny-8820": {
+   "rows": 80516,
+   "identical_off": {
+    "live.bin": true,
+    "live-cache.bin": true,
+    "bulk.bin": true,
+    "bulk-cache.bin": true
+   },
+   "files": {
+    "live.bin": {
+     "bytes": 4371374672,
+     "sha256_release": "9bccf81ab4944ea1fe3b0ab6911aa90ddbf4820f1752b9ec75418c4dbbbd71cc"
+    },
+    "live-cache.bin": {
+     "bytes": 2860262,
+     "sha256_release": "6284df3e3a7cf7d08b79b9d4117db0848a24d8fe665dcc9b2ead07eaed4a5f8d"
+    },
+    "bulk.bin": {
+     "bytes": 966192,
+     "sha256_release": "3b1952ca0137811a68f97db0018a4933cd1e0a82d6c6d5e7ab5fc017ded48eaf"
+    },
+    "bulk-cache.bin": {
+     "bytes": 2860262,
+     "sha256_release": "6284df3e3a7cf7d08b79b9d4117db0848a24d8fe665dcc9b2ead07eaed4a5f8d"
+    }
+   },
+   "seconds": {
+    "release": {
+     "live_seconds": 34.397018131,
+     "bulk_seconds": 1.564720492
+    },
+    "off": {
+     "live_seconds": 33.468553721,
+     "bulk_seconds": 1.327582268
+    },
+    "on": {
+     "live_seconds": 33.683752007,
+     "bulk_seconds": 1.445787455
+    }
+   },
+   "cache_bytes_added_on": 804,
+   "on_prefix_equals_off_blob": true,
+   "on_live_cache_equals_bulk_cache": true,
+   "on_theta": 1.1225,
+   "on_fit_reviews": 69818
+  },
+  "tiny-9394": {
+   "rows": 25037,
+   "identical_off": {
+    "live.bin": true,
+    "live-cache.bin": true,
+    "bulk.bin": true,
+    "bulk-cache.bin": true
+   },
+   "files": {
+    "live.bin": {
+     "bytes": 1359308804,
+     "sha256_release": "540d641d9b59c857ec8731c4b8aede5d564a6c8d61aa68fecf1289564c1074fc"
+    },
+    "live-cache.bin": {
+     "bytes": 1059194,
+     "sha256_release": "e85925c41dd10dd6ae782625edd3bbb104a8acf12baf2b385e78cdae013da940"
+    },
+    "bulk.bin": {
+     "bytes": 300444,
+     "sha256_release": "982924195643942ac4efd20f313f2e131fee604830ec42c34d95e29fcee1dc53"
+    },
+    "bulk-cache.bin": {
+     "bytes": 1059194,
+     "sha256_release": "e85925c41dd10dd6ae782625edd3bbb104a8acf12baf2b385e78cdae013da940"
+    }
+   },
+   "seconds": {
+    "release": {
+     "live_seconds": 10.414518265,
+     "bulk_seconds": 0.519641357
+    },
+    "off": {
+     "live_seconds": 10.017685457,
+     "bulk_seconds": 0.432016062
+    },
+    "on": {
+     "live_seconds": 10.144551098,
+     "bulk_seconds": 0.420012607
+    }
+   },
+   "cache_bytes_added_on": 804,
+   "on_prefix_equals_off_blob": true,
+   "on_live_cache_equals_bulk_cache": true,
+   "on_theta": 0.7071,
+   "on_fit_reviews": 20900
+  },
+  "tiny-9526": {
+   "rows": 626415,
+   "identical_off": {
+    "bulk.bin": true,
+    "bulk-cache.bin": true
+   },
+   "files": {
+    "bulk.bin": {
+     "bytes": 7516980,
+     "sha256_release": "a973e612e6701307a0f251f0136b41cca1c48a65ba42409d4fedef57d51b519a"
+    },
+    "bulk-cache.bin": {
+     "bytes": 4419788,
+     "sha256_release": "245baf275ef7ad7fec62cce9239a0103f00bfe3bcd107da7744416c16bc74282"
+    }
+   },
+   "seconds": {
+    "release": {
+     "live_seconds": null,
+     "bulk_seconds": 10.589198285
+    },
+    "off": {
+     "live_seconds": null,
+     "bulk_seconds": 10.122804858
+    },
+    "on": {
+     "live_seconds": null,
+     "bulk_seconds": 10.943475216
+    }
+   },
+   "cache_bytes_added_on": 804,
+   "on_prefix_equals_off_blob": true,
+   "on_theta": 1.3348,
+   "on_fit_reviews": 608064
+  },
+  "tiny-9793": {
+   "rows": 5024,
+   "identical_off": {
+    "live.bin": true,
+    "live-cache.bin": true,
+    "bulk.bin": true,
+    "bulk-cache.bin": true
+   },
+   "files": {
+    "live.bin": {
+     "bytes": 272763008,
+     "sha256_release": "272d0a44271f63971a966d3aafc851c81624f2f2b2e1d0f2d438c102cb812132"
+    },
+    "live-cache.bin": {
+     "bytes": 466898,
+     "sha256_release": "d1cb91ce4881f103a97b344a86dcabf59214bb6c02477276fe2c3610383ff9fe"
+    },
+    "bulk.bin": {
+     "bytes": 60288,
+     "sha256_release": "72b9ea70a3d58d63eb1be07b075f2f8dea2e2c57d13b34ca4df8fd47e6420b6c"
+    },
+    "bulk-cache.bin": {
+     "bytes": 466898,
+     "sha256_release": "d1cb91ce4881f103a97b344a86dcabf59214bb6c02477276fe2c3610383ff9fe"
+    }
+   },
+   "seconds": {
+    "release": {
+     "live_seconds": 2.320139454,
+     "bulk_seconds": 0.112338715
+    },
+    "off": {
+     "live_seconds": 2.313414131,
+     "bulk_seconds": 0.105227971
+    },
+    "on": {
+     "live_seconds": 2.228612287,
+     "bulk_seconds": 0.108132054
+    }
+   },
+   "cache_bytes_added_on": 804,
+   "on_prefix_equals_off_blob": true,
+   "on_live_cache_equals_bulk_cache": true,
+   "on_theta": 1.0,
+   "on_fit_reviews": 3318
+  }
+ },
+ "all_identical_off": true,
+ "all_on_live_equals_bulk": true
+}

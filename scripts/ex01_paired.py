@@ -2,7 +2,7 @@
 curve head, on the same users and reviews. delta% = 100 (sum_u L_u(A) - sum_u L_u(B)) / sum_u L_u(B), review-weighted, paired
 user bootstrap (2,000 resamples, seed 0, 95% percentile CI), overall and on the same-day re-review and post-lapse slices.
 Also every variant's own same-day and post-lapse effect vs C0, side by side.
-usage: ex01_paired.py --rows ex01-rows-<model>-<set>.jsonl [--out json]
+usage: ex01_paired.py --rows ex01-rows-<model>-<set>.jsonl [--out json] [--pairs A:B,...] [--vs-c0 v,...]
 """
 import argparse
 import json
@@ -22,7 +22,11 @@ def ci(num, den, idx):
 
 
 ap = argparse.ArgumentParser(); ap.add_argument("--rows", required=True); ap.add_argument("--out")
+ap.add_argument("--pairs", help="A:B,... (default TBT:T,TBT:BT)"); ap.add_argument("--vs-c0", help="v1,v2,... (default BT,T,TBT)")
 a = ap.parse_args()
+if a.pairs:
+    PAIRS = tuple(tuple(x.split(":")) for x in a.pairs.split(","))
+VS_C0 = tuple(a.vs_c0.split(",")) if a.vs_c0 else ("BT", "T", "TBT")
 by = defaultdict(dict)
 model = dset = None
 for line in open(a.rows):
@@ -46,7 +50,7 @@ for A, Bv in PAIRS:
         rec[name] = ci(loss(A, key) - loss(Bv, key), loss(Bv, key), idx)
     out["pairs"][f"{A} vs {Bv}"] = rec
 c0 = {key: np.array([by["C0"][u]["slices"][key][1] for u in users]) for key, _ in SL}
-for v in ("BT", "T", "TBT"):
+for v in VS_C0:
     out["vs_C0"][v] = {"overall": ci(loss(v) - loss("C0"), loss("C0"), idx),
                        **{name: ci(loss(v, key) - c0[key], c0[key], idx) for key, name in SL}}
 txt = [f"{model} {dset}: {len(users)} users (supplementary paired comparisons, curve head, delta% [95% CI])"]

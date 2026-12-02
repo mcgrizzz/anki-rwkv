@@ -1,0 +1,193 @@
+From 6bfe10ce23cfbe08cab947082cbd75c415726fdc Mon Sep 17 00:00:00 2001
+From: mcgrizzz <mcgrizzz@users.noreply.github.com>
+Date: Tue, 1 Dec 2026 19:38:12 -0500
+Subject: [PATCH 1/3] RWKV: replay harness for option-off identity checks (test
+ only, ignored)
+
+---
+ rslib/src/rwkv/engine.rs           |   3 +
+ rslib/src/rwkv/time_scale_bench.rs | 158 +++++++++++++++++++++++++++++
+ 2 files changed, 161 insertions(+)
+ create mode 100644 rslib/src/rwkv/time_scale_bench.rs
+
+diff --git a/rslib/src/rwkv/engine.rs b/rslib/src/rwkv/engine.rs
+index e3d57364a..f879bd65c 100644
+--- a/rslib/src/rwkv/engine.rs
++++ b/rslib/src/rwkv/engine.rs
+@@ -90,6 +90,9 @@ mod runtime_precision_bench;
+ #[path = "state_scope_bench.rs"]
+ mod state_scope_bench;
+ #[cfg(test)]
++#[path = "time_scale_bench.rs"]
++mod time_scale_bench;
++#[cfg(test)]
+ #[path = "weight_precision_bench.rs"]
+ mod weight_precision_bench;
+ 
+diff --git a/rslib/src/rwkv/time_scale_bench.rs b/rslib/src/rwkv/time_scale_bench.rs
+new file mode 100644
+index 000000000..6a38acd55
+--- /dev/null
++++ b/rslib/src/rwkv/time_scale_bench.rs
+@@ -0,0 +1,158 @@
++// Copyright: Anki Software, LLC and contributors
++// License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
++
++//! EX01 I-T integration checks on replayed histories (ignored; run by hand).
++//! The same file runs on the release commit and on the time-scale branch, so
++//! the option-off outputs can be compared byte for byte.
++//!
++//! ANKI_RWKV_TS_INPUT   rows JSON ({"rows": [...]}, the model bench's Row tuples)
++//! ANKI_RWKV_TS_WEIGHTS the model's weights.f32.bin
++//! ANKI_RWKV_TS_OUTPUT  output folder
++//! ANKI_RWKV_TS_PATHS   "live", "bulk" or "live,bulk" (default both)
++//!
++//! live: per row, the show-time query (`review`, is_query) and then the answer
++//! (`review`) on the resident state, as the app does it; every output field is
++//! written as little-endian bits to live.bin, the final runtime blob to
++//! live-cache.bin. bulk: the production warm-up (`warm_up_reviews`, 16,384-row
++//! chunks), its retrievabilities to bulk.bin and the blob to bulk-cache.bin.
++//! timing.json holds the wall time of each path.
++
++use std::io::Write;
++use std::time::Instant;
++
++use super::state_scope_bench::Row;
++use super::*;
++
++pub(super) fn ts_rows() -> Vec<ReviewInput> {
++    let source: serde_json::Value =
++        serde_json::from_slice(&fs::read(std::env::var("ANKI_RWKV_TS_INPUT").unwrap()).unwrap())
++            .unwrap();
++    let rows: Vec<Row> = serde_json::from_value(source["rows"].clone()).unwrap();
++    rows.iter()
++        .map(|row| ReviewInput {
++            card_id: row.1,
++            note_id: row.2,
++            deck_id: row.3,
++            preset_id: row.4,
++            is_query: false,
++            ease: Some(row.5),
++            duration_millis: Some(row.6),
++            card_type: Some(row.7),
++            day_offset: Some(row.8),
++            current_elapsed_days: Some(row.9),
++            current_elapsed_seconds: Some(row.10),
++            target_retentions: [None; 4],
++            enforce_grade_order: true,
++        })
++        .collect()
++}
++
++pub(super) fn ts_load() -> Option<RwkvInference> {
++    let weights = PathBuf::from(std::env::var("ANKI_RWKV_TS_WEIGHTS").unwrap());
++    // Each engine (primary, alternate) only loads its own model size.
++    RwkvInference::load(weights, 0.9, 36_500).ok()
++}
++
++fn put_f32(out: &mut Vec<u8>, value: Option<f32>) {
++    out.extend_from_slice(&value.unwrap_or(f32::NAN).to_bits().to_le_bytes());
++}
++
++fn put_output(out: &mut Vec<u8>, output: &ReviewOutput) {
++    put_f32(out, Some(output.retrievability));
++    put_f32(out, output.curve_retrievability);
++    for p in output.button_probabilities {
++        put_f32(out, Some(p));
++    }
++    out.extend_from_slice(&output.current_interval.unwrap_or(u32::MAX).to_le_bytes());
++    put_f32(out, output.current_s90);
++    for value in output.intervals.iter().chain(&output.s90s) {
++        put_f32(out, *value);
++    }
++    for state in [
++        &output.card_state,
++        &output.deck_state,
++        &output.note_state,
++        &output.preset_state,
++        &output.global_state,
++    ] {
++        out.extend_from_slice(&(state.len() as u64).to_le_bytes());
++        out.extend_from_slice(state);
++    }
++}
++
++/// Replays `rows` on `inference` along the requested paths and writes the
++/// outputs; `prepare` runs on each fresh runtime first (the branch's option).
++pub(super) fn ts_replay(prepare: impl Fn(&mut RwkvInference)) {
++    let rows = ts_rows();
++    let output = PathBuf::from(std::env::var("ANKI_RWKV_TS_OUTPUT").unwrap());
++    fs::create_dir_all(&output).unwrap();
++    let paths = std::env::var("ANKI_RWKV_TS_PATHS").unwrap_or_else(|_| "live,bulk".into());
++    let mut timing = serde_json::Map::new();
++    if paths.contains("live") {
++        let Some(mut inference) = ts_load() else {
++            println!("weights do not match this engine; skipped");
++            return;
++        };
++        prepare(&mut inference);
++        let mut out = Vec::new();
++        let started = Instant::now();
++        for input in &rows {
++            let mut query = input.clone();
++            query.is_query = true;
++            query.ease = None;
++            query.duration_millis = None;
++            let owned = inference.warm_up_state(&query);
++            let state = ReviewState {
++                card: owned.card.as_deref(),
++                deck: owned.deck.as_deref(),
++                note: owned.note.as_deref(),
++                preset: owned.preset.as_deref(),
++                global: owned.global.as_deref(),
++            };
++            put_output(&mut out, &inference.review(query, state).unwrap());
++            let owned = inference.warm_up_state(input);
++            let state = ReviewState {
++                card: owned.card.as_deref(),
++                deck: owned.deck.as_deref(),
++                note: owned.note.as_deref(),
++                preset: owned.preset.as_deref(),
++                global: owned.global.as_deref(),
++            };
++            put_output(&mut out, &inference.review(input.clone(), state).unwrap());
++        }
++        timing.insert("live_seconds".into(), started.elapsed().as_secs_f64().into());
++        fs::write(output.join("live.bin"), &out).unwrap();
++        fs::write(output.join("live-cache.bin"), inference.cache_state()).unwrap();
++    }
++    if paths.contains("bulk") {
++        let Some(mut inference) = ts_load() else {
++            println!("weights do not match this engine; skipped");
++            return;
++        };
++        prepare(&mut inference);
++        let mut out = Vec::new();
++        let started = Instant::now();
++        for chunk in rows.chunks(16_384) {
++            for (index, p) in inference.warm_up_reviews(chunk.to_vec(), true).unwrap() {
++                out.extend_from_slice(&(index as u64).to_le_bytes());
++                out.extend_from_slice(&p.to_bits().to_le_bytes());
++            }
++        }
++        timing.insert("bulk_seconds".into(), started.elapsed().as_secs_f64().into());
++        let mut file = fs::File::create(output.join("bulk.bin")).unwrap();
++        file.write_all(&out).unwrap();
++        fs::write(output.join("bulk-cache.bin"), inference.cache_state()).unwrap();
++    }
++    timing.insert("rows".into(), rows.len().into());
++    fs::write(
++        output.join("timing.json"),
++        serde_json::to_vec_pretty(&serde_json::Value::Object(timing)).unwrap(),
++    )
++    .unwrap();
++}
++
++#[test]
++#[ignore]
++fn rwkv_time_scale_replay_off() {
++    ts_replay(|_| {});
++}
+-- 
+2.56.0
+

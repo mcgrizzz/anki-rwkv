@@ -1,0 +1,100 @@
+{
+ "check": "EX01 A5 R2: fork Rust accumulator vs EX01 T on EX01's inputs",
+ "curve": "fork",
+ "users": 11,
+ "max_abs_diff_mean_loss_vs_python": 4.786844996867643e-10,
+ "max_abs_diff_mean_loss_vs_recorded_ex01": null,
+ "theta_block_disagreements": 0,
+ "tolerance": 1e-05,
+ "pass": true,
+ "per_user": [
+  {
+   "user_id": 1174,
+   "n": 3690,
+   "rust_mean_loss": 0.25442841221261836,
+   "python_mean_loss": 0.2544284126913029,
+   "abs_diff_mean_loss": 4.786844996867643e-10,
+   "theta_disagreements": []
+  },
+  {
+   "user_id": 3926,
+   "n": 5400,
+   "rust_mean_loss": 0.13089186409013842,
+   "python_mean_loss": 0.1308918640555665,
+   "abs_diff_mean_loss": 3.4571914713726274e-11,
+   "theta_disagreements": []
+  },
+  {
+   "user_id": 3327,
+   "n": 6980,
+   "rust_mean_loss": 0.3305845874147268,
+   "python_mean_loss": 0.33058458734664325,
+   "abs_diff_mean_loss": 6.808356158378638e-11,
+   "theta_disagreements": []
+  },
+  {
+   "user_id": 1872,
+   "n": 12305,
+   "rust_mean_loss": 0.25916656254967,
+   "python_mean_loss": 0.25916656259069787,
+   "abs_diff_mean_loss": 4.102785664594292e-11,
+   "theta_disagreements": []
+  },
+  {
+   "user_id": 4011,
+   "n": 13210,
+   "rust_mean_loss": 0.11064121886187185,
+   "python_mean_loss": 0.11064121880721219,
+   "abs_diff_mean_loss": 5.4659667691176394e-11,
+   "theta_disagreements": []
+  },
+  {
+   "user_id": 1895,
+   "n": 27335,
+   "rust_mean_loss": 0.5179496201923576,
+   "python_mean_loss": 0.5179496201617962,
+   "abs_diff_mean_loss": 3.056141757563871e-11,
+   "theta_disagreements": []
+  },
+  {
+   "user_id": 3416,
+   "n": 35720,
+   "rust_mean_loss": 0.03701641589140717,
+   "python_mean_loss": 0.03701641585621473,
+   "abs_diff_mean_loss": 3.519244171928146e-11,
+   "theta_disagreements": []
+  },
+  {
+   "user_id": 1505,
+   "n": 53860,
+   "rust_mean_loss": 0.3747649769354921,
+   "python_mean_loss": 0.37476497684411775,
+   "abs_diff_mean_loss": 9.137432882372073e-11,
+   "theta_disagreements": []
+  },
+  {
+   "user_id": 3735,
+   "n": 415700,
+   "rust_mean_loss": 0.2396033645124939,
+   "python_mean_loss": 0.23960336445409325,
+   "abs_diff_mean_loss": 5.840064794414816e-11,
+   "theta_disagreements": []
+  },
+  {
+   "user_id": 2267,
+   "n": 371030,
+   "rust_mean_loss": 0.3617549570402513,
+   "python_mean_loss": 0.361754957052832,
+   "abs_diff_mean_loss": 1.258070195887997e-11,
+   "theta_disagreements": []
+  },
+  {
+   "user_id": 4852,
+   "n": 353165,
+   "rust_mean_loss": 0.46907638700282894,
+   "python_mean_loss": 0.4690763868760476,
+   "abs_diff_mean_loss": 1.2678133381988887e-10,
+   "theta_disagreements": []
+  }
+ ]
+}

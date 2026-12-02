@@ -1,0 +1,4 @@
+[19:24:26] start: scorer b58b9ed60156c29d350d1dbb340a557a8c50a72a, ex01 b6e8846421348caeda249a11418150f7ad5c8cbe, fork::/mnt/bulk/ML/anki-rwkv-work/weights/rwkv-family-2026-11-28/rwkv-big-two-head/rwkv-big-two-head/master.pth, users /mnt/bulk/ML/anki-rwkv-work/wt/ex01/artifacts/ex/ex01/users-heldout-big.json, pool 2225, free 11100016869376 B
+[19:24:27] exit 1; rows  users scored,  errors; dump 512
+[19:25:21] start: scorer 3164a84056ad44f61c015b73ab81eb41771680cf, ex01 b6e8846421348caeda249a11418150f7ad5c8cbe, fork::/mnt/bulk/ML/anki-rwkv-work/weights/rwkv-family-2026-11-28/rwkv-big-two-head/rwkv-big-two-head/master.pth, users /mnt/bulk/ML/anki-rwkv-work/wt/ex01/artifacts/ex/ex01/users-heldout-big.json, pool 2225, free 11099991703552 B
+[19:44:12] exit 0; rows 765 users scored, 0 errors; dump 65G
