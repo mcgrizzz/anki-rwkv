@@ -326,6 +326,13 @@ class VariantSrsRWKV(SrsRWKV):
         # Zero-initialised (a = 0: the model without gates, bit for bit). With gates on, every other parameter is
         # frozen (requires_grad False) and the gates stay float32 in the trainer's low-precision child. Unset: no
         # parameter is added and the forward is the original one.
+        # EX04 (opt-in, EX04_LOSS=binary_instant; artifacts/ex/ex04/design.md): the training loss is the hard-label binary
+        # instant LogLoss only, mean over the batch's labelled query rows of BCE(clamp(1 - P(again)), recall label); no curve,
+        # four-rating or distillation term. Unset: the loss is the original one.
+        ex04_loss = os.environ.get("EX04_LOSS", "")
+        if ex04_loss not in ("", "binary_instant"):
+            raise ValueError(f"EX04_LOSS must be binary_instant or unset, not {ex04_loss!r}")
+        self.ex04_binary_instant = ex04_loss == "binary_instant"
         self.ex03_mode = os.environ.get("EX03_GATES", "")
         if self.ex03_mode:
             if self.ex03_mode not in ("G1", "G2"):
@@ -677,6 +684,9 @@ class VariantSrsRWKV(SrsRWKV):
         if self.grade_order_weight > 0.0:
             loss_avg = loss_avg + self.grade_order_weight * self._grade_order_penalty(
                 out_w, out_s_raw, out_d_raw, global_labels)
+        if self.ex04_binary_instant:   # EX04 (opt-in): hard-label binary instant LogLoss only
+            ex04_bce = torch.nn.functional.binary_cross_entropy(out_p_binary.float(), hard_y.float(), reduction="none")
+            loss_avg = (ex04_bce * immediate_mask).sum() / (1e-8 + immediate_mask.sum())
         loss_tensor = (
             AHEAD_SCALE * curve_loss.detach()
             + IMMEDIATE_SCALE * p_loss.detach()
