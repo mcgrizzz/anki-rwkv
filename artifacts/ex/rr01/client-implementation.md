@@ -50,13 +50,13 @@ The Rust variant's additional power was its exploration hold: Instant would bloc
 
 ## 3. User experience and consent
 
-- **Menu.** Support → *Randomized review research (experimental)…*. One dialog holds the following, all off by default:
-  - an explanation of what is randomized, the cost, and what is logged;
-  - the participation checkbox, with a confirmation prompt;
-  - the rate, 0.5–10% (default 2%);
-  - a separate checkbox to include the log in campaign donations;
-  - a live status line: randomized and unchanged answers recorded, cards waiting, log size;
-  - *Leave the study…*.
+- **Where.** A compact section at the bottom of the data campaign's *Sharing preferences* (Support menu), all off by default and applied with the other preferences on Save:
+  - one line of explanation;
+  - *Take part on this device*, with *Research settings…* beside it and a status line: `Taking part · 26 randomized · 37 control · 9 pending` (or *Paused*);
+  - set apart below, *Include the research record in campaign donations*, with a one-line note.
+- **Consent.** Ticking *Take part* first shows a short explanation (purpose; *What changes*: the share, half to double the usual interval, reviews coming earlier or later, later ones more likely forgotten, earlier ones adding reviews; *Your data*; how to pause or leave) and *Take part* / *Cancel*. *Research details* is collapsed: eligibility, limits, RWKV-Instant behaviour, the expected effect (labelled a simulation estimate, not a measured result), experimental limitations.
+- **Research settings…** puts the share (0.5–10%, default 2%) and the exclusion search first, then the same short explanation with the details collapsed (plus pausing and leaving), *Statistics…* and *Leave the study…*.
+- **Terms**, the same in every place: *randomized* review (treated), *control* review, *pending* (randomization still in effect), *cancelled*, *excluded*, *completed* (next review recorded), *ended early* (closed without a review).
 - **Preview blinding.**
   - The draw happens after the grade is chosen, and applies only to that grade's interval.
   - The buttons show the scheduler's interval. Card Info and the Browser show the real due date.
@@ -83,19 +83,19 @@ The Rust variant's additional power was its exploration hold: Instant would bloc
 
 Everything here uses existing extension points: the Card Info rows hook, the Browser's menus and `cid:` searches, an ordinary tag, and the device's research store. No collection fields, no backend changes.
 
-- **Card Info.** For a card with research records: a summary (eligible answers, changed, unchanged, excluded), then up to five entries, newest first. Each shows the date, the usual and assigned interval or target, the multiplier, the status (active, waiting, cancelled, ended) and the next review's grade and delay.
+- **Card Info.** For a card with research records: a summary (randomized, control and excluded answers), then up to five randomized reviews, newest first. Each shows the date, the usual and assigned interval or target, the multiplier, the status (active, waiting, cancelled, ended) and the next review's grade and delay.
   - While the reviewer shows that card's question, Card Info shows one neutral row instead ("Shown after you answer"), so an assignment is never identified before grading.
-- **Exclusions.** The tag `research::exclude` (synced with the note), plus an optional search set in *About this research…* (per device, validated on save: any Anki search over decks, note types, fields, tags and properties).
+- **Exclusions.** The tag `research::exclude` (synced with the note), plus an optional search set in *Research settings…* (per device, validated on save: any Anki search over decks, note types, fields, tags and properties).
   - Checked only for answers that are already eligible (card state, grade, base interval), **before any draw**, and identically whatever the arm would have been.
   - An excluded answer is logged as `arm = -1`: `u_select = -1`, `p_select = 0`, no multiplier draw, and `payload {"excluded": "tag"|"search"|"invalid"}`. An unparseable search excludes everything until it is fixed (fail closed).
   - Exclusions affect future eligibility only. The review itself is ordinary: same interval, revlog row, memory state, donation and training data. Earlier assignments of the card are kept and run their course.
-- **Browser.** *Cards → Randomized review research*: find cards with active changes or with any change (an ordinary `cid:` search), exclude or re-allow the selected notes (adds or removes the tag), and cancel active changes on the selected cards. Shown only on a device with a research record.
+- **Browser.** *Cards → Randomized review research*: find cards with pending randomization or any randomization (an ordinary `cid:` search), exclude or re-allow the selected notes (adds or removes the tag), and cancel pending randomization of the selected cards. Shown only on a device with a research record.
 - **Cancellation.** For each selected card with an active treated assignment:
   - interval: restored to the usual interval (and due date shifted by the difference) **only** if the card still has exactly the assigned interval and due date, is in the review queue, has no later review and is not in a filtered deck. Otherwise it is left as it is (`cancel_reason = 2`);
   - Instant target: restored to the card's previous own target only if the card still holds the assigned target; a transformation of a rule-owned target simply ends;
   - the record keeps its arm, draws, `p_select` and assigned values, gains `cancel_ms` and `cancel_reason` (1 restored, 2 left), and **stays open**: the next review is still recorded as its outcome;
   - no undo entry is created for the restoration. Re-answering the opportunity (undo, then answer) clears the cancellation with the rest of the record.
-- **Statistics.** *About this research… → Statistics…*: per mechanism, changed, active, completed, cancelled, ended early, unchanged and excluded counts, the completion rate, and the observed delay relative to the usual interval (median, 10th and 90th percentiles, share of Again) for lengthened, shortened and comparison answers.
+- **Statistics.** *Research settings… → Statistics…*, interval and Instant randomization in separate boxes: randomized, pending, completed, cancelled, ended-early, control and excluded counts; completion among finished randomized reviews only (completed / (completed + ended early): pending and cancelled reviews still waiting are not failures); for lengthened, shortened and control reviews the *assigned* factor (assigned interval / usual; for Instant the intended factor on the reference curve; 1 for controls) beside the *actual* time to the next review / usual interval (median, 10th–90th percentile, share of Again, reviewed / total); the record size; an empty state when nothing, or no outcome, has been recorded.
 
 ## 2b. Composition with scheduling customization (Dynamic Desired Retention audit)
 
