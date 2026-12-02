@@ -61,12 +61,22 @@ _SHORT = {"q": 0.02, "bands": [[None, 2.0]], "extension_cap_days": 180, "min_bas
 SHORT_POLICIES = {("E2S", 1): dict(_SHORT, max_base_days=3), ("E2L", 1): dict(_SHORT), ("E2R", 1): dict(_SHORT)}
 SHORT_TARGET_POLICIES = {("E2ST", 1): dict(_SHORT, max_base_days=3), ("E2LT", 1): dict(_SHORT),
                          ("E2RT", 1): dict(_SHORT)}
+# Unified assignments (current clients): the same draws and ranges as E2 v1 / E2S / E2L / E2R v1, for the card's next
+# review under any scheduler. The multiplier sets the stored (fallback) interval; on RWKV-Instant it also moves the
+# target the card is scored with, in memory, to `unified_target` until the next answer on any device (mech 2 records
+# with base_target / assigned_target filled in when the device ran Instant).
+UNIFIED_POLICIES = {("E2", 3): dict(POLICIES[("E2", 1)]), ("E2S", 2): dict(_SHORT, max_base_days=3),
+                    ("E2L", 2): dict(_SHORT), ("E2R", 2): dict(_SHORT)}
 
 
 def policy_params(name, version):
     key = (name, version)
     return (POLICIES.get(key) or TARGET_POLICIES.get(key) or SHORT_POLICIES.get(key)
-            or SHORT_TARGET_POLICIES.get(key))
+            or SHORT_TARGET_POLICIES.get(key) or UNIFIED_POLICIES.get(key))
+
+
+def is_unified(name, version):
+    return (name, int(version or 0)) in UNIFIED_POLICIES
 
 
 def draw(salt, cid, prev_rid, stream):
@@ -211,6 +221,16 @@ def target_bounds(lo=None, hi=None):
     lo = TARGET_BOUNDS[0] if lo is None else max(TARGET_BOUNDS[0], lo)
     hi = TARGET_BOUNDS[1] if hi is None else min(TARGET_BOUNDS[1], hi)
     return math.ceil(lo * 100 - 1e-9) / 100, math.floor(hi * 100 + 1e-9) / 100
+
+
+def unified_target(target, m, u_round, lo=TARGET_BOUNDS[0], hi=TARGET_BOUNDS[1]):
+    """Unified assignment on RWKV-Instant: the target the card is scored with, given the target it would otherwise
+    have (the card's, or a Dynamic Desired Retention rule's, as resolved at scoring time). threshold(target, m), rounded
+    with the assignment's rounding draw and kept in [lo, hi]; a target already outside (lo, hi) is left as it is.
+    Unlike E2T, m is not narrowed to keep the target inside the bounds: the realized target is recorded."""
+    if not lo < target < hi:
+        return target
+    return round_target(threshold(target, m), u_round, lo, hi)
 
 
 def _x(r, decay=REFERENCE_DECAY):

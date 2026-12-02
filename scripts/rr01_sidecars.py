@@ -23,7 +23,9 @@ research/user_id=N/data.parquet   one row per revlogs row
                 2 comparison (observation of a control), 3 randomized (observation of a treated assignment),
                 4 interrupted (observation of a treated assignment the client recorded as interrupted: rr_flags
                 bit 4, including a manual cancellation), 5 excluded (the previous answer was eligible but matched the
-                user's exclusions, so it was never drawn). Unlike rr_role, it is not overwritten when the same row is
+                user's exclusions, so it was never drawn), 6 not applied (observation of a treated interval
+                assignment that was recorded under RWKV-Instant before unified assignments: rr_flags bit 9). Unlike
+                rr_role, it is not overwritten when the same row is
                 also the next opportunity. Training data is unchanged: every row is an ordinary review.
     rr_assign   row index into research_assignments (-1 none); for roles 3/5 the assignment observed
     rr_flags    on roles 3/5: bit 0 manual row (reschedule/forget) in between, bit 1 observed earlier than assigned,
@@ -37,7 +39,16 @@ research/user_id=N/data.parquet   one row per revlogs row
                 (end_reason 2-5, 6 on a target assignment, or a manual cancellation: cancel_ms), bit 5 observation answered in a filtered deck,
                 bit 6 (mech 3) target in force unknown: observed on another device or a client without research
                 support (those do not show cards by target retention, so the timing is the base schedule's),
-                bit 7 the deck's scheduler changed between assignment and observation.
+                bit 7 the deck's scheduler changed between assignment and observation,
+                bit 8 (unified assignment) the observation was presented by RWKV-Instant, so its timing came from the
+                randomized target, not the stored interval (bits 1-2 are then not set),
+                bit 9 (earlier interval assignment, mech 2, not unified, recorded under RWKV-Instant): the stored
+                interval moved but Instant presents cards by target retention, so the change did not reach the
+                timing (rr_class 6; the observation's rr_status is 0, unknown).
+                Unified assignments (E2 v3, E2S/E2L/E2R v2: one draw for the card's next review under any scheduler)
+                take the interval flags when presented by an interval scheduler, the target flags (bits 3, 6) and bit
+                8 when presented by RWKV-Instant; bit 6 also marks a unified observation whose presenting scheduler
+                is unknown (observed on a device without research support).
                 (Grade Now answers are visible as duration 0 in revlogs.) Manual rows = every ease-0 revlog row:
                 Manual (type 4: Set Due Date, Forget) and Rescheduled (type 5: FSRS reschedule on change).
 
@@ -115,6 +126,10 @@ STATUS_RETRACTED, STATUS_UNCONFIRMED = 1, 2
 MECH_E1, MECH_INTERVAL, MECH_THRESHOLD = 1, 2, 3
 ARM_EXCLUDED = -1
 CLASS_UNKNOWN, CLASS_ORDINARY, CLASS_COMPARISON, CLASS_RANDOMIZED, CLASS_INTERRUPTED, CLASS_EXCLUDED = range(6)
+CLASS_NOT_APPLIED = 6
+SCHED_INSTANT = 3
+# Unified assignments (mirrors rr01_policy.UNIFIED_POLICIES)
+UNIFIED = {("E2", 3), ("E2S", 2), ("E2L", 2), ("E2R", 2)}
 CONFIRM_WINDOW_MS = 120_000
 DAY_MS = 86_400_000
 # client obs_flags (closure): the target in force was owned by a provider rule; the deck's scheduler changed;
@@ -123,6 +138,9 @@ OBS_PROVIDER_TARGET, OBS_SCHEDULER_CHANGED, OBS_RECONCILED = 1, 2, 4
 # the assignment was applied by transforming the target RWKV-Instant resolved (a provider rule owned it): obs_target
 # is the transformed target last used on the device, and may differ from assigned_target when the rule changed
 OBS_FILTER = 8
+# which scheduler presented the observing answer (unified assignments): RWKV-Instant (target), or an interval
+# scheduler (FSRS, RWKV-Curve: the stored due date); neither when not known
+OBS_NEXT_INSTANT, OBS_NEXT_INTERVAL = 16, 32
 HORIZON_GRACE_MIN_DAYS, HORIZON_GRACE_FRACTION = 7, 0.25
 
 
@@ -259,12 +277,13 @@ def build_sidecars(rid, cid, ivl, last_ivl, rtype, review_time, research, nda_s)
     flags = np.zeros(n, np.int64)
     klass = np.zeros(n, np.int64)
     randomized_timing = np.zeros(n, bool)
+    not_applied = np.zeros(n, bool)
     stats = {k: 0 for k in ("assignments", "treated", "controls", "excluded", "cancelled", "retracted", "no_rid",
                             "not_in_rows",
                             "cid_mismatch", "applied", "observed", "pending", "overrides", "manual_between",
                             "u_mismatch", "arm_mismatch", "e1", "threshold", "unconfirmed_joined",
                             "unconfirmed_dropped", "target_overrides", "target_unknown", "missing_outcomes",
-                            "censored")}
+                            "censored", "unified", "next_instant", "not_applied")}
 
     def research_frame():
         return pd.DataFrame({"review_th": th, "rr_status": status, "rr_role": role, "rr_assign": assign,
@@ -297,6 +316,11 @@ def build_sidecars(rid, cid, ivl, last_ivl, rtype, review_time, research, nda_s)
         stats["cancelled"] += a.get("cancel_ms") is not None
         stats["e1"] += mech == MECH_E1
         stats["threshold"] += mech == MECH_THRESHOLD
+        unified = mech == MECH_INTERVAL and (a.get("policy"), int(a.get("version") or 0)) in UNIFIED
+        stats["unified"] += unified
+        # an interval assignment recorded under RWKV-Instant before unified assignments: did not reach the timing
+        interval_under_instant = (mech == MECH_INTERVAL and not unified and arm != ARM_EXCLUDED
+                                  and int(a.get("scheduler") or 0) == SCHED_INSTANT)
         if int(a["status"] or 0) == STATUS_UNCONFIRMED:
             j = _answer_after(a, pos, nxt, first, cid)
             want = (int(a["assigned_ivl"] or 0) if arm == 1 and mech == MECH_INTERVAL else int(a["base_ivl"] or 0))
@@ -363,18 +387,33 @@ def build_sidecars(rid, cid, ivl, last_ivl, rtype, review_time, research, nda_s)
                         f |= 1
                         a["manual_between"] = 1
                         stats["manual_between"] += 1
+                    obs = int(a.get("obs_flags") or 0)
+                    closure = a.get("obs_flags") is not None  # absent: no observation data recorded
+                    by_target = unified and bool(obs & OBS_NEXT_INSTANT)
+                    if by_target:
+                        f |= 256
+                        stats["next_instant"] += 1
                     target = int(a["assigned_ivl"] or 0)
                     if target > 0:
-                        if a["elapsed_days"] < target:
-                            f |= 2
-                        elif a["elapsed_days"] > target:
-                            f |= 4
+                        if not by_target:  # under Instant the timing comes from the target
+                            if a["elapsed_days"] < target:
+                                f |= 2
+                            elif a["elapsed_days"] > target:
+                                f |= 4
                         if int(last_ivl[j]) != target:
                             f |= 8
                             a["override"] = 1
                             stats["overrides"] += 1
-                    obs = int(a.get("obs_flags") or 0)
-                    closure = a.get("obs_flags") is not None  # absent: no observation data recorded
+                    if unified and arm == 1 and closure and int(a["end_reason"] or 0) == 1:
+                        if not obs & (OBS_NEXT_INSTANT | OBS_NEXT_INTERVAL):
+                            f |= 64  # presenting scheduler (and target in force) unknown
+                            stats["target_unknown"] += 1
+                        elif by_target and a.get("obs_target") is None:  # never scored with the change
+                            f |= 8
+                            a["override"] = 1
+                            stats["target_overrides"] += 1
+                    if interval_under_instant:
+                        f |= 512
                     if mech == MECH_THRESHOLD and arm == 1 and closure and int(a["end_reason"] or 0) == 1:
                         if obs & OBS_RECONCILED:
                             f |= 64
@@ -399,7 +438,11 @@ def build_sidecars(rid, cid, ivl, last_ivl, rtype, review_time, research, nda_s)
                     if int(rtype[j]) == 3:
                         f |= 32  # observation answered in a filtered deck (review ahead / custom study)
                     flags[j] = f
-                    if arm == 1:
+                    if arm == 1 and interval_under_instant:
+                        not_applied[j] = True
+                        stats["not_applied"] += 1
+                        klass[j] = CLASS_NOT_APPLIED
+                    elif arm == 1:
                         randomized_timing[j] = True
                         klass[j] = CLASS_INTERRUPTED if f & 16 else CLASS_RANDOMIZED
                     else:
@@ -410,7 +453,9 @@ def build_sidecars(rid, cid, ivl, last_ivl, rtype, review_time, research, nda_s)
     # timing randomized: E1 answers and observations of treated assignments, also when the observation row is
     # itself the next opportunity (its rr_role is then the opportunity's)
     status[(role == 1) | (role == 3) | randomized_timing] = 2
+    status[not_applied & ~randomized_timing] = 0  # the stored interval moved; what Instant did is unknown
     rest = status == 0
+    rest[not_applied] = False
     rest[retracted_rows] = False
     enrollment = _enrollment(research)
     if enrollment:
@@ -444,7 +489,7 @@ def build_sidecars(rid, cid, ivl, last_ivl, rtype, review_time, research, nda_s)
         status[rest & ok] = 1
     klass[(status == 2) & (klass == CLASS_UNKNOWN)] = CLASS_RANDOMIZED  # E1 answers
     klass[(status == 1) & (klass == CLASS_UNKNOWN)] = CLASS_ORDINARY
-    klass[status == 0] = CLASS_UNKNOWN
+    klass[(status == 0) & ~not_applied] = CLASS_UNKNOWN
     assignments = pd.DataFrame(rows) if rows else _empty_assignments()
     if rows:
         assignments = assignments[_empty_assignments().columns]
@@ -575,7 +620,7 @@ def write_user_sidecars(root, user, cid, ids, sched, research, nda_s):
 STAT_KEYS = ("assignments", "treated", "controls", "excluded", "cancelled", "retracted", "no_rid", "not_in_rows", "cid_mismatch", "applied",
              "observed", "pending", "overrides", "manual_between", "u_mismatch", "arm_mismatch", "e1", "threshold",
              "unconfirmed_joined", "unconfirmed_dropped", "target_overrides", "target_unknown", "missing_outcomes",
-             "censored")
+             "censored", "unified", "next_instant", "not_applied")
 
 
 def meta_columns(stats):

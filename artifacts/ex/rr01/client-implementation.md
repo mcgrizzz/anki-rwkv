@@ -11,9 +11,9 @@ Status: **client implemented as an experimental, off-by-default module of the fo
 - **Answer-time assignment.**
   - The draw is applied after the user has chosen a grade, to that grade's interval. The buttons always show the scheduler's own interval, so the grade cannot depend on the arm.
   - This replaces the earlier design, which put the assigned intervals on the button labels (§3).
-- **RWKV-Instant: randomized target retention (E2T).**
-  - Instant has no fixed interval to perturb, so it randomizes the card's own target retention instead. Instant keeps deciding when the card is eligible.
-  - FSRS and RWKV-Curve keep randomized intervals (E2). The sampling, records, consent and donation code are shared (§4).
+- **One assignment for the card's next review, whatever schedules it (unified assignments, §4c; current).**
+  - One multiplier m: it sets the chosen grade's stored interval (what FSRS, RWKV-Curve and every other client use), and on RWKV-Instant it also moves the target the card is scored with to threshold(target, m), in memory, until the card's next answer on any device. Instant keeps deciding when the card is eligible.
+  - Earlier versions recorded interval assignments (E2) for FSRS and RWKV-Curve and target assignments (E2T) for Instant; their records keep that meaning (§4).
 - **Ordinary memory events.**
   - A changed interval or target goes through ordinary answer processing. The revlog row carries the applied interval, and memory states and RWKV streams see an ordinary review.
   - The next review of the card is an ordinary answer as well.
@@ -224,6 +224,18 @@ Anki saves a card's own target to two decimals, so R′ is rounded stochasticall
   Dose–response and IV analyses for Instant use the realized log elapsed, never m. For transformation assignments the realized target is `obs_target`.
 
 **Recommendation.** Keep (c) for Instant. (b) is scientifically the best, but it is the only option that needs scattered core changes (queue, answer path, counts). Revisit it only if E2T's dilution (§7) turns out large.
+
+## 4c. Unified assignments (current: E2 v3, E2S/E2L/E2R v2)
+
+Why: a target assignment acts only while the card is presented by Instant, an interval assignment only while it is presented by due date. A collection studied on several devices (a desktop with Instant, a phone without) or whose preset changes mixes the two, and the scheduler at the next review is not known when the draw is made. The draw therefore belongs to the card's next review, not to a scheduler.
+
+- **Draw.** As E2 v1 / E2S / E2L / E2R v1 (same streams, ranges, bands, caps and rounding), so the timing distribution of the stored interval is unchanged. One record per eligible answer, mech 2, never a second one for the target.
+- **Applied.** The chosen grade's stored interval becomes `assigned_ivl` (ordinary answer processing). Under Instant, while the assignment is open and not cancelled, `rwkv_review_will_use_target_retentions` replaces the target Instant resolves for the card (its own, or a Dynamic DR rule's, as at scoring time) with `unified_target(target, m, u_round, lo, hi)`: threshold on the reference curve (decay 0.1), rounded to the 0.01 grid with the assignment's draw, inside [0.5, 0.99] ∩ the preset's Dynamic DR range; a target already outside is left. Unlike E2T, m is not narrowed to keep the target inside: `m` is the intended factor, `assigned_ivl` and `assigned_target` what was applied.
+- **Recorded.** `base_target` (the target the card would be scored with, at the answer) and `assigned_target` when the device ran Instant with the filter (payload `apply: filter`, `base_source`); `scheduler` at the answer; at the observation `obs_target` (target last used) and `obs_flags` 16 (presented by Instant) or 32 (presented by due date), with 8 when the filter was used.
+- **Lifetime.** Nothing is saved on the card, so nothing can outlive the assignment: the next answer on any device ends it (closed from the synced revlog elsewhere), as does cancelling, leaving with release, or deleting the record.
+- **Other devices.** A device running Instant applies other devices' open unified assignments from their synced records (read at profile open and after a sync), skipping cards answered since; it never draws again for them. When it answers such a card, it notes (device, seq, observing answer, target in force, flags) in its own synced records (`peer_obs`); the assignment's device adds the note to its record when it closes it from the revlog (once). Without the note (a device without research support) the presenting scheduler is unknown: converter flag bit 6.
+- **Degradation.** Without the filter (older build) only the interval moves, identically in both arms (decided before the draw); without RWKV metadata the record lacks the target fields; without peer records a device simply does not apply the target change.
+- **Detection fix.** The fork's deck options save RWKV switches nested (`jschoreels.rwkv`, also inside `other`), which the research module read only at top level until this version: Instant presets were labelled FSRS and got E2 v1 interval assignments, which Instant ignores. On first open each store relabels its earlier records whose card's preset uses RWKV now (payload `recorded_scheduler`); the converter marks observations of such treated interval assignments under Instant rr_flags bit 9, rr_status 0, rr_class 6 (not applied). Measured on the first participant's log: 100 of 113 records relabelled (2 treated), 13 left in an FSRS preset.
 
 ## 5. Storage, sync and donation overhead (measured)
 
