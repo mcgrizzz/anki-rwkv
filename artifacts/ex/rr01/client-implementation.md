@@ -253,7 +253,7 @@ The working log is per device. Its synced copy is immutable media files (`synced
 | card deleted | closed with `end_reason 5` at reconcile. *Tested.* | missing outcome, counted |
 | reviews on another device during this device's window | another device without research records nothing, and its rows have no coverage | rows in the windows of any enrolled device without coverage for that day stay **unknown**, never ordinary. Mobile-only study days inside a window are therefore lost as "ordinary" data (conservative) |
 | two enrolled devices | each writes its own files; media sync brings both to every device | with the donating device's consent, a donation from either device carries both devices' records, salts and coverage for the exported cards; without it, both devices' windows only. *Tested* (client export with peers; converter fixture donor A has two logged devices, donor D a windows-only device) |
-| two devices write between syncs; a stale client syncs last; a device with media sync off; deletion | per-file merge keeps both devices' files; the stale client changes nothing; the media-off device sees windows without records (its donations: unknown); deletion removes every device's files, the others delete their logs on seeing `deleted_ms`, and files restored from an old copy are ignored | *tested* against a local sync server with four clients |
+| two devices write between syncs; a stale client syncs last; a device with media sync off; deletion | per-file merge keeps both devices' files; the stale client changes nothing; the media-off device sees windows without records (its donations: unknown); deletion removes every device's files and writes a permanent marker file `_rr01-deleted-<time>-<device>.rr01` (also `deleted_ms` in the settings, for devices without media sync); the others delete their logs on seeing either (the marker arrives with the media even when an older config snapshot dropped the settings value), and files written before it are ignored and removed | *tested* against a local sync server with four clients |
 | a record file is missing (media off, incomplete, lost) | the week's covered days are in the same file, so those days are uncovered | reviews there are unknown to research, never ordinary; still ordinary training data. *Tested* |
 | profile folder copied to another machine | the store's machine fingerprint differs: it is set aside and the copy becomes a new device | no two machines write under one device id (same-name media files: first sync wins). *Tested* |
 | reinstall that lost the profile folder / a device that is gone | a new store on the same machine and folder retires the old device; otherwise its open windows end 30 days after its last heartbeat (exports) | participation recovers without manual action. *Tested* |
@@ -265,7 +265,7 @@ The working log is per device. Its synced copy is immutable media files (`synced
 
 | a full sync replaces the collection | media is untouched by a collection full sync (tested); settings and device entries are written back by every research device after each sync | the windows are present whenever the rows are |
 
-**Incomplete metadata fails safe.** A review is confirmed ordinary only if every listed device whose window contains it reports coverage of its study day. Anything incomplete makes rows unknown, never ordinary (converter, checked by the fixture):
+**Incomplete metadata fails safe.** A review is confirmed ordinary only if every listed device whose window contains it reports coverage of its study day, and the same holds for the card's previous answer, which set the review's timing. The second condition is new: before it, a review after a closed window (leaving, deletion, a device timing out), timed by an answer on an uncovered day inside the window, was read as ordinary. Anything incomplete makes rows unknown, never ordinary (converter, checked by the fixture):
 - unreadable, empty or non-list windows: the device counts as enrolled at all times;
 - a window with unreadable bounds: open-ended;
 - a device known only from its records or its coverage, without windows: enrolled at all times;
@@ -273,6 +273,23 @@ The working log is per device. Its synced copy is immutable media files (`synced
 - the same window in several snapshots: merged by (start, policy, version), and a closed copy wins in either order. Windows from different files and devices are unioned.
 
 **Coverage.** A study day counts as covered when this device answered any card while taking part, or opened the profile while taking part. Previously only opportunities counted, which marked days unknown more often than needed.
+
+## 5c. Populations: reviews, newly learned and relearned cards
+
+Three opt-ins, each with its own rate (default 2%) and windows, decided by the card's state before the answer, so they never overlap:
+- **Review passes:** E2/E2T at b ≥ 4, unchanged; E2S/E2ST at b = 1–3, in the same opt-in.
+- **Graduation of a new or learning card:** E2L/E2LT, any b.
+- **Graduation from relearning:** E2R/E2RT, any b. min_ivl includes the deck's minimum lapse interval, logged as payload `min_ivl`.
+
+Learning and relearning are off by default. The new policies (`floor_cut`) cut the multiplier's range only at the minimum interval, because a symmetric range is empty at b = 1:
+
+| b | Assigned interval distribution |
+|---|---|
+| 1 | {1, 2} days, ½ each |
+| 2 | {1: .25, 2: .40, 3: .25, 4: .10} |
+| 3 | 1–6 days; 1 day with probability .043, outside [½, 2]·b, as E2 at b = 5 |
+
+E[log t/b] = 0 for b ≥ 2. Exact P(t | b) comes from `interval_distribution(params, b, max_ivl, min_ivl)`. The reference implementation (`rr01_policy.py`: `SHORT_POLICIES`, `SHORT_TARGET_POLICIES`, `m_range`, `target_m_range`) writes `--short-vectors`, and the client reproduces all 114. Converter labels don't depend on policy names. The coverage analyses behind this are `learning-coverage/results.md` and, for same-day steps (recommendation: not yet), `sameday-coverage/results.md`.
 
 ## 6. Pilot analysis plan
 

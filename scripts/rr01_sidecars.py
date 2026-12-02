@@ -17,7 +17,9 @@ research/user_id=N/data.parquet   one row per revlogs row
                 6 excluded opportunity answered (eligible, matched the user's exclusions; no draw). A row that is both
                 an observation and the next opportunity carries the opportunity's role; rr_class keeps the former
     rr_class    the condition this row's timing came from (the previous answer's opportunity), for analyses that
-                need one label per review: 0 unknown (rr_status 0), 1 ordinary (no eligible opportunity before it),
+                need one label per review: 0 unknown (rr_status 0), 1 ordinary (no eligible opportunity before it;
+                both this answer and the card's previous one fall outside every window or on days the enrolled
+                devices covered),
                 2 comparison (observation of a control), 3 randomized (observation of a treated assignment),
                 4 interrupted (observation of a treated assignment the client recorded as interrupted: rr_flags
                 bit 4, including a manual cancellation), 5 excluded (the previous answer was eligible but matched the
@@ -412,19 +414,33 @@ def build_sidecars(rid, cid, ivl, last_ivl, rtype, review_time, research, nda_s)
     rest[retracted_rows] = False
     enrollment = _enrollment(research)
     if enrollment:
-        days_ms = _day_start_ms(review_time.astype(np.int64), nda_s)
         cov = research["coverage"]
-        ok = np.ones(n, bool)
-        for dev, wins in enrollment.items():
-            enrolled = np.zeros(n, bool)
-            for w in wins:
-                lo = int(w.get("from_ms", 0) or 0)
-                hi = w.get("to_ms")
-                hi = int(hi) if hi is not None else np.iinfo(np.int64).max
-                enrolled |= (review_time >= lo) & (review_time < hi)
-            if enrolled.any():
-                dev_days = np.array(sorted(d for v, d in cov if v == dev), dtype=np.int64)
-                ok[np.flatnonzero(enrolled)[~np.isin(days_ms[enrolled], dev_days)]] = False
+
+        def accounted(times):
+            """Answers at these times that no enrolled device could have randomized without a record: outside
+            every window, or on a day each enrolled device covered."""
+            days_ms = _day_start_ms(times, nda_s)
+            ok = np.ones(len(times), bool)
+            for dev, wins in enrollment.items():
+                enrolled = np.zeros(len(times), bool)
+                for w in wins:
+                    lo = int(w.get("from_ms", 0) or 0)
+                    hi = w.get("to_ms")
+                    hi = int(hi) if hi is not None else np.iinfo(np.int64).max
+                    enrolled |= (times >= lo) & (times < hi)
+                if enrolled.any():
+                    dev_days = np.array(sorted(d for v, d in cov if v == dev), dtype=np.int64)
+                    ok[np.flatnonzero(enrolled)[~np.isin(days_ms[enrolled], dev_days)]] = False
+            return ok
+
+        # A row's timing comes from the card's previous answer: it is confirmed ordinary only if that answer is
+        # accounted for too (it may lie in a window on an uncovered day while this row is outside every window:
+        # a record deleted or lost, a window closed by leaving or by a device timing out).
+        times = review_time.astype(np.int64)
+        prv = pd.Series(np.arange(n)).groupby(cid).shift(1).fillna(-1).to_numpy().astype(np.int64)
+        ok = accounted(times)
+        has_prev = prv >= 0
+        ok[has_prev] &= accounted(times[prv[has_prev]])
         status[rest & ok] = 1
     klass[(status == 2) & (klass == CLASS_UNKNOWN)] = CLASS_RANDOMIZED  # E1 answers
     klass[(status == 1) & (klass == CLASS_UNKNOWN)] = CLASS_ORDINARY

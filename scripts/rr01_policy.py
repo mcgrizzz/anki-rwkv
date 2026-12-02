@@ -29,6 +29,15 @@ Definitions
   the scheduler produced for the chosen passing grade. Answer buttons always show the scheduler's own intervals, so
   the preview never depends on the arm and the grade is a pre-treatment variable. Again is never modified.
   t = min(log_round(m * base, u_round), max_ivl); there is no cross-grade ordering step.
+- Populations (each its own opt-in and rate q; disjoint by the card's state before the answer, so a graduation is
+  never E2 whatever its interval): E2/E2T review passes with base >= 4 days; E2S/E2ST review passes with base 1-3
+  days; E2L/E2LT graduation of a new or learning card (any base); E2R/E2RT graduation from relearning (any base;
+  min_ivl includes the deck's minimum lapse interval, logged as payload min_ivl). These "floor_cut" policies do not
+  shrink the range symmetrically (it would vanish at base 1): hi = min(a(base), 1 + E / base, max_ivl / base),
+  lo = max(1 / hi, min_ivl / base), m = exp(ln lo + u_m (ln hi - ln lo)), log-uniform on [lo, hi]; an opportunity
+  needs hi >= A_MIN and hi / lo >= A_MIN. At base 1: t is 1 or 2 days, half each. Rounding as above (E[ln t] =
+  E[ln m] + ln base); at base 3 it reaches 1 day with probability 0.043 (outside [lo, hi] * base, as E2 at base 5).
+  a_eff is logged as hi; lo is recomputable from the policy and the logged base, max_ivl and payload min_ivl.
 - `assign` (all grades, labels showing assigned intervals) is the earlier display-time variant, kept for the
   analyses that used it. It is not what the client implements.
 """
@@ -47,10 +56,17 @@ POLICIES = {
 }
 # E2T (RWKV-Instant): the same range on the companion interval, mapped to a target (`assign_target`)
 TARGET_POLICIES = {("E2T", 1): {"q": 0.02, "bands": [[None, 2.0]], "extension_cap_days": 180, "min_base_days": 4}}
+# Short reviews and graduations (each population with its own opt-in and rate; see the docstring)
+_SHORT = {"q": 0.02, "bands": [[None, 2.0]], "extension_cap_days": 180, "min_base_days": 1, "floor_cut": True}
+SHORT_POLICIES = {("E2S", 1): dict(_SHORT, max_base_days=3), ("E2L", 1): dict(_SHORT), ("E2R", 1): dict(_SHORT)}
+SHORT_TARGET_POLICIES = {("E2ST", 1): dict(_SHORT, max_base_days=3), ("E2LT", 1): dict(_SHORT),
+                         ("E2RT", 1): dict(_SHORT)}
 
 
 def policy_params(name, version):
-    return POLICIES.get((name, version)) or TARGET_POLICIES.get((name, version))
+    key = (name, version)
+    return (POLICIES.get(key) or TARGET_POLICIES.get(key) or SHORT_POLICIES.get(key)
+            or SHORT_TARGET_POLICIES.get(key))
 
 
 def draw(salt, cid, prev_rid, stream):
@@ -72,11 +88,32 @@ def a_effective(params, base, max_ivl=36500, min_ivl=1):
     return min(a, 1 + params["extension_cap_days"] / base, max_ivl / base, base / max(1, min_ivl))
 
 
+def m_range(params, base, max_ivl=36500, min_ivl=1):
+    """Support [lo, hi] of the multiplier: symmetric [1/a_eff, a_eff], or for floor_cut policies cut only at the
+    minimum interval."""
+    if not params.get("floor_cut"):
+        a = a_effective(params, base, max_ivl, min_ivl)
+        return 1 / a, a
+    hi = min(band_factor(params, base), 1 + params["extension_cap_days"] / base, max_ivl / base)
+    return max(1 / hi, max(1, min_ivl) / base), hi
+
+
 def is_opportunity(params, base, max_ivl=36500, min_ivl=1):
     if base < max(params["min_base_days"], min_ivl) or base > max_ivl:
         return False
+    if params.get("max_base_days") is not None and base > params["max_base_days"]:
+        return False
+    if params.get("floor_cut"):
+        lo, hi = m_range(params, base, max_ivl, min_ivl)
+        return hi >= A_MIN and hi / lo >= A_MIN
     a = a_effective(params, base, max_ivl, min_ivl)
     return a >= A_MIN and base >= a
+
+
+def multiplier(params, u_m, lo, hi):
+    if not params.get("floor_cut"):
+        return math.exp((2 * u_m - 1) * math.log(hi))
+    return math.exp(math.log(lo) + u_m * (math.log(hi) - math.log(lo)))
 
 
 def log_round(x, u):
@@ -134,10 +171,12 @@ def assign_answer(salt, cid, prev_rid, base, params, q=None, max_ivl=36500, min_
            "opportunity": is_opportunity(params, base, max_ivl, min_ivl)}
     if not rec["opportunity"]:
         return rec
-    a = a_effective(params, base, max_ivl, min_ivl)
-    m = math.exp((2 * u_m - 1) * math.log(a))
+    lo, a = m_range(params, base, max_ivl, min_ivl)
+    m = multiplier(params, u_m, lo, a)
     t = max(1, min_ivl, min(log_round(m * base, u_r), max_ivl))
     rec.update(arm=int(u_sel < q), a_eff=a, m=m, counterfactual_ivl=t)
+    if params.get("floor_cut"):
+        rec["m_lo"] = lo
     rec["assigned_ivl"] = t if rec["arm"] == 1 else base
     return rec
 
@@ -190,15 +229,27 @@ def assign_target(salt, cid, prev_rid, base, r0, params, q=None, max_ivl=36500, 
            "target_lo": lo, "target_hi": hi,
            "bits": {k: str(draw_bits(salt, cid, prev_rid, k)) for k in ("select", "m", "round")}}
     ok = is_opportunity(params, base, max_ivl, min_ivl) and lo < r0 < hi
-    a = min(a_effective(params, base, max_ivl, min_ivl), _x(lo) / _x(r0), _x(r0) / _x(hi)) if ok else 0.0
-    rec["opportunity"] = ok and a >= A_MIN
+    m_lo, a = target_m_range(params, base, r0, lo, hi, max_ivl, min_ivl) if ok else (1.0, 0.0)
+    rec["opportunity"] = ok and a >= A_MIN and a / m_lo >= A_MIN
     if not rec["opportunity"]:
         return rec
-    m = math.exp((2 * u_m - 1) * math.log(a))
+    m = multiplier(params, u_m, m_lo, a)
     r = round_target(threshold(r0, m), u_r, lo, hi)
     rec.update(arm=int(u_sel < q), a_eff=a, m=m, counterfactual_target=r)
+    if params.get("floor_cut"):
+        rec["m_lo"] = m_lo
     rec["assigned_target"] = r if rec["arm"] == 1 else r0
     return rec
+
+
+def target_m_range(params, base, r0, lo, hi, max_ivl=36500, min_ivl=1):
+    """Multiplier support of a target assignment: the interval range, cut so the target stays in [lo, hi] (m > 1
+    lowers the target). Symmetric policies shrink both sides together, as before."""
+    if not params.get("floor_cut"):
+        a = min(a_effective(params, base, max_ivl, min_ivl), _x(lo) / _x(r0), _x(r0) / _x(hi))
+        return 1 / a, a
+    m_lo, a = m_range(params, base, max_ivl, min_ivl)
+    return max(m_lo, _x(hi) / _x(r0)), min(a, _x(lo) / _x(r0))
 
 
 def logged_a_eff(rec):
@@ -215,7 +266,7 @@ def logged_a_eff(rec):
         payload = {}
     max_ivl = int(rec.get("max_ivl") or 36500)
     min_ivl = int(payload.get("min_ivl") or 1)
-    a = a_effective(params, base, max_ivl, min_ivl)
+    a = m_range(params, base, max_ivl, min_ivl)[1]
     if int(rec.get("mech") or 0) == 3:
         r0 = rec.get("base_target")
         if r0 is None:
@@ -223,7 +274,7 @@ def logged_a_eff(rec):
         lo, hi = target_bounds(*(payload.get("target_bounds") or (None, None)))
         if not lo < r0 < hi:
             return None
-        a = min(a, _x(lo) / _x(r0), _x(r0) / _x(hi))
+        a = target_m_range(params, base, r0, lo, hi, max_ivl, min_ivl)[1]
     return a
 
 
@@ -271,26 +322,53 @@ def answer_vectors():
     return cases
 
 
-def interval_distribution(params, base, max_ivl=36500):
+def interval_distribution(params, base, max_ivl=36500, min_ivl=1):
     """Exact P(t | base) under the policy (treated arm), for propensities and symmetry checks."""
-    a = a_effective(params, base, max_ivl)
-    L = math.log(a)
+    m_lo, a = m_range(params, base, max_ivl, min_ivl)
+    L = math.log(a) - math.log(m_lo)
     out = {}
-    lo_t, hi_t = math.floor(base / a), math.floor(base * a) + 1
+    lo_t, hi_t = math.floor(base * m_lo), math.floor(base * a) + 1
     for t0 in range(max(1, lo_t), hi_t + 1):
-        # x in [t0, t0 + 1): m = x / base, density of ln m uniform on [-L, L]
-        x0, x1 = max(t0, base / a), min(t0 + 1, base * a)
+        # x in [t0, t0 + 1): m = x / base, density of ln m uniform on [ln m_lo, ln a]
+        x0, x1 = max(t0, base * m_lo), min(t0 + 1, base * a)
         if x1 <= x0:
             continue
         # P(lo = t0 and x in [x0, x1)) split into t0 and t0 + 1 by the log-stochastic rule, integrated in ln x
         n = 64
         for k in range(n):
             xa = math.exp(math.log(x0) + (k + 0.5) / n * (math.log(x1) - math.log(x0)))
-            w = (math.log(x1) - math.log(x0)) / n / (2 * L)
+            w = (math.log(x1) - math.log(x0)) / n / L
             p_hi = math.log(xa / t0) / math.log((t0 + 1) / t0)
             out[t0] = out.get(t0, 0) + w * (1 - p_hi)
             out[t0 + 1] = out.get(t0 + 1, 0) + w * p_hi
     return {t: p for t, p in sorted(out.items()) if p > 1e-12}
+
+
+def short_vectors():
+    """Test vectors for the short-interval and graduation policies (client: e2s-policy-vectors.json): interval
+    policies through `assign_answer`, target policies through `assign_target`."""
+    salt = "00112233445566778899aabbccddeeff"
+    cases = []
+    grid = [(1, 36500, 1), (2, 36500, 1), (3, 36500, 1), (2, 36500, 2), (3, 36500, 3), (1, 1, 1), (3, 3, 1),
+            (4, 36500, 1), (10, 36500, 1), (25, 30, 1), (400, 36500, 1), (1, 36500, 2)]
+    for i, (base, max_ivl, min_ivl) in enumerate(grid):
+        for pol, params in SHORT_POLICIES.items():
+            for q in (0.02, 0.5):
+                cid, prev = 1700000000200 + i, 1713000000000 + 104729 * i
+                cases.append({"policy": pol[0], "version": pol[1], "q": q, "salt": salt, "cid": cid,
+                              "prev_rid": prev, "base": base, "max_ivl": max_ivl, "min_ivl": min_ivl,
+                              "expected": assign_answer(salt, cid, prev, base, params, q, max_ivl, min_ivl)})
+    tgrid = [(0.9, None, None, 1), (0.9, None, None, 2), (0.85, None, None, 3), (0.9, None, None, 12),
+             (0.95, 0.9, 0.96, 1), (0.6, 0.55, None, 2), (0.98, None, None, 1)]
+    for i, (r0, lo, hi, base) in enumerate(tgrid):
+        for pol, params in SHORT_TARGET_POLICIES.items():
+            for q in (0.02, 0.5):
+                cid, prev = 1700000000300 + i, 1714000000000 + 7907 * i
+                cases.append({"policy": pol[0], "version": pol[1], "q": q, "salt": salt, "cid": cid,
+                              "prev_rid": prev, "base": base, "r0": r0, "lo": lo, "hi": hi, "max_ivl": 36500,
+                              "min_ivl": 1,
+                              "expected": assign_target(salt, cid, prev, base, r0, params, q, 36500, 1, lo, hi)})
+    return cases
 
 
 def vectors():
@@ -324,15 +402,18 @@ if __name__ == "__main__":
     elif "--answer-vectors" in sys.argv:
         with open(sys.argv[sys.argv.index("--answer-vectors") + 1], "w") as f:
             json.dump(answer_vectors(), f, indent=1)
+    elif "--short-vectors" in sys.argv:
+        with open(sys.argv[sys.argv.index("--short-vectors") + 1], "w") as f:
+            json.dump(short_vectors(), f, indent=1)
     elif "--vectors" in sys.argv:
         json.dump(vectors(), open(sys.argv[sys.argv.index("--vectors") + 1], "w"), indent=1)
     elif "--check" in sys.argv:
-        for pol, params in POLICIES.items():
-            for base in (2, 3, 4, 7, 30, 100, 200, 400):
+        for pol, params in list(POLICIES.items()) + list(SHORT_POLICIES.items()):
+            for base in (1, 2, 3, 4, 7, 30, 100, 200, 400):
                 if not is_opportunity(params, base):
                     print(pol, base, "not an opportunity"); continue
                 d = interval_distribution(params, base)
                 mean_log = sum(p * math.log2(t / base) for t, p in d.items())
-                print(pol, base, f"a_eff={a_effective(params, base):.3f} sum={sum(d.values()):.4f} "
+                print(pol, base, f"range_m={m_range(params, base)[0]:.3f}..{m_range(params, base)[1]:.3f} sum={sum(d.values()):.4f} "
                       f"E[log2 t/base]={mean_log:+.4f} P(shorter)={sum(p for t, p in d.items() if t < base):.3f} "
                       f"P(longer)={sum(p for t, p in d.items() if t > base):.3f} range={min(d)}..{max(d)}")

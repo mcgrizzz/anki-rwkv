@@ -340,6 +340,7 @@ def expected_rows_d():
                 (404, 6): (1, 2, 0),
                 (405, 30): (1, 4, 0),
                 (406, 14): (0, 0, 0),    # inside devM's window: devM has no log, so unknown
+                (406, 26): (0, 0, 0),    # timed by the day-14 answer, which devM could have randomized
                 (407, 8): (1, 2, 0), (407, 30): (2, 3, 0),
                 (408, 8): (1, 2, 0), (408, 31): (2, 3, 8),
                 (409, 6): (1, 6, 0),
@@ -379,9 +380,14 @@ def check_metadata(check, rs):
                                      "version": 1}
     check("metadata: one enrolled, covered device -> confirmed ordinary", status({"A": [win(0)]}) == [1, 1, 1, 1])
     check("metadata: registry-only device makes its window unknown",
-          status({"A": [win(0)], "B": [win(15, 35)]}) == [1, 0, 0, 1])
+          status({"A": [win(0)], "B": [win(15, 35)]}) == [1, 0, 0, 0])  # day 40: its timing comes from day 30
     check("metadata: a day the device did not cover is unknown",
-          status({"A": [win(0)]}, {("A", day_ms(d)) for d in range(0, 50) if d != 30}) == [1, 1, 0, 1])
+          status({"A": [win(0)]}, {("A", day_ms(d)) for d in range(0, 50) if d != 30}) == [1, 1, 0, 0])
+    check("metadata: a review after a window closed, timed by an answer on an uncovered day in it, is unknown "
+          "(record deleted or lost; window closed by leaving or a device timing out)",
+          status({"A": [win(0, 25)]}, {("A", day_ms(d)) for d in range(0, 50) if d != 20}) == [1, 0, 0, 1])
+    check("metadata: the same with the day covered -> confirmed ordinary",
+          status({"A": [win(0, 25)]}) == [1, 1, 1, 1])
     for bad in ("not json", "{}", "[]", "[1, 2]", None):
         check(f"metadata: unreadable windows {bad!r} -> all unknown",
               status({"A": [win(0)], "B": rs.parse_windows(bad)}) == [0, 0, 0, 0])
@@ -409,7 +415,7 @@ def check_metadata(check, rs):
           m["devices"] == {"B": [win(15, 25), win(33)], "A": [win(0)]})
     m["coverage"] = {("A", day_ms(d)) for d in range(50)}
     check("metadata: merged registry -> windows of B unknown, rest confirmed",
-          status(m["devices"]) == [1, 0, 1, 0])
+          status(m["devices"]) == [1, 0, 0, 0])
 
 
 def research_a(snapshot, salt):
@@ -437,10 +443,10 @@ def expected_rows():
                 (103, 9): (1, 2, 0),
                 (103, 30): (2, 3, 2 | 8),    # observed after 21 < 30 days; lastIvl 21 != 30: override
                 (104, 12): (1, 2, 0),        # Again: not applied, next row not an observation
-                (101, 45): (1, 4, 0),        # control opportunity
+                (101, 45): (0, 4, 0),        # control opportunity; timed by day 30 (uncovered): unknown
                 (101, 58): (1, 5, 0),        # control observation on time
                 (101, 30): (0, 0, 0),        # retracted -> unknown
-                (103, 55): (1, 2, 0)})       # devB treated, pending
+                (103, 55): (0, 2, 0)})       # devB treated, pending; timed by day 30 (uncovered): unknown
     return exp
 
 
