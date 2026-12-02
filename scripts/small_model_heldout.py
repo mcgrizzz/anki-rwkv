@@ -193,6 +193,15 @@ def ex01_dump_curve(folder, user, label, labels, predictions):
              p_ahead=np.array([d["ahead"][th] for th in ths], dtype=np.float32),
              p_instant=np.array([d["instant"][th] for th in ths], dtype=np.float32),
              cols=c.astype(np.float32))
+    if os.environ.get("EX01_DUMP_CURVE_SCOPE") == "all":   # EX01 A5 R3 (opt-in): every curve-labelled review
+        bench = set(int(t) for t in ths)
+        has = np.array([int(k) in d["rating"] for k in keys], dtype=bool)
+        ak = keys[has].astype(np.int64)
+        np.savez(folder / f"{user}_{label.replace(/, _)}_curve_all.npz", review_th=ak,
+                 bench=np.array([int(k) in bench for k in ak], dtype=bool),
+                 y=np.clip(np.array([d["rating"][int(k)] for k in ak]), 0, 1).astype(np.float32),
+                 p_ahead=np.array([d["ahead"].get(int(k), np.nan) for k in ak], dtype=np.float32),
+                 cols=cols[has].astype(np.float32))
 
 
 def dump_all_scope(folder, user, label, predictions):
