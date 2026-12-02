@@ -1,0 +1,544 @@
+{
+ "method": "EX04 training report (design \"Matched zero-gate control\" and \"Reported regardless of outcome\"), CPU only.\n\nFor each configuration run R and the zero-gate control Z (peak lr 0; same batches; dropout off, so no seed dependence):\n  - alignment: R's and Z's updates have the same (user, offset, reviews) at every step;\n  - data loss of R at update u = logged loss - the L2 term logged by the runner hook for that update (ex04-gates.jsonl);\n    Z's logged loss is the zero-gate (A0) training loss of the same batch, Z carrying its own state;\n  - paired difference R - Z per update: mean overall and by tenth of the run, relative to Z (%), with a paired user\n    bootstrap (2,000, seed 0) of the overall relative difference;\n  - gate values at every tenth, lr at each tenth, gradient-norm quantiles and clipping counts (norm > 0.5);\n  - P5: Z's update 1 loss equals every run's update 1 loss bitwise (all start from zero gates), Z's gates are exactly 0\n    at every update and in its final master; every final master's non-gate tensors equal the release master bitwise.\n",
+ "Z": {
+  "updates": 2570,
+  "gates_exactly_zero_every_update": true,
+  "final_master_gates": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "final_gates_exactly_zero": true,
+  "frozen_backbone": {
+   "tensors": 420,
+   "changed_or_extra": [],
+   "missing": [],
+   "pass": true
+  }
+ },
+ "runs": {
+  "ex04-g1-lr0.0003-lam0": {
+   "updates": 2570,
+   "update1_loss_equals_Z_bitwise": true,
+   "data_loss_minus_Z_mean": -9.191973463255969e-06,
+   "data_loss_minus_Z_pct_of_Z": [
+    -0.003456983213672273,
+    -0.00438295867120937,
+    -0.0026466843226922348
+   ],
+   "data_loss_minus_Z_pct_by_tenth": [
+    -0.00092,
+    -0.00155,
+    -0.00198,
+    -0.00472,
+    -0.004,
+    -0.0049,
+    -0.00298,
+    -0.00313,
+    -0.00458,
+    -0.00639
+   ],
+   "updates_with_data_loss_below_Z_share": 0.6276264591439689,
+   "l2_term_mean": 0.0,
+   "lr_share_of_peak_by_tenth_end": [
+    0.8851,
+    0.7271,
+    0.5793,
+    0.4352,
+    0.3078,
+    0.2041,
+    0.1169,
+    0.0512,
+    0.0137,
+    0.0
+   ],
+   "gates_by_tenth_end": [
+    {
+     "card": 0.006692,
+     "deck": 0.004315,
+     "note": 0.006233,
+     "preset": 0.015118,
+     "user": 0.014665
+    },
+    {
+     "card": 0.006105,
+     "deck": 0.021609,
+     "note": 0.010147,
+     "preset": 0.022544,
+     "user": 0.011346
+    },
+    {
+     "card": 0.013922,
+     "deck": 0.022422,
+     "note": 0.016377,
+     "preset": 0.02512,
+     "user": 0.017605
+    },
+    {
+     "card": 0.013173,
+     "deck": 0.022325,
+     "note": 0.017163,
+     "preset": 0.034247,
+     "user": 0.025661
+    },
+    {
+     "card": 0.010512,
+     "deck": 0.027163,
+     "note": 0.022467,
+     "preset": 0.038364,
+     "user": 0.025852
+    },
+    {
+     "card": 0.010504,
+     "deck": 0.027216,
+     "note": 0.020519,
+     "preset": 0.037269,
+     "user": 0.031882
+    },
+    {
+     "card": 0.012932,
+     "deck": 0.029342,
+     "note": 0.020652,
+     "preset": 0.03591,
+     "user": 0.032561
+    },
+    {
+     "card": 0.014047,
+     "deck": 0.029991,
+     "note": 0.020997,
+     "preset": 0.036287,
+     "user": 0.032326
+    },
+    {
+     "card": 0.013901,
+     "deck": 0.030111,
+     "note": 0.021311,
+     "preset": 0.036347,
+     "user": 0.032465
+    },
+    {
+     "card": 0.013932,
+     "deck": 0.030104,
+     "note": 0.021304,
+     "preset": 0.03643,
+     "user": 0.032463
+    }
+   ],
+   "final_master_gates": {
+    "card": 0.013932,
+    "deck": 0.030104,
+    "note": 0.021304,
+    "preset": 0.03643,
+    "user": 0.032463
+   },
+   "gradient_norm_quantiles_0_50_90_99_100": [
+    6.111627499194583e-06,
+    0.0012358769308775663,
+    0.0029315785737708206,
+    0.007071694331243622,
+    0.030956320464611053
+   ],
+   "updates_clipped_norm_gt_0.5": 0,
+   "nonfinite_loss": 0,
+   "frozen_backbone": {
+    "tensors": 420,
+    "changed_or_extra": [],
+    "missing": [],
+    "pass": true
+   }
+  },
+  "ex04-g1-lr0.0003-lam0.001": {
+   "updates": 2570,
+   "update1_loss_equals_Z_bitwise": true,
+   "data_loss_minus_Z_mean": -8.526284042018743e-06,
+   "data_loss_minus_Z_pct_of_Z": [
+    -0.003206625968415263,
+    -0.004038609470408975,
+    -0.002491162530520179
+   ],
+   "data_loss_minus_Z_pct_by_tenth": [
+    -0.00028,
+    -0.00211,
+    -0.00221,
+    -0.00419,
+    -0.00328,
+    -0.00462,
+    -0.0037,
+    -0.00299,
+    -0.00386,
+    -0.00533
+   ],
+   "updates_with_data_loss_below_Z_share": 0.6287937743190661,
+   "l2_term_mean": 1.0205082691549192e-06,
+   "lr_share_of_peak_by_tenth_end": [
+    0.8851,
+    0.7271,
+    0.5793,
+    0.4352,
+    0.3078,
+    0.2041,
+    0.1169,
+    0.0512,
+    0.0137,
+    0.0
+   ],
+   "gates_by_tenth_end": [
+    {
+     "card": 0.006474,
+     "deck": 0.004267,
+     "note": 0.006038,
+     "preset": 0.014334,
+     "user": 0.013977
+    },
+    {
+     "card": 0.0055,
+     "deck": 0.020975,
+     "note": 0.00924,
+     "preset": 0.020351,
+     "user": 0.009923
+    },
+    {
+     "card": 0.013074,
+     "deck": 0.020877,
+     "note": 0.014692,
+     "preset": 0.021781,
+     "user": 0.015532
+    },
+    {
+     "card": 0.01197,
+     "deck": 0.01995,
+     "note": 0.014809,
+     "preset": 0.029639,
+     "user": 0.022821
+    },
+    {
+     "card": 0.009012,
+     "deck": 0.024172,
+     "note": 0.019497,
+     "preset": 0.032691,
+     "user": 0.022334
+    },
+    {
+     "card": 0.008881,
+     "deck": 0.023817,
+     "note": 0.017118,
+     "preset": 0.030898,
+     "user": 0.027987
+    },
+    {
+     "card": 0.011217,
+     "deck": 0.025745,
+     "note": 0.017084,
+     "preset": 0.029247,
+     "user": 0.028526
+    },
+    {
+     "card": 0.012261,
+     "deck": 0.026275,
+     "note": 0.017328,
+     "preset": 0.029511,
+     "user": 0.0282
+    },
+    {
+     "card": 0.012085,
+     "deck": 0.026348,
+     "note": 0.017607,
+     "preset": 0.029527,
+     "user": 0.028305
+    },
+    {
+     "card": 0.012113,
+     "deck": 0.026334,
+     "note": 0.017593,
+     "preset": 0.029603,
+     "user": 0.028297
+    }
+   ],
+   "final_master_gates": {
+    "card": 0.012113,
+    "deck": 0.026334,
+    "note": 0.017593,
+    "preset": 0.029603,
+    "user": 0.028297
+   },
+   "gradient_norm_quantiles_0_50_90_99_100": [
+    4.138945951126516e-05,
+    0.0012348982272669673,
+    0.00292397739831358,
+    0.00700476363301276,
+    0.03113367408514023
+   ],
+   "updates_clipped_norm_gt_0.5": 0,
+   "nonfinite_loss": 0,
+   "frozen_backbone": {
+    "tensors": 420,
+    "changed_or_extra": [],
+    "missing": [],
+    "pass": true
+   }
+  },
+  "ex04-g1-lr0.003-lam0": {
+   "updates": 2570,
+   "update1_loss_equals_Z_bitwise": true,
+   "data_loss_minus_Z_mean": -1.3164325870581675e-05,
+   "data_loss_minus_Z_pct_of_Z": [
+    -0.004950933957308488,
+    -0.006838631155980607,
+    -0.0032496325229195155
+   ],
+   "data_loss_minus_Z_pct_by_tenth": [
+    -0.0032,
+    -0.00309,
+    -0.00505,
+    -0.00852,
+    -0.00499,
+    -0.00796,
+    -0.00173,
+    -0.00561,
+    -0.00547,
+    -0.00487
+   ],
+   "updates_with_data_loss_below_Z_share": 0.5797665369649806,
+   "l2_term_mean": 0.0,
+   "lr_share_of_peak_by_tenth_end": [
+    0.8851,
+    0.7271,
+    0.5793,
+    0.4352,
+    0.3078,
+    0.2041,
+    0.1169,
+    0.0512,
+    0.0137,
+    0.0
+   ],
+   "gates_by_tenth_end": [
+    {
+     "card": 0.049457,
+     "deck": 0.03924,
+     "note": 0.052519,
+     "preset": 0.070647,
+     "user": 0.078679
+    },
+    {
+     "card": 0.031332,
+     "deck": 0.099908,
+     "note": 0.052217,
+     "preset": 0.06583,
+     "user": 0.02216
+    },
+    {
+     "card": 0.052592,
+     "deck": 0.072513,
+     "note": 0.056592,
+     "preset": 0.059208,
+     "user": 0.069715
+    },
+    {
+     "card": 0.042369,
+     "deck": 0.052706,
+     "note": 0.062493,
+     "preset": 0.114223,
+     "user": 0.102552
+    },
+    {
+     "card": 0.023017,
+     "deck": 0.076697,
+     "note": 0.096716,
+     "preset": 0.110685,
+     "user": 0.061489
+    },
+    {
+     "card": 0.022805,
+     "deck": 0.059248,
+     "note": 0.059617,
+     "preset": 0.075541,
+     "user": 0.107929
+    },
+    {
+     "card": 0.04472,
+     "deck": 0.071656,
+     "note": 0.057953,
+     "preset": 0.059611,
+     "user": 0.103922
+    },
+    {
+     "card": 0.050491,
+     "deck": 0.073008,
+     "note": 0.059828,
+     "preset": 0.063989,
+     "user": 0.096121
+    },
+    {
+     "card": 0.046949,
+     "deck": 0.072211,
+     "note": 0.062062,
+     "preset": 0.064462,
+     "user": 0.095653
+    },
+    {
+     "card": 0.046989,
+     "deck": 0.071862,
+     "note": 0.061833,
+     "preset": 0.065231,
+     "user": 0.095297
+    }
+   ],
+   "final_master_gates": {
+    "card": 0.046989,
+    "deck": 0.071862,
+    "note": 0.061833,
+    "preset": 0.065231,
+    "user": 0.095297
+   },
+   "gradient_norm_quantiles_0_50_90_99_100": [
+    4.796238044946222e-06,
+    0.0011927340528927743,
+    0.0028276147320866582,
+    0.006798714143224058,
+    0.02857280522584915
+   ],
+   "updates_clipped_norm_gt_0.5": 0,
+   "nonfinite_loss": 0,
+   "frozen_backbone": {
+    "tensors": 420,
+    "changed_or_extra": [],
+    "missing": [],
+    "pass": true
+   }
+  },
+  "ex04-g1-lr0.003-lam0.001": {
+   "updates": 2570,
+   "update1_loss_equals_Z_bitwise": true,
+   "data_loss_minus_Z_mean": -1.096433727798169e-05,
+   "data_loss_minus_Z_pct_of_Z": [
+    -0.004123546490918362,
+    -0.005582812386632792,
+    -0.0029001939420918803
+   ],
+   "data_loss_minus_Z_pct_by_tenth": [
+    -0.00308,
+    -0.00258,
+    -0.00352,
+    -0.00669,
+    -0.00496,
+    -0.00716,
+    -0.0016,
+    -0.00376,
+    -0.00378,
+    -0.00496
+   ],
+   "updates_with_data_loss_below_Z_share": 0.5980544747081712,
+   "l2_term_mean": 4.418515637902532e-06,
+   "lr_share_of_peak_by_tenth_end": [
+    0.8851,
+    0.7271,
+    0.5793,
+    0.4352,
+    0.3078,
+    0.2041,
+    0.1169,
+    0.0512,
+    0.0137,
+    0.0
+   ],
+   "gates_by_tenth_end": [
+    {
+     "card": 0.040705,
+     "deck": 0.03097,
+     "note": 0.036878,
+     "preset": 0.045762,
+     "user": 0.056334
+    },
+    {
+     "card": 0.020812,
+     "deck": 0.071139,
+     "note": 0.027796,
+     "preset": 0.036768,
+     "user": 0.006029
+    },
+    {
+     "card": 0.040744,
+     "deck": 0.052807,
+     "note": 0.024917,
+     "preset": 0.033087,
+     "user": 0.046179
+    },
+    {
+     "card": 0.027075,
+     "deck": 0.026723,
+     "note": 0.034982,
+     "preset": 0.067949,
+     "user": 0.062121
+    },
+    {
+     "card": 0.007135,
+     "deck": 0.050286,
+     "note": 0.061608,
+     "preset": 0.062388,
+     "user": 0.026747
+    },
+    {
+     "card": 0.006077,
+     "deck": 0.033619,
+     "note": 0.021995,
+     "preset": 0.030681,
+     "user": 0.076076
+    },
+    {
+     "card": 0.028417,
+     "deck": 0.046691,
+     "note": 0.0235,
+     "preset": 0.018907,
+     "user": 0.070328
+    },
+    {
+     "card": 0.033167,
+     "deck": 0.0478,
+     "note": 0.025764,
+     "preset": 0.026069,
+     "user": 0.062261
+    },
+    {
+     "card": 0.029681,
+     "deck": 0.046898,
+     "note": 0.028147,
+     "preset": 0.027227,
+     "user": 0.061708
+    },
+    {
+     "card": 0.029713,
+     "deck": 0.046554,
+     "note": 0.027936,
+     "preset": 0.028102,
+     "user": 0.061347
+    }
+   ],
+   "final_master_gates": {
+    "card": 0.029713,
+    "deck": 0.046554,
+    "note": 0.027936,
+    "preset": 0.028102,
+    "user": 0.061347
+   },
+   "gradient_norm_quantiles_0_50_90_99_100": [
+    5.2427374612307176e-05,
+    0.0012192472931928933,
+    0.0028949272353202098,
+    0.006808520955964919,
+    0.02960461936891079
+   ],
+   "updates_clipped_norm_gt_0.5": 0,
+   "nonfinite_loss": 0,
+   "frozen_backbone": {
+    "tensors": 420,
+    "changed_or_extra": [],
+    "missing": [],
+    "pass": true
+   }
+  }
+ },
+ "P5_pass": true
+}
