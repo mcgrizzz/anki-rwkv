@@ -240,11 +240,11 @@ Measured on 20,000 synthetic rows per type with the final schema; the earlier fi
 
 - **Median participant:** about 2k opportunities a year, almost all controls. That is ≈ 0.24 MB a year on disk (≈ 0.35 MB on Instant) and ≈ 0.09–0.10 MB a year in donations.
 - **90th percentile:** about 32k opportunities a year. That is ≈ 3.8 MB a year on disk (≈ 5.7 MB on Instant) and ≈ 1.5–1.7 MB a year in donations.
-- **Collection and sync growth:** one config key per enrolled device, holding its enrollment windows: a few hundred bytes, changed only when the device enrolls, pauses or leaves. Coverage is one row per study day. Opportunity counts come from `e2-implementation.md` §5.
+- **Collection and sync growth (synced record, `synced.py`):** about 10 bytes per record in the collection (compressed columns, deltas, draws recomputed from the salt; measured on a synthetic heavy week of 1,460 records). That is ≈ 0.02 MB a year for a median participant, ≈ 0.3 MB at the 90th percentile and ≈ 0.8 MB at 200 eligible answers a day. A sync re-sends only the notes that changed: this week's (≤ ≈ 15 KB) and the device's meta note. Coverage is one entry per study day. Opportunity counts come from `e2-implementation.md` §5.
 
 ## 5b. Cross-device studying and donation completeness
 
-The log is per device and never synced. Every case below was checked against the code paths; the cases marked *tested* have tests.
+The working log is per device. Its authoritative copy is synced in the collection as research notes (`synced.py`): one note per device for meta (windows, salt, covered days) and one per device-week of records, each with a suspended card in a record deck that the fork client hides. Each device writes only its own notes, so per-note sync never sees two writers. Collection config was ruled out after testing against Anki's sync server: it syncs as a whole snapshot, and another device or a stale client deleted keys written elsewhere. Every case below was checked against the code paths; the cases marked *tested* have tests.
 
 | situation | what happens | data consequence |
 |---|---|---|
@@ -252,12 +252,15 @@ The log is per device and never synced. Every case below was checked against the
 | record written but the answer never saved (crash), or the answer undone and never redone | `reconcile` confirms it from the revlog (same card, next answer, within 120 s, interval as the arm implies) or retracts it. *Tested.* | no record stays unconfirmed; ambiguous rows are unknown |
 | card deleted | closed with `end_reason 5` at reconcile. *Tested.* | missing outcome, counted |
 | reviews on another device during this device's window | another device without research records nothing, and its rows have no coverage | rows in the windows of any enrolled device without coverage for that day stay **unknown**, never ordinary. Mobile-only study days inside a window are therefore lost as "ordinary" data (conservative) |
-| two enrolled devices | each publishes its windows in its own synced config key `rr01Device.<id>` (no write conflicts) | a donation from either device lists both. A device without a donated log contributes windows without coverage, so its periods are unknown. *Tested* (client export and converter fixture donor D) |
+| two enrolled devices | each writes its own research notes; both sync to every device | with the donating device's consent, a donation from either device carries both devices' records, salts and coverage for the exported cards; without it, both devices' windows only. *Tested* (client export with peers; converter fixture donor A has two logged devices, donor D a windows-only device) |
+| two devices write between syncs; a stale client syncs last; a device deletes its record | per-note merge keeps both devices' notes; the stale client changes nothing; the deletion reaches every device as graves and is not brought back; the deleted device's meta note keeps its windows without the salt | *tested* against a local sync server with three clients |
+| the local log is lost or older than the synced copy (reinstall, restored profile folder) | before writing, the device's notes are merged back into the local log (rows by seq, windows, coverage); its notes never shrink | *tested* |
+| a participant who consented to the local-only record | asked once to consent to the synced record; nothing is written to the collection until then; declining pauses | — |
 | donating from a device that never enrolled, or with the log withheld | the package gets a windows-only member: devices and windows, no assignments, no salt | the converter cannot mistake randomized reviews for ordinary ones. *Tested* |
 | an older and a newer snapshot disagree on a window | windows merge by (start, policy, version); a closed copy wins | *tested* (fixture donor D) |
 | paused device answers a card with an open assignment | closed locally with the observed target (the commit hook still records the observation; nothing new is randomized) | *tested* |
 
-| a full sync replaces the collection and drops this device's registry key | republished after every sync, at profile open and after each answer while taking part. The key is written at enrollment, before any randomized answer, so a revlog row from a randomized answer never reaches another device ahead of its window | the windows are present whenever the rows are |
+| a full sync replaces the collection | the notes are written at sync start, so they are part of what either side keeps; they are republished after the sync and at profile open and close (so the closing backup has them). The legacy config key `rr01Device.<id>` is still republished for older clients | the windows are present whenever the rows are |
 
 **Incomplete metadata fails safe.** A review is confirmed ordinary only if every listed device whose window contains it reports coverage of its study day. Anything incomplete makes rows unknown, never ordinary (converter, checked by the fixture):
 - unreadable, empty or non-list windows: the device counts as enrolled at all times;
@@ -419,8 +422,8 @@ FSRS Helper `31cd5ca4` (release 26.11.30) ships the campaign donation as a port 
 | — Dynamic DR provider | rule-owned Instant cards skipped in both arms; field-rule min/max respected, too-tight bounds skip; native DDR target bounds respected |
 | — next answer / paused | override ends at the next answer; observation target and provider ownership recorded, also while paused |
 | — other device | reconcile closes from the synced revlog (flag 4), confirms or retracts unconfirmed records, closes deleted cards |
-| — leaving | targets return to the current rules' value; targets changed since are kept; due dates kept; deleting releases first; windows stay in the registry |
-| — export | with consent: log plus other devices' windows. Without: windows only. No enrolled device: no member. Package still imports |
+| — leaving | targets return to the current rules' value; targets changed since are kept; due dates kept; deleting releases first and removes the device's record notes; windows stay in its meta note without the salt |
+| — export | with consent: every device's synced records for the exported cards. Without: every device's windows only. No enrolled device: no member. The research note type and deck are never in the ordinary campaign data. Package still imports |
 | — filter order | answer filter re-registered last on profile open; target filter registered only while a transformation is open, and last |
 | — provider-owned Instant cards | transformed through the target filter in both arms (control logged, treated transformed); follows rule edits; nothing saved on the card; ends at the next answer; released on leaving |
 | — exclusions (§3b) | tag, search and unparseable search log `arm -1` with no draw, identically at q = 1 and q = 1e-12; answer unchanged; an earlier active assignment of a later-excluded card runs its course |
