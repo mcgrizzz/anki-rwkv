@@ -1,6 +1,6 @@
 # EX01 T: opt-in integration into the Anki fork (amendment A5)
 
-**Status: the integration is built and passes R1, R2 and R4, but the registered R3 regression rule fails on all three models. The opt-in is not kept. A decision is pending.**
+**Status: reference only, not integrated.** The integration is built and passes R1, R2 and R4. The registered R3 regression rule fails on all three models: with the θ in force when an interval is set, predictions are worse than no correction. Decision (fork owner, 2026-12-01): T is not integrated into scheduling. No Python settings glue is added and the feature is not exposed. A display-only variant is not display-only, because the explicit Reschedule action reads current retrievability. See `../RESULT.md`.
 
 ## What is here
 
@@ -65,7 +65,7 @@
 
 The bulk overhead is the per-row curve head plus 97 curve evaluations per fit review (Big: 97 × 128 basis terms). Run-to-run noise is about ±10%.
 
-## Not done
+## Deliberately not done
 
-- The Python glue: collection config key, `rsbridge` setter, replay-semantics key, and θ in Card Info.
-- A PR to the fork. It is not meaningful while R3 fails.
+- The Python glue (collection config key, `rsbridge` setter, replay-semantics key, θ in Card Info): not added, by decision.
+- A PR to the fork: none. The patches are a tested reference for an assignment-time follow-up (RESULT.md section 4).
