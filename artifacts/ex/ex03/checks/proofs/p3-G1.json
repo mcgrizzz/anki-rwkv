@@ -1,0 +1,303 @@
+{
+ "tree": "/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run",
+ "gates": "G1",
+ "jit": false,
+ "master": "/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/artifacts/small-model/ex03-start/G1/master.pth",
+ "users": [
+  8632,
+  6115
+ ],
+ "chunk": 256,
+ "optimizer": "gates",
+ "device": "cuda",
+ "steps": [
+  {
+   "user": 8632,
+   "offset": 0,
+   "reviews": 256,
+   "loss": 0.9148068428039551,
+   "loss_hex": "0x1.d461900000000p-1",
+   "start_sha256": "73d3b53dc6f6c0b8",
+   "grad_sha256": "0bab999ff5e86f39",
+   "params_with_grad": 1,
+   "gate_grads": {
+    "ex03_gate_c": [
+     0.005790097638964653,
+     -0.003314874367788434,
+     0.003891121596097946,
+     0.0031229997985064983,
+     0.0014353727456182241
+    ]
+   },
+   "gate_grads_finite": true,
+   "per_layer_step_abs_grad": [
+    {
+     "stream": 0,
+     "layer": 0,
+     "abs_grad_a": 0.005884538404643536
+    },
+    {
+     "stream": 1,
+     "layer": 0,
+     "abs_grad_a": 0.00596059369854629
+    },
+    {
+     "stream": 2,
+     "layer": 0,
+     "abs_grad_a": 0.0038911214796826243
+    },
+    {
+     "stream": 3,
+     "layer": 0,
+     "abs_grad_a": 4.4541433453559875e-05
+    },
+    {
+     "stream": 4,
+     "layer": 0,
+     "abs_grad_a": 0.000390251399949193
+    },
+    {
+     "stream": 0,
+     "layer": 1,
+     "abs_grad_a": 0.0030517071718350053
+    },
+    {
+     "stream": 1,
+     "layer": 1,
+     "abs_grad_a": 0.0014641577581642196
+    },
+    {
+     "stream": 3,
+     "layer": 1,
+     "abs_grad_a": 0.007618911564350128
+    },
+    {
+     "stream": 4,
+     "layer": 1,
+     "abs_grad_a": 0.001987517811357975
+    },
+    {
+     "stream": 1,
+     "layer": 2,
+     "abs_grad_a": 0.002772348641883582
+    },
+    {
+     "stream": 3,
+     "layer": 2,
+     "abs_grad_a": 0.00445137033239007
+    },
+    {
+     "stream": 4,
+     "layer": 2,
+     "abs_grad_a": 0.0009423964656889439
+    },
+    {
+     "stream": 1,
+     "layer": 3,
+     "abs_grad_a": 0.001337528694421053
+    }
+   ],
+   "layer_steps": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "grad_norm": 0.00845386739820242,
+   "seconds": 12.58,
+   "weights_finite": true
+  },
+  {
+   "user": 6115,
+   "offset": 0,
+   "reviews": 256,
+   "loss": 1.621759295463562,
+   "loss_hex": "0x1.9f2b9e0000000p+0",
+   "start_sha256": "898cf5837243bc5c",
+   "grad_sha256": "6be0153cf58a2c0f",
+   "params_with_grad": 1,
+   "gate_grads": {
+    "ex03_gate_c": [
+     -0.011289924383163452,
+     -0.0014152703806757927,
+     -0.0016029644757509232,
+     0.009289475157856941,
+     -0.0007537112105637789
+    ]
+   },
+   "gate_grads_finite": true,
+   "per_layer_step_abs_grad": [
+    {
+     "stream": 0,
+     "layer": 0,
+     "abs_grad_a": 0.0094025683356449
+    },
+    {
+     "stream": 1,
+     "layer": 0,
+     "abs_grad_a": 0.004676033277064562
+    },
+    {
+     "stream": 2,
+     "layer": 0,
+     "abs_grad_a": 0.004869417753070593
+    },
+    {
+     "stream": 3,
+     "layer": 0,
+     "abs_grad_a": 0.0017040686216205359
+    },
+    {
+     "stream": 4,
+     "layer": 0,
+     "abs_grad_a": 0.001596089219674468
+    },
+    {
+     "stream": 0,
+     "layer": 1,
+     "abs_grad_a": 0.006806768680689856
+    },
+    {
+     "stream": 1,
+     "layer": 1,
+     "abs_grad_a": 0.0009027494088513777
+    },
+    {
+     "stream": 3,
+     "layer": 1,
+     "abs_grad_a": 0.006931787822395563
+    },
+    {
+     "stream": 4,
+     "layer": 1,
+     "abs_grad_a": 0.0012820905540138483
+    },
+    {
+     "stream": 1,
+     "layer": 2,
+     "abs_grad_a": 0.0022549060740857385
+    },
+    {
+     "stream": 3,
+     "layer": 2,
+     "abs_grad_a": 0.004061756189912558
+    },
+    {
+     "stream": 4,
+     "layer": 2,
+     "abs_grad_a": 0.0010677099926397204
+    },
+    {
+     "stream": 1,
+     "layer": 3,
+     "abs_grad_a": 0.0025200439849868417
+    }
+   ],
+   "layer_steps": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "grad_norm": 0.014795178547501564,
+   "seconds": 0.19,
+   "weights_finite": true
+  }
+ ]
+}

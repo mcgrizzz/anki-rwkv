@@ -1,0 +1,29 @@
+{
+ "check": "EX03 scoring path: 8 Small check users, w8+s8, show-time inputs, GPU 0; every field except metadata equal to the stock scorer with the release model",
+ "metadata_ignored": [
+  "checkpoint",
+  "model_seconds",
+  "parameters",
+  "prepare_seconds",
+  "provenance_commit",
+  "provenance_dirty",
+  "scorer",
+  "weight_bytes"
+ ],
+ "off": {
+  "users": 8,
+  "differing_fields": [],
+  "pass": true
+ },
+ "G1": {
+  "users": 8,
+  "differing_fields": [],
+  "pass": true
+ },
+ "G2": {
+  "users": 8,
+  "differing_fields": [],
+  "pass": true
+ },
+ "ALL PASS": true
+}

@@ -1,0 +1,179 @@
+{
+ "P1 flag off = stock (loss, input, every gradient bitwise, 3 real updates x 2 users)": {
+  "updates": 6,
+  "pass": true
+ },
+ "P2 G1 gates at zero: the first update loss and input = stock, bitwise": {
+  "pass": true
+ },
+ "P3 G1 gate gradients at step 0 finite and non-zero for every stream": {
+  "pass": true,
+  "dL/dc_s at step 0 (first user)": [
+   0.005790097638964653,
+   -0.003314874367788434,
+   0.003891121596097946,
+   0.0031229997985064983,
+   0.0014353727456182241
+  ],
+  "trainable parameters with grad": 1,
+  "weights finite": true
+ },
+ "P3 G1 every (stream, layer) step's gate value gets a non-zero gradient (eager, first update)": {
+  "pass": true,
+  "steps": 13,
+  "per_step": [
+   [
+    0,
+    0,
+    0.005884538404643536
+   ],
+   [
+    1,
+    0,
+    0.00596059369854629
+   ],
+   [
+    2,
+    0,
+    0.0038911214796826243
+   ],
+   [
+    3,
+    0,
+    4.4541433453559875e-05
+   ],
+   [
+    4,
+    0,
+    0.000390251399949193
+   ],
+   [
+    0,
+    1,
+    0.0030517071718350053
+   ],
+   [
+    1,
+    1,
+    0.0014641577581642196
+   ],
+   [
+    3,
+    1,
+    0.007618911564350128
+   ],
+   [
+    4,
+    1,
+    0.001987517811357975
+   ],
+   [
+    1,
+    2,
+    0.002772348641883582
+   ],
+   [
+    3,
+    2,
+    0.00445137033239007
+   ],
+   [
+    4,
+    2,
+    0.0009423964656889439
+   ],
+   [
+    1,
+    3,
+    0.001337528694421053
+   ]
+  ]
+ },
+ "P2 G2 gates at zero: the first update loss and input = stock, bitwise": {
+  "pass": true
+ },
+ "P3 G2 gate gradients at step 0 finite and non-zero for every stream": {
+  "pass": true,
+  "dL/dc_s at step 0 (first user)": [
+   0.00579009810462594,
+   -0.0033148748334497213,
+   0.003891121130436659,
+   0.003123000729829073,
+   0.0014353729784488678
+  ],
+  "trainable parameters with grad": 2,
+  "weights finite": true
+ },
+ "P3 G2 every (stream, layer) step's gate value gets a non-zero gradient (eager, first update)": {
+  "pass": true,
+  "steps": 13,
+  "per_step": [
+   [
+    0,
+    0,
+    0.04776562750339508
+   ],
+   [
+    1,
+    0,
+    0.030215821228921413
+   ],
+   [
+    2,
+    0,
+    0.02201757114380598
+   ],
+   [
+    3,
+    0,
+    0.029217075556516647
+   ],
+   [
+    4,
+    0,
+    0.03401312232017517
+   ],
+   [
+    0,
+    1,
+    0.024156199768185616
+   ],
+   [
+    1,
+    1,
+    0.01237622243934311
+   ],
+   [
+    3,
+    1,
+    0.015554356388747692
+   ],
+   [
+    4,
+    1,
+    0.020138174295425415
+   ],
+   [
+    1,
+    2,
+    0.010377734492067248
+   ],
+   [
+    3,
+    2,
+    0.014234783127903938
+   ],
+   [
+    4,
+    2,
+    0.013944764621555805
+   ],
+   [
+    1,
+    3,
+    0.006531909573823214
+   ]
+  ]
+ },
+ "ALL PASS": true
+}

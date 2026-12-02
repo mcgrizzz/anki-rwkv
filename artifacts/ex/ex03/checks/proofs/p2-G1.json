@@ -1,0 +1,153 @@
+{
+ "tree": "/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run",
+ "gates": "G1",
+ "jit": true,
+ "master": "/mnt/bulk/ML/anki-rwkv-work/wt/ex03-run/artifacts/small-model/ex03-start/G1/master.pth",
+ "users": [
+  8632,
+  6115
+ ],
+ "chunk": 256,
+ "optimizer": "gates",
+ "device": "cuda",
+ "steps": [
+  {
+   "user": 8632,
+   "offset": 0,
+   "reviews": 256,
+   "loss": 0.9148068428039551,
+   "loss_hex": "0x1.d461900000000p-1",
+   "start_sha256": "73d3b53dc6f6c0b8",
+   "grad_sha256": "0bab999ff5e86f39",
+   "params_with_grad": 1,
+   "gate_grads": {
+    "ex03_gate_c": [
+     0.005790097638964653,
+     -0.003314874367788434,
+     0.003891121596097946,
+     0.0031229997985064983,
+     0.0014353727456182241
+    ]
+   },
+   "gate_grads_finite": true,
+   "grad_norm": 0.00845386739820242,
+   "seconds": 14.92,
+   "weights_finite": true
+  },
+  {
+   "user": 8632,
+   "offset": 256,
+   "reviews": 256,
+   "loss": 0.6439549922943115,
+   "loss_hex": "0x1.49b4780000000p-1",
+   "start_sha256": "9e4580d84def59e2",
+   "grad_sha256": "238939c33fd961c5",
+   "params_with_grad": 1,
+   "gate_grads": {
+    "ex03_gate_c": [
+     -0.00028049323009327054,
+     0.0014269703533500433,
+     0.0028771753422915936,
+     -0.0028926897794008255,
+     -0.0005133492522872984
+    ]
+   },
+   "gate_grads_finite": true,
+   "grad_norm": 0.004361678846180439,
+   "seconds": 0.53,
+   "weights_finite": true
+  },
+  {
+   "user": 8632,
+   "offset": 512,
+   "reviews": 256,
+   "loss": 0.8377178311347961,
+   "loss_hex": "0x1.ace95a0000000p-1",
+   "start_sha256": "22da98f4a81f00b7",
+   "grad_sha256": "7f8ac63f9bce5023",
+   "params_with_grad": 1,
+   "gate_grads": {
+    "ex03_gate_c": [
+     0.04266440495848656,
+     0.013221711851656437,
+     0.009905391372740269,
+     -0.019659359008073807,
+     -0.00487465038895607
+    ]
+   },
+   "gate_grads_finite": true,
+   "grad_norm": 0.050034333020448685,
+   "seconds": 0.96,
+   "weights_finite": true
+  },
+  {
+   "user": 6115,
+   "offset": 0,
+   "reviews": 256,
+   "loss": 1.6218334436416626,
+   "loss_hex": "0x1.9f307a0000000p+0",
+   "start_sha256": "898cf5837243bc5c",
+   "grad_sha256": "4060fc37ec3fd619",
+   "params_with_grad": 1,
+   "gate_grads": {
+    "ex03_gate_c": [
+     -0.011656828224658966,
+     -0.0013734090607613325,
+     -0.0017009838484227657,
+     0.009426379576325417,
+     -0.0006408155895769596
+    ]
+   },
+   "gate_grads_finite": true,
+   "grad_norm": 0.015163393691182137,
+   "seconds": 0.85,
+   "weights_finite": true
+  },
+  {
+   "user": 6115,
+   "offset": 256,
+   "reviews": 256,
+   "loss": 1.3576337099075317,
+   "loss_hex": "0x1.5b8de20000000p+0",
+   "start_sha256": "c490a01755173cab",
+   "grad_sha256": "cff49be163539b7c",
+   "params_with_grad": 1,
+   "gate_grads": {
+    "ex03_gate_c": [
+     -0.0019155357731506228,
+     -0.0005512215429916978,
+     -0.003182200016453862,
+     -0.0001641603885218501,
+     -0.0044561102986335754
+    ]
+   },
+   "gate_grads_finite": true,
+   "grad_norm": 0.005829527508467436,
+   "seconds": 1.05,
+   "weights_finite": true
+  },
+  {
+   "user": 6115,
+   "offset": 512,
+   "reviews": 256,
+   "loss": 1.2529094219207764,
+   "loss_hex": "0x1.40beac0000000p+0",
+   "start_sha256": "f476154228b84499",
+   "grad_sha256": "e1f9d09946afcd3b",
+   "params_with_grad": 1,
+   "gate_grads": {
+    "ex03_gate_c": [
+     -0.0031882664188742638,
+     -0.0020528356544673443,
+     -0.0006250195438042283,
+     0.00037909112870693207,
+     0.0026024470571428537
+    ]
+   },
+   "gate_grads_finite": true,
+   "grad_norm": 0.0046568517573177814,
+   "seconds": 0.19,
+   "weights_finite": true
+  }
+ ]
+}
