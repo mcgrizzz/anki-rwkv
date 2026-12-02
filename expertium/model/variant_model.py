@@ -178,6 +178,17 @@ class VariantRWKV7(RWKV7):
             for layer_id in range(config.layer_offset, config.layer_offset + config.n_layers)])
 
 
+def ex03_gate(model, i: int, x_in: torch.Tensor, x_out: torch.Tensor) -> torch.Tensor:
+    """EX03 (opt-in, EX03_GATES): stream i's output gate on one layer step, out = y + a_s(x) (y - x), computed in
+    float32 and returned in the layer's dtype. A module function (not a method), so the scorer's interleaved loop and
+    the carried-state trainer call the same code on the TorchScript or eager model alike."""
+    a = model.ex03_gate_c[i]
+    if model.ex03_mode == "G2":
+        a = (a + torch.matmul(x_in.float(), model.ex03_gate_w[i])).unsqueeze(-1)
+    y = x_out.float()
+    return (y + a * (y - x_in.float())).to(x_out.dtype)
+
+
 class VariantSrsRWKV(SrsRWKV):
     def __init__(self, variant):
         ModuleType.__init__(self)
@@ -326,15 +337,6 @@ class VariantSrsRWKV(SrsRWKV):
                 if not name.startswith("ex03_gate"):
                     parameter.requires_grad_(False)
 
-    @torch.jit.ignore
-    def _ex03_gate(self, i: int, x_in: torch.Tensor, x_out: torch.Tensor) -> torch.Tensor:
-        """EX03: out = y + a_s(x) (y - x) for stream i, in float32, returned in the layer's dtype."""
-        a = self.ex03_gate_c[i]
-        if self.ex03_mode == "G2":
-            a = (a + torch.matmul(x_in.float(), self.ex03_gate_w[i])).unsqueeze(-1)
-        y = x_out.float()
-        return (y + a * (y - x_in.float())).to(x_out.dtype)
-
     # ---- SM33 grade-order hinge ----
     @torch.jit.ignore
     def _grade_order_penalty(self, out_w: torch.Tensor, out_s_raw: torch.Tensor, out_d_raw: torch.Tensor,
@@ -454,7 +456,7 @@ class VariantSrsRWKV(SrsRWKV):
                 x_out, v0s[i][s] = block.forward(x_in, v0_in, batch_time_shift_selects[i][s].view(-1, length),
                                                  batch_skips[i][s].view(-1, length))
                 if self.ex03_mode:   # EX03 (opt-in): the gate on the representation passed onward
-                    x_out = self._ex03_gate(i, x_in, x_out)
+                    x_out = ex03_gate(self, i, x_in, x_out)
                 outputs.append(x_out.reshape(-1, self.d_model))
             flat = torch.cat(outputs)
             if exact:
