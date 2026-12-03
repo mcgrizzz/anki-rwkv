@@ -1,0 +1,374 @@
+{
+ "note": "descriptive, post-hoc (rises-plan.md); EX01 Big held-out, previously examined; does not establish that monotonicity prevents retaining the residual's benefit",
+ "curves": 31372005,
+ "curves_with_any_rise_share": 0.6428,
+ "curves_with_rise_share_by_lapse_and_answer": {
+  "other | answer<=3": 0.5025,
+  "other | answer 4-16": 0.5869,
+  "other | answer 17+": 0.5791,
+  "post-lapse | answer<=3": 0.9773,
+  "post-lapse | answer 4-16": 0.9732,
+  "post-lapse | answer 17+": 0.9814
+ },
+ "rises_by_start_time": {
+  "<1 min": {
+   "count": 7319949,
+   "count_share": 0.0581,
+   "magnitude_share": 0.0587,
+   "post_lapse_count_share": 0.6562,
+   "mean_magnitude": 0.008833
+  },
+  "1-10 min": {
+   "count": 6786715,
+   "count_share": 0.0539,
+   "magnitude_share": 0.0392,
+   "post_lapse_count_share": 0.5875,
+   "mean_magnitude": 0.006365
+  },
+  "10-60 min": {
+   "count": 28915522,
+   "count_share": 0.2296,
+   "magnitude_share": 0.1148,
+   "post_lapse_count_share": 0.3915,
+   "mean_magnitude": 0.004371
+  },
+  "1-6 h": {
+   "count": 11103028,
+   "count_share": 0.0881,
+   "magnitude_share": 0.06,
+   "post_lapse_count_share": 0.5202,
+   "mean_magnitude": 0.005948
+  },
+  "6-24 h": {
+   "count": 10273683,
+   "count_share": 0.0816,
+   "magnitude_share": 0.0771,
+   "post_lapse_count_share": 0.47,
+   "mean_magnitude": 0.008259
+  },
+  "1-7 d": {
+   "count": 11821667,
+   "count_share": 0.0939,
+   "magnitude_share": 0.1091,
+   "post_lapse_count_share": 0.4742,
+   "mean_magnitude": 0.01016
+  },
+  "7-30 d": {
+   "count": 10889011,
+   "count_share": 0.0864,
+   "magnitude_share": 0.11,
+   "post_lapse_count_share": 0.5417,
+   "mean_magnitude": 0.011124
+  },
+  "30-365 d": {
+   "count": 31319568,
+   "count_share": 0.2487,
+   "magnitude_share": 0.4062,
+   "post_lapse_count_share": 0.4232,
+   "mean_magnitude": 0.014275
+  },
+  ">=1 y": {
+   "count": 7528642,
+   "count_share": 0.0598,
+   "magnitude_share": 0.0248,
+   "post_lapse_count_share": 0.3443,
+   "mean_magnitude": 0.003624
+  }
+ },
+ "largest_rise_per_curve": {
+  "magnitude_bins": [
+   0.0,
+   0.0001,
+   0.001,
+   0.003,
+   0.01,
+   0.03,
+   0.1,
+   1.000000001
+  ],
+  "by_start_bin": {
+   "<1 min": [
+    178148,
+    23980,
+    21948,
+    41396,
+    77677,
+    143977,
+    93577
+   ],
+   "1-10 min": [
+    470797,
+    25563,
+    4687,
+    20927,
+    16771,
+    4077,
+    1564
+   ],
+   "10-60 min": [
+    3711679,
+    940789,
+    470455,
+    715369,
+    657389,
+    201676,
+    25993
+   ],
+   "1-6 h": [
+    348717,
+    80301,
+    11757,
+    10625,
+    15561,
+    7544,
+    5186
+   ],
+   "6-24 h": [
+    114806,
+    187959,
+    112077,
+    128039,
+    149446,
+    80091,
+    18443
+   ],
+   "1-7 d": [
+    79963,
+    146697,
+    64730,
+    56352,
+    79059,
+    30857,
+    9717
+   ],
+   "7-30 d": [
+    25125,
+    45420,
+    52244,
+    183521,
+    426875,
+    112991,
+    35474
+   ],
+   "30-365 d": [
+    102385,
+    597002,
+    830283,
+    1892756,
+    2814688,
+    2430027,
+    484383
+   ],
+   ">=1 y": [
+    55492,
+    168555,
+    131026,
+    127289,
+    49500,
+    12881,
+    1274
+   ]
+  }
+ },
+ "rise_duration_log2_ratio_hist": [
+  115098737,
+  8552137,
+  1694027,
+  481183,
+  123642,
+  7594,
+  460,
+  5,
+  0,
+  0,
+  0,
+  0
+ ],
+ "at_benchmark_delays": {
+  "<1 min | other": {
+   "reviews": 304358,
+   "share_of_reviews": 0.0097,
+   "L(P)-L(REF) share_of_total": 0.0,
+   "L(P)-L(REF) pct_of_cell_C0": 0.001,
+   "L(P)-L(C0) pct_of_cell_C0": -0.3752,
+   "L(REF)-L(C0) pct_of_cell_C0": -0.3761,
+   "abs_dP_median_upper_edge": 3.162277660168379e-06,
+   "abs_dP_p99_upper_edge": 0.001
+  },
+  "<1 min | post-lapse": {
+   "reviews": 539335,
+   "share_of_reviews": 0.0172,
+   "L(P)-L(REF) share_of_total": 0.1085,
+   "L(P)-L(REF) pct_of_cell_C0": 0.4688,
+   "L(P)-L(C0) pct_of_cell_C0": -0.9314,
+   "L(REF)-L(C0) pct_of_cell_C0": -1.4002,
+   "abs_dP_median_upper_edge": 5.011872336272725e-05,
+   "abs_dP_p99_upper_edge": 0.19952623149688828
+  },
+  "1-10 min | other": {
+   "reviews": 1407004,
+   "share_of_reviews": 0.0448,
+   "L(P)-L(REF) share_of_total": -0.0003,
+   "L(P)-L(REF) pct_of_cell_C0": -0.0017,
+   "L(P)-L(C0) pct_of_cell_C0": -0.1061,
+   "L(REF)-L(C0) pct_of_cell_C0": -0.1043,
+   "abs_dP_median_upper_edge": 1.584893192461114e-06,
+   "abs_dP_p99_upper_edge": 0.00019952623149688788
+  },
+  "1-10 min | post-lapse": {
+   "reviews": 2615261,
+   "share_of_reviews": 0.0834,
+   "L(P)-L(REF) share_of_total": 0.5816,
+   "L(P)-L(REF) pct_of_cell_C0": 0.473,
+   "L(P)-L(C0) pct_of_cell_C0": 0.3576,
+   "L(REF)-L(C0) pct_of_cell_C0": -0.1154,
+   "abs_dP_median_upper_edge": 3.1622776601683795e-05,
+   "abs_dP_p99_upper_edge": 0.15848931924611143
+  },
+  "10-60 min | other": {
+   "reviews": 1966016,
+   "share_of_reviews": 0.0627,
+   "L(P)-L(REF) share_of_total": 0.0416,
+   "L(P)-L(REF) pct_of_cell_C0": 0.1403,
+   "L(P)-L(C0) pct_of_cell_C0": 0.0088,
+   "L(REF)-L(C0) pct_of_cell_C0": -0.1316,
+   "abs_dP_median_upper_edge": 5.011872336272725e-06,
+   "abs_dP_p99_upper_edge": 0.01
+  },
+  "10-60 min | post-lapse": {
+   "reviews": 1818712,
+   "share_of_reviews": 0.058,
+   "L(P)-L(REF) share_of_total": 0.2252,
+   "L(P)-L(REF) pct_of_cell_C0": 0.2737,
+   "L(P)-L(C0) pct_of_cell_C0": 0.1006,
+   "L(REF)-L(C0) pct_of_cell_C0": -0.173,
+   "abs_dP_median_upper_edge": 0.0007943282347242822,
+   "abs_dP_p99_upper_edge": 0.1
+  },
+  "1-6 h | other": {
+   "reviews": 394446,
+   "share_of_reviews": 0.0126,
+   "L(P)-L(REF) share_of_total": 0.0032,
+   "L(P)-L(REF) pct_of_cell_C0": 0.0412,
+   "L(P)-L(C0) pct_of_cell_C0": -0.1154,
+   "L(REF)-L(C0) pct_of_cell_C0": -0.1566,
+   "abs_dP_median_upper_edge": 7.943282347242822e-06,
+   "abs_dP_p99_upper_edge": 0.005011872336272725
+  },
+  "1-6 h | post-lapse": {
+   "reviews": 362083,
+   "share_of_reviews": 0.0115,
+   "L(P)-L(REF) share_of_total": -0.0096,
+   "L(P)-L(REF) pct_of_cell_C0": -0.0549,
+   "L(P)-L(C0) pct_of_cell_C0": -0.3644,
+   "L(REF)-L(C0) pct_of_cell_C0": -0.3095,
+   "abs_dP_median_upper_edge": 3.1622776601683795e-05,
+   "abs_dP_p99_upper_edge": 0.06309573444801943
+  },
+  "6-24 h | other": {
+   "reviews": 2345310,
+   "share_of_reviews": 0.0748,
+   "L(P)-L(REF) share_of_total": 0.0498,
+   "L(P)-L(REF) pct_of_cell_C0": 0.0677,
+   "L(P)-L(C0) pct_of_cell_C0": -0.1084,
+   "L(REF)-L(C0) pct_of_cell_C0": -0.1761,
+   "abs_dP_median_upper_edge": 3.9810717055349695e-05,
+   "abs_dP_p99_upper_edge": 0.01995262314968883
+  },
+  "6-24 h | post-lapse": {
+   "reviews": 337808,
+   "share_of_reviews": 0.0108,
+   "L(P)-L(REF) share_of_total": 0.0078,
+   "L(P)-L(REF) pct_of_cell_C0": 0.045,
+   "L(P)-L(C0) pct_of_cell_C0": -0.4285,
+   "L(REF)-L(C0) pct_of_cell_C0": -0.4735,
+   "abs_dP_median_upper_edge": 7.943282347242822e-05,
+   "abs_dP_p99_upper_edge": 0.1
+  },
+  "1-7 d | other": {
+   "reviews": 8200477,
+   "share_of_reviews": 0.2614,
+   "L(P)-L(REF) share_of_total": 0.0357,
+   "L(P)-L(REF) pct_of_cell_C0": 0.0143,
+   "L(P)-L(C0) pct_of_cell_C0": -0.0439,
+   "L(REF)-L(C0) pct_of_cell_C0": -0.0581,
+   "abs_dP_median_upper_edge": 3.1622776601683795e-05,
+   "abs_dP_p99_upper_edge": 0.01
+  },
+  "1-7 d | post-lapse": {
+   "reviews": 243136,
+   "share_of_reviews": 0.0078,
+   "L(P)-L(REF) share_of_total": -0.045,
+   "L(P)-L(REF) pct_of_cell_C0": -0.3495,
+   "L(P)-L(C0) pct_of_cell_C0": -0.9511,
+   "L(REF)-L(C0) pct_of_cell_C0": -0.6016,
+   "abs_dP_median_upper_edge": 6.309573444801943e-05,
+   "abs_dP_p99_upper_edge": 0.12589254117941687
+  },
+  "7-30 d | other": {
+   "reviews": 5759502,
+   "share_of_reviews": 0.1836,
+   "L(P)-L(REF) share_of_total": 0.0338,
+   "L(P)-L(REF) pct_of_cell_C0": 0.0192,
+   "L(P)-L(C0) pct_of_cell_C0": -0.0997,
+   "L(REF)-L(C0) pct_of_cell_C0": -0.1189,
+   "abs_dP_median_upper_edge": 5.011872336272725e-05,
+   "abs_dP_p99_upper_edge": 0.01
+  },
+  "7-30 d | post-lapse": {
+   "reviews": 61965,
+   "share_of_reviews": 0.002,
+   "L(P)-L(REF) share_of_total": -0.0319,
+   "L(P)-L(REF) pct_of_cell_C0": -0.9504,
+   "L(P)-L(C0) pct_of_cell_C0": -1.6906,
+   "L(REF)-L(C0) pct_of_cell_C0": -0.7403,
+   "abs_dP_median_upper_edge": 0.00019952623149688788,
+   "abs_dP_p99_upper_edge": 0.12589254117941687
+  },
+  "30-365 d | other": {
+   "reviews": 4523125,
+   "share_of_reviews": 0.1442,
+   "L(P)-L(REF) share_of_total": 0.0151,
+   "L(P)-L(REF) pct_of_cell_C0": 0.0101,
+   "L(P)-L(C0) pct_of_cell_C0": -0.023,
+   "L(REF)-L(C0) pct_of_cell_C0": -0.0331,
+   "abs_dP_median_upper_edge": 5.011872336272725e-05,
+   "abs_dP_p99_upper_edge": 0.025118864315095822
+  },
+  "30-365 d | post-lapse": {
+   "reviews": 40920,
+   "share_of_reviews": 0.0013,
+   "L(P)-L(REF) share_of_total": 0.0038,
+   "L(P)-L(REF) pct_of_cell_C0": 0.1432,
+   "L(P)-L(C0) pct_of_cell_C0": -3.1904,
+   "L(REF)-L(C0) pct_of_cell_C0": -3.3336,
+   "abs_dP_median_upper_edge": 0.005011872336272725,
+   "abs_dP_p99_upper_edge": 0.6309573444801942
+  },
+  ">=1 y | other": {
+   "reviews": 447806,
+   "share_of_reviews": 0.0143,
+   "L(P)-L(REF) share_of_total": -0.0138,
+   "L(P)-L(REF) pct_of_cell_C0": -0.0839,
+   "L(P)-L(C0) pct_of_cell_C0": -0.2224,
+   "L(REF)-L(C0) pct_of_cell_C0": -0.1385,
+   "abs_dP_median_upper_edge": 3.9810717055349695e-05,
+   "abs_dP_p99_upper_edge": 0.039810717055349776
+  },
+  ">=1 y | post-lapse": {
+   "reviews": 4741,
+   "share_of_reviews": 0.0002,
+   "L(P)-L(REF) share_of_total": -0.0056,
+   "L(P)-L(REF) pct_of_cell_C0": -1.7159,
+   "L(P)-L(C0) pct_of_cell_C0": -2.3935,
+   "L(REF)-L(C0) pct_of_cell_C0": -0.6776,
+   "abs_dP_median_upper_edge": 0.005011872336272725,
+   "abs_dP_p99_upper_edge": 0.6309573444801942
+  }
+ },
+ "totals_pct_of_C0": {
+  "L(P)-L(REF)": 0.0993,
+  "L(P)-L(C0)": -0.0571,
+  "L(REF)-L(C0)": -0.1564
+ }
+}
