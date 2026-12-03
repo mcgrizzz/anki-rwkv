@@ -1,0 +1,5 @@
+{
+ "check": "python float64 table vs Rust f32 table (first 1,000 check curves)",
+ "max_abs": 5.441358117419526e-07,
+ "pass": true
+}
