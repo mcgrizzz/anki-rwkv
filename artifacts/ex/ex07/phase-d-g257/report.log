@@ -1,0 +1,15 @@
+{
+ "status": "developmental (EX01 Big held-out, previously examined)",
+ "users": 765,
+ "reviews": 31372005,
+ "N1": true,
+ "N2": true,
+ "N3": true,
+ "N4": false,
+ "N5": false,
+ "extras": {
+  "within_user_auc_delta_mean": -4.5316617167798387e-07,
+  "within_user_auc_delta_max_abs": 8.028259473347177e-05
+ },
+ "non_inferior": false
+}
