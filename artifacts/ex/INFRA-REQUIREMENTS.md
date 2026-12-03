@@ -102,3 +102,9 @@ This is a record, not a plan of work: framework development stays out of the exp
 24. **The size guard conflicts with committed per-user aggregates.**
     - The pre-commit guard refuses files above its size limit. EX05's per-user rows (about 8 MB per model × curve) are aggregates, not per-review arrays, but cannot be committed. They stay server-only with sha256 recorded.
     - Need: the artifact store of item 16, with retention and checksums, so reviewers can fetch the rows behind a committed report.
+
+## Reference implementations (lesson from EX07)
+
+25. **Correctness references should run at higher precision than the thing they check, with tie handling defined up front.**
+    - EX07's exact-inverse reference ran in f32. It disagreed with the deployed search at an exact f32 tie, and the explanation rule needed a documented amendment (A1) before the accuracy run.
+    - Need: reference inverses and evaluations in f64 by default; equality rules that state how exact ties at rounding boundaries are counted.
