@@ -1,0 +1,158 @@
+From 1979b6349aa6dce338cef7ccdd4667d29a58cf37 Mon Sep 17 00:00:00 2001
+From: mcgrizzz <mcgrizzz@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 23:15:16 -0500
+Subject: [PATCH] RWKV: EX07 fork-path measurements (test only, ignored): live
+ per-call timing, cache bytes split, repeated curve lookups, bulk rebuild
+
+---
+ rslib/src/rwkv/curve_path_bench.rs | 123 +++++++++++++++++++++++++++++
+ rslib/src/rwkv/engine.rs           |   3 +
+ 2 files changed, 126 insertions(+)
+ create mode 100644 rslib/src/rwkv/curve_path_bench.rs
+
+diff --git a/rslib/src/rwkv/curve_path_bench.rs b/rslib/src/rwkv/curve_path_bench.rs
+new file mode 100644
+index 000000000..bc9be2336
+--- /dev/null
++++ b/rslib/src/rwkv/curve_path_bench.rs
+@@ -0,0 +1,123 @@
++// Copyright: Anki Software, LLC and contributors
++// License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
++
++//! EX07 fork-path measurements on replayed histories (test only, ignored; run
++//! by hand). Release behaviour: this file adds no curve-table code.
++//!
++//! ANKI_RWKV_TS_INPUT / ANKI_RWKV_TS_WEIGHTS / ANKI_RWKV_TS_OUTPUT as in
++//! time_scale_bench.rs. ANKI_RWKV_CP_LIVE=0 skips the live path.
++//!
++//! measure.json: per-call wall time of the show-time query (answer-button
++//! intervals included) and of the answer on the live path; runtime cache
++//! bytes split into curve bytes and feature-state (recurrent state) bytes;
++//! repeated curve prediction and interval lookup over every cached curve; the
++//! bulk warm-up (full-history rebuild) wall time.
++
++use std::hint::black_box;
++use std::time::Instant;
++
++use super::time_scale_bench::ts_load;
++use super::time_scale_bench::ts_rows;
++use super::*;
++
++fn summary(mut ns: Vec<u64>) -> serde_json::Value {
++    ns.sort_unstable();
++    let n = ns.len().max(1);
++    let at = |q: f64| ns[((n as f64 - 1.0) * q) as usize] as f64 / 1e3;
++    serde_json::json!({
++        "n": ns.len(),
++        "mean_us": ns.iter().sum::<u64>() as f64 / n as f64 / 1e3,
++        "median_us": at(0.5), "p90_us": at(0.9), "p99_us": at(0.99),
++        "total_s": ns.iter().sum::<u64>() as f64 / 1e9,
++    })
++}
++
++#[test]
++#[ignore]
++fn rwkv_curve_path_measure() {
++    let rows = ts_rows();
++    let output = PathBuf::from(std::env::var("ANKI_RWKV_TS_OUTPUT").unwrap());
++    fs::create_dir_all(&output).unwrap();
++    let Some(mut inference) = ts_load() else {
++        println!("weights do not match this engine; skipped");
++        return;
++    };
++    let mut res = serde_json::Map::new();
++    res.insert("rows".into(), rows.len().into());
++    if std::env::var("ANKI_RWKV_CP_LIVE").map_or(true, |v| v != "0") {
++        let (mut query_ns, mut answer_ns) = (Vec::with_capacity(rows.len()), Vec::with_capacity(rows.len()));
++        for input in &rows {
++            let mut query = input.clone();
++            query.is_query = true;
++            query.ease = None;
++            query.duration_millis = None;
++            let started = Instant::now();
++            let owned = inference.warm_up_state(&query);
++            let state = ReviewState {
++                card: owned.card.as_deref(),
++                deck: owned.deck.as_deref(),
++                note: owned.note.as_deref(),
++                preset: owned.preset.as_deref(),
++                global: owned.global.as_deref(),
++            };
++            black_box(inference.review(query, state).unwrap());
++            query_ns.push(started.elapsed().as_nanos() as u64);
++            let started = Instant::now();
++            let owned = inference.warm_up_state(input);
++            let state = ReviewState {
++                card: owned.card.as_deref(),
++                deck: owned.deck.as_deref(),
++                note: owned.note.as_deref(),
++                preset: owned.preset.as_deref(),
++                global: owned.global.as_deref(),
++            };
++            black_box(inference.review(input.clone(), state).unwrap());
++            answer_ns.push(started.elapsed().as_nanos() as u64);
++        }
++        res.insert("live_show_time_query".into(), summary(query_ns));
++        res.insert("live_answer".into(), summary(answer_ns));
++    } else {
++        for chunk in rows.chunks(16_384) {
++            black_box(inference.warm_up_reviews(chunk.to_vec(), true).unwrap());
++        }
++    }
++    let curve_bytes: usize = inference.curves.values().map(|curve| 8 + curve.cache_state_len()).sum();
++    let cards = inference.curves.len();
++    res.insert("runtime_cache_blob_bytes".into(), inference.cache_state().len().into());
++    res.insert("cached_curves".into(), cards.into());
++    res.insert("curve_bytes_total".into(), curve_bytes.into());
++    res.insert("curve_bytes_per_card".into(), (curve_bytes as f64 / cards.max(1) as f64).into());
++    res.insert("feature_state_bytes".into(), inference.features.cache_state_len().into());
++    let curves: Vec<&ReviewCurve> = inference.curves.values().collect();
++    let times = [60.0_f32, 3600.0, 86_400.0, 7.0 * 86_400.0, 30.0 * 86_400.0, 365.0 * 86_400.0];
++    let reps = (2_000_000 / (curves.len() * times.len()).max(1)).max(1);
++    let started = Instant::now();
++    for _ in 0..reps {
++        for curve in &curves {
++            for &t in &times {
++                black_box(predict_curve(curve, black_box(t)));
++            }
++        }
++    }
++    let calls = reps * curves.len() * times.len();
++    res.insert("repeated_predict_curve_ns".into(), (started.elapsed().as_nanos() as f64 / calls as f64).into());
++    let reps = (200_000 / curves.len().max(1)).max(1);
++    let started = Instant::now();
++    for _ in 0..reps {
++        for curve in &curves {
++            black_box(interval_for_curve(curve, black_box(0.9), 36_500));
++        }
++    }
++    res.insert("repeated_interval_for_curve_rho09_ns".into(), (started.elapsed().as_nanos() as f64 / (reps * curves.len()) as f64).into());
++    let mut fresh = ts_load().unwrap();
++    let started = Instant::now();
++    for chunk in rows.chunks(16_384) {
++        black_box(fresh.warm_up_reviews(chunk.to_vec(), true).unwrap());
++    }
++    res.insert("bulk_rebuild_seconds".into(), started.elapsed().as_secs_f64().into());
++    fs::write(
++        output.join("measure.json"),
++        serde_json::to_vec_pretty(&serde_json::Value::Object(res)).unwrap(),
++    )
++    .unwrap();
++}
+diff --git a/rslib/src/rwkv/engine.rs b/rslib/src/rwkv/engine.rs
+index f879bd65c..4d09d24ee 100644
+--- a/rslib/src/rwkv/engine.rs
++++ b/rslib/src/rwkv/engine.rs
+@@ -93,6 +93,9 @@ mod state_scope_bench;
+ #[path = "time_scale_bench.rs"]
+ mod time_scale_bench;
+ #[cfg(test)]
++#[path = "curve_path_bench.rs"]
++mod curve_path_bench;
++#[cfg(test)]
+ #[path = "weight_precision_bench.rs"]
+ mod weight_precision_bench;
+ 
+-- 
+2.56.0
+

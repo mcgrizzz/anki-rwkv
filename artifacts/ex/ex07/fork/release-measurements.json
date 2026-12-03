@@ -1,0 +1,224 @@
+{
+ "note": "release fork path (595ad7fb6 + EX01 harness 6bfe10ce2 + test-only EX07 measurement 1979b6349); server CPU AMD EPYC 7313P; Big two-head weights.f32.bin; per-run measure.json",
+ "users": {
+  "big-1273": [
+   {
+    "bulk_rebuild_seconds": 0.490720226,
+    "cached_curves": 1062,
+    "curve_bytes_per_card": 1041.0,
+    "curve_bytes_total": 1105542,
+    "feature_state_bytes": 231043,
+    "live_answer": {
+     "mean_us": 534.3477727545509,
+     "median_us": 550.641,
+     "n": 4999,
+     "p90_us": 589.02,
+     "p99_us": 647.81,
+     "total_s": 2.671204516
+    },
+    "live_show_time_query": {
+     "mean_us": 3010.9165911182236,
+     "median_us": 3057.111,
+     "n": 4999,
+     "p90_us": 3278.671,
+     "p99_us": 3563.121,
+     "total_s": 15.051572039
+    },
+    "repeated_interval_for_curve_rho09_ns": 65294.33694955323,
+    "repeated_predict_curve_ns": 1525.81580055715,
+    "rows": 4999,
+    "runtime_cache_blob_bytes": 1336605
+   },
+   {
+    "bulk_rebuild_seconds": 0.469135027,
+    "cached_curves": 1062,
+    "curve_bytes_per_card": 1041.0,
+    "curve_bytes_total": 1105542,
+    "feature_state_bytes": 231043,
+    "live_answer": {
+     "mean_us": 528.8430024004801,
+     "median_us": 547.71,
+     "n": 4999,
+     "p90_us": 583.44,
+     "p99_us": 612.58,
+     "total_s": 2.643686169
+    },
+    "live_show_time_query": {
+     "mean_us": 2984.0139429885976,
+     "median_us": 3038.341,
+     "n": 4999,
+     "p90_us": 3243.702,
+     "p99_us": 3450.931,
+     "total_s": 14.917085701
+    },
+    "repeated_interval_for_curve_rho09_ns": 65338.60155467404,
+    "repeated_predict_curve_ns": 1523.5098488996389,
+    "rows": 4999,
+    "runtime_cache_blob_bytes": 1336605
+   },
+   {
+    "bulk_rebuild_seconds": 0.430917572,
+    "cached_curves": 1062,
+    "curve_bytes_per_card": 1041.0,
+    "curve_bytes_total": 1105542,
+    "feature_state_bytes": 231043,
+    "live_answer": {
+     "mean_us": 534.8606421284256,
+     "median_us": 553.91,
+     "n": 4999,
+     "p90_us": 589.52,
+     "p99_us": 618.84,
+     "total_s": 2.67376835
+    },
+    "live_show_time_query": {
+     "mean_us": 3017.971872174435,
+     "median_us": 3074.551,
+     "n": 4999,
+     "p90_us": 3273.711,
+     "p99_us": 3477.602,
+     "total_s": 15.086841389
+    },
+    "repeated_interval_for_curve_rho09_ns": 65276.13183175061,
+    "repeated_predict_curve_ns": 1528.8411430599929,
+    "rows": 4999,
+    "runtime_cache_blob_bytes": 1336605
+   }
+  ],
+  "big-1603": [
+   {
+    "bulk_rebuild_seconds": 2.227009176,
+    "cached_curves": 16887,
+    "curve_bytes_per_card": 1041.0,
+    "curve_bytes_total": 17579367,
+    "feature_state_bytes": 3554383,
+    "live_answer": {
+     "mean_us": 508.5273067914758,
+     "median_us": 496.011,
+     "n": 25105,
+     "p90_us": 570.03,
+     "p99_us": 607.64,
+     "total_s": 12.766578037
+    },
+    "live_show_time_query": {
+     "mean_us": 2932.6592628958374,
+     "median_us": 2953.811,
+     "n": 25105,
+     "p90_us": 3256.271,
+     "p99_us": 3472.112,
+     "total_s": 73.624410795
+    },
+    "repeated_interval_for_curve_rho09_ns": 39788.26150293125,
+    "repeated_predict_curve_ns": 1538.9098533180822,
+    "rows": 25105,
+    "runtime_cache_blob_bytes": 21133770
+   },
+   {
+    "bulk_rebuild_seconds": 2.156502758,
+    "cached_curves": 16887,
+    "curve_bytes_per_card": 1041.0,
+    "curve_bytes_total": 17579367,
+    "feature_state_bytes": 3554383,
+    "live_answer": {
+     "mean_us": 506.91800653256325,
+     "median_us": 493.751,
+     "n": 25105,
+     "p90_us": 568.53,
+     "p99_us": 609.1,
+     "total_s": 12.726176554
+    },
+    "live_show_time_query": {
+     "mean_us": 2920.274661740689,
+     "median_us": 2944.672,
+     "n": 25105,
+     "p90_us": 3242.171,
+     "p99_us": 3452.911,
+     "total_s": 73.313495383
+    },
+    "repeated_interval_for_curve_rho09_ns": 39967.02398832884,
+    "repeated_predict_curve_ns": 1527.102613969637,
+    "rows": 25105,
+    "runtime_cache_blob_bytes": 21133770
+   },
+   {
+    "bulk_rebuild_seconds": 5.103536181,
+    "cached_curves": 16887,
+    "curve_bytes_per_card": 1041.0,
+    "curve_bytes_total": 17579367,
+    "feature_state_bytes": 3554383,
+    "live_answer": {
+     "mean_us": 508.22521171081456,
+     "median_us": 494.89,
+     "n": 25105,
+     "p90_us": 568.71,
+     "p99_us": 609.23,
+     "total_s": 12.75899394
+    },
+    "live_show_time_query": {
+     "mean_us": 2930.313987970524,
+     "median_us": 2949.432,
+     "n": 25105,
+     "p90_us": 3250.982,
+     "p99_us": 3481.211,
+     "total_s": 73.565532668
+    },
+    "repeated_interval_for_curve_rho09_ns": 55916.68009280942,
+    "repeated_predict_curve_ns": 1550.0508218197533,
+    "rows": 25105,
+    "runtime_cache_blob_bytes": 21133770
+   }
+  ],
+  "big-912": [
+   {
+    "bulk_rebuild_seconds": 7.310072059,
+    "cached_curves": 9696,
+    "curve_bytes_per_card": 1041.0,
+    "curve_bytes_total": 10093536,
+    "feature_state_bytes": 2070240,
+    "live_answer": {
+     "mean_us": 524.5000379017038,
+     "median_us": 492.64,
+     "n": 77358,
+     "p90_us": 575.2,
+     "p99_us": 1108.701,
+     "total_s": 40.574273932
+    },
+    "live_show_time_query": {
+     "mean_us": 2981.4665205796427,
+     "median_us": 2917.241,
+     "n": 77358,
+     "p90_us": 3264.901,
+     "p99_us": 5648.332,
+     "total_s": 230.640287099
+    },
+    "repeated_interval_for_curve_rho09_ns": 40424.77769698845,
+    "repeated_predict_curve_ns": 1521.0324133056688,
+    "rows": 77358,
+    "runtime_cache_blob_bytes": 12163796
+   }
+  ],
+  "big-4441": [
+   {
+    "bulk_rebuild_seconds": 21.58235662,
+    "cached_curves": 80823,
+    "curve_bytes_per_card": 1041.0,
+    "curve_bytes_total": 84136743,
+    "feature_state_bytes": 16366105,
+    "repeated_interval_for_curve_rho09_ns": 42228.87679249718,
+    "repeated_predict_curve_ns": 1548.4470257022547,
+    "rows": 263519,
+    "runtime_cache_blob_bytes": 100502868
+   },
+   {
+    "bulk_rebuild_seconds": 22.98803025,
+    "cached_curves": 80823,
+    "curve_bytes_per_card": 1041.0,
+    "curve_bytes_total": 84136743,
+    "feature_state_bytes": 16366105,
+    "repeated_interval_for_curve_rho09_ns": 42211.9355628967,
+    "repeated_predict_curve_ns": 1552.9952225851553,
+    "rows": 263519,
+    "runtime_cache_blob_bytes": 100502868
+   }
+  ]
+ }
+}
