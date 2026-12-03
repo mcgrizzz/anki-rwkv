@@ -93,3 +93,12 @@ This is a record, not a plan of work: framework development stays out of the exp
 22. **Draw cohorts from ids and counts only, and commit them with the design.**
     - EX05 drew its selection and confirmation cohorts before any result existed, recorded the rule, seed and sha256, and reserved the remaining eligible users.
     - The registry should record reserved users, so later experiments do not consume them unknowingly.
+
+## Harness and artifact size (lessons from EX05 phase D)
+
+23. **Check harnesses need their own failing and passing fixtures.**
+    - EX05's first run stopped because the check script crashed before comparing anything: a metadata key matched its own filter. The guard held (no result read, no report), but a full pipeline cycle was lost.
+    - Need: every integrity check ships with a synthetic pass case and a synthetic fail case, run before the pipeline launches (part of the proof-harness library, item 9).
+24. **The size guard conflicts with committed per-user aggregates.**
+    - The pre-commit guard refuses files above its size limit. EX05's per-user rows (about 8 MB per model × curve) are aggregates, not per-review arrays, but cannot be committed. They stay server-only with sha256 recorded.
+    - Need: the artifact store of item 16, with retention and checksums, so reviewers can fetch the rows behind a committed report.
