@@ -1,0 +1,12 @@
+{
+ "name": "EX05 checks 1-2",
+ "rows": "/mnt/bulk/ML/anki-rwkv-work/wt/ex05/artifacts/ex/ex05/phase-d/rows-big-fork.jsonl",
+ "check1_r3": {
+  "recorded": "/mnt/bulk/ML/anki-rwkv-work/wt/ex01/artifacts/ex/ex01/fit/ex01-r3-rows-big-fork.jsonl",
+  "compared": 3825,
+  "missing": 0,
+  "max_rel_diff": 6.888865458197972e-15,
+  "pass": true
+ },
+ "pass": true
+}

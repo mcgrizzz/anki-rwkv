@@ -1,0 +1,19 @@
+{
+ "name": "EX05 checks 1-2",
+ "rows": "/mnt/bulk/ML/anki-rwkv-work/wt/ex05/artifacts/ex/ex05/phase-d/rows-tiny-scorer.jsonl",
+ "check1_r3": {
+  "recorded": "/mnt/bulk/ML/anki-rwkv-work/wt/ex01/artifacts/ex/ex01/fit/ex01-r3-rows-tiny-scorer.jsonl",
+  "compared": 3825,
+  "missing": 0,
+  "max_rel_diff": 1.0035514042255274e-13,
+  "pass": true
+ },
+ "check2_tbt": {
+  "recorded": "/mnt/bulk/ML/anki-rwkv-work/wt/ex01/artifacts/ex/ex01/fit/ex01-rows-tiny-heldout.jsonl",
+  "compared": 765,
+  "missing": 0,
+  "max_rel_diff": 0.0,
+  "pass": true
+ },
+ "pass": true
+}
