@@ -12,7 +12,7 @@ run() {  # model curve label users workers
   $PY ex05_phase_d.py replay --dump-all $W/dumps/ex01/$1-heldout-all --dump-bench $W/dumps/ex01/$1-heldout --label "$3" --users $4 \
     --data $D --curve $2 --device cpu --model $1 --set heldout-ex05d-$2 --out $O/rows-$1-$2.jsonl --workers $5 2>&1 | grep -v RuntimeWarning | grep -v "return np.where" || return 1
 }
-run small scorer "$SMALL" $UST 24 && run tiny scorer "$TINY" $UST 24 && run big fork "$BIG" $UB 16 && run big scorer "$BIG" $UB 16 || { log "BLOCKER: replay failed"; exit 1; }
+[ "${SKIP_REPLAY:-}" = 1 ] && log "SKIP_REPLAY=1: replays from the earlier run of this pipeline (rows on disk)" || { run small scorer "$SMALL" $UST 24 && run tiny scorer "$TINY" $UST 24 && run big fork "$BIG" $UB 16 && run big scorer "$BIG" $UB 16 || { log "BLOCKER: replay failed"; exit 1; }; }
 log "replays done"
 ok=1
 for mc in small:scorer tiny:scorer big:fork big:scorer; do

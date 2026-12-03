@@ -267,7 +267,7 @@ def cmd_leak(a):
 def cmd_check(a):
     """Checks 1 and 2: R3 arms vs the recorded R3 rows; TBT (scorer curve) vs the recorded EX01 rows; 1e-9 relative."""
     mine = {(r["user_id"], r["variant"]): r for r in map(json.loads, open(a.rows))}
-    out = {"check": "EX05 checks 1-2", "rows": a.rows}
+    out = {"name": "EX05 checks 1-2", "rows": a.rows}
     for key, path, pairs in (("check1_r3", a.r3_rows, [(v, v) for v in ("C0", "T", "T_assign", "IT", "IT_assign")]),
                              ("check2_tbt", a.ex01_rows, [("TBT", "TBT")])):
         if not path:
@@ -283,7 +283,7 @@ def cmd_check(a):
                     miss += 1; continue
                 worst = max(worst, abs(mine[k]["loss"] - r["loss"]) / max(1.0, abs(r["loss"]))); n += 1
         out[key] = {"recorded": path, "compared": n, "missing": miss, "max_rel_diff": worst, "pass": miss == 0 and n > 0 and worst <= 1e-9}
-    out["pass"] = all(v["pass"] for k, v in out.items() if k.startswith("check"))
+    out["pass"] = all(v["pass"] for k, v in out.items() if k.startswith("check") and isinstance(v, dict))
     Path(a.out).write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out))
     raise SystemExit(0 if out["pass"] else 1)
