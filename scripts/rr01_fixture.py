@@ -278,7 +278,7 @@ SCEN_D = [
     (11, 2, 0, 411, 30, 6, 6, 1, None, None, None),          # control opportunity at the observation row
     (12, 2, 1, 412, 6, 10, 14, 1, (0.9, 0.87), 0.87, 16 | 8),  # unified, Instant: flag 256 only, class 3
     (13, 2, 1, 413, 6, 10, 7, 1, None, None, 32),             # unified, FSRS, on time: no flag, class 3
-    (14, 2, 1, 414, 6, 10, 8, 1, None, None, 0),              # E2 v1 under Instant: 4 | 512, status 0, class 6
+    (14, 2, 1, 414, 6, 10, 8, 1, None, None, 0),              # E2 v1 under Instant (label inferred): 4|512|1024|2048
     (15, 2, 1, 415, 6, 10, 12, 1, None, None, 4),             # unified, reconciled, unknown scheduler: 64
 ]
 # (policy, version, scheduler) of rows that differ from the default (E2/E2T v1; scheduler 3 for E2T, else 1)
@@ -339,7 +339,7 @@ def member_d(snapshot):
                              pol.draw(SALT_D, c, pr, "round") if treated else None, p, 2.0 if treated else None,
                              1.0 if treated else None, base, assigned if (mech == 2 and treated) else None,
                              assigned if treated else None, 36500, 3, sched, None, None, rid(d, c), 1,
-                             end, obs_rid, 0, 200, (json.dumps({"base_source": "provider", "apply": "filter"}) if obs_f == 8 else json.dumps({"base_source": "core"})) if mech == 3 else (json.dumps({"base_source": "core", "apply": "filter"}) if targets else None),
+                             end, obs_rid, 0, 200, (json.dumps({"base_source": "provider", "apply": "filter"}) if obs_f == 8 else json.dumps({"base_source": "core"})) if mech == 3 else (json.dumps({"base_source": "core", "apply": "filter"}) if targets else json.dumps({"recorded_scheduler": 1, "scheduler_source": "current_preset", "preset_changed_since": False}) if seq == 14 else None),
                              base_t, assigned_t if treated else None, assigned_t, obs_t, obs_f, cancel_ms,
                              cancel_reason))
         con.commit()
@@ -363,7 +363,7 @@ def expected_rows_d():
                 (411, 26): (1, 2, 0), (411, 30): (2, 4, 0), (411, 38): (1, 5, 0),
                 (412, 6): (1, 2, 0), (412, 18): (2, 3, 256),
                 (413, 6): (1, 2, 0), (413, 13): (2, 3, 0),
-                (414, 6): (1, 2, 0), (414, 16): (0, 3, 4 | 512),
+                (414, 6): (1, 2, 0), (414, 16): (0, 3, 4 | 512 | 1024 | 2048),
                 (415, 6): (1, 2, 0), (415, 18): (2, 3, 64)})
     return exp
 
@@ -628,7 +628,7 @@ def main():
             want_acc = dict(rr_assignments=15, rr_treated=12, rr_controls=2, rr_excluded=1, rr_cancelled=1,
                             rr_threshold=5, rr_target_overrides=2, rr_target_unknown=2, rr_missing_outcomes=1,
                             rr_censored=1, rr_u_mismatch=0, rr_arm_mismatch=0, rr_unified=3, rr_next_instant=1,
-                            rr_not_applied=1)
+                            rr_not_applied=1, rr_interval_changed=1, rr_scheduler_inferred=1)
             check(f"user {user}: E2T observation and follow-up accounting",
                   all(m.get(k) == v for k, v in want_acc.items()),
                   json.dumps({k: (m.get(k), v) for k, v in want_acc.items() if m.get(k) != v}))

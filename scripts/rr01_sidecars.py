@@ -42,9 +42,18 @@ research/user_id=N/data.parquet   one row per revlogs row
                 bit 7 the deck's scheduler changed between assignment and observation,
                 bit 8 (unified assignment) the observation was presented by RWKV-Instant, so its timing came from the
                 randomized target, not the stored interval (bits 1-2 are then not set),
-                bit 9 (earlier interval assignment, mech 2, not unified, recorded under RWKV-Instant): the stored
-                interval moved but Instant presents cards by target retention, so the change did not reach the
-                timing (rr_class 6; the observation's rr_status is 0, unknown).
+                bit 9 (earlier interval assignment, mech 2, not unified, recorded under RWKV-Instant): the Instant
+                intervention was not applied: the target retention Instant presents cards by was never changed
+                (rr_class 6; the observation's rr_status is 0, unknown). Whether the stored interval itself was
+                changed is bit 10, a separate fact,
+                bit 10 (with bit 9, treated): the stored (fallback) interval was actually changed (assigned_ivl differs
+                from base_ivl) and still held at the observation (lastIvl equals assigned_ivl: no bit 3), so a
+                scheduler reading the stored interval would have used the changed one,
+                bit 11 the assignment's scheduler label was inferred afterwards from the card's preset at the time of
+                the repair (early test builds that misread nested RWKV presets; payload "scheduler_source":
+                "current_preset", original label in "recorded_scheduler", "preset_changed_since" true when the
+                preset was saved after the record), not recorded at the answer: bits 8-9 and rr_class 6 then rest on
+                that inference.
                 Unified assignments (E2 v3, E2S/E2L/E2R v2: one draw for the card's next review under any scheduler)
                 take the interval flags when presented by an interval scheduler, the target flags (bits 3, 6) and bit
                 8 when presented by RWKV-Instant; bit 6 also marks a unified observation whose presenting scheduler
@@ -283,7 +292,8 @@ def build_sidecars(rid, cid, ivl, last_ivl, rtype, review_time, research, nda_s)
                             "cid_mismatch", "applied", "observed", "pending", "overrides", "manual_between",
                             "u_mismatch", "arm_mismatch", "e1", "threshold", "unconfirmed_joined",
                             "unconfirmed_dropped", "target_overrides", "target_unknown", "missing_outcomes",
-                            "censored", "unified", "next_instant", "not_applied")}
+                            "censored", "unified", "next_instant", "not_applied", "interval_changed",
+                            "scheduler_inferred")}
 
     def research_frame():
         return pd.DataFrame({"review_th": th, "rr_status": status, "rr_role": role, "rr_assign": assign,
@@ -321,6 +331,10 @@ def build_sidecars(rid, cid, ivl, last_ivl, rtype, review_time, research, nda_s)
         # an interval assignment recorded under RWKV-Instant before unified assignments: did not reach the timing
         interval_under_instant = (mech == MECH_INTERVAL and not unified and arm != ARM_EXCLUDED
                                   and int(a.get("scheduler") or 0) == SCHED_INSTANT)
+        try:
+            scheduler_inferred = "recorded_scheduler" in json.loads(a.get("payload") or "{}")
+        except (TypeError, ValueError):
+            scheduler_inferred = False
         if int(a["status"] or 0) == STATUS_UNCONFIRMED:
             j = _answer_after(a, pos, nxt, first, cid)
             want = (int(a["assigned_ivl"] or 0) if arm == 1 and mech == MECH_INTERVAL else int(a["base_ivl"] or 0))
@@ -414,6 +428,13 @@ def build_sidecars(rid, cid, ivl, last_ivl, rtype, review_time, research, nda_s)
                             stats["target_overrides"] += 1
                     if interval_under_instant:
                         f |= 512
+                        if (arm == 1 and not f & 8 and a.get("assigned_ivl") is not None
+                                and int(a["assigned_ivl"]) != int(a["base_ivl"] or 0)):
+                            f |= 1024  # the stored interval was changed, and held
+                            stats["interval_changed"] += 1
+                    if scheduler_inferred:
+                        f |= 2048
+                        stats["scheduler_inferred"] += 1
                     if mech == MECH_THRESHOLD and arm == 1 and closure and int(a["end_reason"] or 0) == 1:
                         if obs & OBS_RECONCILED:
                             f |= 64
@@ -620,7 +641,8 @@ def write_user_sidecars(root, user, cid, ids, sched, research, nda_s):
 STAT_KEYS = ("assignments", "treated", "controls", "excluded", "cancelled", "retracted", "no_rid", "not_in_rows", "cid_mismatch", "applied",
              "observed", "pending", "overrides", "manual_between", "u_mismatch", "arm_mismatch", "e1", "threshold",
              "unconfirmed_joined", "unconfirmed_dropped", "target_overrides", "target_unknown", "missing_outcomes",
-             "censored", "unified", "next_instant", "not_applied")
+             "censored", "unified", "next_instant", "not_applied", "interval_changed",
+                            "scheduler_inferred")
 
 
 def meta_columns(stats):
