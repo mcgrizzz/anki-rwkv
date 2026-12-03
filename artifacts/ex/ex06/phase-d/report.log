@@ -1,0 +1,17 @@
+{
+ "continue_rule": {
+  "rule": "P vs C0: delta <= -0.05%, CI upper < 0, safeguard passed (E1-E6 passed upstream)",
+  "delta_pct": [
+   -0.0571,
+   -0.1167,
+   0.0083
+  ],
+  "continue_to_S": false,
+  "note": "per the owner, S/C are not scored before the phase D findings are returned"
+ },
+ "safeguard": {
+  "rule": "fails if any registered slice has P-vs-C0 delta point > +0.05% and CI lower > 0",
+  "violations": [],
+  "pass": true
+ }
+}
