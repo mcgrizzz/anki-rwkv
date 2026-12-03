@@ -2,7 +2,7 @@
 """EX07 phase D (artifacts/ex/ex07/design.md §4): non-inferiority of the table T0 vs the shipped Big curve C0, on EX01's
 Big held-out benchmark dump. CPU only. Run after C1-C4 pass (checks/checks-c1-c4.json).
 
-Table: v_j = m(g_j) on the grid exported by the Rust checks (grid-g129.json, the f32 grid values), evaluated linear in
+Table: v_j = m(g_j) on the grid exported by the Rust checks (grid-g129.json or, for the registered fallback, grid-g257.json), evaluated linear in
 ln t, flat outside [1 s, 36,500 d]. Computed here in float64; `tablecheck` compares it with the Rust f32 tables.
   replay      per user: rows for C0 and T0 (EX01 slices + lt1h); side: |Δp| histograms (overall, by delay bin) and the
               max; intervals at every ρ in the set for D_max 36,500 and 365 on 100 seeded curves (fork search on C0 and
@@ -40,7 +40,7 @@ DNAMES = ["<1 min", "1-10 min", "10-60 min", "1-6 h", "6-24 h", "1-7 d", "7-30 d
 
 def load_grid(path):
     g = np.array(json.loads(Path(path).read_text()), dtype=np.float64)
-    assert len(g) == 129 and np.all(np.diff(g) > 0)
+    assert len(g) in (129, 257) and np.all(np.diff(g) > 0)
     return g, np.log(g), 0.9 ** (np.maximum(g, 1.0)[:, None] / S_SPACE[None, :])
 
 
@@ -50,7 +50,7 @@ def table(w, B):
 
 def eval_t(v, lng, t):
     lt = np.log(np.maximum(t, 1.0))
-    j = np.clip(np.searchsorted(lng, lt, side="right") - 1, 0, 127)
+    j = np.clip(np.searchsorted(lng, lt, side="right") - 1, 0, len(lng) - 2)
     f = np.clip((lt - lng[j]) / (lng[j + 1] - lng[j]), 0.0, 1.0)
     r = np.arange(len(t))
     return v[r, j] + (v[r, j + 1] - v[r, j]) * f
@@ -121,7 +121,7 @@ def cmd_replay(a):
 def cmd_tablecheck(a):
     g, lng, B = load_grid(a.grid)
     x = np.frombuffer(Path(a.curves).read_bytes(), dtype="<f4").reshape(-1, 256)[:1000]
-    rt = np.frombuffer(Path(a.rust_tables).read_bytes(), dtype="<f4").reshape(-1, 129).astype(np.float64)
+    rt = np.frombuffer(Path(a.rust_tables).read_bytes(), dtype="<f4").reshape(-1, len(g)).astype(np.float64)
     v = table(x[:, :128], B)
     d = float(np.abs(v - rt).max())
     out = {"check": "python float64 table vs Rust f32 table (first 1,000 check curves)", "max_abs": d, "pass": d <= 1e-6}

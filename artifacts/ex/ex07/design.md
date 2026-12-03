@@ -154,3 +154,17 @@ Integration remains a separate owner decision.
 - Phase D: CPU only, from existing dumps (minutes).
 - Fork builds and replays: CPU (as EX01 R4; about 1 hour).
 - Phase C, later and only with a go-ahead: about 3 GPU-hours.
+
+## Amendment A1 (2026-12-02, after the G257 C3 run, before any G257 accuracy result is read)
+
+**What happened.**
+- G257's C3 found 3 differences (out of 495,750) not at a day boundary within the explanation tolerance. They are one curve at ρ = 0.97, at three values of D_max.
+- On that curve, the deployed f32 table gives P(315 d) = 0.97 **exactly**, so 315 days is a crossing. The fork's search correctly returns 315.
+- The exact-inverse *reference* computes t* in f32 log space as 315.00076 days, 66 s past the boundary (2.4e-6 relative), and returns 316.
+
+**Diagnosis.** The disagreement is a rounding overshoot of the f32 reference at an exact f32 tie. It is not a table or search error.
+
+**Change to C3.**
+- A difference also counts as explained when the search's integer day d satisfies |P(d) − ρ| ≤ 4 f32 ulps of ρ. The search's day is then a true crossing of the deployed curve.
+- Such cases are counted separately (`explained_by_f32_tie_A1`).
+- C3 is rerun for G129 and G257. Every other criterion is unchanged.
