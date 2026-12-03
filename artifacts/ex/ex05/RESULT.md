@@ -1,6 +1,6 @@
 # EX05 result: assignment-time calibration stops at phase D
 
-**Status: closed (2026-12-02).**
+**Status: closed (2026-12-02; confirmed by the owner after the λ = 300,000 check in §2).**
 - The registered continue rule was not met. EX05 stopped after phase D, as pre-registered.
 - The fresh Big selection and confirmation cohorts were **not scored**: all 3,128 eligible Big users remain untouched and reserved.
 - The 500 final-test users were not used.
@@ -37,6 +37,7 @@ The first pipeline run stopped at a bug in the check harness: a metadata key mat
 | 30,000 | −0.004 [−0.011, +0.001] | −0.003 [−0.011, +0.002] | −0.001 [−0.004, +0.002] | −0.003 [−0.007, −0.000] |
 | 300,000 | 0.000 | 0.000 | 0.000 | 0.000 |
 
+- **λ = 300,000 (registered) was computed** for every model and curve, at assignment time and latest (`phase-d.json`, arms `IT_assign@300000` and `IT@300000`). At that strength no refit moved θ from 1 for any of the 765 users of any model: per-user loss equals C0 exactly (0 users differ; last θ = 1 for all). Its Δ is therefore exactly 0, not rounded.
 - **Rule: not met.** Big (fork curve) needed some λ with Δ ≤ −0.05% and CI upper < 0. The closest was λ = 3,000, at −0.032% with a CI upper bound of −0.000. That is short of the 0.05% practical threshold even in-sample.
 - **What a stronger prior does.** It removes most of the assignment-time harm (+0.10% at λ = 30 → about 0). The largest gain it leaves is about 0.03% (Big) and about 0.01% (Small, Tiny).
 - **What it costs at review time.** The same λ cuts the latest-θ gain: Big IT −0.274% at λ = 30 → −0.107% at λ = 3,000. Small −0.109% → −0.061%.
