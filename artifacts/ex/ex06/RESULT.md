@@ -117,3 +117,46 @@ Standalone Rust micro-benchmark:
 - **This verdict covers this projection only** (unit weights, this grid). It does not apply to every monotone use of the residual.
 - **Where REF's advantage lives.** It sits at short delays and post-lapse reviews, which this projection does not keep. At interval-setting horizons, P already reproduces REF's intervals.
 - **The fresh Big cohorts stay reserved.**
+
+## 8. Follow-up (descriptive, post-hoc): where REF curves rise, and where the projection loses REF's benefit
+
+**Provenance.** Plan: [rises-plan.md](rises-plan.md) (c3583dd3, committed before running). Script: `ex06_rises.py`. Output: [rises/rises.json](rises/rises.json) (df2c4ccc).
+- Same 765 users and 31.37M curves.
+- The scan's per-user C0, REF and P losses reproduce EX06's phase D rows (max relative difference 1e-14).
+- Curves are resolved on G257, the EX06 grid plus log-midpoints.
+- **Nothing here changes EX06's registered stop.**
+
+**Measured: where REF rises.**
+- 64.3% of REF curves rise somewhere between 1 s and 36,500 days.
+  - Before a post-lapse review: 97-98%, at every card-answer bin.
+  - Other reviews: 50-59%.
+- **When rises start** (by count):
+  - 10-60 min: 23%;
+  - 30-365 days: 25%;
+  - each other bin: 5-9%.
+- **Rise size by start time** (share of summed magnitude):
+  - 30-365 days: 41%, the largest share. The mean rise is 0.014 there, against 0.004-0.011 elsewhere.
+  - Under 10 minutes: 10%.
+- **Duration.** 91% of rises last less than one doubling of time (one G257 step or two). Very few extend beyond a factor of 16.
+- **Largest rise per curve.** It is above 0.03 in probability for 0.24M curves whose largest rise starts in the first 10 minutes, and for 2.9M curves whose largest rise starts at 30-365 days.
+
+**Measured: where P loses REF's benefit at the actual benchmark delays.** P − REF totals +0.099% of C0's loss; it splits by delay × post-lapse as follows.
+
+| Cell | share of reviews | share of the P − REF loss | REF vs C0 in cell | P vs C0 in cell |
+|---|---|---|---|---|
+| post-lapse, 1-10 min | 8.3% | **58%** | −0.12% | +0.36% |
+| post-lapse, 10-60 min | 5.8% | **23%** | −0.17% | +0.10% |
+| post-lapse, < 1 min | 1.7% | **11%** | −1.40% | −0.93% |
+| other, 10-60 min | 6.3% | 4% | −0.13% | +0.01% |
+| other, 6-24 h / 1-7 d / 7-30 d | 51.9% | 12% combined | −0.06% to −0.18% | −0.04% to −0.11% |
+| post-lapse, ≥ 1 day (all bins) | 1.1% | −8% (P better than REF) | −0.6% to −3.3% | −1.0% to −3.2% |
+
+- **Post-lapse reviews within the first hour carry about 92% of the loss.** They are 15.9% of reviews.
+- Short-delay reviews that do not follow a lapse lose essentially nothing: under 1 min, 0%; 1-10 min, −0.03%.
+- In the post-lapse first-hour cells, P's median |P − REF| is tiny (3e-5 to 8e-4). The 99th percentile is 0.1-0.2: **a minority of curves change a lot.**
+
+**Explanation (consistent with these measurements; not established).**
+- REF's post-lapse curves often dip at short delays and rise again within the hour.
+- Pooling a rise with the points before it lifts the dip toward the later values. That would change exactly the predictions where REF beats C0.
+
+**What this does not establish.** It does not show that monotonicity necessarily prevents retaining REF's benefit. EX06 tested one equal-weight projection. Other constructions could behave differently, for example weighting by review density, or a monotone head trained for post-lapse short delays. None is designed or run here.
