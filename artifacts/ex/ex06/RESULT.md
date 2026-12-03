@@ -1,6 +1,8 @@
 # EX06 result: the projected monotone Big curve stops at phase D
 
-**Status: stopped after phase D (2026-12-02), as registered.**
+**Status: closed (2026-12-02) with the registered phase-D stop; confirmed by the owner.**
+
+The follow-up table-representation experiment (EX07) is a separate representation/efficiency experiment. It does not continue EX06 and does not relax EX06's accuracy rule.
 - The continue rule was not met.
 - The fresh Big cohorts (S 500, C 765, from EX05's audit) were **not scored**. All 3,128 eligible users remain untouched.
 - The final-test users were not used.
