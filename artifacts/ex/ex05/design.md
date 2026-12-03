@@ -272,3 +272,39 @@ Upstream experiments that used undocumented subsets cannot be excluded. That is 
   - later: scripts, checks, per-user rows (losses and counts only), `RESULT.md`.
 - Per-review dumps stay on the server.
 - Infrastructure lessons go to `artifacts/ex/INFRA-REQUIREMENTS.md` (branch `infra-notes`), outside this experiment's critical path.
+
+## Amendment A1 (2026-12-02, after owner review; before any EX05 code beyond the cohort audit/draw, and before any result is read)
+
+This amendment supersedes the text it names. Where they conflict, A1 governs.
+
+**A1.1 Mechanism claims qualified** (replaces the claims in §3 "What reselection cannot do" and the reading of §6 D2).
+- Stronger identity-centred regularisation could help with early estimation noise (H-I), with transient variation around a persistent trait, or with both.
+- It is **not** established that λ reselection can address only H-I. Nor is it established that under H-T it can do no better than no correction: if θ varies around a persistent trait, shrinking a noisy, partly stale estimate toward 1 can beat both the unshrunk estimate and θ = 1.
+- EX05 tests λ reselection empirically and makes no mechanism claim from its result.
+- The maturity × interval tables (D2.1) are **descriptive evidence consistent with several explanations**: fit maturity, interval length, card maturity, history length and user selection are entangled. They do not identify causes.
+- The "H-I dominant" and "H-T dominant" readings of §6 are renamed "pattern A" and "pattern B". They are reported as patterns, not as identifications.
+
+**A1.2 Selection, precisely.**
+- **Phase D determines eligibility only.**
+  - The continue rule is unchanged: some λ in the grid gives Big IT_assign Δ ≤ −0.05% with CI upper < 0 on the development set (fork curve).
+  - Phase D does not choose λ. A λ that is best in D carries no weight in S.
+- **Phase S chooses λ** from the full grid {30, 300, 3,000, 30,000, 300,000}, by §7's rule:
+  - minimise S's review-weighted IT_assign curve LogLoss (fork curve);
+  - **tie tolerance:** every λ whose LogLoss is within **1e-4 relative** of the minimum, i.e. ≤ min × (1 + 1e-4), is tied; choose the largest tied λ;
+  - proceed to C only if the chosen λ has Δ ≤ −0.05% with CI upper < 0 on S.
+- **Freeze before C.** Before any C scoring, the chosen λ*, the grid, the fit rules (I-T population, 500-review refits, 97-value grid, A5 timing, first-minimum argmin) and the code commit are recorded in `selection.json` and committed. Nothing is refitted or re-chosen on C.
+
+**A1.3 θ-variation analysis (D2.2) is exploratory.**
+- §6 defined it over disjoint, block-only fits, not successive cumulative fits, so the blocks share no reviews. That does not make the comparison valid:
+  - a card's reviews recur across blocks, and its stored curves share the card's state, so block estimates are dependent;
+  - within a block, reviews of the same card are not independent, so a curvature-based (independent-review) sampling variance understates the true one.
+- The calculation uses a card-clustered (sandwich) within-block variance: per-card score sums at the block's minimum, over the curvature. Even so, it does not account for between-block dependence through shared cards.
+- It is therefore **exploratory**. It is reported with this caveat, its ratio is not interpreted as a test of drift, and it is **not** a prerequisite for, or an input to, any stop/continue decision. (It was never a gate; this makes that explicit.)
+- Pattern A and pattern B (A1.1) no longer use R.
+
+**A1.4 Unchanged.**
+- Small and Tiny results stay developmental.
+- The 500 final-test users stay sealed.
+- The cohort caveats in §8 stand.
+- T+BT_assign is a baseline. If it is promising while the T candidate fails, that is reported as a separate follow-up opportunity; EX05 does not switch candidates.
+- No product integration is authorised. A pass establishes improved assignment-time prediction at historical review times, not retention or workload gains.
