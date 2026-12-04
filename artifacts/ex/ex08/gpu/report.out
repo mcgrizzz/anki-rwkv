@@ -1,0 +1,17 @@
+{
+ "status": "decided",
+ "rules": {
+  "AF": {
+   "curve_passes": false,
+   "instant_guard_holds": true,
+   "passes_screen": false
+  },
+  "AT": {
+   "curve_passes": false,
+   "instant_guard_holds": true,
+   "passes_screen": false
+  }
+ },
+ "intermediate_access_supported": false,
+ "arm_to_pursue": null
+}
