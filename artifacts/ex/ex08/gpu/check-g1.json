@@ -1,0 +1,106 @@
+{
+ "af": {
+  "w8+s8hx8": {
+   "per_user": {
+    "2388": {
+     "instant": 0.0,
+     "curve": 0.0,
+     "sizes_equal": true
+    },
+    "4676": {
+     "instant": 0.0,
+     "curve": 0.0,
+     "sizes_equal": true
+    },
+    "1712": {
+     "instant": 0.0,
+     "curve": 0.0,
+     "sizes_equal": true
+    }
+   },
+   "pass": true,
+   "tolerance_user_mean": [
+    3e-06,
+    1.5e-06
+   ]
+  },
+  "w8+lr2.16.4q6x8": {
+   "per_user": {
+    "2388": {
+     "instant": 0.0,
+     "curve": 0.0,
+     "sizes_equal": true
+    },
+    "4676": {
+     "instant": 0.0,
+     "curve": 0.0,
+     "sizes_equal": true
+    },
+    "1712": {
+     "instant": 0.0,
+     "curve": 0.0,
+     "sizes_equal": true
+    }
+   },
+   "pass": true,
+   "tolerance_user_mean": [
+    0.0003,
+    0.0001
+   ]
+  },
+  "pass": true
+ },
+ "at": {
+  "w8+s8hx8": {
+   "per_user": {
+    "2388": {
+     "instant": 0.0,
+     "curve": 0.0,
+     "sizes_equal": true
+    },
+    "4676": {
+     "instant": 0.0,
+     "curve": 0.0,
+     "sizes_equal": true
+    },
+    "1712": {
+     "instant": 0.0,
+     "curve": 0.0,
+     "sizes_equal": true
+    }
+   },
+   "pass": true,
+   "tolerance_user_mean": [
+    3e-06,
+    1.5e-06
+   ]
+  },
+  "w8+lr2.16.4q6x8": {
+   "per_user": {
+    "2388": {
+     "instant": 0.0,
+     "curve": 0.0,
+     "sizes_equal": true
+    },
+    "4676": {
+     "instant": 0.0,
+     "curve": 0.0,
+     "sizes_equal": true
+    },
+    "1712": {
+     "instant": 0.0,
+     "curve": 0.0,
+     "sizes_equal": true
+    }
+   },
+   "pass": true,
+   "tolerance_user_mean": [
+    0.0003,
+    0.0001
+   ]
+  },
+  "pass": true
+ },
+ "pass": true,
+ "check": "G1: AF / AT at init give the base's rows"
+}

@@ -1,0 +1,24 @@
+{
+ "ctl": {
+  "reviews": 81920,
+  "reviews_per_second": 3756,
+  "peak_allocated_mib": 5896,
+  "adapter_parameters": 0,
+  "built_arch": "w64"
+ },
+ "fin": {
+  "reviews": 81920,
+  "reviews_per_second": 4284,
+  "peak_allocated_mib": 5931,
+  "adapter_parameters": 12448,
+  "built_arch": "w64-ex08f"
+ },
+ "tap": {
+  "reviews": 81920,
+  "reviews_per_second": 4233,
+  "peak_allocated_mib": 5996,
+  "adapter_parameters": 12384,
+  "built_arch": "w64-ex08t"
+ },
+ "pass": true
+}

@@ -1,2 +1,6 @@
 {"phase": "B", "users": 2, "steps": 1, "reviews_per_second": 1946, "ce": 0.7387, "curve": 0.31534, "peak_allocated_mib": 5896, "lr": [0.00075, 0.0001875, 0.00014]}
 {"status": "smoke", "users": 2, "steps": 2, "reviews": 81920, "training_seconds": 42.5, "reviews_per_second": 1928, "peak_allocated_mib": 5896}
+{"phase": "B", "users": 2, "steps": 1, "reviews_per_second": 2852, "ce": 0.7387, "curve": 0.31534, "peak_allocated_mib": 5896, "lr": [0.00075, 0.0001875, 0.00014]}
+{"status": "smoke", "users": 2, "steps": 2, "reviews": 81920, "training_seconds": 29.0, "reviews_per_second": 2821, "peak_allocated_mib": 5896}
+{"phase": "B", "users": 2, "steps": 1, "reviews_per_second": 3807, "ce": 0.7387, "curve": 0.31534, "peak_allocated_mib": 5896, "lr": [0.00075, 0.0001875, 0.00014]}
+{"status": "smoke", "users": 2, "steps": 2, "reviews": 81920, "training_seconds": 21.8, "reviews_per_second": 3756, "peak_allocated_mib": 5896}
