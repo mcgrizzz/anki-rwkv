@@ -92,9 +92,8 @@ def slices(dumps, data, tag_a, tag_c, users):
     sums = {n: [[], []] for n in names}
     used = 0
     for u in users:
-        fa = Path(dumps) / f"{u}_{tag_a}_{REF}.npz".replace("/", "_")
-        fc = Path(dumps) / f"{u}_{tag_c}_{REF}.npz".replace("/", "_")
-        fa, fc = Path(dumps) / f"{u}_{tag_a}_{REF}.npz", Path(dumps) / f"{u}_{tag_c}_{REF}.npz"
+        fa = Path(dumps) / tag_a / f"{u}_{tag_a}_{REF}@e2s-query.npz"
+        fc = Path(dumps) / tag_c / f"{u}_{tag_c}_{REF}@e2s-query.npz"
         if not (fa.exists() and fc.exists()):
             continue
         da, dc = np.load(fa), np.load(fc)
@@ -165,8 +164,7 @@ def main():
         for fmt, v in (("REF", REF), ("F6", F6)):
             c, _ = compare(rows.get(lab(x, v), {}), base.get(f"th-ctl/{v}", {}), MIN_USERS)
             res["vs_base_committed"][f"{x} vs SM195 th-ctl @ {fmt}"] = c
-    res["slices_ref"] = {f"{x} vs {y}": slices(a.dumps, a.data, lab(x, REF).replace("/", "_"),
-                                                lab(y, REF).replace("/", "_"), users_ref.get((x, y), []))
+    res["slices_ref"] = {f"{x} vs {y}": slices(a.dumps, a.data, ARMS[x], ARMS[y], users_ref.get((x, y), []))
                          for x, y in (("AF", "C1"), ("AT", "C1"), ("AT", "AF"))}
     out = Path(a.out_dir); out.mkdir(parents=True, exist_ok=True)
     (out / "ex08-screen.json").write_text(json.dumps(res, indent=1) + "\n")
