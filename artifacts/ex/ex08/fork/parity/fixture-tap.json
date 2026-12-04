@@ -1,0 +1,23 @@
+{
+ "rows": 1000,
+ "adapter": "/mnt/bulk/ML/anki-rwkv-work/scratch/ex08/fork/trained-tap/ex08_adapter.f32.bin",
+ "taps": [
+  5,
+  12,
+  2,
+  10,
+  11
+ ],
+ "fork_taps": [
+  5,
+  12,
+  2,
+  10,
+  11
+ ],
+ "fork_vs_reference_max_abs_p_curve": 1.3113021850585938e-06,
+ "fork_vs_reference_max_abs_weights": 4.76837158203125e-07,
+ "fork_vs_reference_max_abs_s_raw": 2.47955322265625e-05,
+ "fork_vs_reference_max_abs_d_raw": 2.6226043701171875e-06,
+ "fork_vs_reference_max_abs_buttons": 2.980232238769531e-07
+}

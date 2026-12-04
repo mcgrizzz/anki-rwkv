@@ -169,6 +169,29 @@
    "fork_vs_reference_max_abs_d_raw": 2.86102294921875e-06,
    "fork_vs_reference_max_abs_buttons": 3.5762786865234375e-07
   },
+  "fixture-tap": {
+   "rows": 1000,
+   "adapter": "/mnt/bulk/ML/anki-rwkv-work/scratch/ex08/fork/trained-tap/ex08_adapter.f32.bin",
+   "taps": [
+    5,
+    12,
+    2,
+    10,
+    11
+   ],
+   "fork_taps": [
+    5,
+    12,
+    2,
+    10,
+    11
+   ],
+   "fork_vs_reference_max_abs_p_curve": 1.3113021850585938e-06,
+   "fork_vs_reference_max_abs_weights": 4.76837158203125e-07,
+   "fork_vs_reference_max_abs_s_raw": 2.47955322265625e-05,
+   "fork_vs_reference_max_abs_d_raw": 2.6226043701171875e-06,
+   "fork_vs_reference_max_abs_buttons": 2.980232238769531e-07
+  },
   "torch-ctl-9394": {
    "user": 9394,
    "rows": 2690,
@@ -223,6 +246,44 @@
     "s_raw": 6.67572021484375e-06,
     "d_raw": 3.5762786865234375e-06,
     "p_curve": 3.6964240823778027e-07
+   }
+  },
+  "torch-tap-9394": {
+   "user": 9394,
+   "rows": 2690,
+   "curve_labelled_rows": 1392,
+   "arch": "w64-ex08t",
+   "taps": [
+    5,
+    12,
+    2,
+    10,
+    11
+   ],
+   "torch_vs_reference_max_abs": {
+    "weights": 5.662441253662109e-07,
+    "s_raw": 6.67572021484375e-06,
+    "d_raw": 3.0994415283203125e-06,
+    "p_curve": 4.462445981623375e-07
+   }
+  },
+  "torch-tap-9793": {
+   "user": 9793,
+   "rows": 2269,
+   "curve_labelled_rows": 1002,
+   "arch": "w64-ex08t",
+   "taps": [
+    5,
+    12,
+    2,
+    10,
+    11
+   ],
+   "torch_vs_reference_max_abs": {
+    "weights": 5.960464477539062e-07,
+    "s_raw": 6.4373016357421875e-06,
+    "d_raw": 4.0531158447265625e-06,
+    "p_curve": 3.5233436801451745e-07
    }
   }
  },
