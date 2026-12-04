@@ -49,6 +49,51 @@ def grade_order_penalty(model, out_w, out_s_raw, out_d_raw, global_labels, horiz
     return value
 
 
+# ---- EX08 curve adapter (opt-in: architectures w64-ex08f / w64-ex08t; artifacts/ex/ex08/design.md) ----
+EX08_BOTTLENECK = {"final": 96, "taps": 32}
+EX08_INIT_SEED = 8
+
+
+def ex08_taps(steps, n_streams, mode):
+    """Layer-step indices the adapter reads. taps: the last step of each stream, in stream order (card, deck, note,
+    preset, user); final: the last step only."""
+    last = {}
+    for k, (stream, _) in enumerate(steps):
+        last[stream] = k
+    if mode == "final":
+        return [len(steps) - 1]
+    if mode == "taps":
+        return [last[s] for s in range(n_streams)]
+    raise ValueError(f"EX08 mode {mode!r}")
+
+
+class Ex08Adapter(torch.nn.Module):
+    """delta = fc2(relu(fc1(concat_k layer_norm_noaffine(x_k)))), fc2 zero-initialised (delta = 0 at step 0).
+    Built without touching the global RNG (fc1 from a private generator), so dropout draws match the base model's."""
+
+    def __init__(self, d_model, taps, bottleneck):
+        super().__init__()
+        self.taps = list(taps)
+        self.d = int(d_model)
+        rng = torch.random.get_rng_state()
+        try:
+            self.fc1 = torch.nn.Linear(len(self.taps) * self.d, bottleneck)
+            self.fc2 = torch.nn.Linear(bottleneck, self.d)
+        finally:
+            torch.random.set_rng_state(rng)
+        g = torch.Generator().manual_seed(EX08_INIT_SEED)
+        bound = 1.0 / math.sqrt(len(self.taps) * self.d)   # nn.Linear's default weight distribution
+        with torch.no_grad():
+            self.fc1.weight.uniform_(-bound, bound, generator=g)
+            self.fc1.bias.zero_()
+            self.fc2.weight.zero_()
+            self.fc2.bias.zero_()
+
+    def forward(self, xs: List[torch.Tensor]) -> torch.Tensor:
+        z = torch.cat([torch.nn.functional.layer_norm(x, (self.d,)) for x in xs], -1)
+        return self.fc2(torch.relu(self.fc1(z)))
+
+
 def is_excluded(name):
     return any(query in name for query in VARIANT_DTYPE_EXCLUDE)
 
@@ -299,6 +344,18 @@ class VariantSrsRWKV(SrsRWKV):
             self.p_linear = torch.nn.Linear(self.p_head_dim, 4)
             torch.nn.init.zeros_(self.p_linear.weight)
             self.p_linear.bias.copy_(torch.tensor([-0.3512, -0.0802, 0.4297, -0.2041]))
+        # EX08 (opt-in): off for every preset except w64-ex08f / w64-ex08t; off adds no module and changes no math.
+        ex08_mode = (variant.extra or {}).get("ex08")
+        self.ex08_on = ex08_mode is not None
+        self.ex08_tap_steps: List[int] = []
+        self._ex08_store = {}
+        if self.ex08_on:
+            if ModuleType is not torch.nn.Module:
+                raise RuntimeError("EX08 adapter needs the eager model (RWKV_NO_JIT=1)")
+            if not self.interleave_on or variant.stream_major:
+                raise RuntimeError("EX08 adapter is defined on the interleaved schedule only")
+            self.ex08_tap_steps = ex08_taps(self.layer_steps, len(self.stream_depths), ex08_mode)
+            self.ex08_adapter = Ex08Adapter(self.d_model, self.ex08_tap_steps, EX08_BOTTLENECK[ex08_mode])
 
     # ---- SM33 grade-order hinge ----
     @torch.jit.ignore
@@ -329,7 +386,12 @@ class VariantSrsRWKV(SrsRWKV):
     @FunctionType
     def head_and_out_variant(self, input):
         x = self.prehead_dropout(self.prehead_norm(input))
-        x_w = self.head_w(x).float()
+        if self.ex08_on:   # EX08: curve head input = h + delta(taps); the instant head keeps h
+            taps = [self._ex08_store.pop(k).view_as(input) for k in self.ex08_tap_steps]
+            self._ex08_store.clear()
+            x_w = self.head_w(x + self.ex08_adapter(taps).to(x.dtype)).float()
+        else:
+            x_w = self.head_w(x).float()
         if self.gru_on:
             out_w_logits, out_s_raw, out_d_raw = self._gru_heads(x_w)
         else:
@@ -404,7 +466,7 @@ class VariantSrsRWKV(SrsRWKV):
                     source = fused_gather[i]
                 gather_orders.append(row_order(source, rows))
                 position_orders.append(row_order(fused_positions[i], fused_gather[i].numel()))
-        for i, layer in self.layer_steps:
+        for step_k, (i, layer) in enumerate(self.layer_steps):
             # Scripted ModuleLists have no Python indexing; children are named by position.
             block = getattr(getattr(self.rwkv_modules, str(i)).blocks, str(layer))
             if exact:
@@ -425,6 +487,8 @@ class VariantSrsRWKV(SrsRWKV):
                 x = ExactIndexCopy.apply(x, fused_targets[i], kept)
             else:
                 x = x.index_copy(0, fused_targets[i], flat.index_select(0, fused_positions[i]))
+            if self.ex08_on and step_k in self.ex08_tap_steps:   # EX08: the shared representation after this step
+                self._ex08_store[step_k] = x
         return x
 
     @FunctionType

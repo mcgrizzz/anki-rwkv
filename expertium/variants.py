@@ -150,6 +150,13 @@ def fork_config():
                           head_fc_mult=4, features_fc_mult=4)
 
 
+# EX08 (artifacts/ex/ex08/design.md on branch ex08): Small (w64) plus a zero-initialised curve adapter that adds a
+# 64-d correction to the curve head's input only. "final" reads the final residual (the shared representation after the
+# last layer step); "taps" reads the shared representation after the last layer step of each of the five streams. The
+# keys are new names, so every existing preset builds exactly as before (no parameter, module or branch is added).
+EX08_PRESETS = {"w64-ex08f": "final", "w64-ex08t": "taps"}
+
+
 def preset(name):
     if name == "iter36":
         return VariantConfig(name="iter36", base=DEFAULT_ANKI_RWKV_CONFIG)
@@ -176,6 +183,8 @@ def preset(name):
     if lanes:   # SM137: <preset>-v{V}k{K}, the card and note state cut to V value x K key lanes per head
         return replace(preset(lanes.group(1)), name=name, state_value_lanes=int(lanes.group(2)),
                        state_key_lanes=int(lanes.group(3)))
+    if name in EX08_PRESETS:
+        return replace(preset("w64"), name=name, extra={"ex08": EX08_PRESETS[name]})
     if name in SM77_PRESETS:
         # SM77: the small model (w64) plus the tiny additions; a preset name, so the scorer's TAG=KIND:ARCH:PATH takes it
         return replace(preset("w64"), name=name, **SM77_PRESETS[name])
