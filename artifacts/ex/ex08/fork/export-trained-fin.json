@@ -1,0 +1,24 @@
+{
+ "master": "/mnt/bulk/ML/anki-rwkv-work/scratch/ex08/train/ex08-fin/master.pth",
+ "master_sha256": "6c7829c3d9a1264dfd08cdb9f5efcbe19324a2c7b8180b6f62548b712f9f8537",
+ "trunk_tensors": 420,
+ "trunk_sha256": "180aa5f1a4b8a415e8c3b49365da0f1ba48aa29c693c1ade02f2fc173666ba58",
+ "adapter_tensors": {
+  "ex08_adapter.fc1.weight": [
+   96,
+   64
+  ],
+  "ex08_adapter.fc1.bias": [
+   96
+  ],
+  "ex08_adapter.fc2.weight": [
+   64,
+   96
+  ],
+  "ex08_adapter.fc2.bias": [
+   64
+  ]
+ },
+ "adapter_sha256": "c3f9d4f363d4db720bd85ff7efb0b9137456e1b920f2855a63bc54691e7a2cc7",
+ "adapter_fc2_absmax": 0.05738874152302742
+}

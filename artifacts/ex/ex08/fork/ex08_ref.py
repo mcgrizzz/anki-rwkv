@@ -117,10 +117,10 @@ def cmd_fixture(a):
             ref.append({"weights": softmax(h["w_logits"]), "s_raw": h["s_raw"], "d_raw": h["d_raw"], "p_curve": p,
                         "buttons": rating})
             if not a.adapter:   # published fp32: [p_imm, 4 buttons, p_curve(elapsed), sweep...]
-                pub = max(pub, abs(row["fp32"][5] - p), max(abs(row["fp32"][1 + j] - rating[j]) for j in range(4)))
+                pub = max(pub, float(abs(row["fp32"][5] - p)), float(max(abs(row["fp32"][1 + j] - rating[j]) for j in range(4))))
     out = {"rows": len(ref), "adapter": a.adapter, "taps": getattr(m, "taps", None)}
     if not a.adapter:
-        out["reference_vs_published_fp32_max_abs"] = pub
+        out["reference_vs_published_fp32_max_abs"] = pub   # meaningful for the untrained base trunk only
     if a.fork:
         fork = json.loads(Path(a.fork).read_text())
         assert len(fork["rows"]) == len(ref)

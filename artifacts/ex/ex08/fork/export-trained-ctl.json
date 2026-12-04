@@ -1,0 +1,6 @@
+{
+ "master": "/mnt/bulk/ML/anki-rwkv-work/scratch/ex08/train/ex08-ctl/master.pth",
+ "master_sha256": "4f1995c2bbfaefe034676cbbb7c4e33a6838c739155e309f6182ef79822ea5d9",
+ "trunk_tensors": 420,
+ "trunk_sha256": "415eb2f49dea41a18558bc8114480e0d9610458ee5eb4ebb635161a26bad4d91"
+}

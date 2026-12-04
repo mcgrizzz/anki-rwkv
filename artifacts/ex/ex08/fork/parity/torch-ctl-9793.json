@@ -1,0 +1,13 @@
+{
+ "user": 9793,
+ "rows": 2269,
+ "curve_labelled_rows": 1002,
+ "arch": "w64",
+ "taps": null,
+ "torch_vs_reference_max_abs": {
+  "weights": 4.76837158203125e-07,
+  "s_raw": 6.4373016357421875e-06,
+  "d_raw": 3.337860107421875e-06,
+  "p_curve": 3.218735248333715e-07
+ }
+}
