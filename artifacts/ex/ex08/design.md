@@ -203,3 +203,15 @@ The discrepancy is consistent with cross-platform GPU numerics in the int8 state
 - **Reported, no rule:** the release SM118 at REF on the same users against upstream's committed SM148 rows, as the platform reference.
 
 Nothing else changes. All three arms start from the same rebuilt checkpoint and are scored on this platform, so the screen's comparisons do not depend on the cross-platform offset. Only the report-only "vs base (committed rows)" lines do, at this scale.
+
+## Amendment A2 (2026-12-04, while AT was being scored, before the screen report ran; no arm comparison had been computed or read)
+
+**Finding** (fork parity work, `fork/NOTES.md`):
+- The app runs sm195th from `weights.f32.bin` at **float32 weights**. int8-quantised linears exist only in test builds, and nothing in the app reads `weights.int8.bin`.
+- Its default state format resolves to the low-rank int6 codec, i.e. F6's state.
+- §2's statement that the deployment uses "int8 per-channel weights" is therefore wrong. Upstream's F6 label `w8+lr2.16.4q6x8` combines int8 weights with the shipped state codec.
+
+**Change:**
+- **The registered rules are unchanged:** REF and F6 as in §7.
+- **Added, report only:** C1, AF and AT scored at **`fp32+lr2.16.4q6x8`** (float32 weights with the shipped state codec, the app's configuration) on the 732 set. AF vs C1, AT vs C1 and AT vs AF are reported with the same statistic and CIs, with no rule.
+- If this format disagrees in direction with the registered F6 verdict, the report says so.
