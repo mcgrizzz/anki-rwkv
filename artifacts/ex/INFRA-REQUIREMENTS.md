@@ -133,3 +133,11 @@ This is a record, not a plan of work: framework development stays out of the exp
     - `cd DIR && nohup CMD &` backgrounds the whole list, `cd` included, so the next command runs in the old directory.
     - The queue accepts the `gpu1` claim only when `R01_EXTRA_CLAIMS=gpu1` is exported in the launcher's own environment; `env.sh` sourced inside the ticket is too late. A lane failed at registration while the other lane was already training.
     - Need: a launcher template that sources the environment first, uses absolute paths, and checks every claim with a dry registration before the first ticket.
+
+## The shipped format of a model (lesson from EX08's fork parity)
+
+31. **"Shipped format" is defined in two places that disagree on the weights.**
+    - The research scorer's shipped-format labels for Small and Big (F6 = `w8+lr2.16.4q6x8`) use int8 per-channel weights. The fork app loads `sm195th/weights.f32.bin` (`qt/aqt/rwkv_model.py`, the `RWKV_NEXT_*` map) and keeps float32 weights; quantised (packed) linears exist only in test builds. The low-rank int6 state is the same in both.
+    - So a "deployment codec" check run through the scorer's F6 label tests int8 weights that the app does not use.
+    - Need: one machine-readable record per model of what the app runs (weight file and precision, state policy as resolved by `precision.rs`), read by both the scorer's labels and the fork's tests, with a test that fails when they diverge.
+    - Also seen: a per-call replay dump that includes the five recurrent states is about 90 KB per row (2.3 GB for a 25k-review user). Identity harnesses should hash per-row outputs instead of storing them.
