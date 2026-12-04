@@ -1,0 +1,35 @@
+{
+ "adapter_output": {
+  "fin": {
+   "rows": 27369,
+   "median_ratio": 0.009629053063690662,
+   "p90_ratio": 0.014806863851845264,
+   "max_ratio": 0.058508098125457764,
+   "fc2_weight_absmax": 0.05738874152302742
+  },
+  "tap": {
+   "rows": 27369,
+   "median_ratio": 0.010148990899324417,
+   "p90_ratio": 0.012733027338981628,
+   "max_ratio": 0.04229271784424782,
+   "fc2_weight_absmax": 0.04117824509739876
+  }
+ },
+ "training_loss_last_10pct_phase_b": {
+  "ctl": {
+   "log_lines": 5,
+   "instant_ce": 0.5475559999999999,
+   "curve": 0.295704
+  },
+  "fin": {
+   "log_lines": 5,
+   "instant_ce": 0.54756,
+   "curve": 0.295696
+  },
+  "tap": {
+   "log_lines": 5,
+   "instant_ce": 0.547558,
+   "curve": 0.295702
+  }
+ }
+}

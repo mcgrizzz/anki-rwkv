@@ -1,0 +1,3 @@
+02c924d9488a477bf210091fea3af18ccde9b96628b66b0848fb3d8633ffa992  /mnt/bulk/ML/anki-rwkv-work/scratch/ex08/rows-app/rows-af.jsonl
+9b51e19c07b687df1b32bc085e8f585a65abd9f39b15327f5a04079ada34732a  /mnt/bulk/ML/anki-rwkv-work/scratch/ex08/rows-app/rows-at.jsonl
+d55938d096487536873c1e99fddd58186b9044314ceb88e5abedb681778e2ee2  /mnt/bulk/ML/anki-rwkv-work/scratch/ex08/rows-app/rows-c1.jsonl
