@@ -108,3 +108,11 @@ This is a record, not a plan of work: framework development stays out of the exp
 25. **Correctness references should run at higher precision than the thing they check, with tie handling defined up front.**
     - EX07's exact-inverse reference ran in f32. It disagreed with the deployed search at an exact f32 tie, and the explanation rule needed a documented amendment (A1) before the accuracy run.
     - Need: reference inverses and evaluations in f64 by default; equality rules that state how exact ties at rounding boundaries are counted.
+
+## Fork worktrees (lesson from the Big cache cleanup)
+
+26. **A fork worktree needs a setup script, not hand steps.**
+    - A new `git worktree` of the fork has empty `ftl/core-repo` and `ftl/qt-repo` submodules, so `anki_i18n`'s build script panics (`gather.rs:78`, file not found). Copying the populated submodules from the main checkout works (same commits), but the copied `.git` gitfiles point to a path that does not exist from the worktree and break `git status` until removed.
+    - A relative `CARGO_TARGET_DIR` resolves after the script's `cd`, so the first build went into a stray directory inside the worktree.
+    - `pkill -f <pattern>` run over ssh matched the ssh session's own command line and killed it, leaving the stray build running.
+    - Need: one script that creates the worktree, fills the submodules without a download (or `git submodule update --init` from a local mirror), sets an absolute per-worktree target dir seeded from the main target, and stops jobs by recorded PID only.
