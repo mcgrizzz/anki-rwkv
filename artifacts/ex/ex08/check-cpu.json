@@ -1,0 +1,301 @@
+{
+ "base": "/mnt/bulk/ML/anki-rwkv-work/scratch/ex08/rebuilt/master.pth",
+ "users": "5944,9348",
+ "max_reviews": 3000,
+ "P1_flag_off_equals_stock": {
+  "5944/eval": {
+   "outputs_equal": true,
+   "loss_equal": true,
+   "grads_equal": true,
+   "grads_compared": 354
+  },
+  "5944/train": {
+   "outputs_equal": true,
+   "loss_equal": true,
+   "grads_equal": true,
+   "grads_compared": 354
+  },
+  "9348/eval": {
+   "outputs_equal": true,
+   "loss_equal": true,
+   "grads_equal": true,
+   "grads_compared": 354
+  },
+  "9348/train": {
+   "outputs_equal": true,
+   "loss_equal": true,
+   "grads_equal": true,
+   "grads_compared": 354
+  },
+  "pass": true
+ },
+ "P2_ctl_builder_equals_stock": {
+  "5944/eval": {
+   "outputs_equal": true,
+   "loss_equal": true,
+   "grads_equal": true,
+   "grads_compared": 354
+  },
+  "5944/train": {
+   "outputs_equal": true,
+   "loss_equal": true,
+   "grads_equal": true,
+   "grads_compared": 354
+  },
+  "9348/eval": {
+   "outputs_equal": true,
+   "loss_equal": true,
+   "grads_equal": true,
+   "grads_compared": 354
+  },
+  "9348/train": {
+   "outputs_equal": true,
+   "loss_equal": true,
+   "grads_equal": true,
+   "grads_compared": 354
+  },
+  "pass": true
+ },
+ "P2_step_zero_fin_equals_ctl": {
+  "5944/eval": {
+   "outputs_equal": true,
+   "loss_equal": true,
+   "grads_equal": true,
+   "grads_compared": 354
+  },
+  "5944/train": {
+   "outputs_equal": true,
+   "loss_equal": true,
+   "grads_equal": true,
+   "grads_compared": 354
+  },
+  "9348/eval": {
+   "outputs_equal": true,
+   "loss_equal": true,
+   "grads_equal": true,
+   "grads_compared": 354
+  },
+  "9348/train": {
+   "outputs_equal": true,
+   "loss_equal": true,
+   "grads_equal": true,
+   "grads_compared": 354
+  },
+  "pass": true,
+  "adapter_grad_absmax_first_key": {
+   "ex08_adapter.fc1.weight": 0.0,
+   "ex08_adapter.fc1.bias": 0.0,
+   "ex08_adapter.fc2.weight": 0.004180908203125,
+   "ex08_adapter.fc2.bias": 0.003265380859375
+  }
+ },
+ "P2_step_zero_tap_equals_ctl": {
+  "5944/eval": {
+   "outputs_equal": true,
+   "loss_equal": true,
+   "grads_equal": true,
+   "grads_compared": 354
+  },
+  "5944/train": {
+   "outputs_equal": true,
+   "loss_equal": true,
+   "grads_equal": true,
+   "grads_compared": 354
+  },
+  "9348/eval": {
+   "outputs_equal": true,
+   "loss_equal": true,
+   "grads_equal": true,
+   "grads_compared": 354
+  },
+  "9348/train": {
+   "outputs_equal": true,
+   "loss_equal": true,
+   "grads_equal": true,
+   "grads_compared": 354
+  },
+  "pass": true,
+  "adapter_grad_absmax_first_key": {
+   "ex08_adapter.fc1.weight": 0.0,
+   "ex08_adapter.fc1.bias": 0.0,
+   "ex08_adapter.fc2.weight": 0.0032958984375,
+   "ex08_adapter.fc2.bias": 0.003265380859375
+  }
+ },
+ "P2_build_leaves_global_rng": true,
+ "P3_taps": {
+  "w64-ex08f": {
+   "taps": [
+    12
+   ],
+   "layer_steps": [
+    [
+     1,
+     3
+    ]
+   ],
+   "each_tap_is_last_step_of_its_stream": true,
+   "taps_equal_recomputation": true,
+   "final_equals_recomputation": true,
+   "stored": [
+    12
+   ]
+  },
+  "w64-ex08t": {
+   "taps": [
+    5,
+    12,
+    2,
+    10,
+    11
+   ],
+   "layer_steps": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "each_tap_is_last_step_of_its_stream": true,
+   "taps_equal_recomputation": true,
+   "final_equals_recomputation": true,
+   "stored": [
+    2,
+    5,
+    10,
+    11,
+    12
+   ]
+  },
+  "pass": true
+ },
+ "P4_curve_only": {
+  "w64-ex08f": {
+   "ahead_logits": {
+    "equal": true,
+    "max_abs_diff": 0.0
+   },
+   "w": {
+    "equal": false,
+    "max_abs_diff": 0.19410377740859985
+   },
+   "w_log_p": {
+    "equal": false,
+    "max_abs_diff": 1.0114445686340332
+   },
+   "p_logits": {
+    "equal": true,
+    "max_abs_diff": 0.0
+   },
+   "s_raw": {
+    "equal": false,
+    "max_abs_diff": 2.661038637161255
+   },
+   "d_raw": {
+    "equal": false,
+    "max_abs_diff": 1.1665892601013184
+   },
+   "pass": true
+  },
+  "w64-ex08t": {
+   "ahead_logits": {
+    "equal": true,
+    "max_abs_diff": 0.0
+   },
+   "w": {
+    "equal": false,
+    "max_abs_diff": 0.15442615747451782
+   },
+   "w_log_p": {
+    "equal": false,
+    "max_abs_diff": 0.7885866165161133
+   },
+   "p_logits": {
+    "equal": true,
+    "max_abs_diff": 0.0
+   },
+   "s_raw": {
+    "equal": false,
+    "max_abs_diff": 3.8837549686431885
+   },
+   "d_raw": {
+    "equal": false,
+    "max_abs_diff": 1.7337977886199951
+   },
+   "pass": true
+  },
+  "pass": true
+ },
+ "P5_causality": {
+  "w64-ex08f": {
+   "rows": 5251,
+   "cut": 2625,
+   "before_cut_equal": true,
+   "after_cut_changed": true,
+   "pass": true
+  },
+  "w64-ex08t": {
+   "rows": 5251,
+   "cut": 2625,
+   "before_cut_equal": true,
+   "after_cut_changed": true,
+   "pass": true
+  },
+  "pass": true
+ },
+ "P6_row_alignment": {
+  "curve_rows": 2495,
+  "query_rows": 2251,
+  "curve_label_time_equals_show_time_elapsed": 2495,
+  "curve_rows_whose_labelled_review_has_a_query_row": 2251,
+  "query_row_after_curve_row": 2251,
+  "pass": true
+ },
+ "P8_scorer": {
+  "w64-ex08f": {
+   "adapter_weights_quantized_by_w8": [
+    "ex08_adapter.fc1.weight",
+    "ex08_adapter.fc2.weight"
+   ],
+   "scorer_curve_log_loss": 0.08034848421812057,
+   "model_curve_loss": 0.08034849166870117,
+   "scorer_rating_ce": 0.5433771014213562,
+   "model_instant_ce": 0.543377161026001,
+   "curve_abs_diff": 7.450580596923828e-09,
+   "instant_abs_diff": 5.960464477539063e-08,
+   "pass": true,
+   "note": "scorer on the GPU (fp32 weights and state), model loss on the CPU (fp32)"
+  },
+  "w64-ex08t": {
+   "adapter_weights_quantized_by_w8": [
+    "ex08_adapter.fc1.weight",
+    "ex08_adapter.fc2.weight"
+   ],
+   "scorer_curve_log_loss": 0.0814678817987442,
+   "model_curve_loss": 0.08146786689758301,
+   "scorer_rating_ce": 0.5433771014213562,
+   "model_instant_ce": 0.543377161026001,
+   "curve_abs_diff": 1.4901161193847656e-08,
+   "instant_abs_diff": 5.960464477539063e-08,
+   "pass": true,
+   "note": "scorer on the GPU (fp32 weights and state), model loss on the CPU (fp32)"
+  },
+  "pass": true
+ },
+ "pass_P1_P6_P8": true
+}

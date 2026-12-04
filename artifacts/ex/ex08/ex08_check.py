@@ -92,6 +92,9 @@ def compare(ra, rb, base_only=True):
 
 def probe(tree, builder, arm, arch, a, name):
     path = Path(a.data_out) / f"probe-{name}.pt"
+    import torch
+    if path.exists():   # a completed probe of this run (CPU, deterministic) is reused
+        return torch.load(path, weights_only=False)
     env = dict(os.environ, CUDA_VISIBLE_DEVICES="", SM179_INPUTS="session", PYTORCH_JIT="0", RWKV_NO_JIT="1")
     subprocess.run([PY, str(HERE), "probe", "--root", tree, "--builder", builder, "--arm", arm, "--arch", arch,
                     "--base", a.base, "--users", a.users, "--max-reviews", str(a.max_reviews), "--out", str(path)],
@@ -183,10 +186,12 @@ def cmd_cpu(a):
     # in-process checks on the EX08 run tree (fp32, eval)
     sys.path.insert(0, a.run); os.chdir(a.run)
     from expertium import variants
-    rng0 = torch.random.get_rng_state()
-    for arch in ("w64-ex08f", "w64-ex08t"):
+    states = {}
+    for arch in ("w64", "w64-ex08f", "w64-ex08t"):   # same seed -> the RNG state after building must not depend on EX08
+        torch.manual_seed(2025)
         variants.build(arch)
-    rep["P2_build_leaves_global_rng"] = torch.equal(rng0, torch.random.get_rng_state())
+        states[arch] = torch.random.get_rng_state()
+    rep["P2_build_leaves_global_rng"] = all(torch.equal(states["w64"], states[k]) for k in ("w64-ex08f", "w64-ex08t"))
     u = int(a.users.split(",")[0])
     b = batch_for(Path(a.run), u, a.max_reviews, 2025)
     # P3 taps
@@ -242,19 +247,28 @@ def cmd_cpu(a):
     p5["pass"] = all(v["pass"] for v in p5.values() if isinstance(v, dict))
     rep["P4_curve_only"] = p4
     rep["P5_causality"] = p5
-    # P6 row alignment
+    # P6 row alignment: curve-labelled rows are update rows (is_query 0); their label time is the labelled review's
+    # show-time elapsed floor(max(elapsed_seconds - duration / 1000, 0)) from the revlog; where the labelled review has a
+    # query row (in the batch window), that query row comes after the curve row. (Query rows carry no label time.)
+    import math
+    import pandas as pd
+    from scripts import compress_common as cc
+    rev = pd.read_parquet(cc.data_path() / "revlogs" / f"user_id={u}", columns=["elapsed_seconds", "duration"])
     lab = b.labels.reshape(-1, b.labels.shape[-1]).float()
     th = b.label_review_th.reshape(-1).long()
-    curve_rows = torch.nonzero((lab[:, 4] == 1) & (lab[:, 6] == 0)).squeeze(-1)
-    query_rows = torch.nonzero((lab[:, 4] == 1) & (lab[:, 6] == 1)).squeeze(-1)
-    qpos = {int(th[r]): int(r) for r in query_rows}
-    matched = [r for r in curve_rows.tolist() if int(th[r]) in qpos]
+    curve_rows = torch.nonzero((lab[:, 4] == 1) & (lab[:, 6] == 0)).squeeze(-1).tolist()
+    query_rows = torch.nonzero((lab[:, 4] == 1) & (lab[:, 6] == 1)).squeeze(-1).tolist()
+    qpos = {int(th[r]): r for r in query_rows}
+    es, du = rev["elapsed_seconds"].to_numpy(), rev["duration"].to_numpy()
+    want = lambda L: float(math.floor(max(es[L - 1] - du[L - 1] / 1000.0, 0)))
+    time_ok = sum(1 for r in curve_rows if float(lab[r, 0]) == want(int(th[r])))
+    with_q = [r for r in curve_rows if int(th[r]) in qpos]
     rep["P6_row_alignment"] = {
-        "curve_rows": len(curve_rows), "query_rows": len(query_rows), "curve_rows_with_query_of_same_review": len(matched),
-        "query_after_curve_row_all": all(qpos[int(th[r])] > r for r in matched),
-        "label_elapsed_equal_all": all(float(lab[r, 0]) == float(lab[qpos[int(th[r])], 0]) for r in matched),
-        "pass": len(matched) == len(curve_rows) and all(qpos[int(th[r])] > r for r in matched)
-        and all(float(lab[r, 0]) == float(lab[qpos[int(th[r])], 0]) for r in matched)}
+        "curve_rows": len(curve_rows), "query_rows": len(query_rows),
+        "curve_label_time_equals_show_time_elapsed": time_ok,
+        "curve_rows_whose_labelled_review_has_a_query_row": len(with_q),
+        "query_row_after_curve_row": sum(1 for r in with_q if qpos[int(th[r])] > r),
+        "pass": time_ok == len(curve_rows) and all(qpos[int(th[r])] > r for r in with_q) and len(with_q) == len(query_rows)}
     # P8 scorer: w8 names include the adapter; CPU fp32 scorer row = model loss, non-zero adapter
     from scripts import compress_quant as cq
     p8 = {}
@@ -266,7 +280,9 @@ def cmd_cpu(a):
         rows = Path(a.data_out) / f"p8-{tag}-rows.jsonl"
         rows.unlink(missing_ok=True)
         uf = Path(a.data_out) / "p8-user.json"; uf.write_text(json.dumps({"users": [a.eval_user]}))
-        env = dict(os.environ, CUDA_VISIBLE_DEVICES="", SM179_INPUTS="session", PYTORCH_JIT="0")
+        # the scorer's WKV kernels need CUDA even at fp32: the scorer runs on the GPU of the ticket (EX_GPU)
+        env = dict(os.environ, CUDA_VISIBLE_DEVICES=os.environ.get("EX08_SCORER_GPU", "0"), SM179_INPUTS="session",
+                   PYTORCH_JIT="0")
         for k in ("RWKV_DELETED_CARDS", "EXPERTIUM_END_TO_START", "SM11_INPUTS", "SM189_ZERO_GATE", "SM189_WRITERS"):
             env.pop(k, None)
         subprocess.run([PY, "-X", "utf8", "scripts/small_model_heldout.py", "--pool", "732", "--users-file", str(uf),
@@ -284,6 +300,7 @@ def cmd_cpu(a):
                     "instant_abs_diff": abs(row["instant_rating_cross_entropy"] - r["imm"])}
         p8[arch]["pass"] = (len(p8[arch]["adapter_weights_quantized_by_w8"]) == 2 and p8[arch]["curve_abs_diff"] <= 1e-6
                             and p8[arch]["instant_abs_diff"] <= 1e-6)
+        p8[arch]["note"] = "scorer on the GPU (fp32 weights and state), model loss on the CPU (fp32)"
     p8["pass"] = all(v["pass"] for v in p8.values() if isinstance(v, dict))
     rep["P8_scorer"] = p8
     rep["pass_P1_P6_P8"] = all(rep[k]["pass"] for k in rep if k.startswith(("P1", "P2_ctl", "P2_step", "P3", "P4", "P5",

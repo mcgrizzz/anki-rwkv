@@ -1,0 +1,25 @@
+{
+ "users": "5944,9348",
+ "max_reviews": 3000,
+ "ctl_equals_sm195_ctl": true,
+ "ctl_moved_from_base": true,
+ "fin": {
+  "adapter_parameters": 12448,
+  "built_arch": "w64-ex08f",
+  "steps": 2,
+  "fc2_nonzero": true,
+  "fc2_absmax": 0.0022508385591208935,
+  "base_keys_equal_ctl_keys": true,
+  "max_abs_diff_vs_ctl": 0.0003101825714111328
+ },
+ "tap": {
+  "adapter_parameters": 12384,
+  "built_arch": "w64-ex08t",
+  "steps": 2,
+  "fc2_nonzero": true,
+  "fc2_absmax": 0.002250830177217722,
+  "base_keys_equal_ctl_keys": true,
+  "max_abs_diff_vs_ctl": 0.0003028064966201782
+ },
+ "pass": true
+}

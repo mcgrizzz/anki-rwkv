@@ -55,8 +55,9 @@ if [ "$STAGE" -le 1 ]; then
   for arm in ctl fin tap; do C="$C && $(train_cmd $arm smoke-$arm 6810)"; done
   rm -f $G/smoke-rows-*.jsonl
   ticket 0 40 "smoke G0-G2" "$C" || { log "smoke tickets FAILED"; echo "EX08 STOP"; exit 1; }
-  $PY $E/ex08_gcheck.py g0 --ours $G/smoke-rows-base.jsonl --committed $COMMITTED --users $SMOKE --out $G/check-g0.json \
-    || { log "G0 FAILED: the rebuilt checkpoint does not reproduce SM195 th-ctl"; commit "EX08 smoke: G0 failed (stop before training)" artifacts/ex/ex08/gpu; echo "EX08 STOP"; exit 1; }
+  # G0 (amendment A1): the 23-user calibration (ex08-g0cal.sh) must have passed
+  python3 -c "import json,sys; sys.exit(0 if json.load(open('$G/check-g0-calibration.json'))['pass'] else 1)" \
+    || { log "G0 (A1 calibration) not passed; stop"; echo "EX08 STOP"; exit 1; }
   $PY $E/ex08_gcheck.py g1 --base-rows $G/smoke-rows-base.jsonl --arm-rows $G/smoke-rows-af.jsonl $G/smoke-rows-at.jsonl --users $SMOKE --out $G/check-g1.json \
     || { log "G1 FAILED"; commit "EX08 smoke: G1 failed (stop before training)" artifacts/ex/ex08/gpu; echo "EX08 STOP"; exit 1; }
   python3 - > $G/check-g2.json <<PYEOF
