@@ -116,3 +116,20 @@ This is a record, not a plan of work: framework development stays out of the exp
     - A relative `CARGO_TARGET_DIR` resolves after the script's `cd`, so the first build went into a stray directory inside the worktree.
     - `pkill -f <pattern>` run over ssh matched the ssh session's own command line and killed it, leaving the stray build running.
     - Need: one script that creates the worktree, fills the submodules without a download (or `git submodule update --init` from a local mirror), sets an absolute per-worktree target dir seeded from the main target, and stops jobs by recorded PID only.
+
+## Session-input models and upstream checkpoints (lessons from EX08 setup)
+
+27. **Session-input models need a second dataset export, and nothing says so until a worker crashes.**
+    - Every session-input model (SM179 and later: the next family's Small, Tiny and Big) reads `review_time` from the show-time export `anki-revlogs-10k-id` (pinned revision `93a7e824…`) through `SM179_TIME_DATA`, next to the answer-time training export. Our server had only the answer-time export; the first trainer worker failed on a missing column, and pointing the main data path at the show-time export instead fails another assertion (`add_queries`: `review_time not found`).
+    - The two exports also store rows in different orders; positional comparisons are wrong (they align by the parquet row index).
+    - Need: the data manifest (item 1) lists both exports with revisions, and a preflight that loads one user through `get_rwkv_data` in the run's input mode before any ticket.
+28. **Upstream checkpoints cannot be verified by file hash once rebuilt.**
+    - SM195 th-ctl's `master.pth` exists only in the upstream owner's workspace. Rebuilding it from the fork package's `weights.f32.bin` gives the same 420 tensors and the same byte size, but a different sha256: `torch.save` writes a per-file `serialization_id` that includes `std::hash` of the record names, which differs between platforms.
+    - Need: a tensor-level checksum (sha256 of each tensor's bytes, in state-dict order) recorded next to every pinned checkpoint, so a rebuilt or re-saved file can be checked exactly.
+29. **Cross-platform scorer rows differ by up to about 1e-5 per user on the curve head.**
+    - With identical tensors and inputs, this GPU reproduces upstream's committed rows to a mean of about 1e-6 but up to 1.4e-5 on one user's curve at REF (the release SM118, from its original file, shows the same pattern at up to 4e-6). Tolerances calibrated on one machine (SM195's 3e-6 per user) are too tight across machines.
+    - Need: reproduction gates stated as a mean and a maximum over a seeded user sample, with a known-checkpoint platform reference scored alongside.
+30. **Launcher pitfalls seen twice in one session.**
+    - `cd DIR && nohup CMD &` backgrounds the whole list, `cd` included, so the next command runs in the old directory.
+    - The queue accepts the `gpu1` claim only when `R01_EXTRA_CLAIMS=gpu1` is exported in the launcher's own environment; `env.sh` sourced inside the ticket is too late. A lane failed at registration while the other lane was already training.
+    - Need: a launcher template that sources the environment first, uses absolute paths, and checks every claim with a dry registration before the first ticket.
