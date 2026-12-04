@@ -1,0 +1,188 @@
+From 13adce1eb0fd3624344d2c22f9ec8aa12a04f433 Mon Sep 17 00:00:00 2001
+From: mcgrizzz <mcgrizzz@users.noreply.github.com>
+Date: Fri, 4 Dec 2026 13:14:00 -0500
+Subject: [PATCH] RWKV: cross-build state-cache compatibility check (test only,
+ ignored): write a store segment, restore it and continue the live replay
+
+---
+ rslib/src/rwkv/cache_compat_bench.rs | 153 +++++++++++++++++++++++++++
+ rslib/src/rwkv/engine.rs             |   3 +
+ 2 files changed, 156 insertions(+)
+ create mode 100644 rslib/src/rwkv/cache_compat_bench.rs
+
+diff --git a/rslib/src/rwkv/cache_compat_bench.rs b/rslib/src/rwkv/cache_compat_bench.rs
+new file mode 100644
+index 000000000..be3bc576c
+--- /dev/null
++++ b/rslib/src/rwkv/cache_compat_bench.rs
+@@ -0,0 +1,153 @@
++// Copyright: Anki Software, LLC and contributors
++// License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
++
++//! Cross-build runtime-cache compatibility check (test only, ignored; run by
++//! hand). The same file runs on the release commit and on the cache-cleanup
++//! branch, so each build can read the other's state-cache store.
++//!
++//! ANKI_RWKV_TS_INPUT / ANKI_RWKV_TS_WEIGHTS / ANKI_RWKV_TS_OUTPUT as in
++//! time_scale_bench.rs.
++//!
++//! write: replays the first half of the rows on the live path, then writes a
++//! full state-cache store segment (`write_warm_up_state_checkpoint`, as the app
++//! does) to OUTPUT/store.sqlite and the runtime blob to OUTPUT/blob.bin.
++//! read (ANKI_RWKV_CC_STORE = a store written by either build): restores the
++//! segment with `restore_warm_up_state_checkpoint`, as the app does at profile
++//! open; records success or the error; on success writes every restored curve's
++//! predictions and intervals (curves.bin), the re-emitted blob (reemit.bin),
++//! then continues the live replay over the second half (cont.bin, the same
++//! fields as time_scale_bench's live.bin).
++
++use super::time_scale_bench::ts_load;
++use super::time_scale_bench::ts_rows;
++use super::*;
++
++const GENERATION: &str = "bc-compat";
++
++fn live_step(inference: &mut RwkvInference, input: &ReviewInput, out: &mut Vec<u8>) {
++    let mut query = input.clone();
++    query.is_query = true;
++    query.ease = None;
++    query.duration_millis = None;
++    for row in [query, input.clone()] {
++        let owned = inference.warm_up_state(&row);
++        let state = ReviewState {
++            card: owned.card.as_deref(),
++            deck: owned.deck.as_deref(),
++            note: owned.note.as_deref(),
++            preset: owned.preset.as_deref(),
++            global: owned.global.as_deref(),
++        };
++        let output = inference.review(row, state).unwrap();
++        out.extend_from_slice(&output.retrievability.to_bits().to_le_bytes());
++        for value in [output.curve_retrievability, output.current_s90]
++            .iter()
++            .chain(&output.intervals)
++            .chain(&output.s90s)
++        {
++            out.extend_from_slice(&value.unwrap_or(f32::NAN).to_bits().to_le_bytes());
++        }
++        for p in output.button_probabilities {
++            out.extend_from_slice(&p.to_bits().to_le_bytes());
++        }
++        out.extend_from_slice(&output.current_interval.unwrap_or(u32::MAX).to_le_bytes());
++        for state in [
++            &output.card_state,
++            &output.deck_state,
++            &output.note_state,
++            &output.preset_state,
++            &output.global_state,
++        ] {
++            out.extend_from_slice(&(state.len() as u64).to_le_bytes());
++            out.extend_from_slice(state);
++        }
++    }
++}
++
++#[test]
++#[ignore]
++fn rwkv_cache_compat_write() {
++    let rows = ts_rows();
++    let output = PathBuf::from(std::env::var("ANKI_RWKV_TS_OUTPUT").unwrap());
++    fs::create_dir_all(&output).unwrap();
++    let Some(mut inference) = ts_load() else {
++        println!("weights do not match this engine; skipped");
++        return;
++    };
++    let half = rows.len() / 2;
++    let mut out = Vec::new();
++    for input in &rows[..half] {
++        live_step(&mut inference, input, &mut out);
++    }
++    let store = output.join("store.sqlite");
++    let _ = fs::remove_file(&store);
++    let segment = inference
++        .write_warm_up_state_checkpoint(
++            store, GENERATION, None, half as i64, half as i64, "compat", "compat", &[], &[], &[],
++            true, true,
++        )
++        .unwrap();
++    inference.finish_warm_up_state_checkpoints().unwrap();
++    fs::write(output.join("blob.bin"), inference.cache_state()).unwrap();
++    fs::write(output.join("first.bin"), &out).unwrap();
++    fs::write(
++        output.join("write.json"),
++        serde_json::to_vec_pretty(&serde_json::json!({
++            "rows": rows.len(), "half": half, "segment": segment,
++            "cached_curves": inference.curves.len(),
++        }))
++        .unwrap(),
++    )
++    .unwrap();
++}
++
++#[test]
++#[ignore]
++fn rwkv_cache_compat_read() {
++    let rows = ts_rows();
++    let output = PathBuf::from(std::env::var("ANKI_RWKV_TS_OUTPUT").unwrap());
++    fs::create_dir_all(&output).unwrap();
++    let store = PathBuf::from(std::env::var("ANKI_RWKV_CC_STORE").unwrap());
++    let Some(mut inference) = ts_load() else {
++        println!("weights do not match this engine; skipped");
++        return;
++    };
++    let half = rows.len() / 2;
++    let restored = inference.restore_warm_up_state_checkpoint(store, GENERATION, 1);
++    let mut result = serde_json::json!({
++        "restored": restored.is_ok(),
++        "error": restored.as_ref().err().map(|error| format!("{error:?}")),
++    });
++    if restored.is_ok() {
++        let mut ids: Vec<i64> = inference.curves.keys().copied().collect();
++        ids.sort_unstable();
++        let times = [
++            1.0_f32, 30.0, 60.0, 600.0, 3_600.0, 21_600.0, 86_400.0, 259_200.0, 604_800.0,
++            2_592_000.0, 7_776_000.0, 31_536_000.0, 315_360_000.0,
++        ];
++        let mut curves = Vec::new();
++        for id in &ids {
++            let curve = &inference.curves[id];
++            curves.extend_from_slice(&id.to_le_bytes());
++            for t in times {
++                curves.extend_from_slice(&predict_curve(curve, t).to_bits().to_le_bytes());
++            }
++            for target in [0.7_f32, 0.8, 0.9, 0.95, 0.97] {
++                for max in [36_500_u32, 365] {
++                    let days = interval_for_curve(curve, target, max).unwrap_or(u32::MAX);
++                    curves.extend_from_slice(&days.to_le_bytes());
++                }
++            }
++        }
++        fs::write(output.join("curves.bin"), &curves).unwrap();
++        fs::write(output.join("reemit.bin"), inference.cache_state()).unwrap();
++        let mut out = Vec::new();
++        for input in &rows[half..] {
++            live_step(&mut inference, input, &mut out);
++        }
++        fs::write(output.join("cont.bin"), &out).unwrap();
++        result["cached_curves"] = ids.len().into();
++        result["continued_rows"] = (rows.len() - half).into();
++    }
++    fs::write(output.join("read.json"), serde_json::to_vec_pretty(&result).unwrap()).unwrap();
++}
+diff --git a/rslib/src/rwkv/engine.rs b/rslib/src/rwkv/engine.rs
+index 4d09d24ee..a7c00ff98 100644
+--- a/rslib/src/rwkv/engine.rs
++++ b/rslib/src/rwkv/engine.rs
+@@ -96,6 +96,9 @@ mod time_scale_bench;
+ #[path = "curve_path_bench.rs"]
+ mod curve_path_bench;
+ #[cfg(test)]
++#[path = "cache_compat_bench.rs"]
++mod cache_compat_bench;
++#[cfg(test)]
+ #[path = "weight_precision_bench.rs"]
+ mod weight_precision_bench;
+ 
+-- 
+2.56.0
+

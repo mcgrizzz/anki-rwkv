@@ -1,0 +1,258 @@
+From 78b028ec92ded81e6acce321a4262fd8a1683692 Mon Sep 17 00:00:00 2001
+From: mcgrizzz <mcgrizzz@users.noreply.github.com>
+Date: Fri, 4 Dec 2026 13:14:31 -0500
+Subject: [PATCH] RWKV: stop computing and caching the unread ahead logits of
+ the basis curve
+
+predict_curve has only ever read the basis weights: the ahead-logit head
+(head_ahead_logits, ahead_linear) was evaluated on every review and its 128
+outputs were kept in memory and in the runtime cache, but never used. The
+head is no longer loaded or evaluated and ReviewCurve drops the field.
+
+The runtime-cache layout is unchanged (ARWKVPROCSTATE4): the former
+ahead-logit slot is written empty, as power curves (Small, Tiny) always
+wrote it. Existing caches stay readable (the slot is skipped, no rebuild),
+and builds without this change read the new caches as before. A basis
+curve record shrinks from 1,033 to 521 bytes; power-curve records are
+byte-identical. Predictions are unchanged.
+---
+ rslib/src/rwkv/engine.rs | 118 ++++++++++++++++++++++++---------------
+ 1 file changed, 72 insertions(+), 46 deletions(-)
+
+diff --git a/rslib/src/rwkv/engine.rs b/rslib/src/rwkv/engine.rs
+index e3d57364a..f716c943f 100644
+--- a/rslib/src/rwkv/engine.rs
++++ b/rslib/src/rwkv/engine.rs
+@@ -4121,8 +4121,6 @@ struct SrsModel {
+     head_w_norm: Norm,
+     head_w_4: Linear,
+     w_linear: Option<Linear>,
+-    head_ahead_0: Option<Linear>,
+-    ahead_linear: Option<Linear>,
+     power_heads: Option<[Linear; 3]>,
+     head_p_0: Linear,
+     p_linear: Linear,
+@@ -4226,16 +4224,6 @@ impl SrsModel {
+             } else {
+                 Some(weights.linear("w_linear", HEAD_DIM, NUM_CURVES, true)?)
+             },
+-            head_ahead_0: if SMALL_MODEL {
+-                None
+-            } else {
+-                Some(weights.linear("head_ahead_logits.0", D_MODEL, HEAD_DIM, true)?)
+-            },
+-            ahead_linear: if SMALL_MODEL {
+-                None
+-            } else {
+-                Some(weights.linear("ahead_linear", HEAD_DIM, NUM_CURVES, true)?)
+-            },
+             power_heads: if SMALL_MODEL {
+                 Some([
+                     weights.named_linear("gru_w_weight", "gru_w_bias", HEAD_DIM, 3)?,
+@@ -4473,19 +4461,14 @@ impl SrsModel {
+         if let Some([w, s, d]) = &self.power_heads {
+             return ReviewCurve {
+                 weights: softmax(&w.apply(&head_w)),
+-                ahead_logits: vec![],
+                 power: Some((s.apply(&head_w), d.apply(&head_w))),
+             };
+         }
+-        let weights = softmax(&self.w_linear.as_ref().unwrap().apply(&head_w));
+-
+-        let mut ahead = self.head_ahead_0.as_ref().unwrap().apply(prehead_x);
+-        relu_in_place(&mut ahead);
+-        let ahead_logits = self.ahead_linear.as_ref().unwrap().apply(&ahead);
+-
++        // The checkpoint's ahead-logit head (`head_ahead_logits`,
++        // `ahead_linear`) is not evaluated: `predict_curve` never read its
++        // output, so the curve stays the monotone basis mixture.
+         ReviewCurve {
+-            ahead_logits,
+-            weights,
++            weights: softmax(&self.w_linear.as_ref().unwrap().apply(&head_w)),
+             power: None,
+         }
+     }
+@@ -4877,7 +4860,6 @@ struct ReviewHeads {
+ 
+ #[derive(Clone)]
+ struct ReviewCurve {
+-    ahead_logits: Vec<f32>,
+     weights: Vec<f32>,
+     power: Option<(Vec<f32>, Vec<f32>)>,
+ }
+@@ -4890,7 +4872,7 @@ impl ReviewCurve {
+     }
+ 
+     fn cache_state_len(&self) -> usize {
+-        9 + 4 * (self.ahead_logits.len() + self.weights.len())
++        9 + 4 * self.weights.len()
+             + self
+                 .power
+                 .as_ref()
+@@ -4899,7 +4881,10 @@ impl ReviewCurve {
+ 
+     fn write_cache_state_to(&self, out: &mut impl io::Write) -> io::Result<()> {
+         out.write_all(&[u8::from(self.power.is_some())])?;
+-        write_state_cache_f32_slice(out, &self.ahead_logits)?;
++        // Former ahead-logit slot, kept empty so the layout stays the one every
++        // reader of `ARWKVPROCSTATE4` parses (power curves always wrote it
++        // empty).
++        write_state_cache_f32_slice(out, &[])?;
+         write_state_cache_f32_slice(out, &self.weights)?;
+         if let Some((s, d)) = &self.power {
+             write_state_cache_f32_slice(out, s)?;
+@@ -4910,7 +4895,9 @@ impl ReviewCurve {
+ 
+     fn read_cache_state(cursor: &mut Cursor<'_>) -> io::Result<Self> {
+         let power = cursor.u8()?;
+-        let ahead_logits = cursor.f32_vec()?;
++        // Caches written before the slot was emptied hold the unused ahead
++        // logits here; skip them.
++        cursor.skip_f32_vec()?;
+         let weights = cursor.f32_vec()?;
+         let power = match power {
+             0 => None,
+@@ -4922,11 +4909,7 @@ impl ReviewCurve {
+                 ))
+             }
+         };
+-        Ok(Self {
+-            ahead_logits,
+-            weights,
+-            power,
+-        })
++        Ok(Self { weights, power })
+     }
+ }
+ 
+@@ -12553,7 +12536,6 @@ order by e.id, e.cid
+     fn interval_for_curve_returns_max_when_target_not_reached() {
+         let curve = ReviewCurve {
+             power: None,
+-            ahead_logits: vec![20.0],
+             weights: vec![1.0],
+         };
+ 
+@@ -12565,7 +12547,6 @@ order by e.id, e.cid
+         weights[basis_index] = 1.0;
+         ReviewCurve {
+             power: None,
+-            ahead_logits: vec![0.0],
+             weights,
+         }
+     }
+@@ -12591,7 +12572,6 @@ order by e.id, e.cid
+     fn rwkv_crossings_already_at_target_use_one_second() {
+         let power_curve = ReviewCurve {
+             power: Some((vec![0.0], vec![0.0])),
+-            ahead_logits: vec![0.0],
+             weights: vec![1.0],
+         };
+         let one_second = 1.0 / SECONDS_PER_DAY as f32;
+@@ -12627,27 +12607,75 @@ order by e.id, e.cid
+     }
+ 
+     #[test]
+-    fn predict_curve_ignores_ahead_logits_and_is_monotonic() {
++    fn predict_curve_is_monotonic() {
+         let curve = ReviewCurve {
+             power: None,
+-            ahead_logits: vec![-20.0, 20.0, -20.0, 20.0],
+             weights: vec![0.2, 0.3, 0.5],
+         };
+-        let same_weights = ReviewCurve {
+-            power: None,
+-            ahead_logits: vec![20.0, -20.0, 20.0, -20.0],
+-            weights: curve.weights.clone(),
+-        };
+         let elapsed_seconds = [1.0, 60.0, 3_600.0, 86_400.0, 2_592_000.0];
+         let values = elapsed_seconds.map(|seconds| predict_curve(&curve, seconds));
+ 
+-        assert_eq!(
+-            values,
+-            elapsed_seconds.map(|seconds| predict_curve(&same_weights, seconds))
+-        );
+         assert!(values.windows(2).all(|pair| pair[0] >= pair[1]));
+     }
+ 
++    /// The curve record as caches written before the ahead-logit slot was
++    /// emptied store it: flag, ahead logits, weights, then the power vectors.
++    fn legacy_curve_cache_bytes(curve: &ReviewCurve, ahead_logits: &[f32]) -> Vec<u8> {
++        let mut out = vec![u8::from(curve.power.is_some())];
++        write_state_cache_f32_slice(&mut out, ahead_logits).unwrap();
++        write_state_cache_f32_slice(&mut out, &curve.weights).unwrap();
++        if let Some((s, d)) = &curve.power {
++            write_state_cache_f32_slice(&mut out, s).unwrap();
++            write_state_cache_f32_slice(&mut out, d).unwrap();
++        }
++        out
++    }
++
++    #[test]
++    fn curve_cache_skips_legacy_ahead_logits_and_keeps_the_layout() {
++        let basis = ReviewCurve {
++            power: None,
++            weights: (0..128)
++                .map(|index| (index as f32 * 0.37).sin().abs() / 64.0)
++                .collect(),
++        };
++        let power = ReviewCurve {
++            power: Some((vec![1.5, -0.25, 3.0], vec![0.1, -0.7, 0.4])),
++            weights: vec![0.2, 0.3, 0.5],
++        };
++        let legacy_ahead: Vec<f32> = (0..128).map(|index| index as f32 - 64.0).collect();
++        let elapsed_seconds = [1.0, 30.0, 600.0, 86_400.0, 2_592_000.0, 3.0e8];
++        for (curve, ahead) in [(&basis, &legacy_ahead[..]), (&power, &[][..])] {
++            let mut written = Vec::new();
++            curve.write_cache_state(&mut written);
++            // The written record is the legacy record with an empty ahead slot,
++            // so power curves (which always wrote it empty) are byte-identical.
++            assert_eq!(written, legacy_curve_cache_bytes(curve, &[]));
++            assert_eq!(written.len(), curve.cache_state_len());
++            for bytes in [written, legacy_curve_cache_bytes(curve, ahead)] {
++                let mut cursor = Cursor::new(&bytes);
++                let read = ReviewCurve::read_cache_state(&mut cursor).unwrap();
++                cursor.expect_end().unwrap();
++                assert_eq!(read.weights, curve.weights);
++                assert_eq!(read.power, curve.power);
++                for seconds in elapsed_seconds {
++                    assert_eq!(
++                        predict_curve(&read, seconds).to_bits(),
++                        predict_curve(curve, seconds).to_bits()
++                    );
++                }
++                for target in [0.7, 0.9, 0.97] {
++                    assert_eq!(
++                        interval_for_curve(&read, target, 36_500),
++                        interval_for_curve(curve, target, 36_500)
++                    );
++                }
++            }
++        }
++        // A basis record shrinks by the 128 dropped logits: 9 + 4 * 128 bytes.
++        assert_eq!(basis.cache_state_len(), 521);
++    }
++
+     #[test]
+     fn pava_averages_adjacent_grade_order_violations() {
+         let adjusted = pava_non_decreasing([0.30, 0.25, 0.60, 0.90]);
+@@ -12691,7 +12719,6 @@ order by e.id, e.cid
+             weights[basis_index] = 1.0;
+             ReviewCurve {
+                 power: None,
+-                ahead_logits: vec![0.0],
+                 weights,
+             }
+         };
+@@ -12787,7 +12814,6 @@ order by e.id, e.cid
+         };
+         let curve = ReviewCurve {
+             power: None,
+-            ahead_logits: vec![],
+             weights: vec![0.2, 0.3, 0.5],
+         };
+ 
+-- 
+2.56.0
+
