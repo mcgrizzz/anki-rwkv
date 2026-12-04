@@ -1,0 +1,7 @@
+{
+ "master": "/mnt/bulk/ML/anki-rwkv-work/scratch/ex08/rebuilt/master.pth",
+ "master_sha256": "4459f9c9af46f5f18df832f89362003b77359d54dd82d2677bbadc1a41d5f50f",
+ "trunk_tensors": 420,
+ "trunk_sha256": "7e832af0b20c6bc18cccd99076f401af4d46c09b0300eb34fb2878a1d1fe56bf",
+ "trunk_equals_package_bytes": true
+}

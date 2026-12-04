@@ -1,0 +1,24 @@
+{
+ "master": "/mnt/bulk/ML/anki-rwkv-work/scratch/ex08/check/p8-af.pth",
+ "master_sha256": "4793c70d245c46843e69e7d6f08c3aaf155f6bf9c901840e237b2809f3fdd878",
+ "trunk_tensors": 420,
+ "trunk_sha256": "7e832af0b20c6bc18cccd99076f401af4d46c09b0300eb34fb2878a1d1fe56bf",
+ "adapter_tensors": {
+  "ex08_adapter.fc1.weight": [
+   96,
+   64
+  ],
+  "ex08_adapter.fc1.bias": [
+   96
+  ],
+  "ex08_adapter.fc2.weight": [
+   64,
+   96
+  ],
+  "ex08_adapter.fc2.bias": [
+   64
+  ]
+ },
+ "adapter_sha256": "ec17c77efd5d23ac6a4199a2907c743965a8b0e9529f0330afb049958ed43f97",
+ "adapter_fc2_absmax": 0.1801636815071106
+}

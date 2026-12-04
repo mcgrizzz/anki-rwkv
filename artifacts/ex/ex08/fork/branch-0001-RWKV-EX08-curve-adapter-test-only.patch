@@ -1,0 +1,594 @@
+From a61425a5f49f0ff2b3103cae0c88aa077d34ef69 Mon Sep 17 00:00:00 2001
+From: mcgrizzz <mcgrizzz@users.noreply.github.com>
+Date: Fri, 4 Dec 2026 15:10:57 -0500
+Subject: [PATCH] RWKV EX08 (test-only experiment): optional curve adapter for
+ the Small two-head model, parity and cost harness
+
+SrsModel gains an optional EX08 adapter, loaded only in test builds from a
+side file (EX08_ADAPTER, attached to the weights named by EX08_ADAPTER_TRUNK).
+It records the residual after its tap layer steps (the last step of each
+module, or the final step) in the per-review path, the four-button
+simulated answers and the bulk warm-up, and adds
+fc2(relu(fc1(concat layer_norm(taps)))) to the prehead-normed input of the
+curve head only. Without a side file every path computes exactly as before
+(checked bitwise against next-family). ex08_bench.rs: ignored replay and
+fixture tests. Not for merge.
+---
+ rslib/src/rwkv/bulk.rs       |  24 +++-
+ rslib/src/rwkv/engine.rs     | 134 +++++++++++++++--
+ rslib/src/rwkv/ex08_bench.rs | 269 +++++++++++++++++++++++++++++++++++
+ rslib/src/rwkv/mod.rs        |   2 +
+ 4 files changed, 415 insertions(+), 14 deletions(-)
+ create mode 100644 rslib/src/rwkv/ex08_bench.rs
+
+diff --git a/rslib/src/rwkv/bulk.rs b/rslib/src/rwkv/bulk.rs
+index 79f5bfff3..59adbde81 100644
+--- a/rslib/src/rwkv/bulk.rs
++++ b/rslib/src/rwkv/bulk.rs
+@@ -112,6 +112,7 @@ pub(super) fn replay_simulation_background(
+             BULK_CHUNK_ROWS,
+             QueryRecurrence::Exact,
+         )
++        .map(|_| ())
+     } else {
+         run_state_only_module_wavefront(&model, inputs, states, x, BULK_CHUNK_ROWS).map(|_| ())
+     }
+@@ -285,8 +286,9 @@ fn warm_up_reviews_bulk_impl(
+     #[cfg(test)]
+     rwkv_warmup_profile_record(RwkvWarmupProfileBucket::FeatureMlp, profile_started);
+ 
++    let mut ex08_taps: Vec<Vec<f32>> = Vec::new();
+     if SMALL_MODEL {
+-        run_interleaved(
++        ex08_taps = run_interleaved(
+             &model,
+             &inputs,
+             &mut inference.warm_up_states,
+@@ -337,7 +339,8 @@ fn warm_up_reviews_bulk_impl(
+             .into_par_iter()
+             .map(|index| {
+                 let prehead = model.prehead_norm.apply(row(&x, index));
+-                model.curve_head(&prehead)
++                let taps: Vec<&[f32]> = ex08_taps.iter().map(|tap| row(tap, index)).collect();
++                model.curve_head_ex08(&prehead, &taps)
+             })
+             .collect();
+     }
+@@ -345,7 +348,8 @@ fn warm_up_reviews_bulk_impl(
+         .into_par_iter()
+         .map(|(card_id, row_index)| {
+             let prehead = model.prehead_norm.apply(row(&x, row_index));
+-            (card_id, model.curve_head(&prehead))
++            let taps: Vec<&[f32]> = ex08_taps.iter().map(|tap| row(tap, row_index)).collect();
++            (card_id, model.curve_head_ex08(&prehead, &taps))
+         })
+         .collect();
+     for (card_id, curve) in curves {
+@@ -393,8 +397,13 @@ fn run_interleaved(
+     mut x_query: Option<&mut [f32]>,
+     chunk_size: usize,
+     query_recurrence: QueryRecurrence,
+-) -> io::Result<()> {
++) -> io::Result<Vec<Vec<f32>>> {
+     let rows = inputs.len();
++    // EX08 (test-only): the residual after the adapter's tap steps, every row.
++    let mut ex08_taps = match &model.ex08 {
++        Some(adapter) => vec![Vec::new(); adapter.taps.len()],
++        None => Vec::new(),
++    };
+     let plans: Vec<_> = model
+         .modules
+         .iter()
+@@ -425,7 +434,7 @@ fn run_interleaved(
+     let mut v0: [Vec<f32>; 5] = std::array::from_fn(|_| vec![0.0; rows * D_MODEL]);
+     let mut v0_query: [Option<Vec<f32>>; 5] =
+         std::array::from_fn(|_| x_query.as_ref().map(|_| vec![0.0; rows * D_MODEL]));
+-    for &(id, layer_id) in model.layer_plan.steps {
++    for (step, &(id, layer_id)) in model.layer_plan.steps.iter().enumerate() {
+         run_layer_chunks(LayerChunks {
+             layer: &model.modules[id].layers[layer_id],
+             layer_id,
+@@ -461,8 +470,11 @@ fn run_interleaved(
+             v0[id] = Vec::new();
+             v0_query[id] = None;
+         }
++        if let Some(slot) = model.ex08.as_ref().and_then(|adapter| adapter.slot(step)) {
++            ex08_taps[slot] = x.to_vec();
++        }
+     }
+-    Ok(())
++    Ok(ex08_taps)
+ }
+ 
+ fn feature_mlp_rows(model: &SrsModel, features: &[f32], rows: usize) -> Vec<f32> {
+diff --git a/rslib/src/rwkv/engine.rs b/rslib/src/rwkv/engine.rs
+index f87b48148..3fcbdb30e 100644
+--- a/rslib/src/rwkv/engine.rs
++++ b/rslib/src/rwkv/engine.rs
+@@ -4296,6 +4296,77 @@ struct SrsModel {
+     /// from its width, [`CARD_FEATURES`] or [`CARD_FEATURES`] +
+     /// [`SESSION_FEATURES`].
+     session_inputs: bool,
++    /// EX08 (test-only experiment, anki-rwkv branch ex08): a curve adapter
++    /// read from a side file. Always `None` outside tests; `None` runs the
++    /// unmodified code path.
++    ex08: Option<Ex08Adapter>,
++}
++
++/// EX08 curve adapter: `delta = fc2(relu(fc1(concat_k layer_norm(x_k))))`
++/// over the residual after the tapped layer steps (layer norm without affine
++/// parameters, eps 1e-5), added to the prehead-normed input of the curve head
++/// only. Taps: the last layer step of each module (64 * 5 inputs) or the
++/// final step only (64 inputs), chosen by fc1's input width.
++struct Ex08Adapter {
++    taps: Vec<usize>,
++    fc1: Linear,
++    fc2: Linear,
++}
++
++impl Ex08Adapter {
++    #[cfg(test)]
++    fn load(path: &PathBuf, plan: LayerPlan) -> io::Result<Self> {
++        let weights = WeightMap::load(path)?;
++        let shape = weights
++            .tensors
++            .get("ex08_adapter.fc1.weight")
++            .map(|tensor| tensor.shape.clone())
++            .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidData, "no ex08 adapter"))?;
++        let (hidden, fc1_in) = (shape[0], shape[1]);
++        let steps = plan.steps;
++        let taps = if fc1_in == D_MODEL {
++            vec![steps.len() - 1]
++        } else {
++            (0..5)
++                .map(|module| {
++                    steps
++                        .iter()
++                        .rposition(|&(module_id, _)| module_id == module)
++                        .unwrap()
++                })
++                .collect()
++        };
++        if taps.len() * D_MODEL != fc1_in {
++            return Err(io::Error::new(io::ErrorKind::InvalidData, "ex08 adapter width"));
++        }
++        Ok(Self {
++            taps,
++            fc1: weights.linear("ex08_adapter.fc1", fc1_in, hidden, true)?,
++            fc2: weights.linear("ex08_adapter.fc2", hidden, D_MODEL, true)?,
++        })
++    }
++
++    fn delta(&self, taps: &[&[f32]]) -> Vec<f32> {
++        let unit = Norm {
++            groups: 1,
++            dim: D_MODEL,
++            eps: 1e-5,
++            weight: vec![1.0; D_MODEL],
++            bias: vec![0.0; D_MODEL],
++        };
++        let mut z = Vec::with_capacity(taps.len() * D_MODEL);
++        for tap in taps {
++            z.extend(unit.apply(tap));
++        }
++        let mut hidden = self.fc1.apply(&z);
++        relu_in_place(&mut hidden);
++        self.fc2.apply(&hidden)
++    }
++
++    /// Index of `step` in the adapter's tap order.
++    fn slot(&self, step: usize) -> Option<usize> {
++        self.taps.iter().position(|&tap| tap == step)
++    }
+ }
+ 
+ #[cfg(any(not(target_os = "macos"), test))]
+@@ -4364,7 +4435,33 @@ fn layer_plan_for(weights: &WeightMap) -> LayerPlan {
+ impl SrsModel {
+     fn load(path: &PathBuf) -> io::Result<Self> {
+         let weights = WeightMap::load(path)?;
+-        Self::from_weights(weights)
++        #[allow(unused_mut)]
++        let mut model = Self::from_weights(weights)?;
++        // EX08 (test-only): EX08_ADAPTER = side file, attached only to the
++        // weights file named by EX08_ADAPTER_TRUNK.
++        #[cfg(test)]
++        if let (Ok(adapter), Ok(trunk)) = (
++            std::env::var("EX08_ADAPTER"),
++            std::env::var("EX08_ADAPTER_TRUNK"),
++        ) {
++            if fs::canonicalize(path).ok() == fs::canonicalize(&trunk).ok() {
++                model.ex08 = Some(Ex08Adapter::load(&PathBuf::from(adapter), model.layer_plan)?);
++            }
++        }
++        Ok(model)
++    }
++
++    /// The curve head on the prehead-normed residual, plus the EX08 adapter's
++    /// correction when one is attached (`taps` in the adapter's order).
++    fn curve_head_ex08(&self, prehead_x: &[f32], taps: &[&[f32]]) -> ReviewCurve {
++        match &self.ex08 {
++            None => self.curve_head(prehead_x),
++            Some(adapter) => {
++                let delta = adapter.delta(taps);
++                let x: Vec<f32> = prehead_x.iter().zip(&delta).map(|(a, b)| a + b).collect();
++                self.curve_head(&x)
++            }
++        }
+     }
+ 
+     fn from_weights(weights: WeightMap) -> io::Result<Self> {
+@@ -4415,6 +4512,7 @@ impl SrsModel {
+             leak_free_inputs: false,
+             layer_plan,
+             session_inputs: card_features == CARD_FEATURES + SESSION_FEATURES,
++            ex08: None,
+         })
+     }
+ 
+@@ -4685,7 +4783,7 @@ impl SrsModel {
+         #[cfg(test)]
+         let _module_profile_started = rwkv_warmup_profile_start();
+         let decoded = state.decoded_or_fresh();
+-        let (x, mut next) = self.layer_steps(x, &decoded);
++        let (x, mut next, taps) = self.layer_steps_ex08(x, &decoded);
+         let [card_state, deck_state, note_state, preset_state, global_state] =
+             std::array::from_fn(|id| {
+                 ModuleState {
+@@ -4698,7 +4796,8 @@ impl SrsModel {
+         #[cfg(test)]
+         let heads_profile_started = rwkv_warmup_profile_start();
+         let x = self.prehead_norm.apply(&x);
+-        let curve = self.curve_head(&x);
++        let taps: Vec<&[f32]> = taps.iter().map(Vec::as_slice).collect();
++        let curve = self.curve_head_ex08(&x, &taps);
+         let button_probabilities = self.button_probabilities_head(&x);
+         let retrievability = 1.0 - button_probabilities[0];
+ 
+@@ -4728,12 +4827,27 @@ impl SrsModel {
+     /// states.
+     fn layer_steps(
+         &self,
+-        mut x: Vec<f32>,
++        x: Vec<f32>,
+         decoded: &[Option<Cow<'_, ModuleState>>],
+     ) -> (Vec<f32>, [Vec<LayerState>; 5]) {
++        let (x, next, _) = self.layer_steps_ex08(x, decoded);
++        (x, next)
++    }
++
++    /// [`Self::layer_steps`], also returning the residual after the EX08
++    /// adapter's tap steps (in the adapter's order; empty without adapter).
++    fn layer_steps_ex08(
++        &self,
++        mut x: Vec<f32>,
++        decoded: &[Option<Cow<'_, ModuleState>>],
++    ) -> (Vec<f32>, [Vec<LayerState>; 5], Vec<Vec<f32>>) {
+         let mut v0 = [const { Vec::new() }; 5];
+         let mut next: [Vec<LayerState>; 5] = std::array::from_fn(|_| Vec::new());
+-        for &(module_id, layer_id) in self.layer_plan.steps {
++        let mut taps = match &self.ex08 {
++            Some(adapter) => vec![Vec::new(); adapter.taps.len()],
++            None => Vec::new(),
++        };
++        for (step, &(module_id, layer_id)) in self.layer_plan.steps.iter().enumerate() {
+             let previous = decoded[module_id]
+                 .as_ref()
+                 .and_then(|state| state.layers.get(layer_id));
+@@ -4746,8 +4860,11 @@ impl SrsModel {
+             x = out;
+             v0[module_id] = value;
+             next[module_id].push(layer_state);
++            if let Some(slot) = self.ex08.as_ref().and_then(|adapter| adapter.slot(step)) {
++                taps[slot] = x.clone();
++            }
+         }
+-        (x, next)
++        (x, next, taps)
+     }
+ 
+     /// The curve head only (the answer-lane path). The trunk and the layer
+@@ -4759,9 +4876,10 @@ impl SrsModel {
+         decoded: &[Option<Cow<'_, ModuleState>>],
+     ) -> ReviewCurve {
+         let x = self.feature_mlp(features);
+-        let (x, _next) = self.layer_steps(x, decoded);
++        let (x, _next, taps) = self.layer_steps_ex08(x, decoded);
+         let x = self.prehead_norm.apply(&x);
+-        self.curve_head(&x)
++        let taps: Vec<&[f32]> = taps.iter().map(Vec::as_slice).collect();
++        self.curve_head_ex08(&x, &taps)
+     }
+ 
+     /// The answer-time head's frozen inputs at a query and the instant head's
+diff --git a/rslib/src/rwkv/ex08_bench.rs b/rslib/src/rwkv/ex08_bench.rs
+new file mode 100644
+index 000000000..0b7c3b346
+--- /dev/null
++++ b/rslib/src/rwkv/ex08_bench.rs
+@@ -0,0 +1,269 @@
++// Copyright: Ankitects Pty Ltd and contributors
++// License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
++
++//! EX08 (test-only experiment, anki-rwkv branch ex08; ignored, run by hand):
++//! parity and cost of the curve adapter on the next family's Small two-head
++//! model (sm195th). The adapter is attached by `SrsModel::load` when
++//! `EX08_ADAPTER` (side file) and `EX08_ADAPTER_TRUNK` (= the weights file
++//! loaded) are set; without them every path is the unmodified one.
++//!
++//! EX08_WEIGHTS    weights.f32.bin of the trunk (bundled or exported)
++//! EX08_OUT        output folder
++//! EX08_PRECISION  state precision policy (default `compact_lowrank`, the
++//!                 app's default; `f32` for the reference parity)
++//! replay:  EX08_ROWS rows JSON ({"rows": [[i, card, note, deck, preset,
++//!          ease, duration ms, card_type, day_offset, elapsed_days,
++//!          elapsed_seconds, true, show_millis], ...]}); EX08_PATHS
++//!          "live,bulk". live: per row the show-time query (four answer-button
++//!          intervals) then the answer, timed per call; every output field as
++//!          little-endian bits to live.bin, the runtime blob to live-cache.bin.
++//!          bulk: the warm-up in 16,384-row chunks, timed, bulk.bin and
++//!          bulk-cache.bin. measure.json: timings and byte counts.
++//! EX08_NO_DUMP=1 skips the output files (cost runs; timings unchanged).
++//! vectors: EX08_VECTORS a `<key>-vectors.json.gz` fixture; per row the
++//!          curve (weights, s, d), p_curve at the row's elapsed time,
++//!          retrievability and button probabilities, to vectors.json.
++
++use std::hint::black_box;
++use std::io::Read;
++use std::time::Instant;
++
++use super::*;
++
++fn env(name: &str) -> String {
++    std::env::var(name).unwrap_or_else(|_| panic!("{name} not set"))
++}
++
++fn precision() -> StatePrecision {
++    StatePrecision::parse(&std::env::var("EX08_PRECISION").unwrap_or("compact_lowrank".into()))
++        .unwrap()
++}
++
++fn rows() -> Vec<ReviewInput> {
++    let source: serde_json::Value = serde_json::from_slice(&fs::read(env("EX08_ROWS")).unwrap()).unwrap();
++    let opt = |v: &serde_json::Value| v.as_i64();
++    source["rows"]
++        .as_array()
++        .unwrap()
++        .iter()
++        .map(|row| ReviewInput {
++            card_id: row[1].as_i64().unwrap(),
++            note_id: opt(&row[2]),
++            deck_id: opt(&row[3]),
++            preset_id: opt(&row[4]),
++            is_query: false,
++            ease: Some(row[5].as_u64().unwrap() as u8),
++            duration_millis: Some(row[6].as_i64().unwrap()),
++            card_type: Some(row[7].as_i64().unwrap()),
++            day_offset: Some(row[8].as_i64().unwrap()),
++            current_elapsed_days: Some(row[9].as_i64().unwrap()),
++            current_elapsed_seconds: Some(row[10].as_i64().unwrap()),
++            target_retentions: [None; 4],
++            enforce_grade_order: true,
++            show_millis: Some(row[12].as_i64().unwrap()),
++        })
++        .collect()
++}
++
++fn load() -> RwkvInference {
++    RwkvInference::load_with_precision(PathBuf::from(env("EX08_WEIGHTS")), 0.9, 36_500, precision())
++        .unwrap()
++        .with_leak_free_inputs()
++        .unwrap()
++}
++
++fn put_f32(out: &mut Vec<u8>, value: Option<f32>) {
++    out.extend_from_slice(&value.unwrap_or(f32::NAN).to_bits().to_le_bytes());
++}
++
++fn put_output(out: &mut Vec<u8>, output: &ReviewOutput) {
++    put_f32(out, Some(output.retrievability));
++    put_f32(out, output.curve_retrievability);
++    for p in output.button_probabilities {
++        put_f32(out, Some(p));
++    }
++    out.extend_from_slice(&output.current_interval.unwrap_or(u32::MAX).to_le_bytes());
++    put_f32(out, output.current_s90);
++    for value in output.intervals.iter().chain(&output.s90s) {
++        put_f32(out, *value);
++    }
++    for state in [
++        &output.card_state,
++        &output.deck_state,
++        &output.note_state,
++        &output.preset_state,
++        &output.global_state,
++    ] {
++        out.extend_from_slice(&(state.len() as u64).to_le_bytes());
++        out.extend_from_slice(state);
++    }
++}
++
++fn summary(mut ns: Vec<u64>) -> serde_json::Value {
++    ns.sort_unstable();
++    let n = ns.len().max(1);
++    let at = |q: f64| ns[((n as f64 - 1.0) * q) as usize] as f64 / 1e3;
++    serde_json::json!({
++        "n": ns.len(),
++        "mean_us": ns.iter().sum::<u64>() as f64 / n as f64 / 1e3,
++        "median_us": at(0.5), "p90_us": at(0.9), "p99_us": at(0.99),
++        "total_s": ns.iter().sum::<u64>() as f64 / 1e9,
++    })
++}
++
++fn state_of(owned: &ReviewStateOwned) -> ReviewState<'_> {
++    ReviewState {
++        card: owned.card.as_deref(),
++        deck: owned.deck.as_deref(),
++        note: owned.note.as_deref(),
++        preset: owned.preset.as_deref(),
++        global: owned.global.as_deref(),
++    }
++}
++
++fn bytes(inference: &RwkvInference, res: &mut serde_json::Map<String, serde_json::Value>, path: &str) {
++    let curve_bytes: usize = inference.curves.values().map(|curve| 8 + curve.cache_state_len()).sum();
++    let cards = inference.curves.len();
++    res.insert(format!("{path}_runtime_cache_blob_bytes"), inference.cache_state().len().into());
++    res.insert(format!("{path}_cached_curves"), cards.into());
++    res.insert(format!("{path}_curve_bytes_per_card"), (curve_bytes as f64 / cards.max(1) as f64).into());
++    res.insert(format!("{path}_feature_state_bytes"), inference.features.cache_state_len().into());
++}
++
++#[test]
++#[ignore]
++fn rwkv_ex08_replay() {
++    let rows = rows();
++    let output = PathBuf::from(env("EX08_OUT"));
++    fs::create_dir_all(&output).unwrap();
++    let paths = std::env::var("EX08_PATHS").unwrap_or_else(|_| "live,bulk".into());
++    let mut res = serde_json::Map::new();
++    res.insert("rows".into(), rows.len().into());
++    res.insert("precision".into(), format!("{:?}", precision()).into());
++    let adapter = load().model.ex08.as_ref().map(|a| a.taps.clone());
++    res.insert("adapter_taps".into(), serde_json::json!(adapter));
++    if paths.contains("live") {
++        let dump = std::env::var("EX08_NO_DUMP").is_err();
++        let mut inference = load();
++        let mut out = Vec::new();
++        let (mut query_ns, mut answer_ns) = (Vec::with_capacity(rows.len()), Vec::with_capacity(rows.len()));
++        for input in &rows {
++            let mut query = input.clone();
++            query.is_query = true;
++            query.ease = None;
++            query.duration_millis = None;
++            let started = Instant::now();
++            let owned = inference.warm_up_state(&query);
++            let result = inference.review(query, state_of(&owned)).unwrap();
++            query_ns.push(started.elapsed().as_nanos() as u64);
++            if dump {
++                put_output(&mut out, &result);
++            }
++            let started = Instant::now();
++            let owned = inference.warm_up_state(input);
++            let result = inference.review(input.clone(), state_of(&owned)).unwrap();
++            answer_ns.push(started.elapsed().as_nanos() as u64);
++            if dump {
++                put_output(&mut out, &result);
++            }
++        }
++        res.insert("live_show_time_query".into(), summary(query_ns));
++        res.insert("live_answer".into(), summary(answer_ns));
++        if dump {
++            fs::write(output.join("live.bin"), &out).unwrap();
++            fs::write(output.join("live-cache.bin"), inference.cache_state()).unwrap();
++        }
++        bytes(&inference, &mut res, "live");
++    }
++    if paths.contains("bulk") {
++        let mut inference = load();
++        let mut out = Vec::new();
++        let started = Instant::now();
++        for chunk in rows.chunks(16_384) {
++            for (index, p) in black_box(inference.warm_up_reviews(chunk.to_vec(), true).unwrap()) {
++                out.extend_from_slice(&(index as u64).to_le_bytes());
++                out.extend_from_slice(&p.to_bits().to_le_bytes());
++            }
++        }
++        res.insert("bulk_rebuild_seconds".into(), started.elapsed().as_secs_f64().into());
++        fs::write(output.join("bulk.bin"), &out).unwrap();
++        fs::write(output.join("bulk-cache.bin"), inference.cache_state()).unwrap();
++        bytes(&inference, &mut res, "bulk");
++    }
++    fs::write(
++        output.join("measure.json"),
++        serde_json::to_vec_pretty(&serde_json::Value::Object(res)).unwrap(),
++    )
++    .unwrap();
++}
++
++#[derive(serde::Deserialize)]
++struct VRow {
++    features: Vec<f32>,
++    ids: [i64; 5],
++    skip: bool,
++    elapsed: f32,
++}
++
++#[derive(serde::Deserialize)]
++struct VUser {
++    name: String,
++    rows: Vec<VRow>,
++}
++
++#[test]
++#[ignore]
++fn rwkv_ex08_vectors() {
++    let mut data = Vec::new();
++    flate2::read::GzDecoder::new(&fs::read(env("EX08_VECTORS")).unwrap()[..])
++        .read_to_end(&mut data)
++        .unwrap();
++    let users: Vec<VUser> = serde_json::from_slice(&data).unwrap();
++    let mut model = SrsModel::load(&PathBuf::from(env("EX08_WEIGHTS"))).unwrap();
++    model.leak_free_inputs = true;
++    let mut out = Vec::new();
++    for user in &users {
++        let mut states = ReviewStateMaps::default();
++        for row in &user.rows {
++            let input = ReviewInput {
++                card_id: row.ids[0],
++                deck_id: Some(row.ids[1]),
++                note_id: Some(row.ids[2]),
++                preset_id: Some(row.ids[3]),
++                is_query: row.skip,
++                ease: None,
++                duration_millis: None,
++                card_type: None,
++                day_offset: None,
++                current_elapsed_days: None,
++                current_elapsed_seconds: None,
++                target_retentions: [None; 4],
++                enforce_grade_order: true,
++                show_millis: None,
++            };
++            let heads = model.review(&row.features, states.state_ref(&input));
++            let (s, d) = heads.curve.power.clone().unwrap();
++            out.push(serde_json::json!({
++                "user": user.name, "skip": row.skip,
++                "weights": heads.curve.weights, "s_raw": s, "d_raw": d,
++                "p_curve": predict_curve(&heads.curve, row.elapsed),
++                "retrievability": heads.retrievability,
++                "buttons": heads.button_probabilities,
++            }));
++            if !row.skip {
++                states.store(&input, heads.next_state);
++            }
++        }
++    }
++    let output = PathBuf::from(env("EX08_OUT"));
++    fs::create_dir_all(&output).unwrap();
++    fs::write(
++        output.join("vectors.json"),
++        serde_json::to_vec(&serde_json::json!({
++            "adapter_taps": model.ex08.as_ref().map(|a| a.taps.clone()),
++            "rows": out,
++        }))
++        .unwrap(),
++    )
++    .unwrap();
++}
+diff --git a/rslib/src/rwkv/mod.rs b/rslib/src/rwkv/mod.rs
+index 9303502d2..aa4027aaf 100644
+--- a/rslib/src/rwkv/mod.rs
++++ b/rslib/src/rwkv/mod.rs
+@@ -39,6 +39,8 @@ include!("engine.rs");
+ mod app_speed_bench;
+ #[cfg(test)]
+ mod checkpoint_compression_bench;
++#[cfg(test)]
++mod ex08_bench;
+ #[cfg(all(test, not(feature = "rwkv-sm40")))]
+ #[path = "legacy_tests.rs"]
+ mod legacy_tests;
+-- 
+2.56.0
+

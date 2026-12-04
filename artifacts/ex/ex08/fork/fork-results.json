@@ -1,0 +1,274 @@
+{
+ "identity_step_zero": {
+  "9793 none": {
+   "live-cache.bin": true,
+   "bulk.bin": true,
+   "bulk-cache.bin": true,
+   "live.bin": true
+  },
+  "9793 af0": {
+   "live-cache.bin": true,
+   "bulk.bin": true,
+   "bulk-cache.bin": true,
+   "live.bin": true
+  },
+  "9793 at0": {
+   "live-cache.bin": true,
+   "bulk.bin": true,
+   "bulk-cache.bin": true,
+   "live.bin": true
+  },
+  "9394 none": {
+   "live-cache.bin": true,
+   "bulk.bin": true,
+   "bulk-cache.bin": true,
+   "live.bin": true
+  },
+  "9394 af0": {
+   "live-cache.bin": true,
+   "bulk.bin": true,
+   "bulk-cache.bin": true,
+   "live.bin": true
+  },
+  "9394 at0": {
+   "live-cache.bin": true,
+   "bulk.bin": true,
+   "bulk-cache.bin": true,
+   "live.bin": true
+  },
+  "live_note": "cmp of live.bin (every live output field incl. the five recurrent states, 454,959,328 / 2,271,660,704 bytes) against the pristine build, run 15:0x; the files were deleted after the comparison (size)",
+  "fixture_rows_equal_to_no_adapter": {
+   "vec-af0": true,
+   "vec-at0": true
+  }
+ },
+ "parity_fixture_random_nonzero": {
+  "fixture-base": {
+   "rows": 1000,
+   "adapter": null,
+   "taps": null,
+   "reference_vs_published_fp32_max_abs": 3.5762786865234375e-07,
+   "fork_taps": null,
+   "fork_vs_reference_max_abs_p_curve": 8.940696716308594e-07,
+   "fork_vs_reference_max_abs_weights": 4.470348358154297e-07,
+   "fork_vs_reference_max_abs_s_raw": 2.09808349609375e-05,
+   "fork_vs_reference_max_abs_d_raw": 3.0994415283203125e-06,
+   "fork_vs_reference_max_abs_buttons": 3.5762786865234375e-07
+  },
+  "fixture-p8-af": {
+   "rows": 1000,
+   "adapter": "/mnt/bulk/ML/anki-rwkv-work/scratch/ex08/fork/p8-af/ex08_adapter.f32.bin",
+   "taps": [
+    12
+   ],
+   "fork_taps": [
+    12
+   ],
+   "fork_vs_reference_max_abs_p_curve": 8.344650268554688e-07,
+   "fork_vs_reference_max_abs_weights": 5.960464477539062e-07,
+   "fork_vs_reference_max_abs_s_raw": 1.9073486328125e-05,
+   "fork_vs_reference_max_abs_d_raw": 3.337860107421875e-06,
+   "fork_vs_reference_max_abs_buttons": 3.5762786865234375e-07
+  },
+  "fixture-p8-at": {
+   "rows": 1000,
+   "adapter": "/mnt/bulk/ML/anki-rwkv-work/scratch/ex08/fork/p8-at/ex08_adapter.f32.bin",
+   "taps": [
+    5,
+    12,
+    2,
+    10,
+    11
+   ],
+   "fork_taps": [
+    5,
+    12,
+    2,
+    10,
+    11
+   ],
+   "fork_vs_reference_max_abs_p_curve": 1.6689300537109375e-06,
+   "fork_vs_reference_max_abs_weights": 5.066394805908203e-07,
+   "fork_vs_reference_max_abs_s_raw": 1.9073486328125e-05,
+   "fork_vs_reference_max_abs_d_raw": 3.0994415283203125e-06,
+   "fork_vs_reference_max_abs_buttons": 3.5762786865234375e-07
+  },
+  "torch-check-p8-af": {
+   "user": 9793,
+   "rows": 2269,
+   "curve_labelled_rows": 1002,
+   "arch": "w64-ex08f",
+   "taps": [
+    12
+   ],
+   "torch_vs_reference_max_abs": {
+    "weights": 5.364418029785156e-07,
+    "s_raw": 5.7220458984375e-06,
+    "d_raw": 3.0994415283203125e-06,
+    "p_curve": 4.1807307205044e-07
+   }
+  },
+  "torch-check-p8-at": {
+   "user": 9793,
+   "rows": 2269,
+   "curve_labelled_rows": 1002,
+   "arch": "w64-ex08t",
+   "taps": [
+    5,
+    12,
+    2,
+    10,
+    11
+   ],
+   "torch_vs_reference_max_abs": {
+    "weights": 5.364418029785156e-07,
+    "s_raw": 6.67572021484375e-06,
+    "d_raw": 3.6954879760742188e-06,
+    "p_curve": 4.4879676130982205e-07
+   }
+  },
+  "torch-rebuilt-master": {
+   "user": 9793,
+   "rows": 2269,
+   "curve_labelled_rows": 1002,
+   "arch": "w64",
+   "taps": null,
+   "torch_vs_reference_max_abs": {
+    "weights": 5.364418029785156e-07,
+    "s_raw": 6.67572021484375e-06,
+    "d_raw": 2.86102294921875e-06,
+    "p_curve": 3.107016991465983e-07
+   }
+  }
+ },
+ "parity_trained": {},
+ "cost": {
+  "8820 af": {
+   "runs": 2,
+   "rows": 80516,
+   "adapter_taps": [
+    12
+   ],
+   "show_time_query_median_us": 685.9300000000001,
+   "show_time_query_mean_us": 710.4007117032639,
+   "answer_median_us": 150.1,
+   "answer_mean_us": 155.48815594416016,
+   "bulk_rebuild_seconds": 3.273542488,
+   "per_run_query_median_us": [
+    682.2,
+    689.6
+   ],
+   "curve_bytes_per_card": 61.0,
+   "runtime_cache_blob_bytes": 2860350,
+   "feature_state_bytes": 2207752
+  },
+  "8820 at": {
+   "runs": 2,
+   "rows": 80516,
+   "adapter_taps": [
+    5,
+    12,
+    2,
+    10,
+    11
+   ],
+   "show_time_query_median_us": 706.52,
+   "show_time_query_mean_us": 723.3858868858364,
+   "answer_median_us": 154.095,
+   "answer_mean_us": 157.73818105097124,
+   "bulk_rebuild_seconds": 3.0897265,
+   "per_run_query_median_us": [
+    704.2,
+    708.8
+   ],
+   "curve_bytes_per_card": 61.0,
+   "runtime_cache_blob_bytes": 2860350,
+   "feature_state_bytes": 2207752
+  },
+  "8820 pristine": {
+   "runs": 2,
+   "rows": 80516,
+   "adapter_taps": null,
+   "show_time_query_median_us": 676.855,
+   "show_time_query_mean_us": 693.8169904428934,
+   "answer_median_us": 148.44,
+   "answer_mean_us": 152.29521238014803,
+   "bulk_rebuild_seconds": 3.0632810894999998,
+   "per_run_query_median_us": [
+    677.6,
+    676.1
+   ],
+   "curve_bytes_per_card": 61.0,
+   "runtime_cache_blob_bytes": 2860350,
+   "feature_state_bytes": 2207752
+  },
+  "9394 af": {
+   "runs": 5,
+   "rows": 25037,
+   "adapter_taps": [
+    12
+   ],
+   "show_time_query_median_us": 672.1,
+   "show_time_query_mean_us": 681.6226567080721,
+   "answer_median_us": 146.67,
+   "answer_mean_us": 147.27049754363543,
+   "bulk_rebuild_seconds": 1.046634217,
+   "per_run_query_median_us": [
+    674.3,
+    672.1,
+    666.8,
+    675.0,
+    667.0
+   ],
+   "curve_bytes_per_card": 61.0,
+   "runtime_cache_blob_bytes": 1060058,
+   "feature_state_bytes": 807681
+  },
+  "9394 at": {
+   "runs": 5,
+   "rows": 25037,
+   "adapter_taps": [
+    5,
+    12,
+    2,
+    10,
+    11
+   ],
+   "show_time_query_median_us": 681.77,
+   "show_time_query_mean_us": 692.6970119023845,
+   "answer_median_us": 147.89,
+   "answer_mean_us": 149.23755741502578,
+   "bulk_rebuild_seconds": 1.031794161,
+   "per_run_query_median_us": [
+    675.2,
+    688.4,
+    681.8,
+    682.3,
+    677.4
+   ],
+   "curve_bytes_per_card": 61.0,
+   "runtime_cache_blob_bytes": 1060058,
+   "feature_state_bytes": 807681
+  },
+  "9394 pristine": {
+   "runs": 5,
+   "rows": 25037,
+   "adapter_taps": null,
+   "show_time_query_median_us": 662.56,
+   "show_time_query_mean_us": 672.1605658824939,
+   "answer_median_us": 144.52,
+   "answer_mean_us": 145.6312109677677,
+   "bulk_rebuild_seconds": 1.0297396,
+   "per_run_query_median_us": [
+    657.3,
+    671.2,
+    666.3,
+    658.6,
+    662.6
+   ],
+   "curve_bytes_per_card": 61.0,
+   "runtime_cache_blob_bytes": 1060058,
+   "feature_state_bytes": 807681
+  }
+ }
+}
