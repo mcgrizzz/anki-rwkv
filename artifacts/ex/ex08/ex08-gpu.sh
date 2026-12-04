@@ -34,6 +34,7 @@ arch_of() { case $1 in c1) echo w64;; af) echo w64-ex08f;; at) echo w64-ex08t;; 
 arm_of() { case $1 in c1) echo ctl;; af) echo fin;; at) echo tap;; esac; }
 mkdir -p $G $TR $D $R
 STAGE=${STAGE:-0}
+export R01_EXTRA_CLAIMS=gpu1   # the queue knows the gpu1 claim only with this (env.sh sets it for the tickets)
 
 if [ "$STAGE" -le 0 ]; then
   for f in check-cpu.json check-p7.json; do
@@ -86,9 +87,15 @@ lane1() {
   ticket 1 50 "score C1 (732, REF + F6)" "$(score_cmd c1 w64 $TR/ex08-ctl/master.pth $REF $U732 $R/rows-c1.jsonl $G/score-c1.log $D/c1) && $(score_cmd c1 w64 $TR/ex08-ctl/master.pth $F6 $U732 $R/rows-c1.jsonl $G/score-c1.log)" || return 1
 }
 if [ "$STAGE" -le 2 ]; then
-  lane0 & P0=$!
-  lane1 & P1=$!
-  wait $P0; S0=$?; wait $P1; S1=$?
+  if [ -n "${LANE0_PID:-}" ]; then   # recovery: lane 0 already running as LANE0_PID; run lane 1, then wait for lane 0
+    lane1; S1=$?
+    while kill -0 $LANE0_PID 2>/dev/null; do sleep 60; done
+    S0=1; [ -s $R/rows-at.jsonl ] && grep -q "w8+lr2.16.4q6x8" $R/rows-at.jsonl && S0=0
+  else
+    lane0 & P0=$!
+    lane1 & P1=$!
+    wait $P0; S0=$?; wait $P1; S1=$?
+  fi
   for arm in ctl fin tap; do cp $TR/ex08-$arm/result.json $G/train-ex08-$arm-result.json 2>/dev/null; done
   [ $S0 = 0 ] && [ $S1 = 0 ] || { log "lane failed (lane0 $S0, lane1 $S1)"; commit "EX08: lane failure (training / scoring logs)" artifacts/ex/ex08/gpu; echo "EX08 STOP"; exit 1; }
   commit "EX08: three trainings and the 732-set scorings (REF + F6) done, before the report" artifacts/ex/ex08/gpu
