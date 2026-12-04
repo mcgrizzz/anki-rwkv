@@ -1,0 +1,14 @@
+{
+ "af": {
+  "arch": "w64-ex08f",
+  "path": "/mnt/bulk/ML/anki-rwkv-work/scratch/ex08/af-init.pth",
+  "sha256": "16c2fd00db1400b109ee19c458b40f60ee7d1f79690fecd66c647a5967be4483",
+  "fc2_absmax": 0.0
+ },
+ "at": {
+  "arch": "w64-ex08t",
+  "path": "/mnt/bulk/ML/anki-rwkv-work/scratch/ex08/at-init.pth",
+  "sha256": "67064744ab5d897fa6cec290bd929ff18500360f11cac96b5ae36d3f1db096c2",
+  "fc2_absmax": 0.0
+ }
+}

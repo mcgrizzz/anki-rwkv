@@ -1,0 +1,2 @@
+{"phase": "B", "users": 2, "steps": 1, "reviews_per_second": 2180, "ce": 0.7387, "curve": 0.31513, "peak_allocated_mib": 5996, "lr": [0.00075, 0.0001875, 0.00014]}
+{"status": "smoke", "users": 2, "steps": 2, "reviews": 81920, "training_seconds": 37.9, "reviews_per_second": 2164, "peak_allocated_mib": 5996}

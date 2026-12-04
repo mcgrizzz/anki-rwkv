@@ -1,0 +1,52 @@
+{
+ "w8+s8hx8": {
+  "per_user": {
+   "2388": {
+    "instant": 0.0,
+    "curve": 0.0,
+    "sizes_equal": true
+   },
+   "4676": {
+    "instant": 1.000000000001e-06,
+    "curve": 1.000000000001e-06,
+    "sizes_equal": true
+   },
+   "1712": {
+    "instant": 1.0000000000287557e-06,
+    "curve": 1.4000000000014001e-05,
+    "sizes_equal": true
+   }
+  },
+  "pass": false,
+  "tolerance_user_mean": [
+   3e-06,
+   1.5e-06
+  ]
+ },
+ "w8+lr2.16.4q6x8": {
+  "per_user": {
+   "2388": {
+    "instant": 0.0,
+    "curve": 0.0,
+    "sizes_equal": true
+   },
+   "4676": {
+    "instant": 1.000000000001e-06,
+    "curve": 4.000000000004e-06,
+    "sizes_equal": true
+   },
+   "1712": {
+    "instant": 0.0,
+    "curve": 6.299999999997974e-05,
+    "sizes_equal": true
+   }
+  },
+  "pass": true,
+  "tolerance_user_mean": [
+   0.0003,
+   0.0001
+  ]
+ },
+ "pass": false,
+ "check": "G0: rebuilt SM195 th-ctl reproduces the committed SM195 th-ctl rows"
+}
