@@ -19,7 +19,7 @@ score() {  # arm gpu
     --dump $W/dumps/p2-732/$arm --out $P/rows-732-$arm.jsonl" >> $P/score-$arm.log 2>&1
   log "score $arm exit $?: $(grep -c curve_log_loss $P/rows-732-$arm.jsonl) users"
 }
-declare -A done_
+declare -A done_=([none]=x)
 while true; do
   for arm in ctl rb rbi; do
     [ -n "${done_[$arm]:-}" ] && continue
@@ -30,7 +30,7 @@ while true; do
       score $arm $g & done_[$arm]=1
     elif grep -qE "$arm exit [1-9]" $P/train-launch.log 2>/dev/null; then log "STOP: training $arm failed"; done_[$arm]=failed; fi
   done
-  [ ${#done_[@]} = 3 ] && break
+  [ ${#done_[@]} = 4 ] && break   # 3 arms + the placeholder key
   sleep 120
 done
 wait
