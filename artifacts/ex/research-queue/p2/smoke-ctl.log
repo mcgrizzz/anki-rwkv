@@ -1,0 +1,7 @@
+[queue] 000527-p2 registered for gpu: P2 smoke ctl (GPU0)
+[queue] 000527-p2 started after 0:00:00; holds gpu
+expertium/big-showtime: 2 users, 1,024 reviews
+Monitoring GPU power; leaving the 250 W cap unchanged
+[####################] 100.0%   1/2 users  0.00M |     764 rev/s avg     764 now |     1s ETA    0s [####################] 100.0%   1/2 users  0.00M |     764 rev/s avg       0 now |     1s ETA    0s [####################] 100.0%   2/2 users  0.00M |     621 rev/s avg       0 now |     2s ETA    0s 
+{"smoke": "p2-big-ctl", "exit": 0, "status": "complete", "updates": 2, "reviews": 1024, "error": null, "seconds": 26.5}
+[queue] 000527-p2 finished with exit code 0 after 0:00:28; released gpu

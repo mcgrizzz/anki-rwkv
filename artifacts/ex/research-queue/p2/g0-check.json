@@ -1,0 +1,32 @@
+{
+ "G0_forward_identical": true,
+ "G1": {
+  "imm_ctl": 0.783221423625946,
+  "imm_rb": 0.783221423625946,
+  "imm_rbi": 0.7937428951263428,
+  "ahead_ctl": 0.27115947008132935,
+  "ahead_rb": 0.2727302014827728,
+  "ahead_rbi": 0.2727302014827728,
+  "ahead_raw_ctl": 0.2721937596797943,
+  "ahead_raw_rb": 0.2727011740207672,
+  "rb_instant_equals_ctl_bitwise": true,
+  "rb_curve_differs": true,
+  "rbi_instant_differs": true,
+  "rbi_curve_equals_rb": true
+ },
+ "G2": {
+  "curve_rows": 1647,
+  "query_rows": 767,
+  "curve_target_max_abs_vs_teacher_next_review": 9.649991989135742e-05,
+  "label_is_same_cards_next_review": true,
+  "query_target_max_abs_vs_own_review": 0.00014144182205200195
+ },
+ "G3_alpha_at_progress": {
+  "0.0": 0.5,
+  "0.5": 0.25000000067514205,
+  "1.0": 0.0
+ },
+ "G4_missing_user_equals_plain": true,
+ "G4_hard_label_batches": 1,
+ "pass": true
+}
