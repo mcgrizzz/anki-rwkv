@@ -24,7 +24,9 @@ while true; do
   for arm in ctl rb rbi; do
     [ -n "${done_[$arm]:-}" ] && continue
     if grep -q "$arm exit 0" $P/train-launch.log 2>/dev/null; then
-      g=$(grep -o "train $arm on GPU[01]" $P/train-launch.log | tail -1 | grep -o "[01]$"); [ -z "$g" ] && g=$([ $arm = rb ] && echo 1 || echo 0)
+      gb=$(grep -o "train rbi on GPU[01]" $P/train-launch.log | tail -1 | grep -o "[01]$")
+      [ -z "$gb" ] && { sleep 5; continue; }   # wait until the rbi GPU is known
+      if [ $arm = rbi ]; then g=$gb; else g=$((1 - gb)); fi   # ctl / rb on the GPU rbi does not use (queue serialises them)
       score $arm $g & done_[$arm]=1
     elif grep -qE "$arm exit [1-9]" $P/train-launch.log 2>/dev/null; then log "STOP: training $arm failed"; done_[$arm]=failed; fi
   done

@@ -5,3 +5,5 @@
 [00:34:21] smoke rbi
 [00:34:47] smokes ok
 [00:34:47] STOP_AFTER_SMOKE
+[00:36:46] smokes ok
+[00:36:46] train ctl (GPU0) + rb (GPU1)

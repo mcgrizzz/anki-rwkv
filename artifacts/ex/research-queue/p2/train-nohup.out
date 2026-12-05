@@ -1,7 +1,2 @@
-[00:32:17] export start
-[00:33:27] export done: {"users": 4799, "rows": 354386775, "targets": 308245205}
-[00:33:27] smoke ctl
-[00:33:55] smoke rb
-[00:34:21] smoke rbi
-[00:34:47] smokes ok
-[00:34:47] STOP_AFTER_SMOKE
+[00:36:46] smokes ok
+[00:36:46] train ctl (GPU0) + rb (GPU1)
