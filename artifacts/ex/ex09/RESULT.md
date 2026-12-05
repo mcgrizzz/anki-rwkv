@@ -1,6 +1,6 @@
 # EX09 result: STOP before training. The diagnostic gives no reason to pursue a surprise-conditioned card update.
 
-**Status: stopped at stage 1 (2026-12-04), as pre-specified in [diagnostic.md](diagnostic.md) (b4d1181b).**
+**Status: closed (2026-12-05).** Stopped at stage 1 (2026-12-04), as pre-specified in [diagnostic.md](diagnostic.md) (b4d1181b). Small/Tiny experiments are parked by the main session (research priority moved to Big accuracy).
 - No training and no GPU.
 - Replays: the existing EX08 C1 dumps (732 set, 723 users, REF).
 - 31,050,713 next-review pairs, out of 36,587,844 curve rows with answers <= 127. The 5,537,131 rows not paired are the cards whose previous review has no p_before (each card's second review).
