@@ -1,0 +1,74 @@
+{
+ "users": 723,
+ "pairs_primary": 31050713,
+ "curve_rows_le127": 36587844,
+ "curve_rows_le127_unpaired": 5537131,
+ "pairs_logloss": {
+  "M0": 0.311191,
+  "M1": 0.311251,
+  "M2": 0.311272,
+  "M2i": 0.311376
+ },
+ "gain_pct_of_curve_ll": {
+  "M1 vs M0": {
+   "pct": 0.0169,
+   "ci": [
+    0.0036,
+    0.0295
+   ]
+  },
+  "M2 vs M1": {
+   "pct": 0.0057,
+   "ci": [
+    -0.0059,
+    0.017
+   ]
+  },
+  "M2i vs M1": {
+   "pct": 0.035,
+   "ci": [
+    0.0001,
+    0.0712
+   ]
+  },
+  "M2 vs M0": {
+   "pct": 0.0227,
+   "ci": [
+    0.0013,
+    0.0426
+   ]
+  }
+ },
+ "m2_vs_m1_by_grade_pct_of_curve_ll": {
+  "Again": 0.0007,
+  "Hard": -0.0013,
+  "Good": -0.0004,
+  "Easy": 0.0068
+ },
+ "cross_user_slopes_adjusted_residual_on_z": {
+  "Again": {
+   "users": 695,
+   "median_slope": -0.00277,
+   "share_positive": 0.358,
+   "sign_test_p": 7.180217845628965e-14
+  },
+  "Hard": {
+   "users": 659,
+   "median_slope": -0.00355,
+   "share_positive": 0.354,
+   "sign_test_p": 4.9633034827820904e-14
+  },
+  "Good": {
+   "users": 718,
+   "median_slope": -0.00161,
+   "share_positive": 0.396,
+   "sign_test_p": 2.401760269604185e-08
+  },
+  "Easy": {
+   "users": 550,
+   "median_slope": -0.00331,
+   "share_positive": 0.389,
+   "sign_test_p": 2.2207103961991436e-07
+  }
+ }
+}
