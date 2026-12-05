@@ -42,7 +42,7 @@ def last_other(groups, card, t_show, t_ans):
         if b is not None:
             t = b[0][0] if b[0][1] != c else (b[1][0] if b[1] is not None else None)
             if t is not None:
-                out[k] = (t_show[k] - t) / 1000.0
+                out[k] = max(t_show[k] - t, 0.0) / 1000.0   # clamp: answer-time rounding can put t after the show
         cur = (t_ans[k], c)
         if b is None:
             best[g] = [cur, None]
