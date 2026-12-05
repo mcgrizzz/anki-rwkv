@@ -1,0 +1,118 @@
+def per_user_circadian(P, uid, nU, pkey, ridge=10.0):
+    """within-user, time-split: fit logit q = logit p + b0 + b.[c24s,c24c,c12s,c12c] on the user's first half of rows,
+    evaluate on the second half; compared with an intercept-only per-user fit (isolates the circadian terms)."""
+    bounds = np.searchsorted(uid, np.arange(nU + 1))
+    lc, li, lr = np.zeros(nU), np.zeros(nU), np.zeros(nU)
+    for u in range(nU):
+        s0, s1 = bounds[u], bounds[u + 1]
+        n = s1 - s0
+        if n < 400:
+            continue
+        h = s0 + n // 2
+        z = lg(P[pkey][s0:s1]); y = P["y"][s0:s1]
+        F = np.stack([np.ones(n), P["c24s"][s0:s1], P["c24c"][s0:s1], P["c12s"][s0:s1], P["c12c"][s0:s1]], 1)
+        for k, cols in ((0, 1), (1, 5)):
+            X = F[:, :cols]; beta = np.zeros(cols)
+            tr = slice(0, n // 2)
+            for _ in range(15):
+                q = expit(z[tr] + X[tr] @ beta); w = q * (1 - q)
+                Hm = (X[tr] * w[:, None]).T @ X[tr] + ridge * np.eye(cols)
+                step = np.linalg.solve(Hm, X[tr].T @ (y[tr] - q) - ridge * beta)
+                beta += step
+                if np.abs(step).max() < 1e-8:
+                    break
+            te = slice(n // 2, n)
+            v = ll(y[te], expit(z[te] + X[te] @ beta)).sum()
+            if k == 0:
+                li[u] = v
+            else:
+                lc[u] = v
+        lr[u] = ll(P["y"][h:s1], P[pkey][h:s1]).sum()
+    used = lr > 0
+    return {"users": int(used.sum()), "intercept_vs_raw": boot_ratio(li[used], lr[used]),
+            "circadian_vs_intercept": boot_ratio(lc[used], li[used])}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    for k in ("d187", "d188", "data", "time-data", "out"):
+        ap.add_argument(f"--{k}", required=True)
+    ap.add_argument("--workers", type=int, default=24)
+    a = ap.parse_args()
+    os.environ["SM179_TIME_DATA"] = a.time_data
+    users = sorted(int(p.name.split("_")[0]) for p in Path(a.d187).glob(f"*_{L187}_curve.npz"))
+    users = [u for u in users if (Path(a.d188) / f"{u}_{L188}.npz").exists()]
+    with Pool(a.workers) as pool:
+        res = sorted(pool.map(one_user, [(a.d187, a.d188, a.data, u) for u in users], chunksize=1), key=lambda t: t[0])
+    nU = len(res)
+    P = {k: np.concatenate([r[1][k] for r in res]) for k in res[0][1]}
+    uid = np.concatenate([np.full(len(r[1]["y"]), j) for j, r in enumerate(res)])
+    y = P["y"]
+    out = {"users": nU, "rows": int(len(y))}
+    rng = np.random.default_rng(12)
+    fu = np.zeros(nU, int); fu[rng.permutation(nU)[nU // 2:]] = 1
+    fold = fu[uid]
+
+    # (A) multi-card notes; the sibling cells for every head
+    multi = P["note_size"] > 1
+    out["A_share_rows_multi_card_note"] = round(float(multi.mean()), 4)
+    out["A_share_rows_dt_note_defined"] = round(float((~np.isnan(P["dt_note"])).mean()), 4)
+    own = np.digitize(P["delay"], OWN_BINS)
+    nb = np.where(np.isnan(P["dt_note"]), 4, np.digitize(P["dt_note"], NOTE_BINS))
+    names = ["<10m", "10m-6h", "6h-7d", ">7d", "none"]
+    cells = {}
+    for o in (5, 6):
+        for b in range(5):
+            m = (own == o) & (nb == b)
+            if m.sum() >= 1000:
+                cells[f"own{'30-90d' if o == 5 else '>90d'} note{names[b]}"] = {
+                    h: boot_mean(uid, nU, y - P[k], m) for h, k in (("SM188 instant", "i188"), ("SM187 instant", "i187"),
+                                                                     ("SM187 curve", "c187"))}
+    out["A_long_gap_cells_by_dt_note"] = cells
+    out["A_rows_own_gt30d"] = int((own >= 5).sum())
+
+    # (B) contextual slump vs fresh, prev_p_imm - prev_p_curve, matched on lapses x delay x prev_p_curve quintile
+    sel = (P["delay"] >= 7 * 24 * H) & (P["prev_rat"] == 1) & ~np.isnan(P["prev_p"]) & ~np.isnan(P["prev_c"])
+    B = {}
+    for teacher, pk in (("prev SM187 instant", "prev_p"), ("prev SM188 instant", "prev_p188")):
+        dlt = P[pk] - P["prev_c"]
+        slump, fresh = sel & (dlt < -0.15), sel & (dlt > 0.05)
+        q = np.digitize(P["prev_c"], [0.6, 0.75, 0.85, 0.92])
+        stratum = (np.minimum(P["lapses"], 3).astype(int) * 4 + np.digitize(P["delay"], [14 * 24 * H, 30 * 24 * H, 90 * 24 * H])) * 5 + q
+        for head, hk in (("SM188 instant", "i188"), ("SM187 instant", "i187"), ("SM187 curve", "c187")):
+            r = y - P[hk]
+            S = np.zeros((nU, 80, 2)); N = np.zeros((nU, 80, 2))
+            for g, m in ((0, fresh), (1, slump)):
+                np.add.at(S, (uid[m], stratum[m], g), r[m]); np.add.at(N, (uid[m], stratum[m], g), 1)
+
+            def stat(Ss, Nn):
+                mu = Ss / np.maximum(Nn, 1); w = np.minimum(Nn[..., 0], Nn[..., 1]); ok = w > 0
+                return float(((mu[..., 1] - mu[..., 0]) * w)[ok].sum() / w[ok].sum()) if ok.any() else np.nan
+            pt = stat(S.sum(0), N.sum(0))
+            idx = np.random.default_rng(0).integers(0, nU, size=(2000, nU))
+            bs = np.array([stat(S[ix].sum(0), N[ix].sum(0)) for ix in idx])
+            B[f"{teacher} | {head}"] = {"n_slump": int(slump.sum()), "n_fresh": int(fresh.sum()),
+                                        "resid_slump": round(float(r[slump].mean()), 5), "resid_fresh": round(float(r[fresh].mean()), 5),
+                                        "matched_diff_slump_minus_fresh": round(pt, 5),
+                                        "ci": [round(float(np.nanpercentile(bs, 2.5)), 5), round(float(np.nanpercentile(bs, 97.5)), 5)]}
+    out["B_slump_vs_fresh"] = B
+
+    # (C) single features and per-user circadian, SM188 instant (and SM187 curve for reference)
+    singles = {
+        "circadian (4 cols)": lambda Q: [Q["c24s"], Q["c24c"], Q["c12s"], Q["c12c"]],
+        "time_since_rest": lambda Q: bspline(Q["tsr"], [np.log1p(1), np.log1p(4), np.log1p(12)]),
+        "crossed_rest": lambda Q: [np.nan_to_num(Q["crossed"]), np.isnan(Q["crossed"]).astype(float)],
+        "sess_log_dur_z": lambda Q: [Q["sdur"]],
+    }
+    C = {}
+    for head, pk in (("SM188 instant", "i188"), ("SM187 curve", "c187")):
+        C[head] = {nm: crossfit(fn, P, uid, nU, fold, pk)["extras_vs_platt"] for nm, fn in singles.items()}
+        C[head]["per-user circadian (time split within user)"] = per_user_circadian(P, uid, nU, pk)
+    out["C_singles_and_per_user"] = C
+    Path(a.out).mkdir(parents=True, exist_ok=True)
+    (Path(a.out) / "p0b-checks.json").write_text(json.dumps(out, indent=1) + "\n")
+    print(json.dumps(out, indent=1))
+
+
+if __name__ == "__main__":
+    main()
