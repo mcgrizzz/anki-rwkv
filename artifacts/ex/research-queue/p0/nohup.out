@@ -1,2 +1,5 @@
 [22:27:23] lane 0: sm187-big-ses start (scorer 3164a840, master 8ec21a291e29)
 [22:27:43] lane 1: sm188-big-ses start (scorer 3164a840, master 35881d969ca4)
+[22:44:02] lane 0: sm187-big-ses exit 0; 723 users, 0 errors
+[22:44:24] lane 1: sm188-big-ses exit 0; 723 users, 0 errors
+[22:44:24] P0 732 scoring DONE

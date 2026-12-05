@@ -1,0 +1,39 @@
+{
+ "sm187-big-ses.jsonl": {
+  "users": 716,
+  "ours_users": 723,
+  "recorded_users": 716,
+  "curve": {
+   "mean_abs": 3.3365921787701805e-06,
+   "max_abs": 0.00026599999999998847,
+   "size_mismatch": 0,
+   "pass": false
+  },
+  "instant": {
+   "mean_abs": 1.403631284916866e-06,
+   "max_abs": 2.2000000000022002e-05,
+   "size_mismatch": 0,
+   "pass": true
+  },
+  "pass": false
+ },
+ "sm188-big-ses.jsonl": {
+  "users": 716,
+  "ours_users": 723,
+  "recorded_users": 716,
+  "curve": {
+   "mean_abs": 2.07402234636861e-06,
+   "max_abs": 3.6000000000036e-05,
+   "size_mismatch": 0,
+   "pass": true
+  },
+  "instant": {
+   "mean_abs": 1.5837988826814653e-06,
+   "max_abs": 3.0000000000030003e-05,
+   "size_mismatch": 0,
+   "pass": true
+  },
+  "pass": true
+ },
+ "pass": false
+}

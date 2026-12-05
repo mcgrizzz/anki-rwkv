@@ -1,0 +1,10 @@
+{
+ "users": 723,
+ "rows": 30479310,
+ "checks": {
+  "max_bench_instant_vs_allscope": 0.0,
+  "max_bench_curve_vs_allscope": 0.0,
+  "bench": 30479310,
+  "kept": 30479310
+ }
+}
