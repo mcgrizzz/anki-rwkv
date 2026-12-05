@@ -1,0 +1,832 @@
+{
+ "users": 765,
+ "reviews": 31372005,
+ "checks": {
+  "max_p_instant_mismatch": 0.0,
+  "y_all_equal": true,
+  "bench_rows": 31372005,
+  "kept": 31372005
+ },
+ "slices": {
+  "all": {
+   "reviews": 31372005,
+   "share_of_reviews": 1.0,
+   "share_of_sm188_loss": 1.0,
+   "sm188_logloss": 0.27905,
+   "sm187_logloss": 0.27982,
+   "sm188_vs_sm187": {
+    "pct": -0.2768,
+    "ci": [
+     -0.3047,
+     -0.2502
+    ]
+   },
+   "sm188_mean_y_minus_p": 0.00072,
+   "ci": [
+    0.0005,
+    0.00096
+   ]
+  },
+  "delay <1m": {
+   "reviews": 843693,
+   "share_of_reviews": 0.0269,
+   "share_of_sm188_loss": 0.0266,
+   "sm188_logloss": 0.27631,
+   "sm187_logloss": 0.27743,
+   "sm188_vs_sm187": {
+    "pct": -0.4019,
+    "ci": [
+     -0.6553,
+     -0.2446
+    ]
+   },
+   "sm188_mean_y_minus_p": -3e-05,
+   "ci": [
+    -0.00151,
+    0.00141
+   ]
+  },
+  "delay 1-10m": {
+   "reviews": 4022265,
+   "share_of_reviews": 0.1282,
+   "share_of_sm188_loss": 0.1471,
+   "sm188_logloss": 0.32009,
+   "sm187_logloss": 0.3209,
+   "sm188_vs_sm187": {
+    "pct": -0.2521,
+    "ci": [
+     -0.293,
+     -0.2113
+    ]
+   },
+   "sm188_mean_y_minus_p": 0.00094,
+   "ci": [
+    0.00033,
+    0.00154
+   ]
+  },
+  "delay 10-60m": {
+   "reviews": 3784728,
+   "share_of_reviews": 0.1206,
+   "share_of_sm188_loss": 0.1156,
+   "sm188_logloss": 0.26732,
+   "sm187_logloss": 0.26806,
+   "sm188_vs_sm187": {
+    "pct": -0.2764,
+    "ci": [
+     -0.3294,
+     -0.2252
+    ]
+   },
+   "sm188_mean_y_minus_p": 0.00056,
+   "ci": [
+    2e-05,
+    0.00112
+   ]
+  },
+  "delay 1-24h": {
+   "reviews": 3439647,
+   "share_of_reviews": 0.1096,
+   "share_of_sm188_loss": 0.1174,
+   "sm188_logloss": 0.2989,
+   "sm187_logloss": 0.29983,
+   "sm188_vs_sm187": {
+    "pct": -0.3115,
+    "ci": [
+     -0.3474,
+     -0.2756
+    ]
+   },
+   "sm188_mean_y_minus_p": 0.0007,
+   "ci": [
+    7e-05,
+    0.00132
+   ]
+  },
+  "delay 1-7d": {
+   "reviews": 8443613,
+   "share_of_reviews": 0.2691,
+   "share_of_sm188_loss": 0.2664,
+   "sm188_logloss": 0.2762,
+   "sm187_logloss": 0.27691,
+   "sm188_vs_sm187": {
+    "pct": -0.2554,
+    "ci": [
+     -0.2838,
+     -0.2288
+    ]
+   },
+   "sm188_mean_y_minus_p": 0.00051,
+   "ci": [
+    0.0001,
+    0.00093
+   ]
+  },
+  "delay 7-30d": {
+   "reviews": 5821467,
+   "share_of_reviews": 0.1856,
+   "share_of_sm188_loss": 0.1763,
+   "sm188_logloss": 0.26506,
+   "sm187_logloss": 0.2658,
+   "sm188_vs_sm187": {
+    "pct": -0.2791,
+    "ci": [
+     -0.314,
+     -0.2447
+    ]
+   },
+   "sm188_mean_y_minus_p": 0.00053,
+   "ci": [
+    0.00014,
+    0.00091
+   ]
+  },
+  "delay >30d": {
+   "reviews": 5016592,
+   "share_of_reviews": 0.1599,
+   "share_of_sm188_loss": 0.1506,
+   "sm188_logloss": 0.26288,
+   "sm187_logloss": 0.26364,
+   "sm188_vs_sm187": {
+    "pct": -0.2872,
+    "ci": [
+     -0.3324,
+     -0.2489
+    ]
+   },
+   "sm188_mean_y_minus_p": 0.0014,
+   "ci": [
+    0.00093,
+    0.0019
+   ]
+  },
+  "answer 1": {
+   "reviews": 0,
+   "share_of_reviews": 0.0,
+   "share_of_sm188_loss": 0.0,
+   "sm188_logloss": NaN,
+   "sm187_logloss": NaN,
+   "sm188_vs_sm187": {
+    "pct": NaN,
+    "ci": [
+     NaN,
+     NaN
+    ]
+   },
+   "sm188_mean_y_minus_p": NaN,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "answers 2-3": {
+   "reviews": 8429134,
+   "share_of_reviews": 0.2687,
+   "share_of_sm188_loss": 0.2233,
+   "sm188_logloss": 0.23194,
+   "sm187_logloss": 0.23255,
+   "sm188_vs_sm187": {
+    "pct": -0.2658,
+    "ci": [
+     -0.2935,
+     -0.2397
+    ]
+   },
+   "sm188_mean_y_minus_p": 0.00038,
+   "ci": [
+    9e-05,
+    0.00065
+   ]
+  },
+  "answers 4-16": {
+   "reviews": 18040254,
+   "share_of_reviews": 0.575,
+   "share_of_sm188_loss": 0.5815,
+   "sm188_logloss": 0.2822,
+   "sm187_logloss": 0.28297,
+   "sm188_vs_sm187": {
+    "pct": -0.2688,
+    "ci": [
+     -0.2947,
+     -0.2436
+    ]
+   },
+   "sm188_mean_y_minus_p": 0.00083,
+   "ci": [
+    0.00053,
+    0.00113
+   ]
+  },
+  "answers 17-127": {
+   "reviews": 4900576,
+   "share_of_reviews": 0.1562,
+   "share_of_sm188_loss": 0.195,
+   "sm188_logloss": 0.34843,
+   "sm187_logloss": 0.34952,
+   "sm188_vs_sm187": {
+    "pct": -0.3131,
+    "ci": [
+     -0.3842,
+     -0.2464
+    ]
+   },
+   "sm188_mean_y_minus_p": 0.00094,
+   "ci": [
+    0.00028,
+    0.00166
+   ]
+  },
+  "answers 128+": {
+   "reviews": 2041,
+   "share_of_reviews": 0.0001,
+   "share_of_sm188_loss": 0.0001,
+   "sm188_logloss": 0.37456,
+   "sm187_logloss": 0.37672,
+   "sm188_vs_sm187": {
+    "pct": -0.5738,
+    "ci": [
+     -1.7139,
+     0.2421
+    ]
+   },
+   "sm188_mean_y_minus_p": 0.01518,
+   "ci": [
+    0.00285,
+    0.02995
+   ]
+  },
+  "post-lapse": {
+   "reviews": 6023961,
+   "share_of_reviews": 0.192,
+   "share_of_sm188_loss": 0.2908,
+   "sm188_logloss": 0.42257,
+   "sm187_logloss": 0.42368,
+   "sm188_vs_sm187": {
+    "pct": -0.261,
+    "ci": [
+     -0.3117,
+     -0.2167
+    ]
+   },
+   "sm188_mean_y_minus_p": 0.00125,
+   "ci": [
+    0.00067,
+    0.00182
+   ]
+  },
+  "same day": {
+   "reviews": 9635755,
+   "share_of_reviews": 0.3071,
+   "share_of_sm188_loss": 0.3224,
+   "sm188_logloss": 0.29289,
+   "sm187_logloss": 0.29372,
+   "sm188_vs_sm187": {
+    "pct": -0.2834,
+    "ci": [
+     -0.3332,
+     -0.2387
+    ]
+   },
+   "sm188_mean_y_minus_p": 0.00064,
+   "ci": [
+    0.00026,
+    0.00104
+   ]
+  },
+  "session pos 1st": {
+   "reviews": 435101,
+   "share_of_reviews": 0.0139,
+   "share_of_sm188_loss": 0.0154,
+   "sm188_logloss": 0.3092,
+   "sm187_logloss": 0.31056,
+   "sm188_vs_sm187": {
+    "pct": -0.4407,
+    "ci": [
+     -0.5323,
+     -0.3472
+    ]
+   },
+   "sm188_mean_y_minus_p": 0.0016,
+   "ci": [
+    -0.00013,
+    0.00332
+   ]
+  },
+  "session pos 2-20": {
+   "reviews": 6411793,
+   "share_of_reviews": 0.2044,
+   "share_of_sm188_loss": 0.2019,
+   "sm188_logloss": 0.2756,
+   "sm187_logloss": 0.27638,
+   "sm188_vs_sm187": {
+    "pct": -0.2801,
+    "ci": [
+     -0.3137,
+     -0.2486
+    ]
+   },
+   "sm188_mean_y_minus_p": 0.00081,
+   "ci": [
+    0.00035,
+    0.00127
+   ]
+  },
+  "session pos >20": {
+   "reviews": 24525111,
+   "share_of_reviews": 0.7818,
+   "share_of_sm188_loss": 0.7828,
+   "sm188_logloss": 0.27942,
+   "sm187_logloss": 0.28018,
+   "sm188_vs_sm187": {
+    "pct": -0.2727,
+    "ci": [
+     -0.3031,
+     -0.2441
+    ]
+   },
+   "sm188_mean_y_minus_p": 0.00069,
+   "ci": [
+    0.00043,
+    0.00095
+   ]
+  }
+ },
+ "stacking": {
+  "SM188": {
+   "readout": {
+    "S1 Platt vs raw": {
+     "pct": -0.0034,
+     "ci": [
+      -0.005,
+      -0.0022
+     ]
+    },
+    "S1 + B1 card surprise (prev y - p, prev grade) vs S1": {
+     "pct": 0.0001,
+     "ci": [
+      -0.0003,
+      0.0005
+     ]
+    },
+    "S1 + B2 curve-head disagreement (SM187 curve at this delay) vs S1": {
+     "pct": -0.0025,
+     "ci": [
+      -0.004,
+      -0.0011
+     ]
+    },
+    "S1 + B3 user recent outcomes and model residual vs S1": {
+     "pct": -0.0014,
+     "ci": [
+      -0.0022,
+      -0.0006
+     ]
+    },
+    "S1 + B4 same-note earlier today, deck recent Again vs S1": {
+     "pct": -0.0002,
+     "ci": [
+      -0.0009,
+      0.0004
+     ]
+    },
+    "S1 + B5 session (already inputs) vs S1": {
+     "pct": -0.0003,
+     "ci": [
+      -0.0011,
+      0.0004
+     ]
+    },
+    "S1 + B6 delay x review-kind cells vs S1": {
+     "pct": 0.0002,
+     "ci": [
+      -0.0002,
+      0.0006
+     ]
+    },
+    "S1 + all blocks vs S1": {
+     "pct": -0.0053,
+     "ci": [
+      -0.0074,
+      -0.0032
+     ]
+    }
+   },
+   "coefficients": {
+    "S1 Platt | fit on fold 1": [
+     0.0213,
+     0.9901
+    ],
+    "S1 + B1 card surprise (prev y - p, prev grade) | fit on fold 1": [
+     0.0182,
+     0.9895,
+     0.009,
+     -0.0019,
+     0.0014,
+     0.0083,
+     0.0083,
+     0.0002
+    ],
+    "S1 + B2 curve-head disagreement (SM187 curve at this delay) | fit on fold 1": [
+     0.0073,
+     0.9943,
+     0.0196,
+     0.0073
+    ],
+    "S1 + B3 user recent outcomes and model residual | fit on fold 1": [
+     0.0261,
+     0.9888,
+     0.0081,
+     -0.0188,
+     0.231
+    ],
+    "S1 + B4 same-note earlier today, deck recent Again | fit on fold 1": [
+     0.0329,
+     0.9871,
+     0.0102,
+     -0.0126,
+     -0.0318
+    ],
+    "S1 + B5 session (already inputs) | fit on fold 1": [
+     0.0241,
+     0.9883,
+     -0.001,
+     0.0026,
+     -0.0206,
+     0.0017
+    ],
+    "S1 + B6 delay x review-kind cells | fit on fold 1": [
+     0.1035,
+     0.9898,
+     -0.0034,
+     -0.0045,
+     -0.0081,
+     -0.0124,
+     -0.011,
+     -0.0089,
+     -0.0099,
+     -0.0687,
+     -0.0713,
+     -0.0727
+    ],
+    "S1 + all blocks | fit on fold 1": [
+     0.0401,
+     0.9968,
+     0.0266,
+     0.0035,
+     0.0238,
+     0.007,
+     0.0095,
+     -0.0003,
+     0.028,
+     0.0401,
+     0.0536,
+     0.0004,
+     0.2925,
+     0.0209,
+     0.0144,
+     -0.04,
+     -0.0027,
+     0.0031,
+     -0.0227,
+     0.0008,
+     -0.0019,
+     -0.0019,
+     -0.0059,
+     -0.0099,
+     -0.0104,
+     -0.0097,
+     -0.0366,
+     -0.0723,
+     -0.0744,
+     -0.0741
+    ],
+    "S1 Platt | fit on fold 0": [
+     0.018,
+     0.9899
+    ],
+    "S1 + B1 card surprise (prev y - p, prev grade) | fit on fold 0": [
+     0.0092,
+     0.9897,
+     0.0008,
+     0.0067,
+     0.0026,
+     0.0064,
+     0.0035,
+     -0.0032
+    ],
+    "S1 + B2 curve-head disagreement (SM187 curve at this delay) | fit on fold 0": [
+     0.0055,
+     0.9944,
+     0.0212,
+     0.0055
+    ],
+    "S1 + B3 user recent outcomes and model residual | fit on fold 0": [
+     0.0264,
+     0.9882,
+     0.0246,
+     -0.0497,
+     0.1908
+    ],
+    "S1 + B4 same-note earlier today, deck recent Again | fit on fold 0": [
+     0.0303,
+     0.9868,
+     0.0005,
+     0.0048,
+     -0.0387
+    ],
+    "S1 + B5 session (already inputs) | fit on fold 0": [
+     0.0154,
+     0.9893,
+     0.0012,
+     -0.0007,
+     -0.0103,
+     0.0056
+    ],
+    "S1 + B6 delay x review-kind cells | fit on fold 0": [
+     0.2278,
+     0.9899,
+     -0.0166,
+     0.002,
+     0.0046,
+     -0.0017,
+     -0.0064,
+     -0.0075,
+     -0.0075,
+     -0.2104,
+     -0.2019,
+     -0.2062
+    ],
+    "S1 + all blocks | fit on fold 0": [
+     0.094,
+     0.997,
+     0.0221,
+     0.0077,
+     0.0428,
+     0.0194,
+     0.0192,
+     0.0126,
+     0.0273,
+     0.094,
+     0.0816,
+     -0.0292,
+     0.2575,
+     0.0113,
+     0.0218,
+     -0.062,
+     0.0002,
+     -0.001,
+     -0.0132,
+     0.0044,
+     -0.0131,
+     0.006,
+     0.0086,
+     0.0006,
+     -0.005,
+     -0.0073,
+     -0.0374,
+     -0.2101,
+     -0.2022,
+     -0.2054
+    ]
+   }
+  },
+  "SM187": {
+   "readout": {
+    "S1 Platt vs raw": {
+     "pct": -0.002,
+     "ci": [
+      -0.0034,
+      -0.0006
+     ]
+    },
+    "S1 + B1 card surprise (prev y - p, prev grade) vs S1": {
+     "pct": -0.0007,
+     "ci": [
+      -0.0018,
+      0.0002
+     ]
+    },
+    "S1 + B2 curve-head disagreement (SM187 curve at this delay) vs S1": {
+     "pct": -0.0016,
+     "ci": [
+      -0.003,
+      -0.0003
+     ]
+    },
+    "S1 + B3 user recent outcomes and model residual vs S1": {
+     "pct": -0.0006,
+     "ci": [
+      -0.0011,
+      -0.0
+     ]
+    },
+    "S1 + B4 same-note earlier today, deck recent Again vs S1": {
+     "pct": -0.0005,
+     "ci": [
+      -0.0013,
+      0.0002
+     ]
+    },
+    "S1 + B5 session (already inputs) vs S1": {
+     "pct": 0.0002,
+     "ci": [
+      -0.0003,
+      0.0007
+     ]
+    },
+    "S1 + B6 delay x review-kind cells vs S1": {
+     "pct": 0.0007,
+     "ci": [
+      0.0001,
+      0.0012
+     ]
+    },
+    "S1 + all blocks vs S1": {
+     "pct": -0.0045,
+     "ci": [
+      -0.0071,
+      -0.002
+     ]
+    }
+   },
+   "coefficients": {
+    "S1 Platt | fit on fold 1": [
+     0.0133,
+     0.9903
+    ],
+    "S1 + B1 card surprise (prev y - p, prev grade) | fit on fold 1": [
+     0.0109,
+     0.9893,
+     0.0027,
+     -0.0068,
+     0.0029,
+     -0.0,
+     0.02,
+     -0.012
+    ],
+    "S1 + B2 curve-head disagreement (SM187 curve at this delay) | fit on fold 1": [
+     0.0031,
+     0.9948,
+     0.0219,
+     0.0031
+    ],
+    "S1 + B3 user recent outcomes and model residual | fit on fold 1": [
+     0.0146,
+     0.9899,
+     0.0152,
+     -0.0177,
+     0.1619
+    ],
+    "S1 + B4 same-note earlier today, deck recent Again | fit on fold 1": [
+     0.0207,
+     0.988,
+     0.0218,
+     -0.0203,
+     -0.0279
+    ],
+    "S1 + B5 session (already inputs) | fit on fold 1": [
+     0.0055,
+     0.9895,
+     0.002,
+     0.0009,
+     -0.0101,
+     0.0012
+    ],
+    "S1 + B6 delay x review-kind cells | fit on fold 1": [
+     0.0779,
+     0.9901,
+     0.0431,
+     0.0178,
+     0.0072,
+     0.006,
+     -0.0025,
+     0.0027,
+     -0.0176,
+     -0.0577,
+     -0.0626,
+     -0.0735
+    ],
+    "S1 + all blocks | fit on fold 1": [
+     0.0256,
+     0.9963,
+     0.0239,
+     0.0064,
+     0.0172,
+     -0.0011,
+     0.0198,
+     -0.0103,
+     0.0292,
+     0.0256,
+     0.0609,
+     -0.0027,
+     0.2336,
+     0.0277,
+     0.0119,
+     -0.0501,
+     -0.0006,
+     0.0012,
+     -0.0218,
+     0.0001,
+     0.0368,
+     0.0167,
+     0.0051,
+     0.0044,
+     -0.0035,
+     0.001,
+     -0.0395,
+     -0.0606,
+     -0.0684,
+     -0.0761
+    ],
+    "S1 Platt | fit on fold 0": [
+     0.0089,
+     0.9914
+    ],
+    "S1 + B1 card surprise (prev y - p, prev grade) | fit on fold 0": [
+     -0.0038,
+     0.9915,
+     -0.0019,
+     0.006,
+     0.009,
+     -0.0027,
+     0.0127,
+     -0.0228
+    ],
+    "S1 + B2 curve-head disagreement (SM187 curve at this delay) | fit on fold 0": [
+     0.0023,
+     0.9942,
+     0.0137,
+     0.0023
+    ],
+    "S1 + B3 user recent outcomes and model residual | fit on fold 0": [
+     0.0096,
+     0.9915,
+     0.0408,
+     -0.0453,
+     0.1418
+    ],
+    "S1 + B4 same-note earlier today, deck recent Again | fit on fold 0": [
+     0.0122,
+     0.9902,
+     0.0112,
+     -0.0012,
+     -0.0228
+    ],
+    "S1 + B5 session (already inputs) | fit on fold 0": [
+     0.0089,
+     0.9916,
+     -0.0015,
+     0.0014,
+     -0.0,
+     0.0031
+    ],
+    "S1 + B6 delay x review-kind cells | fit on fold 0": [
+     0.2032,
+     0.9917,
+     0.0077,
+     0.0146,
+     0.0152,
+     0.0167,
+     -0.0004,
+     -0.0005,
+     -0.0066,
+     -0.203,
+     -0.196,
+     -0.2012
+    ],
+    "S1 + all blocks | fit on fold 0": [
+     0.0822,
+     0.9964,
+     0.0129,
+     0.0107,
+     0.0353,
+     0.0152,
+     0.0325,
+     -0.0007,
+     0.0193,
+     0.0822,
+     0.0914,
+     -0.0383,
+     0.1952,
+     0.0198,
+     0.0196,
+     -0.0543,
+     -0.0028,
+     0.0008,
+     -0.0166,
+     0.0021,
+     0.0059,
+     0.0162,
+     0.017,
+     0.0138,
+     -0.0001,
+     -0.0002,
+     -0.0378,
+     -0.1958,
+     -0.195,
+     -0.1988
+    ]
+   }
+  }
+ }
+}

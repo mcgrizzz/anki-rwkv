@@ -58,7 +58,10 @@ def one_user(args):
     c = np.load(Path(d187) / f"{user}_{L187}_curve.npz")
     rev = pd.read_parquet(Path(data) / "revlogs" / f"user_id={user}",
                           columns=["card_id", "day_offset", "rating", "duration", "elapsed_days", "elapsed_seconds"])
-    cards = pd.read_parquet(Path(data) / "cards" / f"user_id={user}", columns=["card_id", "note_id", "deck_id"])
+    cp = Path(data) / "cards" / f"user_id={user}"
+    cards = (pd.read_parquet(cp, columns=["card_id", "note_id", "deck_id"]) if cp.exists()
+             else pd.DataFrame({"card_id": pd.Series(dtype="int64"), "note_id": pd.Series(dtype="float64"),
+                                "deck_id": pd.Series(dtype="float64")}))   # no cards table: each card its own note
     n = len(rev)
     cid = rev["card_id"].to_numpy(); rat = rev["rating"].to_numpy().astype(np.int64)
     m = cards.drop_duplicates("card_id").set_index("card_id").reindex(cid)
