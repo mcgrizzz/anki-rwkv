@@ -9,6 +9,8 @@ Variants (all evaluated at each review's actual delay, linear in ln t on EX06's 
   WPs  weighted isotonic projection of REF, weights = the delay density of the curve's stratum, pooled over the OTHER
        fold of users (2-fold, default_rng(10)); strata known at assignment: after-lapse x answer bin x learning flag
   WPu  report only: the same with the user's own stratum density (>= 200 reviews, else WPs's), includes the review
+  WPx  amendment A1, report only: the user's own stratum density from the OTHER card half (card_id parity), so the
+       review's own card never weights its projection (>= 200 reviews, else WPs's)
 Weighted isotonic regression minimises expected Bernoulli log loss under its weights, so WPs is the best monotone curve
 for the delays this stratum is reviewed at, if REF were the true conditional recall: a proxy for what a head trained
 under the monotonicity constraint could reach (not a bound: training also moves the representation).
@@ -86,6 +88,14 @@ def strata(data, user, th):
     return lapse * 6 + abin * 2 + learn
 
 
+def card_half(data, user, th):
+    """amendment A1 (report only): the review's card half (card_id parity), for a per-user density that excludes the
+    review's own card."""
+    import pandas as pd
+    cid = pd.read_parquet(Path(data) / "revlogs" / f"user_id={user}", columns=["card_id"])["card_id"].to_numpy()
+    return (cid[th - 1] % 2).astype(np.int64)
+
+
 def load(dump, label, user):
     z = np.load(Path(dump) / f"{user}_{label.replace('/', '_')}_curve.npz")
     return z["review_th"].astype(np.int64), z["y"].astype(np.float64), z["cols"], z["p_ahead"]
@@ -98,7 +108,10 @@ def hist_job(args):
     j, frac = interp_weights(cols[:, 0].astype(np.float64))
     h = np.zeros((NS, NG))
     np.add.at(h, (s, j), 1 - frac); np.add.at(h, (s, j + 1), frac)
-    return int(user), h
+    half = card_half(data, user, th)
+    hh = np.zeros((2, NS, NG))
+    np.add.at(hh, (half, s, j), 1 - frac); np.add.at(hh, (half, s, j + 1), frac)
+    return int(user), (h, hh)
 
 
 def norm_w(h):
@@ -107,13 +120,16 @@ def norm_w(h):
 
 
 def replay_job(args):
-    dump, label, user, data, w_pool, h_user = args
+    dump, label, user, data, w_pool, h_user, h_half = args
     th, y, cols, p_ahead = load(dump, label, user)
     t = cols[:, 0].astype(np.float64)
     s = strata(data, user, th)
     cnt = h_user.sum(-1)
     w_u = np.where((cnt >= MIN_USER)[:, None], norm_w(h_user), w_pool)
-    out = {k: np.empty(len(y)) for k in ("P", "WPs", "WPu", "WPu1")}
+    half = card_half(data, user, th)
+    w_x = [np.where((h_half[1 - k].sum(-1) >= MIN_USER)[:, None], norm_w(h_half[1 - k]), w_pool) for k in (0, 1)]
+    w_x = np.stack(w_x)                                       # w_x[k] = density of the other card half
+    out = {k: np.empty(len(y)) for k in ("P", "WPs", "WPu", "WPu1", "WPx")}
     viol = -np.inf
     for a in range(0, len(y), 50000):
         b = min(a + 50000, len(y))
@@ -123,10 +139,11 @@ def replay_job(args):
         viol = max(viol, float(np.diff(qs, axis=1).max()))
         out["WPs"][a:b] = e6.eval_table(qs, t[a:b])
         out["WPu"][a:b] = e6.eval_table(wpava_dec(p, w_u[s[a:b]]), t[a:b])
+        out["WPx"][a:b] = e6.eval_table(wpava_dec(p, w_x[half[a:b], s[a:b]]), t[a:b])
         if a == 0:   # check: unit weights through the weighted solver = EX06's PAVA
             out["WPu1"][a:b] = e6.eval_table(wpava_dec(p, np.ones_like(p)), t[a:b])
     u = {"C0": fork_basis_logit(cols, 1.0), "REF": logit(p_ahead), "P": logit(out["P"]), "WPs": logit(out["WPs"]),
-         "WPu": logit(out["WPu"])}
+         "WPu": logit(out["WPu"]), "WPx": logit(out["WPx"])}
     n0 = min(50000, len(y))
     check_unit = float(np.abs(out["WPu1"][:n0] - out["P"][:n0]).max())
     masks = slice_masks(data, user, th)
@@ -166,10 +183,13 @@ def cmd_run(a):
     ordered = sorted(H)
     perm = rng.permutation(len(ordered))
     fold = {ordered[k]: int(perm[k] >= len(ordered) // 2) for k in range(len(ordered))}
-    pooled = [sum(H[u] for u in ordered if fold[u] == f) for f in (0, 1)]
+    pooled = [sum(H[u][0] for u in ordered if fold[u] == f) for f in (0, 1)]
     np.savez(out / "densities.npz", pooled_fold0=pooled[0], pooled_fold1=pooled[1], grid=e6.G)
     (out / "folds.json").write_text(json.dumps({str(u): fold[u] for u in ordered}) + "\n")
-    jobs = [(a.dump, a.label, u, a.data, norm_w(pooled[1 - fold[u]]), H[u]) for u in present]
+    HH = {u: H[u][1] for u in H}
+    H = {u: H[u][0] for u in H}
+    pooled = [sum(H[u] for u in ordered if fold[u] == f) for f in (0, 1)]
+    jobs = [(a.dump, a.label, u, a.data, norm_w(pooled[1 - fold[u]]), H[u], HH[u]) for u in present]
     with mp.get_context("spawn").Pool(a.workers, initializer=_init) as pool, open(out / "rows.jsonl", "w") as fh, \
             open(out / "side.jsonl", "w") as fs:
         for i, (rows, side) in enumerate(pool.imap_unordered(replay_job, jobs), 1):
@@ -207,17 +227,17 @@ def cmd_report(a):
         e6rows[(r["variant"], r["user_id"])] = r["loss"]
     res["checks"]["reproduces_ex06_rows_max_rel"] = max(abs(by[v][u]["loss"] / e6rows[(v, u)] - 1)
                                                         for v in ("C0", "REF", "P") for u in users)
-    for v in ("REF", "P", "WPs", "WPu"):
+    for v in ("REF", "P", "WPs", "WPu", "WPx"):
         res["vs_C0"][v] = boot([by[v][u]["loss"] for u in users], [by["C0"][u]["loss"] for u in users])
-    for x, c in (("WPs", "P"), ("WPs", "REF"), ("WPu", "WPs")):
+    for x, c in (("WPs", "P"), ("WPs", "REF"), ("WPu", "WPs"), ("WPx", "WPs"), ("WPx", "REF")):
         res["pairs"][f"{x} vs {c}"] = boot([by[x][u]["loss"] for u in users], [by[c][u]["loss"] for u in users])
     g_ref = res["vs_C0"]["REF"]["pct"]
-    res["share_of_REF_gain_kept"] = {v: round(res["vs_C0"][v]["pct"] / g_ref, 3) for v in ("P", "WPs", "WPu")}
+    res["share_of_REF_gain_kept"] = {v: round(res["vs_C0"][v]["pct"] / g_ref, 3) for v in ("P", "WPs", "WPu", "WPx")}
     for k in by["C0"][users[0]]["slices"]:
         n = sum(by["C0"][u]["slices"][k][0] for u in users)
         tot_c0 = sum(by["C0"][u]["loss"] for u in users)
         sl = {"reviews": int(n)}
-        for v in ("REF", "P", "WPs", "WPu"):
+        for v in ("REF", "P", "WPs", "WPu", "WPx"):
             sl[v] = boot([by[v][u]["slices"][k][2] for u in users], [by[v][u]["slices"][k][1] for u in users])
             # contribution of this slice to the overall difference vs C0, % of total C0 loss
             sl[f"{v}_contrib_pct_total"] = round(100 * sum(by[v][u]["slices"][k][2] - by[v][u]["slices"][k][1]

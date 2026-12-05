@@ -26,3 +26,14 @@
 - **Monotone constraint binding:** WPs > −0.05% or its CI crosses −0.05%. Then no monotone curve, trained or projected, is likely to get a meaningful gain on this target, and the recommendation turns to the alternative.
 - **In between:** weak, reported as such.
 - The post-lapse first-hour cells answer the "short-delay benefit" part directly.
+
+## Amendment A1 (after reading run 1, report only)
+
+Run 1 (`stage0/stage0-run1.json`) gave the following, with all checks passing:
+- WPs −0.075% [−0.122, −0.025], keeping 48% of REF's gain. That is the "in between" reading.
+- WPs keeps most of the post-lapse first-hour benefit.
+- WPs loses on post-lapse reviews at ≥ 1 day, where the pooled post-lapse density puts almost no weight.
+
+WPu does better there, but it includes the review's own weight. **WPx** therefore uses the user's stratum density from the other card half (card_id parity), so a review never weights its own projection.
+
+WPx is post-hoc and report only. The registered reading stays on WPs. Run 2 recomputes every variant (deterministic) and adds WPx.
