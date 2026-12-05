@@ -1,6 +1,6 @@
 # EX08 result: neither curve adapter improves Small's curve over a matched continuation; no evidence for intermediate access
 
-**Status: screen decided (2026-12-04), registered outcome "none worth pursuing".**
+**Status: closed (2026-12-04).** Screen decided, registered outcome "none worth pursuing". Closed at the main session's request; no follow-up recipe is planned.
 - No confirmation run; nothing selected; no integration, no PR.
 - Big's reserved cohorts and the sealed final-test users were not scored.
 
