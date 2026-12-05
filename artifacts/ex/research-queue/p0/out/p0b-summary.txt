@@ -1,0 +1,19 @@
+multi-card share 0.2472 dt_note defined 0.2146 rows own>30d 5028382
+ A own30-90d note<10m {'SM188 instant': '+0.0189[+0.0139,+0.0249]n=30274', 'SM187 instant': '+0.0186[+0.0129,+0.0253]n=30274', 'SM187 curve': '+0.0458[+0.0255,+0.0643]n=30274'}
+ A own30-90d note10m-6h {'SM188 instant': '+0.0192[+0.0121,+0.0259]n=14952', 'SM187 instant': '+0.0197[+0.0120,+0.0268]n=14952', 'SM187 curve': '+0.0565[+0.0403,+0.0725]n=14952'}
+ A own30-90d note6h-7d {'SM188 instant': '+0.0094[+0.0061,+0.0137]n=138593', 'SM187 instant': '+0.0101[+0.0066,+0.0147]n=138593', 'SM187 curve': '+0.0295[+0.0235,+0.0361]n=138593'}
+ A own30-90d note>7d {'SM188 instant': '-0.0041[-0.0066,-0.0022]n=666198', 'SM187 instant': '-0.0045[-0.0070,-0.0026]n=666198', 'SM187 curve': '-0.0014[-0.0076,+0.0038]n=666198'}
+ A own30-90d notenone {'SM188 instant': '+0.0012[+0.0005,+0.0020]n=2020369', 'SM187 instant': '+0.0001[-0.0008,+0.0010]n=2020369', 'SM187 curve': '-0.0015[-0.0054,+0.0023]n=2020369'}
+ A own>90d note<10m {'SM188 instant': '+0.0168[+0.0105,+0.0250]n=35435', 'SM187 instant': '+0.0177[+0.0099,+0.0267]n=35435', 'SM187 curve': '+0.0095[-0.0877,+0.0790]n=35435'}
+ A own>90d note10m-6h {'SM188 instant': '+0.0233[+0.0146,+0.0335]n=9942', 'SM187 instant': '+0.0248[+0.0146,+0.0361]n=9942', 'SM187 curve': '+0.0322[-0.0456,+0.0867]n=9942'}
+ A own>90d note6h-7d {'SM188 instant': '+0.0192[+0.0146,+0.0245]n=73211', 'SM187 instant': '+0.0198[+0.0148,+0.0256]n=73211', 'SM187 curve': '+0.0473[+0.0348,+0.0603]n=73211'}
+ A own>90d note>7d {'SM188 instant': '-0.0047[-0.0071,-0.0029]n=650802', 'SM187 instant': '-0.0060[-0.0089,-0.0037]n=650802', 'SM187 curve': '-0.0001[-0.0136,+0.0099]n=650802'}
+ A own>90d notenone {'SM188 instant': '+0.0014[+0.0004,+0.0024]n=1388606', 'SM187 instant': '-0.0005[-0.0016,+0.0007]n=1388606', 'SM187 curve': '-0.0029[-0.0183,+0.0086]n=1388606'}
+ B prev SM187 instant | SM188 instant {'n_slump': 23187, 'n_fresh': 11134, 'resid_slump': 0.00565, 'resid_fresh': 0.00086, 'matched_diff_slump_minus_fresh': 0.0044, 'ci': [-0.00636, 0.01438]}
+ B prev SM187 instant | SM187 instant {'n_slump': 23187, 'n_fresh': 11134, 'resid_slump': 0.00558, 'resid_fresh': -0.00231, 'matched_diff_slump_minus_fresh': 0.00692, 'ci': [-0.00427, 0.01695]}
+ B prev SM187 instant | SM187 curve {'n_slump': 23187, 'n_fresh': 11134, 'resid_slump': 0.00136, 'resid_fresh': -0.00718, 'matched_diff_slump_minus_fresh': 0.00674, 'ci': [-0.02409, 0.04213]}
+ B prev SM188 instant | SM188 instant {'n_slump': 23768, 'n_fresh': 11077, 'resid_slump': 0.00731, 'resid_fresh': 0.00104, 'matched_diff_slump_minus_fresh': 0.00601, 'ci': [-0.00489, 0.01643]}
+ B prev SM188 instant | SM187 instant {'n_slump': 23768, 'n_fresh': 11077, 'resid_slump': 0.00661, 'resid_fresh': -0.00014, 'matched_diff_slump_minus_fresh': 0.00585, 'ci': [-0.00529, 0.01598]}
+ B prev SM188 instant | SM187 curve {'n_slump': 23768, 'n_fresh': 11077, 'resid_slump': 0.00205, 'resid_fresh': -0.00618, 'matched_diff_slump_minus_fresh': 0.00575, 'ci': [-0.02481, 0.04115]}
+ C SM188 instant {'circadian (4 cols)': '-0.0001[-0.0004,+0.0002]', 'time_since_rest': '+0.0003[+0.0001,+0.0005]', 'crossed_rest': '-0.0000[-0.0002,+0.0001]', 'sess_log_dur_z': '-0.0000[-0.0001,+0.0001]', 'per-user circadian (time split within user)': {'users': 723, 'intercept_vs_raw': '+0.0097[+0.0060,+0.0135]', 'circadian_vs_intercept': '+0.0401[+0.0322,+0.0492]'}}
+ C SM187 curve {'circadian (4 cols)': '+0.0009[-0.0018,+0.0035]', 'time_since_rest': '-0.0111[-0.0183,-0.0033]', 'crossed_rest': '+0.0006[-0.0004,+0.0016]', 'sess_log_dur_z': '-0.0085[-0.0143,-0.0032]', 'per-user circadian (time split within user)': {'users': 723, 'intercept_vs_raw': '+0.2166[+0.0191,+0.4339]', 'circadian_vs_intercept': '+0.2411[+0.1571,+0.3367]'}}

@@ -1,0 +1,463 @@
+{
+ "users": 723,
+ "rows": 30479310,
+ "A_share_rows_multi_card_note": 0.2472,
+ "A_share_rows_dt_note_defined": 0.2146,
+ "A_long_gap_cells_by_dt_note": {
+  "own30-90d note<10m": {
+   "SM188 instant": {
+    "n": 30274,
+    "users": 288,
+    "mean": 0.01886,
+    "ci": [
+     0.01392,
+     0.02489
+    ]
+   },
+   "SM187 instant": {
+    "n": 30274,
+    "users": 288,
+    "mean": 0.01863,
+    "ci": [
+     0.0129,
+     0.02525
+    ]
+   },
+   "SM187 curve": {
+    "n": 30274,
+    "users": 288,
+    "mean": 0.04584,
+    "ci": [
+     0.02551,
+     0.0643
+    ]
+   }
+  },
+  "own30-90d note10m-6h": {
+   "SM188 instant": {
+    "n": 14952,
+    "users": 257,
+    "mean": 0.0192,
+    "ci": [
+     0.01212,
+     0.02593
+    ]
+   },
+   "SM187 instant": {
+    "n": 14952,
+    "users": 257,
+    "mean": 0.01966,
+    "ci": [
+     0.01205,
+     0.02682
+    ]
+   },
+   "SM187 curve": {
+    "n": 14952,
+    "users": 257,
+    "mean": 0.05652,
+    "ci": [
+     0.04025,
+     0.0725
+    ]
+   }
+  },
+  "own30-90d note6h-7d": {
+   "SM188 instant": {
+    "n": 138593,
+    "users": 314,
+    "mean": 0.00942,
+    "ci": [
+     0.0061,
+     0.01365
+    ]
+   },
+   "SM187 instant": {
+    "n": 138593,
+    "users": 314,
+    "mean": 0.01013,
+    "ci": [
+     0.00665,
+     0.01472
+    ]
+   },
+   "SM187 curve": {
+    "n": 138593,
+    "users": 314,
+    "mean": 0.02949,
+    "ci": [
+     0.02351,
+     0.03607
+    ]
+   }
+  },
+  "own30-90d note>7d": {
+   "SM188 instant": {
+    "n": 666198,
+    "users": 385,
+    "mean": -0.00407,
+    "ci": [
+     -0.00659,
+     -0.00216
+    ]
+   },
+   "SM187 instant": {
+    "n": 666198,
+    "users": 385,
+    "mean": -0.00453,
+    "ci": [
+     -0.00705,
+     -0.00261
+    ]
+   },
+   "SM187 curve": {
+    "n": 666198,
+    "users": 385,
+    "mean": -0.00143,
+    "ci": [
+     -0.00757,
+     0.00379
+    ]
+   }
+  },
+  "own30-90d notenone": {
+   "SM188 instant": {
+    "n": 2020369,
+    "users": 692,
+    "mean": 0.00124,
+    "ci": [
+     0.00048,
+     0.00202
+    ]
+   },
+   "SM187 instant": {
+    "n": 2020369,
+    "users": 692,
+    "mean": 0.0001,
+    "ci": [
+     -0.00085,
+     0.00101
+    ]
+   },
+   "SM187 curve": {
+    "n": 2020369,
+    "users": 692,
+    "mean": -0.00152,
+    "ci": [
+     -0.00544,
+     0.00227
+    ]
+   }
+  },
+  "own>90d note<10m": {
+   "SM188 instant": {
+    "n": 35435,
+    "users": 269,
+    "mean": 0.01682,
+    "ci": [
+     0.01049,
+     0.025
+    ]
+   },
+   "SM187 instant": {
+    "n": 35435,
+    "users": 269,
+    "mean": 0.01769,
+    "ci": [
+     0.00992,
+     0.02668
+    ]
+   },
+   "SM187 curve": {
+    "n": 35435,
+    "users": 269,
+    "mean": 0.00947,
+    "ci": [
+     -0.08769,
+     0.079
+    ]
+   }
+  },
+  "own>90d note10m-6h": {
+   "SM188 instant": {
+    "n": 9942,
+    "users": 217,
+    "mean": 0.02333,
+    "ci": [
+     0.0146,
+     0.03352
+    ]
+   },
+   "SM187 instant": {
+    "n": 9942,
+    "users": 217,
+    "mean": 0.02476,
+    "ci": [
+     0.01462,
+     0.03614
+    ]
+   },
+   "SM187 curve": {
+    "n": 9942,
+    "users": 217,
+    "mean": 0.0322,
+    "ci": [
+     -0.04555,
+     0.08672
+    ]
+   }
+  },
+  "own>90d note6h-7d": {
+   "SM188 instant": {
+    "n": 73211,
+    "users": 258,
+    "mean": 0.01917,
+    "ci": [
+     0.0146,
+     0.02454
+    ]
+   },
+   "SM187 instant": {
+    "n": 73211,
+    "users": 258,
+    "mean": 0.01976,
+    "ci": [
+     0.01482,
+     0.02557
+    ]
+   },
+   "SM187 curve": {
+    "n": 73211,
+    "users": 258,
+    "mean": 0.04727,
+    "ci": [
+     0.03476,
+     0.06026
+    ]
+   }
+  },
+  "own>90d note>7d": {
+   "SM188 instant": {
+    "n": 650802,
+    "users": 359,
+    "mean": -0.00466,
+    "ci": [
+     -0.00706,
+     -0.0029
+    ]
+   },
+   "SM187 instant": {
+    "n": 650802,
+    "users": 359,
+    "mean": -0.00597,
+    "ci": [
+     -0.00891,
+     -0.00374
+    ]
+   },
+   "SM187 curve": {
+    "n": 650802,
+    "users": 359,
+    "mean": -0.00011,
+    "ci": [
+     -0.01363,
+     0.00989
+    ]
+   }
+  },
+  "own>90d notenone": {
+   "SM188 instant": {
+    "n": 1388606,
+    "users": 667,
+    "mean": 0.00139,
+    "ci": [
+     0.0004,
+     0.00244
+    ]
+   },
+   "SM187 instant": {
+    "n": 1388606,
+    "users": 667,
+    "mean": -0.00047,
+    "ci": [
+     -0.00158,
+     0.00074
+    ]
+   },
+   "SM187 curve": {
+    "n": 1388606,
+    "users": 667,
+    "mean": -0.00291,
+    "ci": [
+     -0.01828,
+     0.0086
+    ]
+   }
+  }
+ },
+ "A_rows_own_gt30d": 5028382,
+ "B_slump_vs_fresh": {
+  "prev SM187 instant | SM188 instant": {
+   "n_slump": 23187,
+   "n_fresh": 11134,
+   "resid_slump": 0.00565,
+   "resid_fresh": 0.00086,
+   "matched_diff_slump_minus_fresh": 0.0044,
+   "ci": [
+    -0.00636,
+    0.01438
+   ]
+  },
+  "prev SM187 instant | SM187 instant": {
+   "n_slump": 23187,
+   "n_fresh": 11134,
+   "resid_slump": 0.00558,
+   "resid_fresh": -0.00231,
+   "matched_diff_slump_minus_fresh": 0.00692,
+   "ci": [
+    -0.00427,
+    0.01695
+   ]
+  },
+  "prev SM187 instant | SM187 curve": {
+   "n_slump": 23187,
+   "n_fresh": 11134,
+   "resid_slump": 0.00136,
+   "resid_fresh": -0.00718,
+   "matched_diff_slump_minus_fresh": 0.00674,
+   "ci": [
+    -0.02409,
+    0.04213
+   ]
+  },
+  "prev SM188 instant | SM188 instant": {
+   "n_slump": 23768,
+   "n_fresh": 11077,
+   "resid_slump": 0.00731,
+   "resid_fresh": 0.00104,
+   "matched_diff_slump_minus_fresh": 0.00601,
+   "ci": [
+    -0.00489,
+    0.01643
+   ]
+  },
+  "prev SM188 instant | SM187 instant": {
+   "n_slump": 23768,
+   "n_fresh": 11077,
+   "resid_slump": 0.00661,
+   "resid_fresh": -0.00014,
+   "matched_diff_slump_minus_fresh": 0.00585,
+   "ci": [
+    -0.00529,
+    0.01598
+   ]
+  },
+  "prev SM188 instant | SM187 curve": {
+   "n_slump": 23768,
+   "n_fresh": 11077,
+   "resid_slump": 0.00205,
+   "resid_fresh": -0.00618,
+   "matched_diff_slump_minus_fresh": 0.00575,
+   "ci": [
+    -0.02481,
+    0.04115
+   ]
+  }
+ },
+ "C_singles_and_per_user": {
+  "SM188 instant": {
+   "circadian (4 cols)": {
+    "pct": -0.0001,
+    "ci": [
+     -0.0004,
+     0.0002
+    ]
+   },
+   "time_since_rest": {
+    "pct": 0.0003,
+    "ci": [
+     0.0001,
+     0.0005
+    ]
+   },
+   "crossed_rest": {
+    "pct": -0.0,
+    "ci": [
+     -0.0002,
+     0.0001
+    ]
+   },
+   "sess_log_dur_z": {
+    "pct": -0.0,
+    "ci": [
+     -0.0001,
+     0.0001
+    ]
+   },
+   "per-user circadian (time split within user)": {
+    "users": 723,
+    "intercept_vs_raw": {
+     "pct": 0.0097,
+     "ci": [
+      0.006,
+      0.0135
+     ]
+    },
+    "circadian_vs_intercept": {
+     "pct": 0.0401,
+     "ci": [
+      0.0322,
+      0.0492
+     ]
+    }
+   }
+  },
+  "SM187 curve": {
+   "circadian (4 cols)": {
+    "pct": 0.0009,
+    "ci": [
+     -0.0018,
+     0.0035
+    ]
+   },
+   "time_since_rest": {
+    "pct": -0.0111,
+    "ci": [
+     -0.0183,
+     -0.0033
+    ]
+   },
+   "crossed_rest": {
+    "pct": 0.0006,
+    "ci": [
+     -0.0004,
+     0.0016
+    ]
+   },
+   "sess_log_dur_z": {
+    "pct": -0.0085,
+    "ci": [
+     -0.0143,
+     -0.0032
+    ]
+   },
+   "per-user circadian (time split within user)": {
+    "users": 723,
+    "intercept_vs_raw": {
+     "pct": 0.2166,
+     "ci": [
+      0.0191,
+      0.4339
+     ]
+    },
+    "circadian_vs_intercept": {
+     "pct": 0.2411,
+     "ci": [
+      0.1571,
+      0.3367
+     ]
+    }
+   }
+  }
+ }
+}
