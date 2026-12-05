@@ -222,10 +222,11 @@ def cmd_report(a):
                       "wps_max_rise_on_grid": max(s["wps_max_rise"] for s in side)}}
     # E1-like: P and C0 / REF reproduce EX06 phase D rows
     e6rows = {}
-    for l in Path(a.ex06_rows).read_text().splitlines():
+    for l in (Path(a.ex06_rows).read_text().splitlines() if a.ex06_rows != "none" else []):
         r = json.loads(l)
         e6rows[(r["variant"], r["user_id"])] = r["loss"]
-    res["checks"]["reproduces_ex06_rows_max_rel"] = max(abs(by[v][u]["loss"] / e6rows[(v, u)] - 1)
+    if e6rows:
+      res["checks"]["reproduces_ex06_rows_max_rel"] = max(abs(by[v][u]["loss"] / e6rows[(v, u)] - 1)
                                                         for v in ("C0", "REF", "P") for u in users)
     for v in ("REF", "P", "WPs", "WPu", "WPx"):
         res["vs_C0"][v] = boot([by[v][u]["loss"] for u in users], [by["C0"][u]["loss"] for u in users])

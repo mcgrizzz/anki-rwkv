@@ -21,3 +21,20 @@
 ## Uses
 1. **Stage 0 rerun on SM187.** Same script and rule (`ex10_wp.py`), on SM187's curve dump.
 2. **Instant error analysis on SM187 and SM188** (plan in `plan-instant-diag.md`, written before reading the dumps).
+
+## Amendment A2 (after G0, before any downstream result is read)
+
+**G0 result** (`stage0b/g0.json`):
+- **SM188:** passes; instant mean 2.0e-6, max 3.3e-5.
+- **SM187 instant:** passes; mean 2.0e-6, max 2.5e-5.
+- **SM187 curve:** **fails the per-user max**. Mean 4.8e-6 (passes), max 1.14e-4. 13 of 765 users are above 5e-5, with sizes 450 to 120k.
+
+**Diagnosis:**
+- The aggregate, review-weighted curve difference is −5.5e-8 (−0.00002% of LogLoss).
+- SM188's curve shows the same users (1975, 423) at the same size (max 1.3e-4), with a different checkpoint, so the cause is not the rebuild.
+- The rebuilt tensors are bitwise the package tensors, and the package sha256 matches the manifest.
+- Conclusion: a machine offset in the curve's 128-term power sum, like EX01 A1 and EX08 A1, but larger per user.
+
+**Decision:**
+- Stage 0b's uses are report-only diagnostics, and every comparison inside them is between curves from the same dump. So they proceed.
+- Any registered experiment scores all its arms on this machine and calibrates G0 on a user sample before training (EX08 A1 procedure). The tolerance is to be fixed in its design.
