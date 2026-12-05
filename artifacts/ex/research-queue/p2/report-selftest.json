@@ -1,0 +1,71 @@
+{
+ "control": "SM187",
+ "arms": {
+  "SAME": {
+   "users": 723,
+   "rows": 30479310,
+   "deployed_monotone_curve": {
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "benchmark_curve": {
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "instant": {
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "SM188": {
+   "users": 723,
+   "rows": 30479310,
+   "instant": {
+    "pct": -0.2774,
+    "ci": [
+     -0.3191,
+     -0.2411
+    ]
+   }
+  }
+ },
+ "calibration": {
+  "SM187": {
+   "deployed_monotone_curve": {
+    "mean_bias": 0.00136,
+    "max_abs_cell_bias": 0.0246,
+    "cells": 70,
+    "ece15": 0.00216
+   },
+   "benchmark_curve": {
+    "mean_bias": 0.00106,
+    "max_abs_cell_bias": 0.0181,
+    "cells": 70,
+    "ece15": 0.00123
+   }
+  },
+  "SAME": {
+   "deployed_monotone_curve": {
+    "mean_bias": 0.00136,
+    "max_abs_cell_bias": 0.0246,
+    "cells": 70,
+    "ece15": 0.00216
+   },
+   "benchmark_curve": {
+    "mean_bias": 0.00106,
+    "max_abs_cell_bias": 0.0181,
+    "cells": 70,
+    "ece15": 0.00123
+   }
+  }
+ }
+}
