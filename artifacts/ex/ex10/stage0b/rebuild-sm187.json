@@ -1,0 +1,24 @@
+{
+ "release_layout_ok": true,
+ "package_weights_sha_ok": true,
+ "names_equal_release": true,
+ "shape_diffs_vs_release": {
+  "features2card.0.weight": [
+   [
+    512,
+    92
+   ],
+   [
+    512,
+    98
+   ]
+  ]
+ },
+ "roundtrip_bitwise": true,
+ "parameters": 2765956,
+ "manifest_parameters": 2765956,
+ "rebuilt_sha256": "8ec21a291e2949adc8e1ef6303734e5de470f5af58be1ebdb76328fd3a48db69",
+ "rebuilt_bytes": 11197587,
+ "pinned_sha256": "88d288300a873cfd0efdcbdf780615e1a55d15abeece4d112c99a7e530ea828e",
+ "pinned_bytes": 11263377
+}
