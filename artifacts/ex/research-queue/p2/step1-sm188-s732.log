@@ -1,0 +1,33 @@
+[queue] 000523-p2 registered for gpu: P2 step1 teacher sm188 s732 (GPU0)
+[queue] 000523-p2 started after 0:00:00; holds gpu
+[teacher] CUDA WKV self-test {'fork/bits0': 1.7881393432617188e-07, 'fork/bits8': 0.0009304136037826538, 'fork/bits4': 1.4901161193847656e-07, 'K16/bits0': 7.450580596923828e-08, 'K16/bits8': 0.00042257457971572876, 'K16/bits8h': 0.0012838095426559448, 'K16/bits4h': 7.425248622894287e-05, 'K16/bits4hg': 8.940696716308594e-08, 'K32/bits0': 1.1920928955078125e-07, 'K32/bits8': 0.0010427683591842651, 'K32/bits8h': 0.0011486411094665527, 'K32/bits4h': 0.00013078749179840088, 'K32/bits4hg': 1.7881393432617188e-07}
+[teacher] 25/723 users 27s
+[teacher] 50/723 users 64s
+[teacher] 75/723 users 113s
+[teacher] 100/723 users 135s
+[teacher] 125/723 users 168s
+[teacher] 150/723 users 203s
+[teacher] 175/723 users 238s
+[teacher] 200/723 users 272s
+[teacher] 225/723 users 293s
+[teacher] 250/723 users 317s
+[teacher] 275/723 users 345s
+[teacher] 300/723 users 376s
+[teacher] 325/723 users 411s
+[teacher] 350/723 users 452s
+[teacher] 375/723 users 484s
+[teacher] 400/723 users 516s
+[teacher] 425/723 users 539s
+[teacher] 450/723 users 572s
+[teacher] 475/723 users 593s
+[teacher] 500/723 users 624s
+[teacher] 525/723 users 649s
+[teacher] 550/723 users 690s
+[teacher] 575/723 users 716s
+[teacher] 600/723 users 743s
+[teacher] 625/723 users 762s
+[teacher] 650/723 users 790s
+[teacher] 675/723 users 823s
+[teacher] 700/723 users 850s
+[teacher] done 723/723 887s
+[queue] 000523-p2 finished with exit code 0 after 0:14:52; released gpu

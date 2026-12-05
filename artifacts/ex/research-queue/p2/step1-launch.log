@@ -1,2 +1,9 @@
 [23:04:51] lane 0 sm188 train200 start
 [23:05:06] lane 1 sm187 train200 start
+[23:09:43] lane 0 sm188 train200 exit 0: 200 users
+[23:09:43] lane 0 sm188 s732 start
+[23:09:58] lane 1 sm187 train200 exit 0: 200 users
+[23:09:58] lane 1 sm187 s732 start
+[23:24:35] lane 0 sm188 s732 exit 0: 723 users
+[23:24:51] lane 1 sm187 s732 exit 0: 723 users
+[23:24:51] P2 STEP1 TEACHER DONE

@@ -1,0 +1,108 @@
+{
+ "checks": {
+  "rating_equal_revlog_train": true,
+  "rating_equal_revlog_732": true
+ },
+ "decile_edges_from_732": [
+  0.6096,
+  0.75931,
+  0.8368,
+  0.88645,
+  0.92178,
+  0.94833,
+  0.9688,
+  0.98443,
+  0.9951
+ ],
+ "raw": {
+  "train200": {
+   "rows": 12281646,
+   "users": 200,
+   "nll4": 0.477527,
+   "binary_logloss": 0.264384,
+   "slope_a": 0.9937,
+   "intercept_b": 0.0128,
+   "mean_bias_y_minus_p": 0.00041,
+   "ece4_classwise": 0.00056,
+   "cells_ge_1000": 70,
+   "max_abs_cell_bias": 0.0052,
+   "max_cell": {
+    "decile": 0,
+    "delay_bin": 5,
+    "n": 67901,
+    "bias": -0.0052
+   },
+   "slope_a_ci": [
+    0.9903,
+    0.9972
+   ]
+  },
+  "set732": {
+   "rows": 36675119,
+   "users": 723,
+   "nll4": 0.530566,
+   "binary_logloss": 0.276105,
+   "slope_a": 0.9937,
+   "intercept_b": 0.0143,
+   "mean_bias_y_minus_p": 0.00058,
+   "ece4_classwise": 0.00067,
+   "cells_ge_1000": 70,
+   "max_abs_cell_bias": 0.00364,
+   "max_cell": {
+    "decile": 1,
+    "delay_bin": 1,
+    "n": 413455,
+    "bias": 0.00364
+   },
+   "slope_a_ci": [
+    0.9918,
+    0.9959
+   ]
+  }
+ },
+ "temperature": {
+  "T_nll": 1.005,
+  "T_slope1": 1.005,
+  "train200_at_T_nll": {
+   "rows": 12281646,
+   "users": 200,
+   "nll4": 0.477526,
+   "binary_logloss": 0.264384,
+   "slope_a": 0.9987,
+   "intercept_b": 0.0116,
+   "mean_bias_y_minus_p": 0.00081,
+   "ece4_classwise": 0.00063,
+   "cells_ge_1000": 70,
+   "max_abs_cell_bias": 0.00568,
+   "max_cell": {
+    "decile": 0,
+    "delay_bin": 5,
+    "n": 67901,
+    "bias": -0.00568
+   }
+  },
+  "set732_at_T_nll": {
+   "rows": 36675119,
+   "users": 723,
+   "nll4": 0.530563,
+   "binary_logloss": 0.276106,
+   "slope_a": 0.9987,
+   "intercept_b": 0.0127,
+   "mean_bias_y_minus_p": 0.00094,
+   "ece4_classwise": 0.00072,
+   "cells_ge_1000": 70,
+   "max_abs_cell_bias": 0.0042,
+   "max_cell": {
+    "decile": 1,
+    "delay_bin": 1,
+    "n": 413455,
+    "bias": 0.0042
+   }
+  }
+ },
+ "decision": {
+  "call": "RAW",
+  "T": 1.0,
+  "lam0": 0.5
+ }
+}
